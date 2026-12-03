@@ -16,5 +16,5 @@ export const content: SiteContent = {
 		{ q: 'Does it work without internet?', a: 'Yes, for any surah you have downloaded. The Quran text and translations are built in.' },
 		{ q: 'Does it work on a watch?', a: 'Yes, Qandeel has a Wear OS app that stays in sync with your phone.' },
 	],
-	legal: { privacy: true, terms: false },
+	legal: { privacy: true, terms: true },
 };
