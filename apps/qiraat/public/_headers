@@ -2,3 +2,7 @@
 # page that is already there (packages/world speculate.ts, docs/world-dive.md in the intently repo).
 /*
   Supports-Loading-Mode: credentialed-prerender
+
+# Hashed build assets never change under the same name.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

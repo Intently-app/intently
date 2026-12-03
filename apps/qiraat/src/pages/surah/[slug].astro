@@ -1,0 +1,236 @@
+---
+/**
+ * One page per surah: what it is (name, meaning, Meccan or Medinan, length), its opening ayahs in
+ * Arabic with Saheeh International's English and word-by-word meanings, and how to listen to it in
+ * Qira'at. Data: src/data/quran.json (tools/import-quran.mjs, from the app's own assets).
+ */
+import QiraatLayout from '../../layouts/QiraatLayout.astro';
+import StoreButton from '../../components/StoreButton.astro';
+import { SURAHS, arabicName, duration, ordinal, spellings, type Surah } from '../../lib/quran';
+
+export function getStaticPaths() {
+	return SURAHS.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+
+interface Props {
+	s: Surah;
+}
+
+const { s } = Astro.props;
+const prev = SURAHS[s.number - 2];
+const next = SURAHS[s.number];
+const whole = s.opening.length === s.ayahs;
+const others = spellings(s);
+const length = duration(s.seconds);
+const title = `Surah ${s.simpleName} (${s.meaning}): ${s.ayahs} ayahs, listen with translation`;
+const description = `Surah ${s.simpleName} (${arabicName(s)}, "${s.meaning}") is the ${ordinal(s.number)} surah of the Quran: ${s.revelation}, ${s.ayahs} ayahs, ${length} recited by Mishary Alafasy. Read ${whole ? 'it' : 'its opening'} in Arabic with English and listen ayah by ayah.`;
+const ld = {
+	'@type': 'WebPage',
+	name: title,
+	description,
+	inLanguage: 'en',
+	mainEntity: {
+		'@type': 'Chapter',
+		name: `Surah ${s.simpleName}`,
+		alternateName: [arabicName(s), s.meaning, ...others],
+		position: s.number,
+		isPartOf: { '@type': 'Book', name: 'The Quran', alternateName: 'القرآن الكريم' },
+	},
+};
+---
+
+<QiraatLayout
+	title={title}
+	description={description}
+	jsonLd={[ld]}
+	crumbs={[
+		{ name: 'Home', href: '/' },
+		{ name: 'Surahs', href: '/surah/' },
+		{ name: `${s.number}. ${s.simpleName}`, href: `/surah/${s.slug}/` },
+	]}
+>
+	<main class="wrap">
+		<header class="head">
+			<p class="ar name" lang="ar">{s.arabic}</p>
+			<h1>Surah {s.simpleName} <span class="meaning">({s.meaning})</span></h1>
+			<ul class="facts">
+				<li><span>Surah</span>{s.number} of 114</li>
+				<li><span>Period</span>{s.revelation}</li>
+				<li><span>Ayahs</span>{s.ayahs}</li>
+				<li><span>Recitation</span>{length.replace('about ', '~')}</li>
+			</ul>
+		</header>
+
+		<section class="about prose">
+			<p>
+				Surah {s.simpleName} (<span lang="ar" class="ar inline">{arabicName(s)}</span>) is the {ordinal(s.number)} surah of the Quran. Its name means
+				“{s.meaning}”. It is a {s.revelation} surah of {s.ayahs} ayahs, from the years {s.revelation === 'Meccan' ? 'before' : 'after'} the Hijra.
+				Mishary Rashid Alafasy's recitation of the whole surah lasts {length}; with the English or Bangla translation after each ayah, it takes longer.
+			</p>
+			{others.length > 0 && <p class="muted small">Also written {others.join(', ')}.</p>}
+		</section>
+
+		<section class="opening">
+			<h2>{whole ? `The ${s.ayahs} ayahs of ${s.simpleName}` : `The opening ayahs of ${s.simpleName}`}</h2>
+			<p class="muted">Arabic (Uthmani script) with the Saheeh International translation. Open “words” for each word's meaning.</p>
+			<ol class="ayahs">
+				{s.opening.map((a) => (
+					<li class="glass ayah" id={`ayah-${a.n}`}>
+						<p class="ref"><span class="badge">{s.number}:{a.n}</span></p>
+						<p class="ar verse" lang="ar">{a.ar}</p>
+						<p class="en">{a.en}</p>
+						{a.words.length > 0 && (
+							<details class="words">
+								<summary>Words</summary>
+								<ul>{a.words.map((w) => <li>{w}</li>)}</ul>
+							</details>
+						)}
+					</li>
+				))}
+			</ol>
+			{!whole && <p class="muted">The rest of the surah, {s.ayahs - s.opening.length} more ayahs, is in the app, with its recitation.</p>}
+		</section>
+
+		<section class="glass listen">
+			<div>
+				<p class="eyebrow">Listen in Qira'at</p>
+				<h2>Hear {s.simpleName} ayah by ayah</h2>
+				<p>
+					In the Quran tab, type <strong>{s.number}</strong> or <strong>{s.simpleName.replace(/^(Al|An|Ar|As|At|Ad|Adh|Ash|Az)-/, '')}</strong> to find it, or
+					<strong>{s.number}:{Math.min(s.ayahs, 10)}</strong> to jump to an ayah. Play it in Arabic only, Arabic + English or Arabic + Bangla, with each word lit as
+					it is recited. Download it to listen offline, or send it to your Wear OS watch.
+				</p>
+				<p class="links">
+					<a href="/features/word-by-word-quran/">Word by word</a> · <a href="/features/quran-memorization/">Memorise with repeat</a> ·
+					<a href="/features/offline-quran-audio/">Offline</a> · <a href="/features/quran-bangla-translation-audio/">Bangla audio</a>
+				</p>
+			</div>
+			<StoreButton />
+		</section>
+
+		<nav class="pager" aria-label="Other surahs">
+			{prev ? <a class="glass" href={`/surah/${prev.slug}/`} rel="prev"><span class="muted">← Surah {prev.number}</span>{prev.simpleName}</a> : <span />}
+			{next ? <a class="glass next" href={`/surah/${next.slug}/`} rel="next"><span class="muted">Surah {next.number} →</span>{next.simpleName}</a> : <span />}
+		</nav>
+	</main>
+</QiraatLayout>
+
+<style>
+	.head { text-align: center; padding: 24px 0 8px; }
+
+	.name { font-size: clamp(2.6rem, 8vw, 4.4rem); line-height: 1.6; margin: 0; }
+
+	h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 20px; }
+
+	.meaning { color: var(--text-2); font-weight: 400; }
+
+	.facts {
+		list-style: none;
+		padding: 0;
+		margin: 0 auto;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+	}
+
+	.facts li {
+		display: grid;
+		padding: 10px 18px;
+		border: 1px solid var(--line);
+		border-radius: 16px;
+		background: var(--surface);
+		font-weight: 700;
+		min-width: 110px;
+	}
+
+	.facts span { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+
+	.about { margin: 40px auto 0; text-align: center; }
+
+	.ar.inline { line-height: 1; font-size: 1.15em; }
+
+	.small { font-size: 0.9rem; }
+
+	.opening { margin-top: 56px; }
+
+	.opening h2, .listen h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+
+	.ayahs { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 14px; }
+
+	.ayah { padding: 20px 24px; }
+
+	.ref { margin: 0; }
+
+	.badge {
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--gold);
+		border: 1px solid rgba(227, 188, 106, 0.45);
+		border-radius: 999px;
+		padding: 2px 10px;
+	}
+
+	.verse { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 6px 0 10px; text-align: right; }
+
+	.en { margin: 0; color: var(--text-2); }
+
+	.words { margin-top: 12px; }
+
+	.words summary { cursor: pointer; color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+
+	.words ul {
+		list-style: none;
+		padding: 0;
+		margin: 10px 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		direction: rtl;
+	}
+
+	.words li {
+		direction: ltr;
+		font-size: 0.9rem;
+		padding: 4px 10px;
+		border-radius: 10px;
+		background: rgba(227, 188, 106, 0.12);
+		color: var(--text);
+	}
+
+	.listen {
+		margin-top: 40px;
+		padding: 32px;
+		display: grid;
+		gap: 24px;
+		align-items: center;
+	}
+
+	@media (min-width: 860px) {
+		.listen { grid-template-columns: 1fr auto; }
+	}
+
+	.listen p { color: var(--text-2); }
+
+	.links a { font-weight: 600; }
+
+	.pager {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+		margin-top: 40px;
+	}
+
+	.pager a {
+		display: grid;
+		gap: 2px;
+		padding: 16px 20px;
+		text-decoration: none;
+		color: var(--text);
+		font-weight: 700;
+	}
+
+	.pager .next { text-align: right; }
+
+	.pager .muted { font-weight: 500; font-size: 0.85rem; }
+</style>
