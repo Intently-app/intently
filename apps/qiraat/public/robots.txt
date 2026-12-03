@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qiraat.liveintently.app/sitemap-index.xml

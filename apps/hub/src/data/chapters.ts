@@ -309,11 +309,11 @@ export const CHAPTERS: Chapter[] = [
 		aside: 'A small light, carried a long way.',
 		meta: {
 			title: 'Your heart',
-			description: 'A still minute at the end of the day. Light a lantern, read a verse, and meet Qandeel, the Quran on your phone and your watch, offline and in sync.',
+			description: "A still minute at the end of the day. Light a lantern, read a verse, and meet Qira'at, the Quran on your phone and your watch, offline and in sync.",
 		},
 		lede: [
 			'Whatever your tradition, the heart needs stillness the way the body needs sleep: a few quiet minutes away from the noise, with something larger than the day you just had.',
-			'Qandeel means lantern. We made it to keep the Quran close, on your phone and on your wrist, even offline.',
+			"Qira'at means recitations. We made it to keep the Quran close, on your phone and on your wrist, even offline.",
 		],
 		feel: {
 			heading: 'Light the lantern',
@@ -333,8 +333,8 @@ export const CHAPTERS: Chapter[] = [
 				'Bring to mind three things today gave you. If you pray, let this minute be part of it.',
 			],
 		},
-		apps: [app('qandeel')],
-		appLine: 'Qandeel keeps the Quran close: recitations and translations downloaded for offline listening, on your phone and your Wear OS watch, kept in sync. No account, no analytics, no ads.',
+		apps: [app('qiraat')],
+		appLine: "Qira'at keeps the Quran close: recitations and translations downloaded for offline listening, on your phone and your Wear OS watch, kept in sync. No account, no analytics, no ads.",
 		verse: {
 			arabic: 'ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ',
 			translation: 'Those who have believed and whose hearts are assured by the remembrance of Allāh. Unquestionably, by the remembrance of Allāh hearts are assured.',

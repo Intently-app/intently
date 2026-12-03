@@ -57,4 +57,4 @@ protections where you live.
 
 ## Contact
 
-[qandeel@liveintently.app](mailto:qandeel@liveintently.app)
+[qiraat@liveintently.app](mailto:qiraat@liveintently.app)

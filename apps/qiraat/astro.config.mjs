@@ -4,6 +4,6 @@ import sitemap from "@astrojs/sitemap";
 
 // Static site: Cloudflare serves dist/ as Worker assets, no server code.
 export default defineConfig({
-	site: "https://qandeel.liveintently.app",
+	site: "https://qiraat.liveintently.app",
 	integrations: [sitemap()],
 });

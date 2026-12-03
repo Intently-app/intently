@@ -2,7 +2,7 @@ import type { SiteContent } from '@intently/ui/site';
 
 export const content: SiteContent = {
 	headline: 'Hear the Quran, ayah by ayah.',
-	subhead: 'Qandeel plays the Quran with its English or Bangla translation, follows each word as it is recited, and keeps going offline, on your phone and your Wear OS watch.',
+	subhead: "Qira'at plays the Quran with its English or Bangla translation, follows each word as it is recited, and keeps going offline, on your phone and your Wear OS watch.",
 	features: [
 		{ title: 'Arabic, then the translation', body: 'Arabic only, Arabic with English, or Arabic with Bangla, with three Bangla voices to choose from.' },
 		{ title: 'Follow every word', body: 'The reciting ayah and word are highlighted as you listen, with word-by-word meanings in English or Bangla.' },
@@ -14,7 +14,7 @@ export const content: SiteContent = {
 	faq: [
 		{ q: 'Which translations are included?', a: 'Saheeh International for English and Muhiuddin Khan for Bangla, plus word-by-word meanings.' },
 		{ q: 'Does it work without internet?', a: 'Yes, for any surah you have downloaded. The Quran text and translations are built in.' },
-		{ q: 'Does it work on a watch?', a: 'Yes, Qandeel has a Wear OS app that stays in sync with your phone.' },
+		{ q: 'Does it work on a watch?', a: "Yes, Qira'at has a Wear OS app that stays in sync with your phone." },
 	],
 	legal: { privacy: true, terms: true },
 };

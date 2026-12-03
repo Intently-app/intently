@@ -22,7 +22,7 @@ export const APP_CHAPTER: Readonly<Record<string, ChapterId>> = {
 	hisab: 'wealth',
 	twohearts: 'relationships',
 	mirror: 'self',
-	qandeel: 'faith',
+	qiraat: 'faith',
 };
 
 /** How much of the dive the device gets (capability.ts). */
