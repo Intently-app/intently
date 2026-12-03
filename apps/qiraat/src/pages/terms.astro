@@ -2,11 +2,11 @@
 import '@fontsource-variable/inter/wght.css';
 import AppLayout from '@intently/ui/AppLayout.astro';
 import LegalArticle from '@intently/legal/LegalArticle.astro';
-import * as policy from '@intently/legal/policies/qandeel/terms.md';
+import * as policy from '@intently/legal/policies/qiraat/terms.md';
 import { app } from '@intently/registry';
 import { content } from '../content';
 
-const a = app('qandeel');
+const a = app('qiraat');
 ---
 
 <AppLayout app={a} content={content} title="Terms of service" description={`The terms for using ${a.name}.`}>

@@ -1,11 +1,11 @@
 {
-	"name": "@intently/qandeel-site",
-	"description": "Qandeel website: qandeel.liveintently.app",
+	"name": "@intently/qiraat-site",
+	"description": "Qira'at website: qiraat.liveintently.app",
 	"type": "module",
 	"private": true,
 	"scripts": {
 		"dev": "astro dev",
-		"prebuild": "node ../../packages/ui/scripts/render-og.ts qandeel",
+		"prebuild": "node ../../packages/ui/scripts/render-og.ts qiraat",
 		"build": "astro build",
 		"check": "npm run build && tsc --noEmit && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy"
