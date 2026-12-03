@@ -1,13 +1,199 @@
 ---
-import '@fontsource-variable/inter/wght.css';
-import AppLayout from '@intently/ui/AppLayout.astro';
-import Landing from '@intently/ui/Landing.astro';
-import { app } from '@intently/registry';
+import QiraatLayout from '../layouts/QiraatLayout.astro';
+import ArchesHero from '../components/ArchesHero.astro';
+import StoreButton from '../components/StoreButton.astro';
+import Shot from '../components/Shot.astro';
 import { content } from '../content';
+import { FEATURES } from '../data/features';
+import surahs from '../data/quran.json';
+import player from '../assets/shots/player-night.png';
+import wordByWord from '../assets/shots/word-by-word-night.png';
+import reels from '../assets/shots/reels-night.png';
+import homeNight from '../assets/shots/home-night.png';
+import homeDawn from '../assets/shots/home-dawn.png';
+import wear from '../assets/shots/wear-now-playing.png';
 
-const a = app('qiraat');
+const popular = [1, 18, 36, 55, 56, 67, 78, 112].map((n) => surahs[n - 1]);
+const faqLd = {
+	'@type': 'FAQPage',
+	mainEntity: content.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
 
-<AppLayout app={a} content={content} title={a.name} description={content.subhead}>
-	<Landing app={a} content={content} />
-</AppLayout>
+<QiraatLayout title="Qira'at" description={content.subhead} jsonLd={[faqLd]}>
+	<ArchesHero />
+
+	<section class="section wrap" id="features">
+		<p class="eyebrow">Made for listening</p>
+		<h2 class="h2">Arabic first, then the meaning.</h2>
+		<p class="lede">Every ayah is recited in Arabic, then in English or Bangla if you want it, while the reader follows the recitation word by word.</p>
+		<div class="shots">
+			<figure><Shot src={player} alt="The player on Al-Kahf: the ayah large, the recited word on a gold pill, and the translation." /><figcaption>The player</figcaption></figure>
+			<figure><Shot src={wordByWord} alt="Word by word: each Arabic word of Al-Kahf 18:2 with its English meaning." /><figcaption>Word by word</figcaption></figure>
+			<figure><Shot src={reels} alt="Reels: Al-Ikhlaas recited a passage at a time." /><figcaption>Reels</figcaption></figure>
+		</div>
+	</section>
+
+	<section class="section wrap">
+		<p class="eyebrow">What it does</p>
+		<h2 class="h2">Few features, each one made for listening.</h2>
+		<div class="grid three">
+			{FEATURES.map((f) => (
+				<a class="glass card feature" href={`/features/${f.slug}/`}>
+					<p class="eyebrow">{f.eyebrow}</p>
+					<h3>{f.h1}</h3>
+					<p>{f.description}</p>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<section class="section wrap split">
+		<div>
+			<p class="eyebrow">Wear OS</p>
+			<h2 class="h2">On your wrist, without your phone.</h2>
+			<p class="lede">Download surahs to your watch and listen with only earbuds. Repeat, speed and sleep timer included, and a tile to continue in one swipe.</p>
+			<a class="button ghost" href="/features/quran-wear-os/">The watch app</a>
+		</div>
+		<Shot src={wear} alt="Qira'at playing on a round Wear OS watch, showing the ayah." device="watch" />
+	</section>
+
+	<section class="section wrap">
+		<p class="eyebrow">Read and listen</p>
+		<h2 class="h2">Start with a surah.</h2>
+		<div class="surahs">
+			{popular.map((s) => (
+				<a class="glass surah" href={`/surah/${s.slug}/`}>
+					<span class="num"><span>{s.number}</span></span>
+					<span class="names"><strong>{s.simpleName}</strong><span class="muted">{s.meaning} · {s.ayahs} ayahs</span></span>
+					<span class="ar" lang="ar">{s.arabic.replace('سُورَةُ ', '')}</span>
+				</a>
+			))}
+		</div>
+		<p><a href="/surah/">All 114 surahs →</a></p>
+	</section>
+
+	<section class="section wrap split">
+		<div class="pair">
+			<Shot src={homeNight} alt="Home in the night theme: the voice arches under an indigo sky." width={240} />
+			<Shot src={homeDawn} alt="Home in the dawn theme: the voice arches on warm parchment." width={240} />
+		</div>
+		<div>
+			<p class="eyebrow">Night and dawn</p>
+			<h2 class="h2">A sky to read under.</h2>
+			<p class="lede">An indigo night lit by mushaf gold, or the same sky at first light on warm parchment. It follows your phone, or you choose.</p>
+		</div>
+	</section>
+
+	<section class="section wrap">
+		<div class="glass card private">
+			<p class="eyebrow">Private by design</p>
+			<h2 class="h2">Nothing about you leaves the phone.</h2>
+			<p class="lede">No account, no analytics, no ads. Your progress, saved passages and settings stay on your device. <a href="/privacy/">Read the privacy policy</a>.</p>
+		</div>
+	</section>
+
+	<section class="section wrap">
+		<p class="eyebrow">Questions</p>
+		<h2 class="h2">Asked often</h2>
+		<div class="faq">
+			{content.faq.map((f) => (
+				<details class="glass">
+					<summary>{f.q}</summary>
+					<p>{f.a}</p>
+				</details>
+			))}
+		</div>
+	</section>
+
+	<section class="section wrap end">
+		<h2 class="h2">Listen tonight.</h2>
+		<p class="lede">Qira'at for Android and Wear OS. Free, with no account.</p>
+		<StoreButton />
+	</section>
+</QiraatLayout>
+
+<style>
+	.h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+
+	.shots {
+		display: grid;
+		gap: 28px;
+		margin-top: 40px;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	}
+
+	figure { margin: 0; }
+
+	figcaption { text-align: center; margin-top: 14px; color: var(--text-2); font-weight: 600; }
+
+	.feature { text-decoration: none; color: inherit; transition: transform 0.2s ease, border-color 0.2s ease; }
+
+	.feature:hover { transform: translateY(-3px); border-color: rgba(242, 208, 138, 0.4); }
+
+	.feature .eyebrow { margin-bottom: 8px; }
+
+	.split {
+		display: grid;
+		gap: 40px;
+		align-items: center;
+	}
+
+	@media (min-width: 860px) {
+		.split { grid-template-columns: 1.1fr 0.9fr; }
+	}
+
+	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+	.surahs {
+		display: grid;
+		gap: 12px;
+		margin: 32px 0 20px;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	}
+
+	.surah {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 14px;
+		padding: 14px 18px;
+		text-decoration: none;
+		color: var(--text);
+	}
+
+	.surah:hover { border-color: rgba(242, 208, 138, 0.4); }
+
+	.num {
+		width: 34px;
+		height: 34px;
+		display: grid;
+		place-items: center;
+		border: 1px solid rgba(227, 188, 106, 0.5);
+		border-radius: 9px;
+		transform: rotate(45deg);
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--gold);
+	}
+
+	.num span { transform: rotate(-45deg); }
+
+	.names { display: grid; line-height: 1.3; }
+
+	.names .muted { font-size: 0.85rem; }
+
+	.surah .ar { font-size: 1.5rem; line-height: 1; }
+
+	.private { padding: 40px; }
+
+	.faq { display: grid; gap: 10px; margin-top: 28px; max-width: 760px; }
+
+	details { padding: 16px 20px; }
+
+	summary { cursor: pointer; font-weight: 700; }
+
+	details p { color: var(--text-2); margin: 10px 0 0; }
+
+	.end { text-align: center; display: grid; justify-items: center; }
+</style>

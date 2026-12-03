@@ -1,0 +1,36 @@
+---
+import QiraatLayout from '../../layouts/QiraatLayout.astro';
+import { FEATURES } from '../../data/features';
+---
+
+<QiraatLayout
+	title="Features"
+	description="What Qira'at does: word-by-word Quran audio, memorising with repeat, offline downloads, a Wear OS app, three Bangla voices and calm Quran reels."
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Features', href: '/features/' }]}
+>
+	<main class="wrap">
+		<h1>Features</h1>
+		<p class="lede">Few features, each one made for listening.</p>
+		<div class="grid two list">
+			{FEATURES.map((f) => (
+				<a class="glass card feature" href={`/features/${f.slug}/`}>
+					<p class="eyebrow">{f.eyebrow}</p>
+					<h2>{f.h1}</h2>
+					<p>{f.description}</p>
+				</a>
+			))}
+		</div>
+	</main>
+</QiraatLayout>
+
+<style>
+	h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 8px; }
+
+	.list { margin-top: 32px; }
+
+	.feature { text-decoration: none; color: inherit; }
+
+	.feature:hover { border-color: rgba(242, 208, 138, 0.4); }
+
+	.feature h2 { font-size: 1.4rem; margin-bottom: 8px; }
+</style>
