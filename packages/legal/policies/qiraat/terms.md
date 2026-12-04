@@ -1,13 +1,14 @@
 ---
-title: Terms of Service for Qira'at (Android and Wear OS)
-updated: 2026-12-03
+title: Terms of Service for Qira'at (iPhone, Android and Wear OS)
+updated: 2026-12-04
 ---
 
 **Developer:** MD Sadakat Hussain Fahad, publishing as Intently ·
-**Package:** `dev.sadakat.qandeel` (the app was first published as Qandeel)
+**Package:** `dev.sadakat.qandeel` on Android and Wear OS (the app was first published as Qandeel),
+`dev.sadakat.qandeel.ios` on iPhone
 
 These terms are an agreement between you and MD Sadakat Hussain Fahad, publishing as Intently
-("we"), for the Qira'at apps for Android phones and Wear OS watches. By using Qira'at you accept
+("we"), for the Qira'at apps for iPhone, Android phones and Wear OS watches. By using Qira'at you accept
 them. Our [privacy policy](/privacy) explains that Qira'at collects no personal data.
 
 ## The app

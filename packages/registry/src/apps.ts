@@ -78,7 +78,7 @@ export const APPS: App[] = [
 		host: 'qiraat.liveintently.app',
 		status: 'review',
 		email: 'qiraat@liveintently.app',
-		platforms: ['Android', 'Wear OS'],
+		platforms: ['iOS', 'Android', 'Wear OS'],
 		stores: {},
 		color: '#195039',
 		icon: '/icons/qiraat.svg',
