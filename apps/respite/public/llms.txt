@@ -1,6 +1,6 @@
 # Respite: Screen Time Control
 
-> Respite: Screen Time Control is a free screen time app for Android, iPhone and Chrome by Intently. It puts a short pause before the apps and sites you pick, with limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT, Cursor) over MCP.
+> Respite: Screen Time Control is a free screen time app for Android, iPhone, Chrome and Firefox by Intently. It puts a short pause before the apps and sites you pick, with limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT, Cursor) over MCP.
 
 Last updated 2026-11-12. Respite runs no AI of its own and does not train models on your data. To our knowledge it is the first mobile screen time app with a built-in MCP server (November 2026); it is not the only screen time product with MCP (LockIn MCP is a desktop website blocker). Prices (at the time of writing, set by the stores, vary by country): free, no ads; Respite Plus $4.99 a month, $29.99 a year with a one-week trial, $59.99 lifetime. Account optional: sign in (Google or Apple) only for sync, Plus on several devices and the game layer. Former names: Intently, Pawse.
 
@@ -9,6 +9,7 @@ Last updated 2026-11-12. Respite runs no AI of its own and does not train models
 - [iPhone and iPad (App Store, iOS 17.4 or later)](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293)
 - [Android (Google Play, Android 8.0 or later)](https://play.google.com/store/apps/details?id=dev.sadakat.thinkfaster)
 - [Chrome and other Chromium browsers (Chrome Web Store)](https://chromewebstore.google.com/detail/respite-screen-time-contr/acjndeeecacgplloeefjjhlnlpgnonop)
+- [Firefox (Firefox Add-ons)](https://addons.mozilla.org/firefox/addon/respite-screen-time-control/)
 - [Download page](https://respite.liveintently.app/download/)
 
 ## Quick answers

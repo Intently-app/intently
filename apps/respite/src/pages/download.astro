@@ -2,8 +2,8 @@
 /**
  * /download/: get the right Respite onto the right device, fast. Mist styles (src/styles/info-pages.css).
  *
- * Centred and symmetric: on a computer, two equal cards first (Add to Chrome, in Chrome or Edge, and
- * one QR code for the phone); then three equal cards (store button), this device's card marked; one
+ * Centred and symmetric: on a computer, two equal cards first (Add to Chrome or Add to Firefox, in that
+ * browser, and one QR code for the phone); then three equal cards (store button), this device's card marked; one
  * three-step setup strip; Free or Plus; questions. The QR code opens /get?c=download, which sends an
  * Android phone to Google Play and an iPhone to the App Store with the QR campaign tags (pages/get.ts).
  * Requirements and permissions come from the privacy policies.
@@ -27,25 +27,36 @@ const { stores } = app('respite');
 const PLAY = stores.play!;
 const APP_STORE = stores.appStore!;
 const CWS = stores.chrome!;
+const AMO = stores.firefox!;
 
 const platforms = [
-	{ id: 'ios', name: 'iPhone', icon: 'Smartphone', needs: 'iOS 17.4 or later', store: 'appstore' as const, href: APP_STORE, privacy: '/privacy/' },
-	{ id: 'android', name: 'Android', icon: 'Smartphone', needs: 'Android 8.0 or later', store: 'playstore' as const, href: PLAY, privacy: '/privacy/android/' },
-	{ id: 'chrome', name: 'Chrome', icon: 'Monitor', needs: 'Chrome or another Chromium browser', store: 'chromestore' as const, href: CWS, privacy: '/privacy/chrome/' },
+	{ id: 'ios', name: 'iPhone', icon: 'Smartphone', needs: 'iOS 17.4 or later', buttons: [{ store: 'appstore' as const, href: APP_STORE }], privacy: '/privacy/' },
+	{ id: 'android', name: 'Android', icon: 'Smartphone', needs: 'Android 8.0 or later', buttons: [{ store: 'playstore' as const, href: PLAY }], privacy: '/privacy/android/' },
+	{
+		id: 'browser',
+		name: 'Browser',
+		icon: 'Monitor',
+		needs: 'Chrome, Edge or Firefox on a computer',
+		buttons: [
+			{ store: 'chromestore' as const, href: CWS },
+			{ store: 'firefoxstore' as const, href: AMO },
+		],
+		privacy: '/privacy/chrome/',
+	},
 ];
 
 const steps = [
 	{ icon: 'Download', title: 'Install', text: 'From your store, free' },
-	{ icon: 'KeyRound', title: 'Allow access', text: 'Screen Time on iPhone, Usage access on Android, websites in Chrome' },
+	{ icon: 'KeyRound', title: 'Allow access', text: 'Screen Time on iPhone, Usage access on Android, websites in your browser' },
 	{ icon: 'Hourglass', title: 'Pick your apps', text: 'They get a gentle pause' },
 ];
 
 const faqs = [
-	{ question: 'Is Respite free to download?', answer: 'Yes. Respite is free on iPhone, Android and Chrome, with no ads and no credit card needed. An optional upgrade, Respite Plus, adds sync across your devices and extras such as more schedules, longer focus sessions and richer insights. The core pause, tracking, limits and streaks work without it.' },
+	{ question: 'Is Respite free to download?', answer: 'Yes. Respite is free on iPhone, Android, Chrome and Firefox, with no ads and no credit card needed. An optional upgrade, Respite Plus, adds sync across your devices and extras such as more schedules, longer focus sessions and richer insights. The core pause, tracking, limits and streaks work without it.' },
 	{ question: 'Does Respite need an account?', answer: 'No. You can install Respite and use its core features without signing in. An account (Google or Apple sign-in) is only needed if you want sync across devices with Respite Plus. Without one, your usage history stays on your device.' },
 	{ question: 'Does Respite work on iPhone?', answer: "Yes. Download Respite from the App Store for iPhone. It is built on Apple's Screen Time, so the pause appears as Apple's Screen Time shield before the apps you pick, with daily limits and an app lock that refreshes at midnight. By default, app names stay on your iPhone." },
-	{ question: 'Which devices can I install Respite on?', answer: 'Respite runs on iPhone, Android phones and Google Chrome. The Chrome extension also works in other Chromium browsers. Each version is its own app with its own settings and history; optional Respite Plus sync can bring your progress together across devices.' },
-	{ question: 'What permissions does Respite ask for?', answer: "On iPhone, Screen Time access: Apple shows the pause and doesn't tell Respite which apps you picked. On Android, Usage access and Display over other apps, plus Accessibility only if you turn on Reels and Shorts blocking. In Chrome, access to websites, to show the pause on the sites you choose; it never reads pages, forms or passwords." },
+	{ question: 'Which devices can I install Respite on?', answer: 'Respite runs on iPhone, Android phones, and Chrome or Firefox on your computer. The Chrome extension also works in other Chromium browsers. Each version is its own app with its own settings and history; optional Respite Plus sync can bring your progress together across devices.' },
+	{ question: 'What permissions does Respite ask for?', answer: "On iPhone, Screen Time access: Apple shows the pause and doesn't tell Respite which apps you picked. On Android, Usage access and Display over other apps, plus Accessibility only if you turn on Reels and Shorts blocking. In Chrome and Firefox, access to websites, to show the pause on the sites you choose; it never reads pages, forms or passwords." },
 	{ question: 'Does Respite collect my data?', answer: "Your usage history stays on your device unless you turn on sync. Respite shows no ads and never sells your data. Each version's privacy policy lists exactly what it collects, including any anonymous analytics or crash reports. On iPhone, Apple's Screen Time keeps the apps you pick private." },
 ];
 ---
@@ -53,7 +64,7 @@ const faqs = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title="Download Respite Free for iPhone, Android and Chrome" description="Get Respite free on iPhone, Android and Chrome. No ads, no account needed. See what each version needs, how setup goes and what Plus adds." />
+		<BaseHead title="Download Respite Free for iPhone, Android, Chrome and Firefox" description="Get Respite free on iPhone, Android, Chrome and Firefox. No ads, no account needed. See what each version needs, how setup goes and what Plus adds." />
 		<ProductSchema
 			name="Respite Android"
 			description="Free privacy-first digital wellbeing app that creates a mindful pause before distracting apps open. Usage tracking, a pause before the apps you pick, streaks and daily limits. Free, no ads, account optional."
@@ -72,6 +83,12 @@ const faqs = [
 			platform="chrome"
 			downloadUrl={CWS}
 		/>
+		<ProductSchema
+			name="Respite for Firefox"
+			description="Free Firefox add-on for mindful browsing. Track website usage, focus mode and usage insights. Free, no ads, account optional."
+			platform="firefox"
+			downloadUrl={AMO}
+		/>
 		<BreadcrumbSchema
 			items={[
 				{ name: 'Home', url: 'https://respite.liveintently.app' },
@@ -87,7 +104,7 @@ const faqs = [
 			<section class="dl-hero" aria-labelledby="dl-title">
 				<div class="dl-biscuit" aria-hidden="true"><Biscuit mood="hop_in" size={130} loop={false} label="Biscuit hopping in" /></div>
 				<h1 id="dl-title">Get Respite</h1>
-				<p class="m-dek">Free on iPhone, Android and Chrome.</p>
+				<p class="m-dek">Free on iPhone, Android, Chrome and Firefox.</p>
 				<ul class="m-pills dl-pills" aria-label="At a glance">
 					{['No ads', 'No account needed', 'History stays on your device'].map((t) => (
 						<li><span aria-hidden="true"><Icon name="Check" size={18} /></span>{t}</li>
@@ -100,6 +117,11 @@ const faqs = [
 					<span class="dl-desk-art"><AppIcon app="googlechrome" size={88} /></span>
 					<p class="dl-desk-title">Add it to this browser</p>
 					<a class="m-btn" href={CWS}>Add to Chrome — free</a>
+				</div>
+				<div class="dl-desk-card" data-desk="firefox" hidden>
+					<span class="dl-desk-art"><span class="dl-desk-tile" aria-hidden="true"><Icon name="Monitor" size={52} /></span></span>
+					<p class="dl-desk-title">Add it to this browser</p>
+					<a class="m-btn" href={AMO}>Add to Firefox — free</a>
 				</div>
 				<div class="dl-desk-card" data-desk="phone">
 					<span class="dl-desk-art"><QrCode text="https://respite.liveintently.app/get?c=download" size={132} label="QR code to get Respite on your phone" /></span>
@@ -117,7 +139,7 @@ const faqs = [
 							<span class="dl-icon" aria-hidden="true"><Icon name={p.icon} size={30} /></span>
 							<h3 id={`dl-${p.id}`}>{p.name}</h3>
 							<p class="dl-needs">{p.needs}</p>
-							<div class="dl-store"><StoreButton store={p.store} href={p.href} /></div>
+							<div class="dl-store">{p.buttons.map((b) => <StoreButton store={b.store} href={b.href} />)}</div>
 							<a class="dl-policy" href={p.privacy}>Privacy policy</a>
 						</article>
 					))}
@@ -160,10 +182,10 @@ const faqs = [
 
 		<script>
 			// Mark this device's card. On a computer, show the QR code for the phone, and Add to Chrome in
-			// Chrome or Edge. The device rule is shared with the install buttons (lib/install-target.ts).
+			// Chrome or Edge, Add to Firefox in Firefox. The device rule is shared with the install buttons (lib/install-target.ts).
 			import { myDevice } from '../lib/smart-install';
 			const mine = myDevice();
-			const card = mine && document.querySelector<HTMLElement>(`.dl-card[data-platform="${mine}"]`);
+			const card = mine && document.querySelector<HTMLElement>(`.dl-card[data-platform="${mine === 'chrome' || mine === 'firefox' ? 'browser' : mine}"]`);
 			if (card) {
 				card.classList.add('is-mine');
 				card.querySelector<HTMLElement>('.dl-mine')!.hidden = false;
@@ -172,6 +194,7 @@ const faqs = [
 			if (desk && mine !== 'ios' && mine !== 'android') {
 				desk.hidden = false;
 				desk.querySelector<HTMLElement>('[data-desk="chrome"]')!.hidden = mine !== 'chrome';
+				desk.querySelector<HTMLElement>('[data-desk="firefox"]')!.hidden = mine !== 'firefox';
 			}
 		</script>
 	</body>
@@ -283,6 +306,9 @@ const faqs = [
 	}
 
 	.dl-store {
+		display: grid;
+		justify-items: center;
+		gap: 0.6rem;
 		margin-top: 0.5rem;
 	}
 
@@ -318,6 +344,17 @@ const faqs = [
 
 	.dl-desk-art :global(.m-appicon) {
 		border-radius: 26px;
+		box-shadow: var(--m-shadow-sm);
+	}
+
+	.dl-desk-tile {
+		display: grid;
+		place-items: center;
+		width: 88px;
+		height: 88px;
+		border-radius: 26px;
+		background: var(--m-accent-soft);
+		color: var(--m-accent-ink);
 		box-shadow: var(--m-shadow-sm);
 	}
 

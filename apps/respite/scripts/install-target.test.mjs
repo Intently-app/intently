@@ -61,8 +61,14 @@ test("userAgentData wins where it is more exact", () => {
 	assert.equal(installStore({ ua: UA.winChrome, uaData: { mobile: false, platform: "Windows", brands: [{ brand: "Opera" }, { brand: "Chromium" }] } }), null);
 });
 
+test("Firefox on a computer goes to Firefox Add-ons; Firefox on Android stays Google Play", () => {
+	for (const k of ["macFirefox", "winFirefox"]) assert.equal(installStore({ ua: UA[k] }), "firefox_add_ons", k);
+	assert.equal(installStore({ ua: UA.androidFirefox }), "google_play");
+	assert.equal(phoneStore(UA.macFirefox), null);
+});
+
 test("other desktop browsers, bots and unknowns keep /download/", () => {
-	for (const k of ["winOpera", "macSafari", "macFirefox", "winFirefox", "googlebot", "bingbot", "gptbot", "chatgptUser", "headless", "curl"]) {
+	for (const k of ["winOpera", "macSafari", "googlebot", "bingbot", "gptbot", "chatgptUser", "headless", "curl"]) {
 		assert.equal(installStore({ ua: UA[k] }), null, k);
 	}
 	assert.equal(installStore({ ua: "" }), null);

@@ -1,7 +1,7 @@
 {
   "name": "Respite - Mindful Screen Time & Digital Wellbeing",
   "short_name": "Respite",
-  "description": "Build healthier digital habits through a gentle pause before distracting apps. Privacy-first screen time app for iPhone, Android and Chrome.",
+  "description": "Build healthier digital habits through a gentle pause before distracting apps. Privacy-first screen time app for iPhone, Android, Chrome and Firefox.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F7FBFC",

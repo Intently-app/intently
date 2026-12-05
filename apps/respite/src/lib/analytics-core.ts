@@ -56,9 +56,10 @@ const STORES: Array<{ id: string; match: (u: URL) => boolean }> = [
 	{ id: 'app_store', match: (u) => u.hostname === 'apps.apple.com' },
 	{ id: 'google_play', match: (u) => u.hostname === 'play.google.com' && u.pathname.startsWith('/store/apps') },
 	{ id: 'chrome_web_store', match: (u) => u.hostname === 'chromewebstore.google.com' || u.hostname === 'chrome.google.com' },
+	{ id: 'firefox_add_ons', match: (u) => u.hostname === 'addons.mozilla.org' },
 ];
 
-/** app_store, google_play or chrome_web_store for a store link; null for anything else. */
+/** app_store, google_play, chrome_web_store or firefox_add_ons for a store link; null for anything else. */
 export function storeOf(href: string): string | null {
 	try {
 		const url = new URL(href);
@@ -89,7 +90,7 @@ export function tagStoreHref(href: string, store: string, src: Utm, pg: Page, wh
 	const utm = storeUtm(src, pg, where);
 	if (store === 'google_play') {
 		url.searchParams.set('referrer', new URLSearchParams(utm).toString());
-	} else if (store === 'chrome_web_store') {
+	} else if (store === 'chrome_web_store' || store === 'firefox_add_ons') {
 		for (const [k, v] of Object.entries(utm)) url.searchParams.set(k, v);
 	} else if (store === 'app_store') {
 		if (!appleToken) return href;
@@ -114,7 +115,7 @@ export function qrStoreHref(href: string, store: string, search: string, appleTo
 	return tagStoreHref(href, store, src, { section: campaign, slug: `qr_${campaign}` }, 'qr', appleToken);
 }
 
-/** store_click: a click on an App Store, Google Play or Chrome Web Store link. `cta` when the link has one. */
+/** store_click: a click on an App Store, Google Play, Chrome Web Store or Firefox Add-ons link. `cta` when the link has one. */
 export function storeClickParams(store: string, src: Utm, pg: Page, where: string, cta?: string | null) {
 	return {
 		store,
