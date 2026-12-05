@@ -9,6 +9,7 @@ export interface StoreLinks {
 	play?: string;
 	appStore?: string;
 	chrome?: string;
+	firefox?: string;
 }
 
 export interface App {
@@ -54,11 +55,12 @@ export const APPS: App[] = [
 		status: 'live',
 		// No per-app inbox yet (Email Routing needs a token scope); the studio inbox works today.
 		email: 'support@liveintently.app',
-		platforms: ['iOS', 'Android', 'Chrome'],
+		platforms: ['iOS', 'Android', 'Chrome', 'Firefox'],
 		stores: {
 			appStore: 'https://apps.apple.com/us/app/respite-screen-time-control/id6757760293',
 			play: 'https://play.google.com/store/apps/details?id=dev.sadakat.thinkfaster',
 			chrome: 'https://chromewebstore.google.com/detail/respite-screen-time-contr/acjndeeecacgplloeefjjhlnlpgnonop',
+			firefox: 'https://addons.mozilla.org/firefox/addon/respite-screen-time-control/',
 		},
 		color: '#2F6079',
 		icon: '/icons/respite.svg',
@@ -66,9 +68,9 @@ export const APPS: App[] = [
 		highlights: [
 			'A short, kind pause before the apps you choose',
 			'Daily limits and gentle timers, plus an app lock on iPhone',
-			'On iPhone, Android and Chrome; your history stays on your device',
+			'On iPhone, Android, Chrome and Firefox; your history stays on your device',
 		],
-		// Former names redirect here: Pawse (Android and Chrome), and InFocus before it.
+		// Former names redirect here: Pawse (Android, Chrome and Firefox), and InFocus before it.
 		aliases: ['pawse.liveintently.app', 'infocus.liveintently.app'],
 	},
 	{
