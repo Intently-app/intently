@@ -2,7 +2,7 @@
 interface Props {
   name: string;
   description: string;
-  platform: 'android' | 'ios' | 'chrome';
+  platform: 'android' | 'ios' | 'chrome' | 'firefox';
   downloadUrl: string;
   ratingValue?: number;
   ratingCount?: number;
@@ -27,7 +27,8 @@ const {
 const platformNames = {
   android: "Android App",
   ios: "iOS App",
-  chrome: "Chrome Extension"
+  chrome: "Chrome Extension",
+  firefox: "Firefox Add-on"
 };
 
 const commonFeatures = [
@@ -42,12 +43,13 @@ const commonFeatures = [
 const platformFeatures = {
   android: ["Usage analytics and insights", "Optional Reels and Shorts blocking", "Home screen widgets"],
   ios: ["Built on Apple's Screen Time", "App lock that refreshes at midnight", "App names stay on the iPhone by default"],
-  chrome: ["Website time tracking", "Focus mode", "Usage insights"]
+  chrome: ["Website time tracking", "Focus mode", "Usage insights"],
+  firefox: ["Website time tracking", "Focus mode", "Usage insights"]
 };
 
 const productSchema = {
   "@context": "https://schema.org",
-  "@type": platform === 'chrome' ? "SoftwareApplication" : "MobileApplication",
+  "@type": platform === 'chrome' || platform === 'firefox' ? "SoftwareApplication" : "MobileApplication",
   "name": `Respite: Screen Time Control - ${platformNames[platform]}`,
   "alternateName": "Respite",
   "description": description,
@@ -74,7 +76,7 @@ const productSchema = {
     "name": "Intently",
     "url": "https://liveintently.app"
   },
-  "operatingSystem": { android: "Android 8.0 or later", ios: "iOS 17.4 or later", chrome: "Chrome and other Chromium browsers on Windows, macOS, Linux and ChromeOS" }[platform],
+  "operatingSystem": { android: "Android 8.0 or later", ios: "iOS 17.4 or later", chrome: "Chrome and other Chromium browsers on Windows, macOS, Linux and ChromeOS", firefox: "Firefox on Windows, macOS and Linux" }[platform],
   "downloadUrl": downloadUrl,
   "isAccessibleForFree": true,
   // The one Respite entity (RespiteAppSchema.astro). No softwareVersion or datePublished: the stores
