@@ -1,0 +1,244 @@
+/*
+ * /block/reels-and-shorts/ (src/pages/block/reels-and-shorts.astro), on top of info-pages.css and block.css.
+ * Only the parts that page has and the per-app pages don't: five feeds in the hero, five app cards, the phone screen
+ * beside what it covers, the store buttons and three steps. Mist: no outlines, soft shadows, centred and symmetric.
+ */
+
+/* ------------------------------------------------------------ hero: the five feeds, paused */
+.rs-stage {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	gap: clamp(0.4rem, 1.5vw, 0.75rem);
+	padding: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 4vw, 1.75rem);
+	margin-bottom: 1.25rem;
+	border-radius: 999px;
+	background: var(--m-accent-soft);
+}
+
+.rs-stage .m-appicon {
+	/* One row on every screen: the inline --size is the largest. */
+	--size: clamp(40px, 11vw, 64px) !important;
+	box-shadow: var(--m-shadow-md);
+}
+
+.rs-stamp {
+	position: absolute;
+	left: 50%;
+	bottom: -26px;
+	transform: translateX(-50%);
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: var(--m-paper);
+	color: var(--m-accent);
+	box-shadow: var(--m-shadow-md);
+}
+
+/* ------------------------------------------------------------ what each app lets you do: 5 in a row, 3 + 2, or rows */
+.rs-apps {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rs-app {
+	display: grid;
+	justify-items: center;
+	align-content: start;
+	gap: 0.6rem;
+	flex: 1 1 15rem;
+	max-width: 20rem;
+	box-sizing: border-box;
+	padding: 1.5rem 1.25rem;
+	border-radius: 24px;
+	background: var(--m-paper);
+	box-shadow: var(--m-shadow-sm);
+	text-align: center;
+}
+
+.rs-app-name {
+	margin: 0.2rem 0 0;
+	font-family: var(--font-heading);
+	font-size: 1.1rem;
+	font-weight: 800;
+}
+
+.rs-app-text,
+.rs-phone-text {
+	margin: 0;
+	font-size: 0.95rem;
+	line-height: 1.5;
+	color: var(--m-ink-soft);
+}
+
+.rs-app-text strong,
+.rs-phone-text strong {
+	color: var(--m-ink);
+}
+
+.rs-phone-text {
+	font-size: 1rem;
+}
+
+/* ------------------------------------------------------------ the screen beside what it covers */
+.rs-split {
+	display: grid;
+	gap: 1.25rem;
+	align-items: center;
+	justify-self: center;
+	width: 100%;
+	max-width: 56rem;
+}
+
+@media (min-width: 760px) {
+	.rs-split {
+		grid-template-columns: minmax(0, 20rem) 1fr;
+		gap: 2rem;
+	}
+}
+
+.rs-shot {
+	display: grid;
+	justify-items: center;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0.6rem 0.6rem 1rem;
+	border-radius: 28px;
+	background: var(--m-paper);
+	box-shadow: var(--m-shadow-sm);
+}
+
+.rs-shot .m-shot img {
+	width: auto;
+	max-width: 100%;
+	max-height: 560px;
+}
+
+.rs-shot figcaption {
+	font-size: 0.95rem;
+	color: var(--m-ink-soft);
+}
+
+.rs-covers {
+	display: grid;
+	gap: 0.9rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rs-covers li {
+	display: grid;
+	grid-template-columns: 44px 1fr;
+	align-items: center;
+	gap: 1rem;
+	padding: 1.1rem 1.3rem;
+	border-radius: 24px;
+	background: var(--m-paper);
+	box-shadow: var(--m-shadow-sm);
+}
+
+.rs-cover-title {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-size: 1.05rem;
+	font-weight: 800;
+}
+
+.rs-cover-text {
+	margin: 0.15rem 0 0;
+	font-size: 0.95rem;
+	line-height: 1.5;
+	color: var(--m-ink-soft);
+}
+
+.rs-stores {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
+/* ------------------------------------------------------------ three steps */
+.rs-steps {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 760px) {
+	.rs-steps {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.rs-steps li {
+	display: grid;
+	justify-items: center;
+	align-content: start;
+	gap: 0.5rem;
+	padding: 1.5rem 1.25rem;
+	border-radius: 24px;
+	background: var(--m-paper);
+	box-shadow: var(--m-shadow-sm);
+	text-align: center;
+}
+
+.rs-steps .bk-step-title,
+.rs-steps .bk-step-text {
+	margin: 0;
+}
+
+@media (min-width: 1100px) {
+	.rs-apps {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+	}
+
+	.rs-app {
+		max-width: none;
+	}
+}
+
+@media (max-width: 759px) {
+	.rs-apps {
+		display: grid;
+	}
+
+	.rs-app {
+		grid-template-columns: auto 1fr;
+		grid-template-areas: 'icon name' 'icon badge' 'text text';
+		justify-items: start;
+		align-items: center;
+		max-width: none;
+		padding: 1.1rem 1.25rem;
+		text-align: left;
+		column-gap: 1rem;
+	}
+
+	.rs-app .m-appicon {
+		grid-area: icon;
+	}
+
+	.rs-app-name {
+		grid-area: name;
+		margin: 0;
+	}
+
+	.rs-app .m-badge {
+		grid-area: badge;
+	}
+
+	.rs-app-text {
+		grid-area: text;
+	}
+}

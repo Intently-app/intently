@@ -45,7 +45,7 @@ const faqs = [
 				{ name: 'Block an app', url: `${SITE}/block/` },
 			]}
 		/>
-		<CollectionPageSchema name="Block a specific app" {description} url="/block/" items={BLOCK_APPS.map((a) => ({ name: a.h1, url: `/block/${a.id}/`, description: a.description }))} />
+		<CollectionPageSchema name="Block a specific app" {description} url="/block/" items={[...BLOCK_APPS.map((a) => ({ name: a.h1, url: `/block/${a.id}/`, description: a.description })), { name: 'Block Reels and Shorts, keep the app', url: '/block/reels-and-shorts/', description: 'Pause Instagram Reels, YouTube Shorts, TikTok, Facebook Reels and Snapchat Spotlight, and keep the rest of the app.' }]} />
 		<FAQSchema {faqs} />
 	</head>
 	<body class="m-page">
@@ -59,6 +59,19 @@ const faqs = [
 				<h1 id="bk-title">Block a specific app</h1>
 				<p class="m-dek">Pick the app. Each guide covers iPhone, Android and the app's own settings.</p>
 			</section>
+
+			<a class="bk-web bk-reels" href="/block/reels-and-shorts/" data-cta="reels_page">
+				<span class="bk-reels-icons" aria-hidden="true">
+					<AppIcon app="instagram" size={40} />
+					<AppIcon app="youtube" size={40} />
+					<AppIcon app="tiktok" size={40} />
+				</span>
+				<span>
+					<span class="bk-web-title">Only want the short videos gone?</span>
+					<span class="bk-web-text">Block Reels and Shorts and keep the rest of the app.</span>
+				</span>
+				<span class="bk-related-go" aria-hidden="true"><Icon name="ArrowRight" size={18} /></span>
+			</a>
 
 			<section class="m-section" aria-label="Apps">
 				<ul class="bk-grid">
