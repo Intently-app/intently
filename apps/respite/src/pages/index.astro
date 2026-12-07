@@ -66,7 +66,7 @@ const areas = [
 
 const devices = [
 	{ id: 'ios', name: 'iPhone', icon: 'Smartphone', needs: 'iOS 17.4 or later', store: 'appstore' as const, href: r.stores.appStore!, chips: ['Built on Screen Time', 'Three ways to pause', 'App lock at your limit'] },
-	{ id: 'android', name: 'Android', icon: 'Smartphone', needs: 'Android 8.0 or later', store: 'playstore' as const, href: r.stores.play!, chips: ['Pause before apps', 'Reels and Shorts block', 'Home screen widgets'] },
+	{ id: 'android', name: 'Android', icon: 'Smartphone', needs: 'Android 8.0 or later', store: 'playstore' as const, href: r.stores.play!, chips: ['Pause before apps', { label: 'Reels and Shorts block', href: '/block/reels-and-shorts/' }, 'Home screen widgets'] },
 	{ id: 'chrome', name: 'Chrome', icon: 'Monitor', needs: 'On your computer', store: 'chromestore' as const, href: r.stores.chrome!, chips: ['Pause before sites', 'Focus mode', 'Time per website'] },
 ];
 
@@ -244,7 +244,7 @@ const latestPosts = (await getPublishedPosts())
 							<h3 id={`dev-${d.id}`}>{d.name}</h3>
 							<p class="m-caption">{d.needs}</p>
 							<ul class="hm-chips">
-								{d.chips.map((c) => <li>{c}</li>)}
+								{d.chips.map((c) => (typeof c === 'string' ? <li>{c}</li> : <li><a href={c.href}>{c.label}</a></li>))}
 							</ul>
 							<div class="hm-device-store"><StoreButton store={d.store} href={d.href} /></div>
 						</section>
@@ -721,6 +721,13 @@ const latestPosts = (await getPublishedPosts())
 		font-size: 0.88rem;
 		font-weight: 700;
 		white-space: nowrap;
+	}
+
+	.hm-chips a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-color: var(--m-accent);
+		text-underline-offset: 0.2em;
 	}
 
 	.hm-device-store {

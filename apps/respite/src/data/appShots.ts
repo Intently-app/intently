@@ -1,8 +1,9 @@
 // Alt text for the real app screens in public/images/app/ (rendered by scripts/render-app-screens.mjs).
 export const SHOT_ALT: Record<string, string> = {
-	'pause-android': 'Respite pause on Android: Biscuit the fox asks "What brought you here right now?" with "I\'ll do something else" and "Continue to Instagram"',
+	'reels-android': 'Respite on Android: "Reels paused" for Instagram, with "I\'ll do something else" and "Allow for 5 minutes" or "15 minutes"',
+	'pause-android': 'Respite pause on Android: Biscuit the fox asks "What brought you here right now?" for Instagram, with "I\'ll do something else" and "Continue to Instagram"',
 	'pause-ios': 'Respite pause on iPhone, shown on the Screen Time shield: "What triggered this impulse to scroll?" with "Not now" and "Continue…"',
-	'pause-chrome': 'Respite pause in Chrome before youtube.com, with "I\'ll do something else" and "Continue to youtube.com"',
+	'pause-chrome': 'Respite pause in Chrome before youtube.com, for Instagram, with "I\'ll do something else" and "Continue to youtube.com"',
 	focus: 'Respite Home with a focus session running: 18:42 left, until 3:30 PM, all your apps, and an End session button',
 	'limits-android': 'Respite limits today: Instagram 52 of 60 min, Facebook 38 of 60, YouTube 20 of 60, and X locked until midnight',
 	'limits-ios': 'iPhone notifications from Respite: 5 minutes left, then this app locks for the rest of the day',
@@ -16,7 +17,7 @@ export const SHOT_ALT: Record<string, string> = {
 	'privacy-android': 'Respite privacy setting: share anonymous usage and crash data, with a switch',
 	'privacy-ios': 'Respite on iPhone asks for Screen Time access: Respite can\'t see what you do inside your apps',
 	'step-pick': 'Add an app in Respite: WhatsApp, Reddit, TikTok and Snapchat with their time today',
-	'step-pause': 'A Respite pause: "What brought you here right now?" with "I\'ll do something else" and "Continue to Instagram"',
+	'step-pause': 'A Respite pause: "What brought you here right now?" for Instagram, with "I\'ll do something else" and "Continue to Instagram"',
 	'area-focus': 'Respite Home with a focus session running: 18:42 left, until 3:30 PM, all your apps',
 	'step-choose': 'Respite after walking away: Quest done, +30 acorns and an 8 day streak',
 	'hero-ai': 'Respite Connected AI screen: a request from Claude waiting for your yes, and the AIs you have connected',

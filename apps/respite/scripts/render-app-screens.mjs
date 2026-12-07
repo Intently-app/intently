@@ -43,7 +43,7 @@ for (const [slug, spec] of Object.entries(manifest.icons)) {
 }
 const respiteIcon = await readFile(path.join(art, 'icons/respite.svg'), 'utf8');
 
-const type = (f) => (f.endsWith('.css') ? 'text/css' : f.endsWith('.svg') ? 'image/svg+xml' : f.endsWith('.js') ? 'text/javascript' : 'text/html');
+const type = (f) => (f.endsWith('.css') ? 'text/css' : f.endsWith('.svg') ? 'image/svg+xml' : f.endsWith('.js') ? 'text/javascript' : f.endsWith('.png') ? 'image/png' : 'text/html');
 
 // Freeze motion at its end state, so entrance animations don't leave things half-faded.
 const FREEZE = `*,*::before,*::after{animation-delay:-60s!important;animation-duration:1ms!important;animation-iteration-count:1!important;transition:none!important;caret-color:transparent!important}`;
