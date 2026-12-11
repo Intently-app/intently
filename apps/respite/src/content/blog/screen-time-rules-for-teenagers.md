@@ -1,7 +1,7 @@
 ---
 title: 'Screen Time Rules for Teenagers They Will Actually Follow'
 description: 'Screen time rules for teenagers that hold: a few clear rules agreed together, sleep protected first, a monthly review, and no spyware needed.'
-pubDate: 2026-11-23
+pubDate: 2026-12-11
 author: 'Respite Team'
 answer: 'Screen time rules for teenagers work best when there are only a few, they are agreed together, and each has a reason: phones charge outside bedrooms overnight, no phones at meals, and a set homework window. Let your teen choose their own app limits, write the rules down, apply the shared ones to adults too, and review them after a month.'
 keyTakeaways:
