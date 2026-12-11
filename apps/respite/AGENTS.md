@@ -11,12 +11,14 @@ This repo is one part of Respite: an API, Android, iOS, a browser extension and 
 - `respite impact <files>`: **before editing, and again before a pull request.** Other platforms, fixtures, queries and documents that must change with yours. Answer each item: done, not needed (why), or filed as an issue.
 - `respite why <feature|file>`: what the owner decided. **Before proposing a change of direction or asking the owner.** Never reverse or re-ask a decision; a change of mind is a new record in respite-docs `plan/decisions/`.
 
-The same four exist as MCP tools (`respite_find`, …) on the server `respite-graph`. No `respite` command and no MCP server: read `src/data/graph.json` and `AGENTS.md` in Intently-app/respite-docs.
+The same exist as MCP tools (`respite_find`, …) on the server `respite-graph`. No `respite` command and no MCP server: read `src/data/graph.json` and `AGENTS.md` in Intently-app/respite-docs.
 
 - **The code at origin/main wins** over any document. "Re-check the code" in an answer means it moved on since the page was verified. Documents in `docs/` of the code repos may be old; `respite get <file>` warns about the known ones.
 - Pawse, Intently and ThinkFast are old names of Respite. They stay in package names, bundle ids and repo names.
+- Code follows the six principles of record 0034 (respite-docs `system/architecture/principles.md`); checks enforce most of them, and a failing check's message names the fix.
 - A durable product decision made in a session is written as a decision record in that session, not only in chat or an assistant's memory.
-- Tasks: issues in Intently-app/tracker; follow its `AGENTS.md`. Operational work: the runbook first (`respite find <task>`).
+- A product, pricing, growth or store decision is measured (record 0033): draft its measure block with `respite decide <feature> --metric <id> --predict <value>`, and a pull request that ships it says `Decision: NNNN`. `respite due` lists the reviews owed.
+- Tasks: issues in Intently-app/respite-tracker (moved from Intently-app/tracker, tracker#416); follow the tracker's `AGENTS.md`. Operational work: the runbook first (`respite find <task>`).
 <!-- /respite:agents -->
 
 ## Commands
