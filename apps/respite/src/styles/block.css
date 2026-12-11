@@ -614,3 +614,32 @@
 		transition: none;
 	}
 }
+
+/* ------------------------------------------------------------ link to /block/reels-and-shorts/ */
+.bk-reels {
+	position: relative;
+	grid-template-columns: auto 1fr auto;
+	color: inherit;
+	text-decoration: none;
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.bk-reels:hover {
+	box-shadow: var(--m-shadow-md);
+	transform: translateY(-2px);
+}
+
+.bk-reels .bk-web-title,
+.bk-reels .bk-web-text {
+	display: block;
+}
+
+.bk-reels .bk-related-go {
+	position: static;
+	transform: none;
+}
+
+.bk-reels-icons {
+	display: inline-flex;
+	gap: 0.4rem;
+}

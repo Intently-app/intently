@@ -1,0 +1,263 @@
+---
+/**
+ * Every Qira'at page: the Celestial look, the head search engines and link previews read, and the
+ * header and footer. Pages add their own structured data with [jsonLd] (the app's
+ * SoftwareApplication is always there) and breadcrumbs with [crumbs].
+ */
+import '@intently/ui/base.css';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/manrope';
+import '@fontsource/amiri-quran';
+import '../styles/qiraat.css';
+import AppMark from '@intently/ui/AppMark.astro';
+import ArrivalVeil from '@intently/world/ArrivalVeil.astro';
+import { STUDIO, appSchemaId, app } from '@intently/registry';
+import { content } from '../content';
+import surahs from '../data/quran.json';
+
+interface Crumb {
+	name: string;
+	href: string;
+}
+
+interface Props {
+	title: string;
+	description: string;
+	noindex?: boolean;
+	/** Extra schema.org objects for this page. */
+	jsonLd?: object[];
+	crumbs?: Crumb[];
+	ogType?: 'website' | 'article';
+}
+
+const a = app('qiraat');
+const { title, description, noindex = false, jsonLd = [], crumbs, ogType = 'website' } = Astro.props;
+const origin = `https://${a.host}`;
+const canonical = new URL(Astro.url.pathname, origin);
+const fullTitle = title === a.name ? `${a.name}: listen to the Quran ayah by ayah, with English and Bangla` : `${title} · ${a.name}`;
+const ogImage = `${origin}/og.jpg`;
+const year = new Date().getFullYear();
+const popular = [1, 18, 36, 55, 56, 67, 112].map((n) => surahs[n - 1]);
+
+const graph: object[] = [
+	{
+		'@type': 'MobileApplication',
+		'@id': appSchemaId(a),
+		name: a.name,
+		alternateName: ['Qiraat', 'قراءات', 'Qandeel'],
+		description: content.subhead,
+		url: origin,
+		operatingSystem: 'iOS, Android, Wear OS',
+		applicationCategory: 'ReferenceApplication',
+		inLanguage: ['ar', 'en', 'bn'],
+		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+		author: { '@type': 'Organization', '@id': `${STUDIO.url}/#organization`, name: STUDIO.name, url: STUDIO.url },
+		publisher: { '@id': `${STUDIO.url}/#organization` },
+	},
+	...(crumbs
+		? [
+				{
+					'@type': 'BreadcrumbList',
+					itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, origin).href })),
+				},
+			]
+		: []),
+	...jsonLd,
+];
+---
+
+<!doctype html>
+<html lang="en" style={`--accent:#e3bc6a`} data-app={a.id} data-app-color={a.color}>
+	<head>
+		<meta charset="utf-8" />
+		<ArrivalVeil app={a} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="theme-color" content="#0a1036" />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content={a.name} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={`The ${a.name} mark.`} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap bar">
+				<a href="/" class="brand"><AppMark app={a} size={30} /> <span>{a.name}</span></a>
+				<nav aria-label="Main">
+					<a href="/surah/">Surahs</a>
+					<a href="/features/">Features</a>
+					<a href="/guides/">Guides</a>
+					<a href="/support/" class="hide-small">Support</a>
+				</nav>
+			</div>
+		</header>
+
+		<div id="main">
+			{crumbs && (
+				<nav class="wrap breadcrumbs" aria-label="Breadcrumb">
+					{crumbs.map((c, i) => (
+						<>
+							{i > 0 && <span aria-hidden="true"> / </span>}
+							{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}
+						</>
+					))}
+				</nav>
+			)}
+			<slot />
+		</div>
+
+		<footer class="site-footer">
+			<div class="wrap foot">
+				<div class="foot-cols">
+					<div>
+						<p class="foot-title">Popular surahs</p>
+						<ul>
+							{popular.map((s) => <li><a href={`/surah/${s.slug}/`}>Surah {s.simpleName}</a></li>)}
+							<li><a href="/surah/">All 114 surahs</a></li>
+						</ul>
+					</div>
+					<div>
+						<p class="foot-title">Qira'at</p>
+						<ul>
+							<li><a href="/features/">Features</a></li>
+							<li><a href="/guides/">Guides</a></li>
+							<li><a href="/support/">Support</a></li>
+							<li><a href="/privacy/">Privacy policy</a></li>
+							<li><a href="/terms/">Terms</a></li>
+							<li><a href={`mailto:${a.email}`}>{a.email}</a></li>
+						</ul>
+					</div>
+				</div>
+				<p class="made"><a href={STUDIO.url}><img src={`${STUDIO.url}/brand/intently-logo.svg`} alt="" width="20" height="20" /> {a.name} is made by Intently</a></p>
+				<p class="small muted">
+					Arabic text: Tanzil Uthmani. English: Saheeh International. Bangla: Muhiuddin Khan. &copy; {year} {STUDIO.owner}
+				</p>
+			</div>
+		</footer>
+		<script>
+			// After a dive from liveintently.app, the app's colour becomes mist and parts (packages/world
+			// worlds/mist.ts); links back to Intently carry the hour the visitor came from.
+			import { browserDiveEnabled } from '@intently/world/flags';
+			import { markHubLinks } from '@intently/world/reverse';
+			import { APP_CHAPTER } from '@intently/world/handoff';
+
+			const root = document.documentElement;
+			const id = root.dataset.app ?? '';
+			if (window.__intentlyArrival && !window.__intentlyArrival.done) {
+				import('@intently/world/worlds/mist').then((m) => m.startMist(root.dataset.appColor ?? '#000000'));
+			}
+			if (browserDiveEnabled() && APP_CHAPTER[id]) markHubLinks(document, id, APP_CHAPTER[id]);
+		</script>
+	</body>
+</html>
+
+<style>
+	.skip {
+		position: absolute;
+		left: -999px;
+		top: 8px;
+		z-index: 20;
+		background: var(--gold);
+		color: var(--on-gold);
+		padding: 8px 14px;
+		border-radius: 999px;
+	}
+
+	.skip:focus { left: 12px; }
+
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		background: rgba(10, 16, 54, 0.72);
+		backdrop-filter: saturate(140%) blur(12px);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 64px;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.25rem;
+		text-decoration: none;
+		color: var(--text);
+	}
+
+	.bar nav { display: flex; gap: 22px; }
+
+	.bar nav a, .foot a {
+		color: var(--text-2);
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.bar nav a:hover, .foot a:hover { color: var(--text); }
+
+	@media (max-width: 520px) {
+		.bar nav { gap: 14px; font-size: 0.95rem; }
+		.hide-small { display: none; }
+	}
+
+	.site-footer {
+		margin-top: 96px;
+		padding: 48px 0 40px;
+		border-top: 1px solid var(--line);
+		background: rgba(4, 12, 14, 0.35);
+	}
+
+	.foot { display: grid; gap: 24px; }
+
+	.foot-cols {
+		display: grid;
+		gap: 24px;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	}
+
+	.foot-title {
+		margin: 0 0 10px;
+		font-weight: 700;
+		color: var(--gold);
+		font-size: 0.8rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+
+	.made a {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--text);
+	}
+
+	.made, .small { margin: 0; }
+
+	.small { font-size: 0.85rem; }
+</style>

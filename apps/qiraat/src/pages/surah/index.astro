@@ -1,0 +1,134 @@
+---
+import QiraatLayout from '../../layouts/QiraatLayout.astro';
+import { SURAHS, arabicName, duration } from '../../lib/quran';
+
+const description =
+	'All 114 surahs of the Quran with their Arabic names, meanings, Meccan or Medinan period, ayah counts and recitation length. Read the opening ayahs with English and listen ayah by ayah.';
+const ld = {
+	'@type': 'ItemList',
+	name: 'The 114 surahs of the Quran',
+	numberOfItems: SURAHS.length,
+	itemListElement: SURAHS.map((s) => ({ '@type': 'ListItem', position: s.number, name: `Surah ${s.simpleName}`, url: `https://qiraat.liveintently.app/surah/${s.slug}/` })),
+};
+---
+
+<QiraatLayout
+	title="All 114 surahs of the Quran"
+	description={description}
+	jsonLd={[ld]}
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Surahs', href: '/surah/' }]}
+>
+	<main class="wrap">
+		<h1>The 114 surahs</h1>
+		<p class="lede">Each with its meaning, period and length, and its opening ayahs in Arabic with English.</p>
+		<label class="search glass">
+			<span class="visually-hidden">Find a surah</span>
+			<input type="search" placeholder="Find a surah: Kahf, 36, Yasin, الملك" autocomplete="off" data-filter />
+		</label>
+		<ol class="list" data-list>
+			{SURAHS.map((s) => (
+				<li data-key={`${s.number} ${s.name} ${s.simpleName} ${s.simpleName.replace(/-/g, ' ')} ${s.meaning} ${arabicName(s)}`.toLowerCase()}>
+					<a class="glass row" href={`/surah/${s.slug}/`}>
+						<span class="num"><span>{s.number}</span></span>
+						<span class="names">
+							<strong>{s.simpleName}</strong>
+							<span class="muted">{s.meaning} · {s.revelation} · {s.ayahs} ayahs · {duration(s.seconds).replace('about ', '~')}</span>
+						</span>
+						<span class="ar" lang="ar">{arabicName(s)}</span>
+					</a>
+				</li>
+			))}
+		</ol>
+		<p class="muted empty" data-empty hidden>No surah matches. Try its number.</p>
+	</main>
+</QiraatLayout>
+
+<script>
+	const input = document.querySelector<HTMLInputElement>('[data-filter]');
+	const items = [...document.querySelectorAll<HTMLLIElement>('[data-list] li')];
+	const empty = document.querySelector<HTMLElement>('[data-empty]');
+	// Forgiving, like the app's search: Ikhlas/Ikhlaas, Yasin/Yaseen, with or without the "al-".
+	const fold = (s: string) =>
+		s
+			.toLowerCase()
+			.normalize('NFKD')
+			.replace(/[ً-ٰٟۖ-ۭ]/g, '')
+			.replace(/['’`-]/g, ' ')
+			.replace(/aa/g, 'a')
+			.replace(/ee|ii/g, 'i')
+			.replace(/oo|uu/g, 'u')
+			.replace(/\s+/g, ' ')
+			.trim();
+	const keys = items.map((li) => fold(li.dataset.key ?? ''));
+	input?.addEventListener('input', () => {
+		const q = fold(input.value);
+		let shown = 0;
+		items.forEach((li, i) => {
+			const hit = !q || (/^\d+$/.test(q) ? keys[i].split(' ')[0] === q : keys[i].includes(q));
+			li.hidden = !hit;
+			if (hit) shown++;
+		});
+		if (empty) empty.hidden = shown > 0;
+	});
+</script>
+
+<style>
+	h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 8px; }
+
+	.search { display: block; margin: 28px 0; padding: 4px; max-width: 560px; }
+
+	.search input {
+		width: 100%;
+		padding: 14px 18px;
+		background: transparent;
+		border: 0;
+		color: var(--text);
+		font: inherit;
+		font-size: 1.05rem;
+		outline: none;
+	}
+
+	.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+	.list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 10px;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 16px;
+		padding: 14px 18px;
+		text-decoration: none;
+		color: var(--text);
+	}
+
+	.row:hover { border-color: rgba(242, 208, 138, 0.4); }
+
+	.num {
+		width: 34px;
+		height: 34px;
+		display: grid;
+		place-items: center;
+		border: 1px solid rgba(227, 188, 106, 0.5);
+		border-radius: 9px;
+		transform: rotate(45deg);
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--gold);
+	}
+
+	.num span { transform: rotate(-45deg); }
+
+	.names { display: grid; line-height: 1.35; }
+
+	.names .muted { font-size: 0.82rem; }
+
+	.ar { font-size: 1.45rem; line-height: 1; }
+</style>

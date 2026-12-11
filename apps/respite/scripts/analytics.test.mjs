@@ -58,6 +58,7 @@ test("storeOf recognises the three stores and nothing else", () => {
 	assert.equal(storeOf("https://apps.apple.com/app/id6754500620"), "app_store");
 	assert.equal(storeOf("https://play.google.com/store/apps/details?id=dev.sadakat.thinkfaster"), "google_play");
 	assert.equal(storeOf("https://chromewebstore.google.com/detail/abc"), "chrome_web_store");
+	assert.equal(storeOf("https://addons.mozilla.org/firefox/addon/respite-screen-time-control/"), "firefox_add_ons");
 	assert.equal(storeOf("https://play.google.com/books"), null);
 	assert.equal(storeOf("/download/"), null);
 	assert.equal(storeOf(`https://${HOST}/download/`), null);

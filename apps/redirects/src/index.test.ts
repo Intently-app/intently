@@ -6,7 +6,8 @@ const go = (url: string) => redirectTarget(new URL(url));
 
 test('former app names redirect to the app site, keeping path and query', () => {
 	assert.equal(go('https://infocus.liveintently.app/blog/x?a=1'), 'https://respite.liveintently.app/blog/x?a=1');
-	assert.equal(go('https://qit.liveintently.app/privacy'), 'https://qandeel.liveintently.app/privacy');
+	assert.equal(go('https://qit.liveintently.app/privacy'), 'https://qiraat.liveintently.app/privacy');
+	assert.equal(go('https://qandeel.liveintently.app/terms/?a=1'), 'https://qiraat.liveintently.app/terms/?a=1');
 	assert.equal(go('https://pawse.liveintently.app/'), 'https://respite.liveintently.app/');
 });
 
@@ -30,7 +31,7 @@ test('pawse: every other path keeps its path, including /privacy/chrome', () => 
 
 test('path maps apply only to the alias they belong to', () => {
 	assert.deepEqual(Object.keys(PATH_MAPS), ['pawse.liveintently.app', 'infocus.liveintently.app']);
-	assert.equal(go('https://qit.liveintently.app/terms'), 'https://qandeel.liveintently.app/terms');
+	assert.equal(go('https://qit.liveintently.app/terms'), 'https://qiraat.liveintently.app/terms');
 });
 
 test('the studio hosts keep their rules', () => {

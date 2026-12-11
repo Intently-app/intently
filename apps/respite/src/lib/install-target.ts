@@ -8,10 +8,11 @@
 //   iPhone, iPad, iPod (and iPadOS, which reports a Mac)  → App Store
 //   Android                                               → Google Play
 //   Chrome or Edge on a computer (Windows, Mac, Linux, ChromeOS) → Chrome Web Store
-//   anything else (Firefox, Safari on a Mac, bots, unknown) → null: keep /download/
+//   Firefox on a computer (Windows, Mac, Linux)           → Firefox Add-ons (AMO)
+//   anything else (Safari on a Mac, bots, unknown)        → null: keep /download/
 
-export type Device = 'ios' | 'android' | 'chrome';
-export type Store = 'app_store' | 'google_play' | 'chrome_web_store';
+export type Device = 'ios' | 'android' | 'chrome' | 'firefox';
+export type Store = 'app_store' | 'google_play' | 'chrome_web_store' | 'firefox_add_ons';
 
 /** navigator.userAgentData, the parts used here. Safari and Firefox don't have it. */
 export interface UAData {
@@ -46,6 +47,8 @@ export function detectDevice(c: Client): Device | null {
 	if (c.uaData?.platform === 'Android' || /Android/i.test(ua)) return 'android';
 	const mobile = c.uaData?.mobile ?? /Mobi|Tablet|Silk|Kindle/i.test(ua);
 	if (mobile) return null;
+	// Firefox on a computer (Android Firefox returned above); forks that say Firefox/ install from AMO too.
+	if (/Firefox\/\d/.test(ua) && !/Seamonkey/i.test(ua)) return 'firefox';
 	// Chrome and Edge only: Opera, Samsung Internet, Yandex and UC need extra steps for Web Store extensions.
 	if (!/(Chrome|Chromium)\/\d|Edg\/\d/.test(ua) || /OPR\/|Opera|SamsungBrowser|YaBrowser|UCBrowser|Firefox/.test(ua)) return null;
 	const brands = c.uaData?.brands ?? [];
@@ -56,7 +59,7 @@ export function detectDevice(c: Client): Device | null {
 	return 'chrome';
 }
 
-export const STORE_FOR: Record<Device, Store> = { ios: 'app_store', android: 'google_play', chrome: 'chrome_web_store' };
+export const STORE_FOR: Record<Device, Store> = { ios: 'app_store', android: 'google_play', chrome: 'chrome_web_store', firefox: 'firefox_add_ons' };
 
 /** The store for a client, or null for /download/. */
 export function installStore(c: Client): Store | null {
@@ -83,3 +86,4 @@ export function isGenericLabel(text: string): boolean {
 }
 
 export const CHROME_LABEL = 'Add to Chrome — free';
+export const FIREFOX_LABEL = 'Add to Firefox — free';

@@ -1,0 +1,13 @@
+---
+import QiraatLayout from '../layouts/QiraatLayout.astro';
+import { app } from '@intently/registry';
+
+const a = app('qiraat');
+---
+
+<QiraatLayout title="Not found" description="This page doesn't exist." noindex>
+	<main class="wrap" style="padding-top:96px;max-width:640px">
+		<h1>Nothing here.</h1>
+		<p class="muted">That page doesn't exist. Head back to the <a href="/">{a.name} home page</a>.</p>
+	</main>
+</QiraatLayout>

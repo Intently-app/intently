@@ -1,0 +1,12 @@
+---
+import QiraatLayout from '../layouts/QiraatLayout.astro';
+import LegalArticle from '@intently/legal/LegalArticle.astro';
+import * as policy from '@intently/legal/policies/qiraat/privacy.md';
+import { app } from '@intently/registry';
+
+const a = app('qiraat');
+---
+
+<QiraatLayout title="Privacy policy" description={`What ${a.name} collects, why, and where it goes.`}>
+	<main style="--legal-top:3.5rem"><LegalArticle policy={policy} /></main>
+</QiraatLayout>

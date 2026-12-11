@@ -107,7 +107,8 @@ posts (`stop-tiktok-scrolling`, `reduce-instagram-usage`, `instagram-reels-addic
 `youtube-shorts-addiction`, `stop-reddit-scrolling`, `stop-twitter-doomscrolling`) keep the habit and psychology intent;
 each links to its page and back. `/blog/how-to-block-apps-iphone/` keeps the generic "block apps on iphone" query, and
 `/blog/schedule-app-blocking-iphone-android/` the generic Android one. A new post must not target an app's
-blocking or time-limit settings: extend the page in `blockApps.ts` instead.
+blocking or time-limit settings: extend the page in `blockApps.ts` instead. `/block/reels-and-shorts/` owns blocking the
+short-video part of an app while keeping the rest (its own page, not a `blockApps.ts` entry).
 
 | URL | Status | Primary keywords | Secondary keywords |
 |---|---|---|---|
@@ -120,6 +121,7 @@ blocking or time-limit settings: extend the page in `blockApps.ts` instead.
 | `/block/facebook/` | NEW | how to block facebook on iphone; block facebook android; facebook time limit; facebook daily time reminder | facebook quiet mode |
 | `/block/snapchat/` | NEW | how to block snapchat on iphone; block snapchat android; snapchat time limit | snapchat screen time limit; snapchat family center screen time |
 | `/block/netflix/` | NEW | how to block netflix on iphone; block netflix android; netflix time limit; turn off netflix autoplay | block netflix at bedtime |
+| `/block/reels-and-shorts/` | NEW (2026-12-07, decision 0042) | block reels and shorts; app to block reels; app to block youtube shorts; app to block instagram reels; block reels; block shorts; block reels app; block reels free | block reels on youtube; block reels on facebook; block shorts extension; block instagram reels android; addicted to reels (the habit side stays with `instagram-reels-addiction`) |
 
 ## Reasons some keywords are not targeted with new content
 

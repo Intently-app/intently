@@ -9,8 +9,8 @@ one app's site can never break another app's privacy page.
 | `apps/hub` | `liveintently.app` (preview: `intently-hub.fsadakathussain.workers.dev`) | `intently-hub` |
 | `apps/respite` | `respite.liveintently.app` (preview: `respite-site.fsadakathussain.workers.dev`): Respite on iPhone, Android and Chrome, with the blog, tools, contact form and account deletion | `respite-site` |
 | `apps/pawse` | being retired: `pawse.liveintently.app` becomes a 301 alias of Respite (see below) | `pawse-site` |
-| `apps/redirects` | `www.`, `health.`, `finances.` and former app names (`pawse.`, `infocus.`, `qit.`) | `intently-redirects` |
-| `apps/<id>` (loop, qandeel, mirror, paceshift, twohearts, hisab) | `<id>.liveintently.app` (preview: `<id>-site.fsadakathussain.workers.dev`) | `<id>-site` |
+| `apps/redirects` | `www.`, `health.`, `finances.` and former app names (`pawse.`, `infocus.`, `qandeel.`, `qit.`) | `intently-redirects` |
+| `apps/<id>` (loop, qiraat, mirror, paceshift, twohearts, hisab) | `<id>.liveintently.app` (preview: `<id>-site.fsadakathussain.workers.dev`) | `<id>-site` |
 
 Shared packages: `packages/registry` (one record per app), `packages/legal` (each app's policies
 and the component that renders them), `packages/ui` (base styles and the app-site layout,
@@ -38,6 +38,11 @@ npm test -w @intently/hub-site                # hub unit tests (terrain, timelin
 npm run test:e2e -w @intently/hub-site        # hub end-to-end: desktop Chrome/Safari, Android, iPhone, iPad
 npm test -w @intently/redirects               # alias redirects and their per-alias path maps
 ```
+
+Every build first draws its site's share images (Open Graph/Twitter, not committed): the hub's from
+its landscapes (`apps/hub/scripts/render-og.ts`, one per scene), each app site's from its mark
+(`packages/ui/scripts/render-og.ts`). Each site also serves `/llms.txt`, built from the same records as
+its pages.
 
 The hub's end-to-end tests need Playwright's browsers once: `npx playwright install chromium webkit`
 (in `apps/hub`). They build the site and run it under `wrangler dev`, so redirects are the real ones.

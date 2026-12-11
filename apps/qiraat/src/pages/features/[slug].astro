@@ -1,0 +1,111 @@
+---
+import QiraatLayout from '../../layouts/QiraatLayout.astro';
+import Shot from '../../components/Shot.astro';
+import StoreButton from '../../components/StoreButton.astro';
+import { FEATURES, type FeaturePage } from '../../data/features';
+
+export function getStaticPaths() {
+	return FEATURES.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+
+interface Props {
+	f: FeaturePage;
+}
+
+const { f } = Astro.props;
+const others = FEATURES.filter((x) => x.slug !== f.slug);
+const faqLd = f.faq.length
+	? [{ '@type': 'FAQPage', mainEntity: f.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }]
+	: [];
+---
+
+<QiraatLayout
+	title={f.title}
+	description={f.description}
+	jsonLd={faqLd}
+	crumbs={[
+		{ name: 'Home', href: '/' },
+		{ name: 'Features', href: '/features/' },
+		{ name: f.name, href: `/features/${f.slug}/` },
+	]}
+>
+	<main class="wrap">
+		<section class="top">
+			<div>
+				<p class="eyebrow">{f.eyebrow}</p>
+				<h1>{f.h1}</h1>
+				<p class="lede">{f.intro}</p>
+				<StoreButton />
+			</div>
+			<div class="shots">
+				{f.shots.map((s, i) => <Shot src={s.src} alt={s.alt} device={s.device} eager={i === 0} width={s.device === 'watch' ? 220 : 260} />)}
+			</div>
+		</section>
+
+		<section class="details grid two">
+			{f.sections.map((s) => (
+				<div class="glass card">
+					<h2>{s.h}</h2>
+					<p>{s.p}</p>
+				</div>
+			))}
+		</section>
+
+		{f.faq.length > 0 && (
+			<section class="faq">
+				<h2>Questions</h2>
+				{f.faq.map((x) => (
+					<details class="glass">
+						<summary>{x.q}</summary>
+						<p>{x.a}</p>
+					</details>
+				))}
+			</section>
+		)}
+
+		<section class="more">
+			<h2>More in Qira'at</h2>
+			<ul>
+				{others.map((o) => <li><a href={`/features/${o.slug}/`}>{o.h1}</a></li>)}
+				<li><a href="/surah/">Browse all 114 surahs</a></li>
+			</ul>
+		</section>
+	</main>
+</QiraatLayout>
+
+<style>
+	.top {
+		display: grid;
+		gap: 40px;
+		align-items: center;
+		padding: 16px 0 40px;
+	}
+
+	@media (min-width: 900px) {
+		.top { grid-template-columns: 1.1fr 1fr; }
+	}
+
+	h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+
+	.lede { margin-bottom: 28px; }
+
+	.shots { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; align-items: center; }
+
+	.shots :global(.phone), .shots :global(.watch) { margin: 0; flex: 0 1 auto; }
+
+	.details h2 { font-size: 1.25rem; margin-bottom: 8px; }
+
+	.details p { color: var(--text-2); margin: 0; }
+
+	.faq { margin-top: 56px; display: grid; gap: 10px; max-width: 760px; }
+
+	.faq details { padding: 16px 20px; }
+
+	.faq summary { cursor: pointer; font-weight: 700; }
+
+	.faq details p { color: var(--text-2); margin: 10px 0 0; }
+
+	.more { margin-top: 56px; }
+
+	.more ul { padding-left: 20px; display: grid; gap: 6px; }
+</style>
