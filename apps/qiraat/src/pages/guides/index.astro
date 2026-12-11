@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import QiraatLayout from '../../layouts/QiraatLayout.astro';
+
+const guides = (await getCollection('guides', (g) => !g.data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<QiraatLayout
+	title="Guides"
+	description="Guides to listening to, understanding and memorising the Quran: hifz by listening, Bangla translation audio, Surah Al-Kahf on Friday, word by word and offline listening."
+	crumbs={[{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides/' }]}
+>
+	<main class="wrap">
+		<h1>Guides</h1>
+		<p class="lede">Listening to, understanding and memorising the Quran, one ayah at a time.</p>
+		<ul class="list">
+			{guides.map((g) => (
+				<li>
+					<a class="glass card guide" href={`/guides/${g.id}/`}>
+						<h2>{g.data.title}</h2>
+						<p>{g.data.description}</p>
+					</a>
+				</li>
+			))}
+		</ul>
+	</main>
+</QiraatLayout>
+
+<style>
+	h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 8px; }
+
+	.list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; max-width: 820px; }
+
+	.guide { display: block; text-decoration: none; color: inherit; }
+
+	.guide:hover { border-color: rgba(242, 208, 138, 0.4); }
+
+	.guide h2 { font-size: 1.4rem; margin-bottom: 6px; }
+</style>

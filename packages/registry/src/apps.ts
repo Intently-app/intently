@@ -9,6 +9,7 @@ export interface StoreLinks {
 	play?: string;
 	appStore?: string;
 	chrome?: string;
+	firefox?: string;
 }
 
 export interface App {
@@ -30,6 +31,11 @@ export interface App {
 	highlights?: string[];
 	/** Hosts that should 301 to this app's site (old names). */
 	aliases?: string[];
+	/**
+	 * The fragment of the app's schema.org SoftwareApplication `@id` on its own site, when it isn't
+	 * `#app` (Respite's predates the convention). Read it through appSchemaId().
+	 */
+	schemaFragment?: string;
 }
 
 export const STUDIO = {
@@ -49,39 +55,42 @@ export const APPS: App[] = [
 		status: 'live',
 		// No per-app inbox yet (Email Routing needs a token scope); the studio inbox works today.
 		email: 'support@liveintently.app',
-		platforms: ['iOS', 'Android', 'Chrome'],
+		platforms: ['iOS', 'Android', 'Chrome', 'Firefox'],
 		stores: {
 			appStore: 'https://apps.apple.com/us/app/respite-screen-time-control/id6757760293',
 			play: 'https://play.google.com/store/apps/details?id=dev.sadakat.thinkfaster',
 			chrome: 'https://chromewebstore.google.com/detail/respite-screen-time-contr/acjndeeecacgplloeefjjhlnlpgnonop',
+			firefox: 'https://addons.mozilla.org/firefox/addon/respite-screen-time-control/',
 		},
 		color: '#2F6079',
 		icon: '/icons/respite.svg',
+		schemaFragment: '#software',
 		highlights: [
 			'A short, kind pause before the apps you choose',
 			'Daily limits and gentle timers, plus an app lock on iPhone',
-			'On iPhone, Android and Chrome; your history stays on your device',
+			'On iPhone, Android, Chrome and Firefox; your history stays on your device',
 		],
-		// Former names redirect here: Pawse (Android and Chrome), and InFocus before it.
+		// Former names redirect here: Pawse (Android, Chrome and Firefox), and InFocus before it.
 		aliases: ['pawse.liveintently.app', 'infocus.liveintently.app'],
 	},
 	{
-		id: 'qandeel',
-		name: 'Qandeel',
+		id: 'qiraat',
+		name: "Qira'at",
 		tagline: 'The Quran on your phone and your watch, offline and in sync.',
-		host: 'qandeel.liveintently.app',
+		host: 'qiraat.liveintently.app',
 		status: 'review',
-		email: 'qandeel@liveintently.app',
-		platforms: ['Android', 'Wear OS'],
+		email: 'qiraat@liveintently.app',
+		platforms: ['iOS', 'Android', 'Wear OS'],
 		stores: {},
 		color: '#195039',
-		icon: '/icons/qandeel.svg',
+		icon: '/icons/qiraat.svg',
 		highlights: [
 			'Recitations and translations, downloaded for offline listening',
 			'Phone and Wear OS watch stay in sync',
 			'No account, no analytics, no ads',
 		],
-		aliases: ['qit.liveintently.app'],
+		// Former names redirect here: Qandeel, and QIt before it.
+		aliases: ['qandeel.liveintently.app', 'qit.liveintently.app'],
 	},
 	{
 		id: 'loop',
@@ -149,4 +158,13 @@ export function app(id: string): App {
 	const found = APPS.find((a) => a.id === id);
 	if (!found) throw new Error(`Unknown app id: ${id}`);
 	return found;
+}
+
+/**
+ * The schema.org `@id` of an app's SoftwareApplication, as its own site declares it. The hub and every
+ * app site use this, so search engines and answer engines join them into one graph:
+ * Intently (https://liveintently.app/#organization) publishes each app.
+ */
+export function appSchemaId(a: App): string {
+	return `https://${a.host}/${a.schemaFragment ?? '#app'}`;
 }

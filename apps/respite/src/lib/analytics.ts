@@ -4,10 +4,11 @@
 //
 // 1. Inbound: the first utm_* set a visitor arrives with is kept for the session (sessionStorage),
 //    so a visitor from a Reddit post who reads two posts and then installs is still credited to Reddit.
-// 2. Outbound: every link to the App Store, Google Play or the Chrome Web Store gets that store's
+// 2. Outbound: every link to the App Store, Google Play, the Chrome Web Store or Firefox Add-ons gets that store's
 //    own campaign parameters, so the store consoles show which source, page and button sent the install:
 //      - Google Play  → &referrer=utm_source%3D…  (Play Console › Acquisition)
 //      - Chrome Store → ?utm_source=…            (Developer Dashboard › Analytics › Acquisition)
+//      - Firefox Add-ons → ?utm_source=…         (AMO Developer Hub › Statistics › Sources)
 //      - App Store    → ?pt=<provider>&ct=…      (App Store Connect › App Analytics › Campaigns)
 // 3. Events, all sent to GA4:
 //      - store_click   a click on a store link (with `cta` when the link has data-cta)

@@ -1,0 +1,283 @@
+---
+/**
+ * /block/reels-and-shorts/: block the short-video part of an app and keep the rest (decision 0042 in respite-docs:
+ * lead with the job people search for; "app to block reels and shorts" tops Google's suggestions).
+ *
+ * A sibling of the per-app pages (src/layouts/BlockAppPage.astro) with its own shape: one job across five apps
+ * instead of one app on two phones. Mist styles from info-pages.css and block.css; the few new parts in reels.css.
+ *
+ * Facts (re-check after app releases):
+ * - Respite on Android: ReelGuard (ThinkFast-Android docs/architecture/REELGUARD.md): Instagram Reels, YouTube
+ *   Shorts, TikTok, Facebook Reels, Snapchat Spotlight; in the apps and in mobile browsers, from the tab, feed, DM,
+ *   profile, notification or link; a daily number of reels, 0 blocks the first; Stories are not matched. Needs the
+ *   optional accessibility permission ("Nothing you read is stored or sent"). Free.
+ * - Chrome extension (intently-extension docs/store-listing.md): a daily limit on YouTube Shorts, Instagram Reels,
+ *   Facebook Reels and TikTok videos, counted one by one, or blocked altogether.
+ * - iPhone: Respite uses Apple's Screen Time API, which limits whole apps; it cannot pause Reels alone.
+ * - The apps' own settings: docs/competitor-facts.md, "Per-app settings".
+ */
+import '../../styles/info-pages.css';
+import '../../styles/block.css';
+import '../../styles/reels.css';
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AppIcon from '../../components/ui/AppIcon.astro';
+import AppShot from '../../components/ui/AppShot.astro';
+import Biscuit from '../../components/ui/Biscuit.astro';
+import Icon from '../../components/ui/Icon.astro';
+import JumpNav from '../../components/ui/JumpNav.astro';
+import StoreButton from '../../components/ui/StoreButton.astro';
+import FAQSchema from '../../components/SEO/FAQSchema.astro';
+import BreadcrumbSchema from '../../components/SEO/BreadcrumbSchema.astro';
+import { app as registry } from '@intently/registry';
+import { BLOCK_APPS, inline } from '../../data/blockApps';
+
+const SITE = 'https://respite.liveintently.app';
+const PAGE_URL = `${SITE}/block/reels-and-shorts/`;
+const { stores } = registry('respite');
+
+const title = 'Block Reels and Shorts, Keep the App (Android and Chrome)';
+const description = "No app lets you turn off its short videos. Respite pauses Reels, Shorts and TikTok on Android and in Chrome, and leaves messages and stories open.";
+
+const FEEDS = ['instagram', 'youtube', 'tiktok', 'facebook', 'snapchat'];
+
+const inApp = [
+	{ app: 'instagram', name: 'Instagram', kind: 'missing', text: 'No setting removes the Reels tab, as far as we could find. **Time management** has a daily limit, but it is a reminder you can close.' },
+	{ app: 'youtube', name: 'YouTube', kind: 'reminder', text: 'A **Shorts feed limit** (added October 2025) asks you to stop after a set time. You can dismiss it.' },
+	{ app: 'tiktok', name: 'TikTok', kind: 'reminder', text: 'The whole app is short video. **Daily screen time** and **screen time breaks** are reminders you can skip.' },
+	{ app: 'facebook', name: 'Facebook', kind: 'reminder', text: '**Your time on Facebook** sends a daily time reminder, and that is a notification only.' },
+	{ app: 'snapchat', name: 'Snapchat', kind: 'missing', text: 'No daily limit for adult accounts, as far as we could find.' },
+] as const;
+
+const KIND = {
+	reminder: { label: 'Reminder', badge: 'is-plus' },
+	missing: { label: 'Not there', badge: 'is-warning' },
+} as const;
+
+const phones = [
+	{ id: 'iphone', name: 'iPhone', tool: 'Screen Time', icon: 'Hourglass', text: '**Time Allowances** cap a whole category of apps each day (**App Limits** on iOS 26 or earlier, one app).' },
+	{ id: 'android', name: 'Android', tool: 'Digital Wellbeing', icon: 'Timer', text: 'An **app timer** closes the whole app when its time is up. **Focus mode** pauses whole apps.' },
+];
+
+const covers = [
+	{ icon: 'Film', title: 'Every short-video feed', text: 'Instagram Reels, YouTube Shorts, TikTok, Facebook Reels and Snapchat Spotlight.' },
+	{ icon: 'Route', title: 'However you got there', text: 'The tab, the feed, a DM, a profile or a link, in the app or in a mobile browser.' },
+	{ icon: 'Hash', title: 'None, or a few a day', text: 'Pick how many reels a day. At the limit, the feed pauses and the rest of the app keeps working.' },
+	{ icon: 'ShieldCheck', title: 'Nothing you read is kept', text: 'It notices short-video screens only. Nothing is stored or sent.' },
+];
+
+const steps = [
+	{ title: 'Install Respite on Android', text: 'Free, with no ads. No account needed.' },
+	{ title: 'Turn on the Reels blocker', text: "Respite asks for Android's accessibility permission, which it uses only to spot short-video screens." },
+	{ title: 'Pick the apps and a number', text: 'None at all, or a few reels a day. Change it whenever you like.' },
+];
+
+const related = [
+	{ href: '/blog/instagram-reels-addiction/', label: 'Why Reels are hard to stop', line: 'What the feed does to your attention, and what helps.' },
+	{ href: '/blog/youtube-shorts-addiction/', label: 'YouTube Shorts, one more swipe', line: 'Why Shorts pull harder than long videos.' },
+	{ href: '/blog/stop-tiktok-scrolling/', label: 'Stop scrolling TikTok', line: 'Habits that work when the whole app is a feed.' },
+	{ href: '/blog/apps-that-make-you-pause-before-opening-instagram-tiktok/', label: 'Apps that make you pause first', line: 'A moment before the app opens, compared.' },
+];
+
+const faqs = [
+	{ question: 'Can I block Instagram Reels but keep Instagram?', answer: "Yes, on Android. Instagram has no setting to remove Reels, and the phone's own limits cover the whole app. Respite's Reels and Shorts blocker pauses only the short-video screens, including reels opened from a DM or a link, and leaves your messages and stories open." },
+	{ question: 'Can I block YouTube Shorts on iPhone?', answer: "Not with Respite. On iPhone, Respite uses Apple's Screen Time API, which limits whole apps, so it can cap YouTube but not Shorts alone. YouTube's own Shorts feed limit is a reminder you can dismiss. On a computer, the Respite Chrome extension counts Shorts one by one or blocks them." },
+	{ question: 'Which apps does it work with?', answer: 'On Android: Instagram Reels, YouTube Shorts, TikTok, Facebook Reels and Snapchat Spotlight, in the apps and in mobile browsers. In Chrome: YouTube Shorts, Instagram Reels, Facebook Reels and TikTok.' },
+	{ question: 'Is it free?', answer: 'Yes. The Reels and Shorts blocker is free on Android, and so is the Chrome extension, with no ads. Respite Plus adds sync across devices and unlimited schedules; you do not need it for this.' },
+	{ question: 'Does Respite read my messages?', answer: "No. Android's accessibility permission lets Respite notice when a short-video screen is open. Nothing you read is stored or sent. The blocker is off until you turn it on, and you can turn it off anytime." },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead {title} {description} image="/images/blog/instagram-reels-addiction.jpg" />
+		<BreadcrumbSchema
+			items={[
+				{ name: 'Home', url: `${SITE}/` },
+				{ name: 'Block an app', url: `${SITE}/block/` },
+				{ name: 'Reels and Shorts', url: PAGE_URL },
+			]}
+		/>
+		<FAQSchema {faqs} />
+	</head>
+	<body class="m-page">
+		<Header />
+
+		<main class="m bk rs">
+			<section class="bk-hero" aria-labelledby="bk-title">
+				<div class="rs-stage" aria-hidden="true">
+					{FEEDS.map((a) => <AppIcon app={a} size={64} />)}
+					<span class="rs-stamp"><Icon name="Pause" size={26} /></span>
+				</div>
+				<a class="bk-crumb" href="/block/">Block an app</a>
+				<h1 id="bk-title">Block Reels and Shorts, keep the app</h1>
+				<p class="m-dek">Messages, stories and long videos stay. Short-form video stops, or you allow a few a day.</p>
+			</section>
+
+			<JumpNav
+				links={[
+					{ href: '#in-app', label: 'In each app' },
+					{ href: '#phone', label: 'iPhone and Android' },
+					{ href: '#respite', label: 'With Respite' },
+					{ href: '#faq', label: 'Questions' },
+				]}
+			/>
+
+			<section class="bk-answer" aria-label="Quick answer">
+				<span class="m-badge is-accent">Quick answer</span>
+				<p>
+					None of the big apps has a switch to turn off its short videos, and Screen Time and Digital Wellbeing can only limit a whole app. On
+					Android, Respite pauses Instagram Reels, YouTube Shorts, TikTok, Facebook Reels and Snapchat Spotlight, in the apps and in mobile
+					browsers, and leaves messages and stories open. Its Chrome extension limits Shorts and Reels on the web. Both are free.
+				</p>
+			</section>
+
+			<section class="m-section" id="in-app" aria-labelledby="in-app-title">
+				<div class="bk-center bk-head">
+					<h2 id="in-app-title" class="m-h2">What each app lets you do</h2>
+					<p class="m-caption bk-lead">Reminders at best. None of them turns its short videos off.</p>
+				</div>
+				<ul class="rs-apps">
+					{inApp.map((o) => (
+						<li class="rs-app">
+							<AppIcon app={o.app} size={52} />
+							<p class="rs-app-name">{o.name}</p>
+							<span class:list={['m-badge', KIND[o.kind].badge]}>{KIND[o.kind].label}</span>
+							<p class="rs-app-text" set:html={inline(o.text)} />
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section class="m-section" id="phone" aria-labelledby="phone-title">
+				<h2 id="phone-title" class="m-h2 bk-center">Your phone's own tools</h2>
+				<div class="bk-pair">
+					{phones.map((p) => (
+						<section class="bk-card" aria-labelledby={`${p.id}-title`}>
+							<div class="bk-card-head">
+								<span class="m-tile"><Icon name={p.icon} size={22} /></span>
+								<div>
+									<h3 id={`${p.id}-title`}>{p.name}</h3>
+									<p class="m-caption">{p.tool}</p>
+								</div>
+							</div>
+							<p class="rs-phone-text" set:html={inline(p.text)} />
+							<p class="bk-catch">
+								<span class="m-badge is-warning">The catch</span>
+								<span>It limits the whole app. Stop Reels this way and your messages stop too.</span>
+							</p>
+						</section>
+					))}
+				</div>
+			</section>
+
+			<section class="m-section bk-respite" id="respite" aria-labelledby="respite-title" data-placement="reels_respite">
+				<div class="bk-center bk-head">
+					<span class="bk-pair-icons" aria-hidden="true">
+						<AppIcon app="instagram" size={48} />
+						<Icon name="ArrowRight" size={20} />
+						<AppIcon app="respite" size={48} />
+					</span>
+					<h2 id="respite-title" class="m-h2">With Respite</h2>
+					<p class="m-dek">Only the short videos pause. The rest of the app is yours.</p>
+				</div>
+				<div class="rs-split">
+					<figure class="rs-shot">
+						<AppShot slug="reels-android" />
+						<figcaption>On Android, inside Instagram</figcaption>
+					</figure>
+					<ul class="rs-covers">
+						{covers.map((c) => (
+							<li>
+								<span class="m-tile" aria-hidden="true"><Icon name={c.icon} size={22} /></span>
+								<div>
+									<p class="rs-cover-title">{c.title}</p>
+									<p class="rs-cover-text">{c.text}</p>
+								</div>
+							</li>
+						))}
+					</ul>
+				</div>
+				<div class="rs-stores">
+					<StoreButton store="playstore" href={stores.play!} />
+					<StoreButton store="chromestore" href={stores.chrome!} />
+				</div>
+				<p class="m-caption bk-center">Free, with no ads. On iPhone, Respite limits the whole app instead, because Apple's Screen Time API works on whole apps.</p>
+				<div class="bk-web">
+					<AppIcon app="googlechrome" size={48} />
+					<div>
+						<p class="bk-web-title">YouTube, Instagram, Facebook and TikTok on a computer</p>
+						<p class="bk-web-text">The Respite Chrome extension counts Shorts and Reels one by one, or blocks them. Works in other Chromium browsers too.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="m-section" aria-labelledby="setup-title">
+				<h2 id="setup-title" class="m-h2 bk-center">Set it up in a minute</h2>
+				<ol class="rs-steps">
+					{steps.map((s, i) => (
+						<li>
+							<span class="m-tile is-number" aria-hidden="true">{i + 1}</span>
+							<p class="bk-step-title">{s.title}</p>
+							<p class="bk-step-text">{s.text}</p>
+						</li>
+					))}
+				</ol>
+			</section>
+
+			<section class="m-section" aria-labelledby="habit-title">
+				<h2 id="habit-title" class="m-h2 bk-center">The habit side</h2>
+				<ul class="bk-related">
+					{related.map((r) => (
+						<li>
+							<a class="bk-related-link" href={r.href}>
+								<span class="bk-related-title">{r.label}</span>
+								<span class="bk-related-line">{r.line}</span>
+								<span class="bk-related-go" aria-hidden="true"><Icon name="ArrowRight" size={18} /></span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section class="m-section" id="faq" aria-labelledby="faq-title">
+				<h2 id="faq-title" class="m-h2 bk-center">Questions</h2>
+				<div class="m-group m-faq">
+					{faqs.map((f) => (
+						<details>
+							<summary>{f.question}</summary>
+							<p>{f.answer}</p>
+						</details>
+					))}
+				</div>
+			</section>
+
+			<nav class="m-section" aria-labelledby="others-title">
+				<h2 id="others-title" class="m-h2 bk-center">Block a whole app</h2>
+				<ul class="bk-others">
+					{BLOCK_APPS.map((o) => (
+						<li>
+							<a class="bk-other" href={`/block/${o.id}/`}>
+								<AppIcon app={o.id} size={56} />
+								<span>{o.short}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			<section class="m-end" aria-labelledby="end-title" data-placement="final_cta">
+				<Biscuit mood="wave" size={120} label="Biscuit waving" />
+				<h2 id="end-title">Keep the app, lose the scroll</h2>
+				<p>Free on Android and Chrome. No ads, no account needed.</p>
+				<div class="m-actions">
+					<a href="/download/" class="m-btn" data-cta="download">Download Respite</a>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>

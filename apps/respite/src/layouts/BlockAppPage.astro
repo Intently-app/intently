@@ -28,6 +28,8 @@ const { app } = Astro.props;
 const SITE = 'https://respite.liveintently.app';
 const PAGE_URL = `${SITE}/block/${app.id}/`;
 const others = BLOCK_APPS.filter((a) => a.id !== app.id);
+// Apps with a short-video feed that /block/reels-and-shorts/ covers on Android.
+const hasReels = ['instagram', 'youtube', 'tiktok', 'facebook', 'snapchat'].includes(app.id);
 
 const KIND: Record<OptionKind, { label: string; icon: string; tone: string }> = {
 	reminder: { label: 'Reminder', icon: 'Bell', tone: 'is-reward' },
@@ -189,6 +191,16 @@ const howTo = {
 					<a href="/download/" class="m-btn" data-cta="download">Get Respite free</a>
 					<a href="/features/" class="m-btn is-soft" data-cta="features">See every feature</a>
 				</div>
+				{hasReels && (
+					<a class="bk-web bk-reels" href="/block/reels-and-shorts/" data-cta="reels_page">
+						<span class="bk-reels-icons" aria-hidden="true"><AppIcon app={app.id} size={40} /></span>
+						<span>
+							<span class="bk-web-title">Only want the short videos gone?</span>
+							<span class="bk-web-text">Block Reels and Shorts and keep the rest of {app.short}.</span>
+						</span>
+						<span class="bk-related-go" aria-hidden="true"><Icon name="ArrowRight" size={18} /></span>
+					</a>
+				)}
 				{app.web && (
 					<div class="bk-web">
 						<AppIcon app="googlechrome" size={48} />

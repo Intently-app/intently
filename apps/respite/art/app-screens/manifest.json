@@ -25,6 +25,7 @@
 		{ "slug": "3d-facebook", "board": "story/Facebook", "full": true, "dpr": 1.5 },
 		{ "slug": "3d-tiktok", "board": "story/TikTok", "full": true, "dpr": 1.5 },
 		{ "slug": "3d-pause-facebook", "board": "story/Pause", "full": true, "dpr": 1.5 },
+		{ "slug": "reels-android", "board": "story/ReelsPaused", "full": true, "dpr": 1.5 },
 		{ "slug": "3d-pause-tiktok", "board": "story/Pause", "full": true, "dpr": 1.5, "replace": { "Facebook": "TikTok" } },
 		{ "slug": "3d-toast-walked", "board": "story/ToastWalked", "full": true, "dpr": 1.5, "transparent": true, "respiteTile": true },
 		{ "slug": "3d-toast-snoozed", "board": "story/ToastSnoozed", "full": true, "dpr": 1.5, "transparent": true, "respiteTile": true },

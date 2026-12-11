@@ -1,0 +1,107 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import QiraatLayout from '../../layouts/QiraatLayout.astro';
+import StoreButton from '../../components/StoreButton.astro';
+import { STUDIO } from '@intently/registry';
+
+export async function getStaticPaths() {
+	const guides = await getCollection('guides', (g) => !g.data.draft);
+	return guides.map((g) => ({ params: { slug: g.id }, props: { g } }));
+}
+
+interface Props {
+	g: CollectionEntry<'guides'>;
+}
+
+const { g } = Astro.props;
+const { Content } = await render(g);
+const url = `https://qiraat.liveintently.app/guides/${g.id}/`;
+const published = g.data.pubDate.toISOString().slice(0, 10);
+const updated = (g.data.updatedDate ?? g.data.pubDate).toISOString().slice(0, 10);
+const ld: object[] = [
+	{
+		'@type': 'Article',
+		headline: g.data.title,
+		description: g.data.description,
+		datePublished: published,
+		dateModified: updated,
+		mainEntityOfPage: url,
+		image: 'https://qiraat.liveintently.app/og.jpg',
+		author: { '@type': 'Organization', name: STUDIO.name, url: STUDIO.url },
+		publisher: { '@id': `${STUDIO.url}/#organization` },
+	},
+];
+if (g.data.faq?.length) {
+	ld.push({ '@type': 'FAQPage', mainEntity: g.data.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) });
+}
+const dateLabel = new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<QiraatLayout
+	title={g.data.title}
+	description={g.data.description}
+	jsonLd={ld}
+	ogType="article"
+	crumbs={[
+		{ name: 'Home', href: '/' },
+		{ name: 'Guides', href: '/guides/' },
+		{ name: g.data.title, href: `/guides/${g.id}/` },
+	]}
+>
+	<main class="wrap">
+		<article class="prose">
+			<h1>{g.data.title}</h1>
+			<p class="muted date"><time datetime={updated}>{dateLabel}</time></p>
+			<p class="glass answer">{g.data.answer}</p>
+			<Content />
+			{g.data.faq?.length && (
+				<section>
+					<h2>Questions</h2>
+					{g.data.faq.map((x) => (
+						<details class="glass">
+							<summary>{x.q}</summary>
+							<p>{x.a}</p>
+						</details>
+					))}
+				</section>
+			)}
+		</article>
+		<aside class="glass cta">
+			<div>
+				<p class="eyebrow">Qira'at</p>
+				<p class="cta-title">Listen to the Quran ayah by ayah, with English and Bangla.</p>
+				<p class="muted">Free, no account, on iPhone, Android and Wear OS.</p>
+			</div>
+			<StoreButton />
+		</aside>
+	</main>
+</QiraatLayout>
+
+<style>
+	h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-top: 8px; }
+
+	.date { margin-top: -6px; }
+
+	.answer { padding: 20px 24px; color: var(--text) !important; font-size: 1.1rem; }
+
+	details { padding: 14px 18px; margin-bottom: 10px; }
+
+	summary { cursor: pointer; font-weight: 700; color: var(--text); }
+
+	.cta {
+		margin-top: 56px;
+		padding: 28px;
+		display: grid;
+		gap: 20px;
+		align-items: center;
+		max-width: 820px;
+	}
+
+	@media (min-width: 760px) {
+		.cta { grid-template-columns: 1fr auto; }
+	}
+
+	.cta-title { font-family: var(--font-display); font-size: 1.4rem; margin: 0 0 6px; color: var(--text); }
+
+	.cta p { margin: 0; }
+</style>

@@ -27,6 +27,10 @@
     {
       "pattern": "qit.liveintently.app",
       "custom_domain": true
+    },
+    {
+      "pattern": "qandeel.liveintently.app",
+      "custom_domain": true
     }
   ]
 }
