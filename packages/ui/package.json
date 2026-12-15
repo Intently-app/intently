@@ -11,9 +11,9 @@
 		"./llms": "./src/llms.ts"
 	},
 	"dependencies": {
-		"@intently/registry": "*",
-		"@intently/legal": "*",
-		"@intently/world": "*",
+		"@intently/registry": "workspace:*",
+		"@intently/legal": "workspace:*",
+		"@intently/world": "workspace:*",
 		"sharp": "0.34.5"
 	}
 }

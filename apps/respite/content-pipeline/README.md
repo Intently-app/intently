@@ -16,11 +16,11 @@ Nothing is ever published, posted or emailed by the pipeline. A merge to main de
 ```
 launchd (Mon 09:00 local)
   └─ weekly.sh                          ~/Library/Application Support/respite-content/weekly.sh
-       1. fresh detached worktree of origin/main in a temp dir, npm ci
+       1. fresh detached worktree of origin/main in a temp dir, pnpm install --frozen-lockfile
        2. node content-pipeline/plan-week.mjs   → content-pipeline/weeks/<YYYY-WW>.json (the brief)
        3. claude -p "<WRITE_PROMPT.md>"         → post + hero SVG/JPG/WebP + off-site drafts + log updates
        4. node content-pipeline/check-week.mjs  → content-guide rules, links, hero, UTMs, no copying
-       5. npm test, npm run build (link check)
+       5. pnpm test, pnpm run build (link check)
        6. commit on content/<YYYY-WW>, push, gh pr create --label content
        7. remove the worktree; log in ~/Library/Logs/respite-content/
 ```
@@ -38,7 +38,7 @@ launchd (Mon 09:00 local)
 | `lib/` | `text.mjs` (normalising, Jaccard, weeks, UTM), `plan.mjs` (pure planning), `check.mjs`, `gsc.mjs` (token + query), `content.mjs` (reading posts and YAML) |
 | `weeks/` | One brief per week, committed with that week's post |
 
-Tests for the pure parts are in `scripts/content-pipeline.test.mjs` (run by `npm test`).
+Tests for the pure parts are in `scripts/content-pipeline.test.mjs` (run by `pnpm test`).
 
 ### Planning (`plan-week.mjs`)
 
@@ -113,11 +113,11 @@ macOS notification.
 |---|---|
 | 0 | PR opened, or a dry / skip-write run passed |
 | 2 | usage, missing tool, or another run in progress (`~/Library/Logs/respite-content/.weekly.lock`) |
-| 3 | setup: fetch, worktree or npm ci |
+| 3 | setup: fetch, worktree or pnpm install --frozen-lockfile |
 | 4 | planning failed or nothing to plan |
 | 5 | Claude step failed or timed out |
 | 6 | `check-week.mjs` found problems |
-| 7 | `npm test` or `npm run build` failed |
+| 7 | `pnpm test` or `pnpm run build` failed |
 | 8 | commit, push or PR failed |
 | 9 | `content/<week>` already exists on origin; nothing done |
 

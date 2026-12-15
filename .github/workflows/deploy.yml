@@ -17,7 +17,10 @@ on:
       - 'apps/**'
       - 'packages/**'
       - 'package.json'
-      - 'package-lock.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.pnpmfile.cjs'
+      - '.npmrc'
       - '.nvmrc'
   workflow_dispatch:
     inputs:
@@ -45,6 +48,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: pnpm/action-setup@v6   # version from package.json packageManager
+        with:
+          # Per runner: the self-hosted runners on the Mac share one home folder, and parallel jobs
+          # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
+          dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -94,21 +102,30 @@ jobs:
           echo "DEPLOY_SHA=$sha" >> "$GITHUB_ENV"
           if [ "$sha" != "$GITHUB_SHA" ]; then echo "main moved on: building $sha instead of $GITHUB_SHA"; fi
 
+      - uses: pnpm/action-setup@v6   # version from package.json packageManager
+
+        with:
+
+          # Per runner: the self-hosted runners on the Mac share one home folder, and parallel jobs
+
+          # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
+
+          dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: pnpm
 
       - name: Install
-        run: npm ci --no-audit --no-fund
+        run: pnpm install --frozen-lockfile
 
       - name: Test
         if: matrix.hasTest
-        run: npm test -w "${{ matrix.workspace }}"
+        run: pnpm --filter "${{ matrix.workspace }}" test
 
       - name: Build
         if: matrix.hasBuild
-        run: npm run build -w "${{ matrix.workspace }}"
+        run: pnpm --filter "${{ matrix.workspace }}" run build
 
       - name: Deploy ${{ matrix.worker }}
         working-directory: apps/${{ matrix.app }}
@@ -120,7 +137,7 @@ jobs:
             echo "::error::CLOUDFLARE_API_TOKEN is not set (Settings > Secrets and variables > Actions)."
             exit 1
           fi
-          npx wrangler deploy --message "$MESSAGE" | tee deploy.log
+          pnpm exec wrangler deploy --message "$MESSAGE" | tee deploy.log
 
       - name: Check the new version answers
         env:
@@ -135,7 +152,7 @@ jobs:
             if [ "$code" -ge 200 ] && [ "$code" -lt 500 ]; then exit 0; fi
             sleep 10
           done
-          echo "::error::$URL answered $code after deploying. Roll back with: npx wrangler rollback (in apps/${{ matrix.app }})"
+          echo "::error::$URL answered $code after deploying. Roll back with: pnpm exec wrangler rollback (in apps/${{ matrix.app }})"
           exit 1
 
       - name: Summary

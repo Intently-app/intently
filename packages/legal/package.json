@@ -8,5 +8,7 @@
 		"./LegalArticle.astro": "./src/LegalArticle.astro",
 		"./policies/*": "./policies/*"
 	},
-	"dependencies": { "@intently/registry": "*" }
+	"dependencies": {
+		"@intently/registry": "workspace:*"
+	}
 }

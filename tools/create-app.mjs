@@ -50,4 +50,4 @@ if (hubIcon && existsSync(hubIcon)) {
 		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${a.color}"/>` +
 		`<text x="32" y="44" font-family="system-ui,sans-serif" font-size="34" font-weight="800" text-anchor="middle" fill="#fff">${a.name[0]}</text></svg>\n`);
 }
-console.log(`apps/${id} created (privacy: ${hasPrivacy}, terms: ${hasTerms}, accounts: ${accounts}). Now write src/content.ts, then npm install.`);
+console.log(`apps/${id} created (privacy: ${hasPrivacy}, terms: ${hasTerms}, accounts: ${accounts}). Now write src/content.ts, then pnpm install.`);

@@ -9,7 +9,7 @@
 //
 // An app is changed when a file under apps/<app>/ changes, when a workspace package it depends on
 // (packages/<name>, by its @intently/* name) changes, or when something every app's build shares
-// changes (root package.json, package-lock.json, .nvmrc). Editing the workflows or this script
+// changes (root package.json, pnpm-lock.yaml, pnpm-workspace.yaml, .pnpmfile.cjs, .npmrc, .nvmrc). Editing the workflows or this script
 // deploys nothing; use Run workflow for that. A base that is missing or all zeros (first push of a
 // branch, force push) means every app.
 import { execFileSync } from 'node:child_process';
@@ -20,7 +20,7 @@ import { join } from 'node:path';
 // intently-redirects now, and deploying pawse-site would claim the domain back (see README).
 const EXCLUDED = new Set(['pawse']);
 
-const SHARED = [/^package\.json$/, /^package-lock\.json$/, /^\.nvmrc$/];
+const SHARED = [/^package\.json$/, /^pnpm-lock\.yaml$/, /^pnpm-workspace\.yaml$/, /^\.pnpmfile\.cjs$/, /^\.npmrc$/, /^\.nvmrc$/];
 
 const args = process.argv.slice(2);
 const arg = (name) => {

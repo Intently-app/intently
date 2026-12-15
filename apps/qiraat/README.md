@@ -17,7 +17,7 @@ Amiri Quran, the app's fonts). Static Astro, served as Worker assets.
 plays and reads. Re-run it when the app's text or audio timings change:
 
 ```bash
-npm run import-quran -w @intently/qiraat-site -- <qiraat>/core/data/src/androidMain/assets/quran
+pnpm --filter @intently/qiraat-site run import-quran -- <qiraat>/core/data/src/androidMain/assets/quran
 ```
 
 Screens in `src/assets/shots/` are the app's Roborazzi goldens (`shared/src/jvmTest/screenshots/`,

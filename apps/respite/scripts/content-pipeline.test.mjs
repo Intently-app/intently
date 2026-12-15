@@ -1,4 +1,4 @@
-// Unit tests for the pure parts of the weekly content pipeline (content-pipeline/lib). Run: npm test
+// Unit tests for the pure parts of the weekly content pipeline (content-pipeline/lib). Run: pnpm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isoWeek, jaccard, normalize, offsiteCampaign, sameTokens, slugify, tokens, utmLink } from '../content-pipeline/lib/text.mjs';

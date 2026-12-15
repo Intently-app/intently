@@ -42,7 +42,7 @@ pull request and the owner reviews it.
   A hypothetical example must be labelled as one ("Here's a hypothetical example").
 - **Internal links:** at least 3 (aim 4–6) to relevant existing posts, in the `/blog/<slug>/` form with the trailing
   slash, only to files that exist in `src/content/blog/` and are not `draft: true`. `onsite.internal_link_candidates`
-  is a starting list. Link `/ai/` too if the post is about AI. `npm run build` fails on a bad link.
+  is a starting list. Link `/ai/` too if the post is about AI. `pnpm run build` fails on a bad link.
 - **CTA, as existing posts do:** mention Respite only where it genuinely solves the problem, at most two links to
   `/download/` in the body; end with `## Next step` (2–3 sentences, links `/download/` once), then a `---` and a
   `**Related Articles:**` list of 3–5 posts. Do not add store links.
@@ -92,6 +92,6 @@ fact rules as above. Create the directory if needed, then write:
 Run, from `apps/respite`:
 
 1. `node content-pipeline/check-week.mjs --week <WEEK>`: fix every problem it lists and run it again until it passes.
-2. `npm test` and `npm run build` (the build includes the link check). Fix what fails.
+2. `pnpm test` and `pnpm run build` (the build includes the link check). Fix what fails.
 
 Then stop. Finish with a 3–5 line summary: post title, slug, word count, hero family, off-site title.

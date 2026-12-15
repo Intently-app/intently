@@ -12,14 +12,15 @@
 	"dependencies": {
 		"@astrojs/sitemap": "3.7.4",
 		"@fontsource-variable/inter": "^5.2.5",
-		"@intently/legal": "*",
-		"@intently/registry": "*",
-		"@intently/ui": "*",
-		"@intently/world": "*",
+		"@intently/legal": "workspace:*",
+		"@intently/registry": "workspace:*",
+		"@intently/ui": "workspace:*",
+		"@intently/world": "workspace:*",
 		"astro": "^7.3.8",
 		"typescript": "5.9.3"
 	},
 	"devDependencies": {
+		"playwright": "1.63.0",
 		"wrangler": "^4.149.0"
 	}
 }

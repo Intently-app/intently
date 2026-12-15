@@ -7,16 +7,16 @@
 		"dev": "astro dev",
 		"prebuild": "node ../../packages/ui/scripts/render-og.ts twohearts",
 		"build": "astro build",
-		"check": "npm run build && tsc --noEmit && wrangler deploy --dry-run",
+		"check": "pnpm run build && tsc --noEmit && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy"
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "3.7.4",
 		"@fontsource-variable/inter": "^5.2.5",
-		"@intently/legal": "*",
-		"@intently/registry": "*",
-		"@intently/ui": "*",
-		"@intently/world": "*",
+		"@intently/legal": "workspace:*",
+		"@intently/registry": "workspace:*",
+		"@intently/ui": "workspace:*",
+		"@intently/world": "workspace:*",
 		"astro": "^7.3.8",
 		"typescript": "5.9.3"
 	},
