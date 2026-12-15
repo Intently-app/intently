@@ -22,10 +22,10 @@ The same four exist as MCP tools (`respite_find`, …) on the server `respite-gr
 ## Commands
 
 ```bash
-npm install                                  # once, at the repo root
-npm run dev -w @intently/respite-site
-npm run build -w @intently/respite-site      # also checks links
-npm test -w @intently/respite-site
+pnpm install                                  # once, at the repo root
+pnpm --filter @intently/respite-site run dev
+pnpm --filter @intently/respite-site run build      # also checks links
+pnpm --filter @intently/respite-site test
 ```
 
 ## Rules

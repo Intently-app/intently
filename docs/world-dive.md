@@ -83,13 +83,13 @@ just navigate, and so does a page that takes too long to first paint.
 
 ## Testing it
 
-- `npm test -w @intently/hub-site` covers the package, the depth map and the camera path.
+- `pnpm --filter @intently/hub-site test` covers the package, the depth map and the camera path.
 - `apps/hub/tests/e2e/dive.spec.ts` checks a click, the hand-over, Esc, back, `#from=`, and the cases
   that must stay plain links. `arrival.spec.ts` serves the built Respite and Hisab sites under their
   real hosts and checks each arrival and the whole flight there and back.
 - Headless browsers draw the world in software at a few frames a second, so the specs set
   `window.__intentlyDiveSlowmo` to watch the flight in slow motion.
-- `DIVE_LOOK=<dir> npx playwright test dive-look --project=desktop-chrome` saves frames of a dive.
+- `DIVE_LOOK=<dir> pnpm exec playwright test dive-look --project=desktop-chrome` saves frames of a dive.
 - Try it in a browser: on `localhost` and `*.workers.dev` the dive is on; elsewhere add `?dive=1`
   (`?dive=0` turns it off again).
 

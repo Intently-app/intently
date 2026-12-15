@@ -3,25 +3,14 @@
 	"private": true,
 	"type": "module",
 	"description": "Intently studio sites: liveintently.app hub and one site per app on <app>.liveintently.app",
-	"workspaces": [
-		"apps/*",
-		"packages/*"
-	],
 	"engines": {
-		"node": ">=22"
+		"node": ">=22",
+		"npm": "please-use-pnpm"
 	},
 	"scripts": {
-		"build": "npm run build --workspaces --if-present",
-		"check": "npm run check --workspaces --if-present",
-		"dev:respite": "npm run dev -w @intently/respite-site"
+		"build": "pnpm -r --if-present run build",
+		"check": "pnpm -r --if-present run check",
+		"dev:respite": "pnpm --filter @intently/respite-site run dev"
 	},
-	"allowScripts": {
-		"workerd@1.20251118.0": true,
-		"esbuild@0.25.12": true,
-		"esbuild@0.25.4": true,
-		"sharp@0.34.5": true,
-		"sharp@0.33.5": true,
-		"workerd@1.20261006.1": true,
-		"esbuild@0.28.2": true
-	}
+	"packageManager": "pnpm@12.29.0"
 }

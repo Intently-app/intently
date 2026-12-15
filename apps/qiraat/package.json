@@ -7,7 +7,7 @@
 		"dev": "astro dev",
 		"prebuild": "node ../../packages/ui/scripts/render-og.ts qiraat",
 		"build": "astro build",
-		"check": "npm run build && tsc --noEmit && wrangler deploy --dry-run",
+		"check": "pnpm run build && tsc --noEmit && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy",
 		"import-quran": "node tools/import-quran.mjs"
 	},
@@ -16,10 +16,10 @@
 		"@fontsource-variable/fraunces": "^5.3.0",
 		"@fontsource-variable/manrope": "^5.3.0",
 		"@fontsource/amiri-quran": "^5.3.0",
-		"@intently/legal": "*",
-		"@intently/registry": "*",
-		"@intently/ui": "*",
-		"@intently/world": "*",
+		"@intently/legal": "workspace:*",
+		"@intently/registry": "workspace:*",
+		"@intently/ui": "workspace:*",
+		"@intently/world": "workspace:*",
 		"astro": "^7.3.8",
 		"three": "0.180.0",
 		"typescript": "5.9.3"

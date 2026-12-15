@@ -1,6 +1,6 @@
 /**
  * End-to-end tests for the hub, against the built Worker (wrangler dev serves the real _redirects
- * and static assets). Run: npm run test:e2e -w @intently/hub-site
+ * and static assets). Run: pnpm --filter @intently/hub-site run test:e2e
  * Devices: desktop Chrome and Safari, an Android phone, an iPhone and an iPad.
  */
 import { defineConfig, devices } from '@playwright/test';
@@ -21,7 +21,7 @@ export default defineConfig({
 		trace: 'retain-on-failure',
 	},
 	webServer: {
-		command: `npm run build && npx wrangler dev --port ${PORT} --ip 127.0.0.1 --log-level error`,
+		command: `pnpm run build && pnpm exec wrangler dev --port ${PORT} --ip 127.0.0.1 --log-level error`,
 		url: `http://127.0.0.1:${PORT}/`,
 		reuseExistingServer: !process.env.CI,
 		timeout: 180_000,

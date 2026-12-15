@@ -7,7 +7,7 @@
 // Usage: node scripts/render-app-screens.mjs [slug ...]   (no args = all)
 //        node scripts/render-app-screens.mjs --sheet       (also writes art/app-screens/contact-sheet.jpg)
 // Any email address outside example.com in a render fails it; APP_SHOTS_DENY adds words that must not appear.
-// Needs Playwright's Chromium (npx playwright install chromium) and network access for Google Fonts.
+// Needs Playwright's Chromium (pnpm exec playwright install chromium) and network access for Google Fonts.
 import { readFile, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ let chromium;
 try {
 	({ chromium } = await import('playwright'));
 } catch {
-	console.error('Playwright is not installed. Run: npm i -D playwright && npx playwright install chromium');
+	console.error('Playwright is not installed. Run: pnpm exec playwright install chromium');
 	process.exit(1);
 }
 
@@ -27,7 +27,7 @@ const outDir = path.join(root, 'public/images/app');
 const DPR = 2;
 const MAX_KB = 140;
 // Words that must never appear in a render (real names on the canvas), kept out of the repo:
-// APP_SHOTS_DENY="Name,part-of-email" npm run render-app-screens
+// APP_SHOTS_DENY="Name,part-of-email" pnpm run render-app-screens
 const DENY = (process.env.APP_SHOTS_DENY ?? '').split(',').map((w) => w.trim()).filter(Boolean);
 
 const manifest = JSON.parse(await readFile(path.join(art, 'manifest.json'), 'utf8'));

@@ -1,6 +1,6 @@
 // Draws the 1200x630 social card for the site and for each article into public/og/.
 // Run after adding or retitling an article, then commit the images:
-//   npm run build -w @intently/hisab-site && node apps/hisab/scripts/og-cards.mjs
+//   pnpm --filter @intently/hisab-site run build && node apps/hisab/scripts/og-cards.mjs
 // Uses the Playwright already in the workspace and the installed Chrome.
 import { readdirSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';

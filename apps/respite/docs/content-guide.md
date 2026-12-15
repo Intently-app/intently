@@ -90,7 +90,7 @@ alternatives post says honestly where the competitor is better.
   "Is One Sec free?"). Keep the post's strongest existing structure; don't churn headings for nothing.
 - Short paragraphs, lists and tables where they help comparison. At least one table in comparison posts.
 - Internal links: 3–6 relevant links to other posts or tools, always in the `/path/` form with a trailing
-  slash (`[quiz](/quiz/)`, `[One Sec alternatives](/blog/one-sec-alternatives/)`). `npm run build` fails
+  slash (`[quiz](/quiz/)`, `[One Sec alternatives](/blog/one-sec-alternatives/)`). `pnpm run build` fails
   on a link without the slash or to a page that doesn't exist.
 - Conversion: the layout already adds a call to action mid-article and the sidebar has one. In the body,
   mention Respite where it naturally solves the problem being discussed, with at most two links to
@@ -109,7 +109,7 @@ set `pubDate`, flip the matching entry in `src/data/changelog.ts`.
 
 ## Done means
 
-`npm run build -w @intently/respite-site` passes (including the link check) and the post reads well.
+`pnpm --filter @intently/respite-site run build` passes (including the link check) and the post reads well.
 
 
 ## AI + screen time content (added 2026-11-03)

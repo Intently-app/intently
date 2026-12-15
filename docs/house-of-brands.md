@@ -91,8 +91,8 @@ Before:
 1. Owner: add Zone DNS:Read, Email Routing Rules:Edit, Email Routing Addresses:Read to the token.
 2. Email Routing: create pawse@, qandeel@, loop@, mirror@, paceshift@, twohearts@, hisab@
    forwarding to the owner's inbox; check support@, info@ and noreply@ still work.
-3. Owner: `npx wrangler secret put RESEND_API_KEY` in `apps/hub` and `apps/pawse`.
-4. `npm run build` and deploy every site; `node tools/verify-urls.mjs --preview` = 123/123.
+3. Owner: `pnpm exec wrangler secret put RESEND_API_KEY` in `apps/hub` and `apps/pawse`.
+4. `pnpm run build` and deploy every site; `node tools/verify-urls.mjs --preview` = 123/123.
 
 Switch (ask before each step):
 5. `node tools/cutover.mjs --apply --step=apps`, then check each subdomain over HTTPS.

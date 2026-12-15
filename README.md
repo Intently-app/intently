@@ -21,7 +21,7 @@ landing, support and account-deletion sections).
 1. Add it to `packages/registry/src/apps.ts` (and its icon to `apps/hub/public/icons/`).
 2. Write its policies in `packages/legal/policies/<id>/` from what the code actually does.
 3. `node tools/create-app.mjs <id> [--accounts]`, then write `apps/<id>/src/content.ts`.
-4. `npm install`, build, deploy the preview, then add the custom domain and its email alias.
+4. `pnpm install`, build, deploy the preview, then add the custom domain and its email alias.
 
 More app sites arrive in later phases; see
 `docs/house-of-brands.md` for the plan, decisions and status.
@@ -29,14 +29,14 @@ More app sites arrive in later phases; see
 ## Commands
 
 ```bash
-npm install                                   # once, at the repo root
-npm run dev:respite                           # local dev server for one site
-npm run build                                 # build every site
-npm run check                                 # build + type-check + wrangler dry-run, every site
-npm run deploy -w @intently/respite-site      # deploy one site by hand (production; CI normally does this)
-npm test -w @intently/hub-site                # hub unit tests (terrain, timeline, palettes, maths…)
-npm run test:e2e -w @intently/hub-site        # hub end-to-end: desktop Chrome/Safari, Android, iPhone, iPad
-npm test -w @intently/redirects               # alias redirects and their per-alias path maps
+pnpm install                                   # once, at the repo root
+pnpm run dev:respite                           # local dev server for one site
+pnpm run build                                 # build every site
+pnpm run check                                 # build + type-check + wrangler dry-run, every site
+pnpm --filter @intently/respite-site run deploy      # deploy one site by hand (production; CI normally does this)
+pnpm --filter @intently/hub-site test                # hub unit tests (terrain, timeline, palettes, maths…)
+pnpm --filter @intently/hub-site run test:e2e        # hub end-to-end: desktop Chrome/Safari, Android, iPhone, iPad
+pnpm --filter @intently/redirects test               # alias redirects and their per-alias path maps
 ```
 
 Every build first draws its site's share images (Open Graph/Twitter, not committed): the hub's from
@@ -44,11 +44,13 @@ its landscapes (`apps/hub/scripts/render-og.ts`, one per scene), each app site's
 (`packages/ui/scripts/render-og.ts`). Each site also serves `/llms.txt`, built from the same records as
 its pages.
 
-The hub's end-to-end tests need Playwright's browsers once: `npx playwright install chromium webkit`
+The hub's end-to-end tests need Playwright's browsers once: `pnpm exec playwright install chromium webkit`
 (in `apps/hub`). They build the site and run it under `wrangler dev`, so redirects are the real ones.
 
-Node 22+ (`.nvmrc`). npm only runs the install scripts listed in `allowScripts` in the root
-`package.json`; workerd, esbuild and sharp need theirs to fetch native binaries.
+Node 22+ (`.nvmrc`) and pnpm (the version in `package.json` `packageManager`; `npm install` is refused).
+pnpm only runs the install scripts approved in `allowBuilds` in `pnpm-workspace.yaml`; workerd, esbuild
+and sharp need theirs to fetch native binaries. `node_modules` uses npm's hoisted layout (`nodeLinker:
+hoisted`), and `.pnpmfile.cjs` keeps three Astro plugins on the Astro 5 they loaded under npm.
 
 ## Deploys (GitHub Actions)
 
@@ -62,7 +64,7 @@ to `packages/ui` or `packages/registry` redeploys every site that uses it, a pol
 - Deploy by hand: Actions > Deploy > Run workflow, with `respite,hub` or `all`.
 - Pull requests run the same tests and builds plus `wrangler deploy --dry-run` (`ci.yml`), without deploying.
 - Needs the repository secret `CLOUDFLARE_API_TOKEN` (Cloudflare template "Edit Cloudflare Workers").
-- Roll back a bad deploy with `npx wrangler rollback` in the app's folder, or from the Worker's
+- Roll back a bad deploy with `pnpm exec wrangler rollback` in the app's folder, or from the Worker's
   Deployments tab in the Cloudflare dashboard, then revert the commit.
 
 ## Pawse is now Respite

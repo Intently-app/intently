@@ -6,13 +6,13 @@
 #
 #   --dry-run        plan and write as usual, run the checks, but commit, push and open nothing; the result is saved
 #                    as a patch in the log directory
-#   --skip-write     no Claude step (also CONTENT_SKIP_WRITE=1): proves worktree, npm ci, plan, test and build without
+#   --skip-write     no Claude step (also CONTENT_SKIP_WRITE=1): proves worktree, pnpm install --frozen-lockfile, plan, test and build without
 #                    using the owner's Claude usage; never opens a PR
 #   --week           plan a given ISO week (default: the current UTC ISO week)
 #   --keep-worktree  leave the temporary worktree on disk for inspection
 #
-# Steps: a fresh detached worktree of origin/main in a temp dir; npm ci; node content-pipeline/plan-week.mjs;
-# claude -p with WRITE_PROMPT.md; check-week.mjs; npm test; npm run build; commit on content/<YYYY-WW>; push;
+# Steps: a fresh detached worktree of origin/main in a temp dir; pnpm install --frozen-lockfile; node content-pipeline/plan-week.mjs;
+# claude -p with WRITE_PROMPT.md; check-week.mjs; pnpm test; pnpm run build; commit on content/<YYYY-WW>; push;
 # gh pr create --label content. The PR is never merged here and never gets auto:merge: the owner reviews it.
 #
 # Claude: the interactive zsh aliases `claude` to `claude-anthropic`, a function in ~/.zshrc that unsets
@@ -34,8 +34,8 @@
 #   GSC_KEY_FILE            Search Console service-account key (default ~/.config/gsc/service-account.json)
 #
 # Exit codes: 0 done (PR opened, or a dry/skip-write run passed) · 2 usage, missing tool or a run already going ·
-# 3 setup failed (fetch, worktree, npm ci) · 4 planning failed · 5 Claude step failed or timed out ·
-# 6 check-week found problems · 7 npm test or build failed · 8 commit, push or PR failed ·
+# 3 setup failed (fetch, worktree, pnpm install --frozen-lockfile) · 4 planning failed · 5 Claude step failed or timed out ·
+# 6 check-week found problems · 7 pnpm test or build failed · 8 commit, push or PR failed ·
 # 9 content/<week> already exists on origin (nothing done).
 set -uo pipefail
 
@@ -157,8 +157,8 @@ git -C "$CHECKOUT" worktree add -q --detach "$WT" "$REF" || fail 3 "git worktree
 say "worktree $WT at $REF ($(git -C "$WT" rev-parse --short HEAD))"
 [ "$REF" = origin/main ] || [ "$DRY" = 1 ] || [ "$SKIP_WRITE" = 1 ] || fail 2 "CONTENT_REF=$REF is for --dry-run or --skip-write only (PRs are based on origin/main)"
 
-step "npm ci"
-( cd "$WT" && npm ci --no-audit --no-fund --loglevel=error ) || fail 3 "npm ci"
+step "pnpm install --frozen-lockfile"
+( cd "$WT" && pnpm install --frozen-lockfile --loglevel=error ) || fail 3 "pnpm install --frozen-lockfile"
 SITE="$WT/apps/respite"
 cd "$SITE" || fail 3 "no apps/respite in the worktree"
 
@@ -188,7 +188,7 @@ $(cat content-pipeline/WRITE_PROMPT.md)"
     "$CLAUDE" -p "$PROMPT" \
       --permission-mode acceptEdits \
       --permission-prompts none \
-      --allowedTools "Read,Edit,Write,Glob,Grep,Bash(node scripts/render-heroes.mjs:*),Bash(node content-pipeline/check-week.mjs:*),Bash(npm test),Bash(npm run build),Bash(mkdir -p:*),Bash(ls:*),Bash(wc:*)" \
+      --allowedTools "Read,Edit,Write,Glob,Grep,Bash(node scripts/render-heroes.mjs:*),Bash(node content-pipeline/check-week.mjs:*),Bash(pnpm test),Bash(pnpm run build),Bash(mkdir -p:*),Bash(ls:*),Bash(wc:*)" \
       --disallowedTools "Bash(git:*),Bash(gh:*),Bash(curl:*),WebFetch,WebSearch" \
       --add-dir "$OFFDIR" \
       --strict-mcp-config \
@@ -203,10 +203,10 @@ $(cat content-pipeline/WRITE_PROMPT.md)"
 fi
 
 # --- 4. Test and build -------------------------------------------------------------------------------------------
-step "npm test"
-npm test || fail 7 "npm test"
-step "npm run build (with the link check)"
-npm run build || fail 7 "npm run build"
+step "pnpm test"
+pnpm test || fail 7 "pnpm test"
+step "pnpm run build (with the link check)"
+pnpm run build || fail 7 "pnpm run build"
 
 # --- 5. Commit, push, PR -----------------------------------------------------------------------------------------
 cd "$WT" || fail 8 "cd worktree"

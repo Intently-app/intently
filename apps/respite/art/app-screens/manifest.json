@@ -1,5 +1,5 @@
 {
-	"$comment": "Real app screens for the site, cropped from the Respite redesign canvas (https://claude.ai/artifact/FMLE3b1pnN83XZ6AEGsVdg). clip is [x, y, width, height] in board pixels. Render with: npm run render-app-screens -w @intently/respite-site",
+	"$comment": "Real app screens for the site, cropped from the Respite redesign canvas (https://claude.ai/artifact/FMLE3b1pnN83XZ6AEGsVdg). clip is [x, y, width, height] in board pixels. Render with: pnpm --filter @intently/respite-site run render-app-screens",
 	"shots": [
 		{ "slug": "pause-android", "board": "OnboardingPreview", "hide": ["main h1"], "clipTo": ["main img", "main > div"], "pad": [28, 20], "replace": { "Continue to app": "Continue to Instagram" } },
 		{ "slug": "pause-ios", "board": "PauseAINoteIphone", "clip": [0, 228, 390, 600], "replace": { "A note from Claude": "What triggered this impulse to scroll?", "Is this the scroll you wanted?": "Take a moment to honestly answer." } },

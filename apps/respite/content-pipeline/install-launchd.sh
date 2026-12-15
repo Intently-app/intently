@@ -13,7 +13,7 @@
 # weekly.sh is copied to ~/Library/Application Support/respite-content (CONTENT_INSTALL_DIR), so the job does not
 # depend on a worktree that may be removed; each run still makes a fresh worktree of origin/main and uses the
 # pipeline code (plan-week.mjs, WRITE_PROMPT.md) from there. Run this again after weekly.sh changes on main.
-# PATH for the job is the one of the shell that runs this (node, npm, gh, git, claude), so run it from a terminal
+# PATH for the job is the one of the shell that runs this (node, npm, pnpm, gh, git, claude), so run it from a terminal
 # where `node --version` is the nvm version you want. Logs: ~/Library/Logs/respite-content.
 # Mirrors ~/Library/Application Support/respite-ci/local-ci/install-launchd.sh.
 set -euo pipefail
@@ -66,9 +66,9 @@ CLAUDE_BIN=${CLAUDE_BIN:-$(command -v claude 2>/dev/null || true)}
 [ -n "$CLAUDE_BIN" ] || CLAUDE_BIN="$HOME/.local/bin/claude"
 [ -x "$CLAUDE_BIN" ] || die "claude not found (set CLAUDE_BIN)"
 
-# PATH for the job: where node, npm, gh, git and claude are now, then the system dirs.
+# PATH for the job: where node, npm, pnpm, gh, git and claude are now, then the system dirs.
 JOB_PATH=""
-for c in node npm gh git; do
+for c in node npm pnpm gh git; do
   p=$(command -v "$c" 2>/dev/null || true)
   [ -n "$p" ] || die "$c not found on PATH"
   d=$(dirname "$p")

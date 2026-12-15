@@ -28,6 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: pnpm/action-setup@v6   # version from package.json packageManager
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -50,20 +51,21 @@ jobs:
         include: ${{ fromJSON(needs.plan.outputs.apps) }}
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v6   # version from package.json packageManager
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci --no-audit --no-fund
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Test
         if: matrix.hasTest
-        run: npm test -w "${{ matrix.workspace }}"
+        run: pnpm --filter "${{ matrix.workspace }}" test
       - name: Build
         if: matrix.hasBuild
-        run: npm run build -w "${{ matrix.workspace }}"
+        run: pnpm --filter "${{ matrix.workspace }}" run build
       - name: Wrangler dry run
         working-directory: apps/${{ matrix.app }}
-        run: npx wrangler deploy --dry-run
+        run: pnpm exec wrangler deploy --dry-run
 
   # A pull request labelled auto:merge merges itself (squash) once the checks above pass, then the
   # tracker issues it names ("Closes Intently-app/tracker#N") are closed. A merge to main DEPLOYS

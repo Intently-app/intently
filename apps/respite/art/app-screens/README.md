@@ -16,7 +16,7 @@ They replace drawn, made-up UI on Home and Features.
 
 To refresh after the canvas changes: copy the boards again (with demo data), then run
 
-    npm run render-app-screens -w @intently/respite-site -- --sheet
+    pnpm --filter @intently/respite-site run render-app-screens -- --sheet
 
 and check `contact-sheet.jpg` (not committed), light and dark. Each shot is written as
 `<slug>.webp` and `<slug>-dark.webp`, and `src/data/app-shots.json` gets their sizes.
