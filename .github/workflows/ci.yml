@@ -29,6 +29,10 @@ jobs:
         with:
           fetch-depth: 0
       - uses: pnpm/action-setup@v6   # version from package.json packageManager
+        with:
+          # Per runner: the self-hosted runners on the Mac share one home folder, and parallel jobs
+          # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
+          dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -52,6 +56,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v6   # version from package.json packageManager
+        with:
+          # Per runner: the self-hosted runners on the Mac share one home folder, and parallel jobs
+          # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
+          dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

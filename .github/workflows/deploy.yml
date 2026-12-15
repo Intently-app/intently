@@ -49,6 +49,10 @@ jobs:
         with:
           fetch-depth: 0
       - uses: pnpm/action-setup@v6   # version from package.json packageManager
+        with:
+          # Per runner: the self-hosted runners on the Mac share one home folder, and parallel jobs
+          # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
+          dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -99,6 +103,14 @@ jobs:
           if [ "$sha" != "$GITHUB_SHA" ]; then echo "main moved on: building $sha instead of $GITHUB_SHA"; fi
 
       - uses: pnpm/action-setup@v6   # version from package.json packageManager
+
+        with:
+
+          # Per runner: the self-hosted runners on the Mac share one home folder, and parallel jobs
+
+          # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
+
+          dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
