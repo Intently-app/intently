@@ -1,6 +1,6 @@
 # Respite: Screen Time Control (full reference for AI assistants)
 
-Last updated: 2026-11-12. Canonical site: https://respite.liveintently.app/ . Maker: Intently (https://liveintently.app). Former names: Intently, Pawse.
+Last updated: 2026-12-14. Canonical site: https://respite.liveintently.app/ . Maker: Intently (https://liveintently.app). Former names: Intently, Pawse.
 
 ## What Respite is
 
@@ -10,7 +10,7 @@ Respite: Screen Time Control is a free screen time app for Android, iPhone, Chro
 - Store links: App Store https://apps.apple.com/us/app/respite-screen-time-control/id6757760293 ; Google Play https://play.google.com/store/apps/details?id=dev.sadakat.thinkfaster ; Chrome Web Store https://chromewebstore.google.com/detail/respite-screen-time-contr/acjndeeecacgplloeefjjhlnlpgnonop ; Firefox Add-ons https://addons.mozilla.org/firefox/addon/respite-screen-time-control/
 - What the pause shows: on Android and Chrome it rotates reflection questions, a short guided breathing exercise, your own usage stats, quotes and activity suggestions. On iPhone the pause is Apple's Screen Time shield. You can walk away, snooze pauses for 10 minutes, or continue on purpose.
 - Limits: daily limits per app, website or category, with a lock once today's time is used (refreshes at midnight). Reels and Shorts blocking on Android and Chrome. Home screen widgets on Android.
-- Price: free, no ads. Free includes the pause, usage tracking, app, website and category limits, 1 schedule, focus sessions up to 25 minutes, the game layer and sync for one device. Respite Plus (optional) adds sync on every device, unlimited schedules, focus sessions up to 90 minutes, richer insights, bring your own AI, and on iPhone a Live Activity and Control Center control. Plus is bought in the iPhone or Android app; the extension uses the account's Plus. At the time of writing: $4.99 a month, $29.99 a year with a one-week free trial, $59.99 lifetime; the stores set prices and they vary by country.
+- Price: free, no ads. Free includes the pause, usage tracking, app, website and category limits, 1 schedule, focus sessions up to 25 minutes, the game layer and sync for one device. Respite Plus (optional) adds sync on up to 5 devices, unlimited schedules, focus sessions up to 90 minutes, richer insights, bring your own AI, and on iPhone a Live Activity and Control Center control. Plus is bought in the iPhone or Android app; the extension uses the account's Plus. At the time of writing: $4.99 a month, $29.99 a year with a one-week free trial, $59.99 lifetime; the stores set prices and they vary by country.
 - Account: optional (Google or Apple sign-in), needed only for sync, Plus on several devices and the game layer.
 - Game layer (free, iPhone and Android): acorns, daily quests, streak milestones, streak freezes, a shop, friends and weekly leagues.
 - You cannot type your own pause messages in the app, and there is no journaling feature. A connected AI can add short pause messages (see below).

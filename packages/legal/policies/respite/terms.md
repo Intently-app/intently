@@ -1,6 +1,6 @@
 ---
 title: Terms of Service for Respite
-updated: 2026-10-04
+updated: 2026-12-14
 ---
 
 ## 1. Acceptance of Terms
@@ -87,7 +87,37 @@ You may delete your account at any time from within the App (You › Account & b
 
 - This action cannot be undone
 
-## 6. User Conduct and Responsibilities
+## 6. Respite Plus and Lifetime
+
+### 6.1 Respite Plus
+
+Respite Plus is an optional paid upgrade. You buy it inside the App, and the App Store takes the payment. The plans are monthly, yearly and lifetime, and the price is shown in the App before you buy. Monthly and yearly plans renew until you cancel them in your Apple account settings.
+
+- One Plus purchase unlocks Plus for one Respite account
+
+- Plus syncs up to 5 devices on that account at a time. Accounts that already had more than 5 devices before this limit keep them
+
+- Refunds follow Apple's rules
+
+<a id="lifetime"></a>
+
+### 6.2 Lifetime
+
+The lifetime plan means:
+
+- **Paid once.** You pay one time. There are no renewals and no further charges for Plus
+
+- **For the life of the service.** You get Respite Plus for as long as Respite runs its service. "Lifetime" means the life of the Respite product, not your life and not the life of your device
+
+- **If Respite ever shuts down.** We will tell you in the App and on our website before the service ends
+
+- **Add-ons.** If we ever offer an extra that costs us money to run for each user, it can be sold separately and is not part of Plus or lifetime
+
+- **When Plus can end early.** We can end Plus on an account for a chargeback, fraud or abuse
+
+- **Lifetime sold earlier.** A lifetime purchase made before 14 December 2026 keeps Plus exactly as it was sold. These terms do not shorten it
+
+## 7. User Conduct and Responsibilities
 
 You agree to:
 
@@ -103,7 +133,7 @@ You agree to:
 
 - Not use the App to transmit any viruses, malware, or harmful code
 
-## 7. Permissions
+## 8. Permissions
 
 The App asks for these permissions on your iPhone or iPad. By granting them, you consent to their use as described:
 
@@ -113,7 +143,7 @@ The App asks for these permissions on your iPhone or iPad. By granting them, you
 
 For details, please see our [Privacy Policy](/privacy/).
 
-## 8. Privacy and Data Protection
+## 9. Privacy and Data Protection
 
 Your privacy is important to us. Our collection, use, and protection of your personal information is governed by our [Privacy Policy](/privacy/), which is incorporated into these Terms by reference.
 
@@ -129,21 +159,21 @@ Key privacy highlights:
 
 - You can delete all your data at any time
 
-## 9. Intellectual Property Rights
+## 10. Intellectual Property Rights
 
-### 9.1 Ownership
+### 10.1 Ownership
 
 The App and all its content, features, and functionality (including but not limited to all software, code, text, graphics, logos, and designs) are owned by MD Sadakat Hussain Fahad and are protected by international copyright, trademark, and other intellectual property laws.
 
-### 9.2 Third-Party Software
+### 10.2 Third-Party Software
 
 The App uses third-party open-source libraries and SDKs, which are licensed under their respective licenses (such as MIT and the SIL Open Font License).
 
-### 9.3 Your Data
+### 10.3 Your Data
 
 You retain all rights to your usage data collected by the App. We do not claim ownership of your personal data.
 
-## 10. Third-Party Services
+## 11. Third-Party Services
 
 The App relies on these third-party services:
 
@@ -153,7 +183,7 @@ The App relies on these third-party services:
 
 Your use of these third-party services is subject to their respective terms of service and privacy policies. We are not responsible for the practices of these third parties.
 
-## 11. Updates and Modifications
+## 12. Updates and Modifications
 
 We may update the App from time to time to:
 
@@ -167,9 +197,9 @@ We may update the App from time to time to:
 
 Updates may be automatic or require your manual action. We recommend keeping the App updated to the latest version for the best experience and security.
 
-## 12. Disclaimers and Warranties
+## 13. Disclaimers and Warranties
 
-### 12.1 "As Is" and "As Available" Basis
+### 13.1 "As Is" and "As Available" Basis
 
 **THE APP IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED.**To the fullest extent permitted by law, we disclaim all warranties, express or implied, including but not limited to:
 
@@ -185,7 +215,7 @@ Updates may be automatic or require your manual action. We recommend keeping the
 
 - That defects will be corrected
 
-### 12.2 No Medical Advice
+### 13.2 No Medical Advice
 
 Respite is not a medical device and does not provide medical advice. The App:
 
@@ -197,7 +227,7 @@ Respite is not a medical device and does not provide medical advice. The App:
 
 Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition or mental health concern.
 
-### 12.3 No Guarantee of Results
+### 13.3 No Guarantee of Results
 
 While Respite is designed to help you build mindful digital habits, we do not guarantee:
 
@@ -209,7 +239,7 @@ While Respite is designed to help you build mindful digital habits, we do not gu
 
 Individual results may vary based on personal commitment and circumstances.
 
-## 13. Limitation of Liability
+## 14. Limitation of Liability
 
 **TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL MD SADAKAT HUSSAIN FAHAD BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, DATA, USE, OR OTHER INTANGIBLE LOSSES, ARISING OUT OF OR RELATED TO YOUR USE OR INABILITY TO USE THE APP.**This includes liability for:
 
@@ -227,9 +257,9 @@ Individual results may vary based on personal commitment and circumstances.
 
 In jurisdictions that do not allow the exclusion or limitation of liability, our liability shall be limited to the maximum extent permitted by law.
 
-**Maximum Liability:**In no event shall our total liability to you for all damages, losses, and causes of action exceed the amount you paid for the App (which is zero for a free app).
+**Maximum Liability:**In no event shall our total liability to you for all damages, losses, and causes of action exceed the amount you paid for the App (which is zero for a free app, and for Respite Plus is the amount you paid for Plus).
 
-## 14. Indemnification
+## 15. Indemnification
 
 You agree to indemnify, defend, and hold harmless MD Sadakat Hussain Fahad (publishing as Intently) and our affiliates, officers, employees, and agents from and against any and all claims, damages, losses, costs, and expenses (including reasonable attorneys' fees) arising from:
 
@@ -241,9 +271,9 @@ You agree to indemnify, defend, and hold harmless MD Sadakat Hussain Fahad (publ
 
 - Your violation of any applicable laws or regulations
 
-## 15. Termination
+## 16. Termination
 
-### 15.1 By You
+### 16.1 By You
 
 You may terminate your use of the App at any time by:
 
@@ -251,7 +281,7 @@ You may terminate your use of the App at any time by:
 
 - Uninstalling the App from your device
 
-### 15.2 By Us
+### 16.2 By Us
 
 We reserve the right to suspend or terminate your access to the App at any time, with or without notice, if:
 
@@ -263,7 +293,7 @@ We reserve the right to suspend or terminate your access to the App at any time,
 
 - We discontinue the App
 
-### 15.3 Effect of Termination
+### 16.3 Effect of Termination
 
 Upon termination:
 
@@ -273,39 +303,39 @@ Upon termination:
 
 - Sections that by their nature should survive termination will remain in effect (including intellectual property rights, disclaimers, limitations of liability, and dispute resolution)
 
-## 16. Governing Law and Jurisdiction
+## 17. Governing Law and Jurisdiction
 
 These Terms shall be governed by and construed in accordance with the laws of Bangladesh, without regard to its conflict of law provisions.
 
 Any disputes arising from these Terms or your use of the App shall be subject to the exclusive jurisdiction of the courts located in Bangladesh.
 
-## 17. Dispute Resolution
+## 18. Dispute Resolution
 
-### 17.1 Informal Resolution
+### 18.1 Informal Resolution
 
 Before filing any formal claim, you agree to first contact us at **support@liveintently.app**to attempt to resolve the dispute informally. We will make a good faith effort to resolve the dispute within 30 days.
 
-### 17.2 Binding Arbitration
+### 18.2 Binding Arbitration
 
 If we cannot resolve the dispute informally, any claim or dispute shall be resolved by binding arbitration in accordance with the rules of the Bangladesh Arbitration Association, rather than in court.
 
-### 17.3 Class Action Waiver
+### 18.3 Class Action Waiver
 
 You agree that any arbitration or proceeding shall be limited to the dispute between you and us individually. You waive any right to participate in a class action lawsuit or class-wide arbitration.
 
-## 18. Severability
+## 19. Severability
 
 If any provision of these Terms is found to be unenforceable or invalid by a court of competent jurisdiction, that provision shall be limited or eliminated to the minimum extent necessary so that these Terms shall otherwise remain in full force and effect.
 
-## 19. Waiver
+## 20. Waiver
 
 Our failure to enforce any right or provision of these Terms will not be deemed a waiver of such right or provision. Any waiver of any provision of these Terms will be effective only if in writing and signed by us.
 
-## 20. Entire Agreement
+## 21. Entire Agreement
 
 These Terms, together with our Privacy Policy, constitute the entire agreement between you and us regarding the use of the App and supersede all prior and contemporaneous agreements, proposals, or representations, written or oral, concerning its subject matter.
 
-## 21. Changes to Terms
+## 22. Changes to Terms
 
 We reserve the right to modify these Terms at any time. We will notify you of any changes by:
 
@@ -317,7 +347,7 @@ We reserve the right to modify these Terms at any time. We will notify you of an
 
 Your continued use of the App after any such changes constitutes your acceptance of the new Terms. If you do not agree to the modified Terms, you must stop using the App.
 
-## 22. Contact Information
+## 23. Contact Information
 
 If you have any questions about these Terms, please contact us:
 
@@ -327,7 +357,7 @@ If you have any questions about these Terms, please contact us:
 
  **Response Time:**Within 48 hours
 
-## 23. Apple App Store Terms
+## 24. Apple App Store Terms
 
 You downloaded the App from Apple's App Store, and you acknowledge that:
 
