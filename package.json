@@ -4,7 +4,7 @@
 	"type": "module",
 	"description": "Intently studio sites: liveintently.app hub and one site per app on <app>.liveintently.app",
 	"engines": {
-		"node": ">=22",
+		"node": ">=26",
 		"npm": "please-use-pnpm"
 	},
 	"scripts": {
@@ -12,5 +12,5 @@
 		"check": "pnpm -r --if-present run check",
 		"dev:respite": "pnpm --filter @intently/respite-site run dev"
 	},
-	"packageManager": "pnpm@12.29.0"
+	"packageManager": "pnpm@12.30.1"
 }
