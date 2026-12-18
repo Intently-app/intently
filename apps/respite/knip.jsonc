@@ -1,0 +1,10 @@
+// Unused files, exports and dependencies, counted by quality/check.mjs (rule unused-code).
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	// Run by hand, by the content pipeline (launchd) or by CI, not imported by the site.
+	"entry": ["scripts/*.mjs", "content-pipeline/*.mjs", "quality/check.mjs"],
+	"project": ["src/**/*.{astro,ts,js,mjs}", "scripts/**/*.mjs", "content-pipeline/**/*.mjs", "quality/**/*.mjs", "*.{mjs,ts}"],
+	// lucide-static: astro.config.mjs finds its icons folder with require.resolve.
+	// @astrojs/check: the `astro check` command quality/check.mjs runs.
+	"ignoreDependencies": ["lucide-static", "@astrojs/check"]
+}

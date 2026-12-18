@@ -14,7 +14,8 @@
 		"optimize-images": "node scripts/optimize-images.mjs",
 		"render-app-screens": "node scripts/render-app-screens.mjs",
 		"check-links": "node scripts/check-links.mjs",
-		"test": "node --test 'scripts/**/*.test.mjs'"
+		"test": "node --test 'scripts/**/*.test.mjs'",
+		"quality": "node quality/check.mjs"
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "14.4.11",
@@ -34,9 +35,11 @@
 		"typescript": "6.0.3"
 	},
 	"devDependencies": {
+		"@astrojs/check": "0.9.12",
 		"@resvg/resvg-wasm": "2.6.2",
 		"@types/three": "^0.187.0",
 		"jsqr": "^1.4.0",
+		"knip": "6.56.2",
 		"playwright": "1.66.0",
 		"qrcode": "^1.5.4",
 		"sharp": "0.35.6",
