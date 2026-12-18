@@ -43,7 +43,15 @@ const icons = import.meta.glob<string>('@lucide-icons/*.svg', {
   eager: true
 });
 
-let iconSvg = Object.entries(icons).find(([path]) => path.endsWith(`/${kebabName}.svg`))?.[1] || '';
+// Icons Lucide dropped in 1.0 (its brand icons), kept from lucide-static 0.563.0 (ISC) in src/assets/icons.
+const kept = import.meta.glob<string>('../../assets/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+});
+
+const find = (set: Record<string, string>) => Object.entries(set).find(([path]) => path.endsWith(`/${kebabName}.svg`))?.[1];
+let iconSvg = find(icons) || find(kept) || '';
 
 if (!iconSvg) {
   console.error(`Icon "${name}" (${kebabName}.svg) not found in lucide-static`);
