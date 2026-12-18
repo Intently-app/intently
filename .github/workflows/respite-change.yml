@@ -18,7 +18,7 @@ jobs:
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Send the change event
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           RESPITE_PIPELINE_TOKEN: ${{ secrets.RESPITE_PIPELINE_TOKEN }}
         with:
@@ -46,7 +46,7 @@ jobs:
               user_visible: null,
               impact: { declared, inferred: [] },
             };
-            // Plain fetch: github-script versions differ in what they expose (getOctokit is not in v7).
+            // Plain fetch: github-script versions differ in what they expose (getOctokit arrived only in v9).
             const res = await fetch('https://api.github.com/repos/Intently-app/respite-docs/dispatches', {
               method: 'POST',
               headers: { Authorization: `Bearer ${process.env.RESPITE_PIPELINE_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'respite-change' },

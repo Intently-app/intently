@@ -25,7 +25,7 @@ jobs:
       apps: ${{ steps.changed.outputs.apps }}
       count: ${{ steps.changed.outputs.count }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: pnpm/action-setup@v6   # version from package.json packageManager
@@ -33,7 +33,7 @@ jobs:
           # Per runner: the self-hosted runners on the Mac share one home folder, and parallel jobs
           # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
           dest: ${{ runner.temp }}/setup-pnpm
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - id: changed
@@ -54,13 +54,13 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.apps) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6   # version from package.json packageManager
         with:
           # Per runner: the self-hosted runners on the Mac share one home folder, and parallel jobs
           # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
           dest: ${{ runner.temp }}/setup-pnpm
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -71,6 +71,11 @@ jobs:
       - name: Build
         if: matrix.hasBuild
         run: pnpm --filter "${{ matrix.workspace }}" run build
+      # Record 0034: fails when a rule's count (file size, astro check, knip) rises above
+      # apps/<app>/quality/baseline.json; the failure says what to do instead.
+      - name: Quality ratchet
+        if: matrix.hasQuality
+        run: pnpm --filter "${{ matrix.workspace }}" run quality
       - name: Wrangler dry run
         working-directory: apps/${{ matrix.app }}
         run: pnpm exec wrangler deploy --dry-run

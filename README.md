@@ -47,22 +47,24 @@ its pages.
 The hub's end-to-end tests need Playwright's browsers once: `pnpm exec playwright install chromium webkit`
 (in `apps/hub`). They build the site and run it under `wrangler dev`, so redirects are the real ones.
 
-Node 22+ (`.nvmrc`) and pnpm (the version in `package.json` `packageManager`; `npm install` is refused).
+Node 26 LTS (`.nvmrc`) and pnpm (the version in `package.json` `packageManager`; `npm install` is refused).
 pnpm only runs the install scripts approved in `allowBuilds` in `pnpm-workspace.yaml`; workerd, esbuild
 and sharp need theirs to fetch native binaries. `node_modules` uses npm's hoisted layout (`nodeLinker:
-hoisted`), and `.pnpmfile.cjs` keeps three Astro plugins on the Astro 5 they loaded under npm.
+hoisted`), and `.pnpmfile.cjs` keeps three Astro plugins on the Astro 5 they loaded under npm (hub and pawse
+still use them; respite is on the versions made for Astro 7).
 
 ## Deploys (GitHub Actions)
 
 Pushing to `main` deploys the sites the push changed (`.github/workflows/deploy.yml`): each one is
 tested, built, deployed with Wrangler and then checked on its live domain, in its own job. A change
 to `packages/ui` or `packages/registry` redeploys every site that uses it, a policy in
-`packages/legal/policies/<dir>/` only the sites that import that folder, and `package-lock.json` or
+`packages/legal/policies/<dir>/` only the sites that import that folder, and `pnpm-lock.yaml` or
 `.nvmrc` every site (`.github/scripts/changed-apps.mjs`). Editing the workflows deploys nothing.
 `apps/pawse` is never deployed: its domain belongs to `intently-redirects`.
 
 - Deploy by hand: Actions > Deploy > Run workflow, with `respite,hub` or `all`.
-- Pull requests run the same tests and builds plus `wrangler deploy --dry-run` (`ci.yml`), without deploying.
+- Pull requests run the same tests and builds plus `wrangler deploy --dry-run` (`ci.yml`), without deploying,
+  and each app's `quality` script when it has one (the record 0034 ratchet, `apps/respite/quality/`).
 - Needs the repository secret `CLOUDFLARE_API_TOKEN` (Cloudflare template "Edit Cloudflare Workers").
 - Roll back a bad deploy with `pnpm exec wrangler rollback` in the app's folder, or from the Worker's
   Deployments tab in the Cloudflare dashboard, then revert the commit.
