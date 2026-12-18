@@ -26,7 +26,10 @@ pnpm install                                  # once, at the repo root
 pnpm --filter @intently/respite-site run dev
 pnpm --filter @intently/respite-site run build      # also checks links
 pnpm --filter @intently/respite-site test
+pnpm --filter @intently/respite-site run quality    # ratchet (record 0034); `node quality/check.mjs --write` locks in drops
 ```
+
+Build output: static pages in `dist/client`, the Worker in `dist/server` (adapter 14); `wrangler deploy` finds it.
 
 ## Rules
 

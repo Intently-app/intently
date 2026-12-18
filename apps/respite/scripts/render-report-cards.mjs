@@ -1,5 +1,5 @@
 // Build time: the social previews of the calculator's result pages, one 1200×630 PNG per daily-hours
-// step (27: 1 h to 14 h in 0.5 h steps), at dist/images/report-card/og-<4-5h>.png.
+// step (27: 1 h to 14 h in 0.5 h steps), at dist/client/images/report-card/og-<4-5h>.png.
 //
 // The previews show only the hours ("See what it adds up to"). A result page is static, one per step;
 // the ages are in its query, which only the browser reads, so the years figures are drawn there, on
@@ -8,7 +8,7 @@
 // Drawn from the same SVG as the page with resvg (WebAssembly, so the same in every CI runner) and the
 // card's own Nunito files: sharp's SVG renderer (librsvg) would use whatever fonts the machine has.
 // Nothing here runs on the Worker. Runs as an Astro integration after the build (astro.config.mjs);
-// `node scripts/render-report-cards.mjs [outDir]` renders them by hand (default: dist).
+// `node scripts/render-report-cards.mjs [outDir]` renders them by hand (default: dist/client).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
@@ -55,7 +55,7 @@ export default function reportCards() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-	const out = process.argv[2] ?? join(root, "dist");
+	const out = process.argv[2] ?? join(root, "dist", "client");
 	const files = await renderReportCards(out);
 	console.log(`${files.length} report card previews in ${join(out, "images/report-card")}`);
 }

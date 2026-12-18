@@ -1,6 +1,7 @@
 /// <reference path="../worker-configuration.d.ts" />
 
-type Runtime = import("@astrojs/cloudflare").Runtime<Env>;
+// Bindings (env.EMAIL) come from `import { env } from "cloudflare:workers"`; locals carry cfContext.
+type Runtime = import("@astrojs/cloudflare").Runtime;
 
 declare namespace App {
   interface Locals extends Runtime {}

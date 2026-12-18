@@ -45,7 +45,7 @@ jobs:
       apps: ${{ steps.changed.outputs.apps }}
       count: ${{ steps.changed.outputs.count }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: pnpm/action-setup@v6   # version from package.json packageManager
@@ -53,7 +53,7 @@ jobs:
           # Per runner: the self-hosted runners on the Mac share one home folder, and parallel jobs
           # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
           dest: ${{ runner.temp }}/setup-pnpm
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - id: changed
@@ -88,7 +88,7 @@ jobs:
       group: deploy-${{ matrix.worker }}
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Runs wait for each other per Worker, but not in push order: on 2026-11-17 the deploy for an older merge took
       # the lock last and shipped its older build over the newer one. So a push-triggered job builds whatever main is
@@ -111,7 +111,7 @@ jobs:
           # installing into the default ~/setup-pnpm collide (ENOTEMPTY).
 
           dest: ${{ runner.temp }}/setup-pnpm
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm

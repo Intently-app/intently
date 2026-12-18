@@ -79,9 +79,14 @@ export default defineConfig({
 			},
 		}),
 	],
+	// The site uses no Astro sessions: false stops the adapter adding a SESSION KV namespace that
+	// Wrangler would provision on the next deploy.
+	session: false,
 	adapter: cloudflare({
-		platformProxy: {
-			enabled: true,
-		},
+		// Images are optimised with sharp at build time and served as files, as with adapter 12
+		// (no Cloudflare Images binding).
+		imageService: "compile",
+		// Prerender in Node, as adapter 12 did: the pages and integrations read files at build time.
+		prerenderEnvironment: "node",
 	}),
 });

@@ -4,9 +4,10 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dist = new URL('../dist/', import.meta.url).pathname;
+// Static pages are in dist/client (adapter 13+); the Worker's code is in dist/server.
+const dist = new URL('../dist/client/', import.meta.url).pathname;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
-const html = walk(dist).filter((f) => f.endsWith('.html') && !f.includes('_worker.js'));
+const html = walk(dist).filter((f) => f.endsWith('.html'));
 const bad = new Map();
 for (const file of html) {
 	for (const [, raw] of readFileSync(file, 'utf8').matchAll(/href="([^"]+)"/g)) {
