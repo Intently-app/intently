@@ -78,10 +78,13 @@ export const APPS: App[] = [
 		name: "Qira'at",
 		tagline: 'The Quran on your phone and your watch, offline and in sync.',
 		host: 'qiraat.liveintently.app',
-		status: 'review',
+		status: 'live',
 		email: 'qiraat@liveintently.app',
-		platforms: ['iOS', 'Android', 'Wear OS'],
-		stores: {},
+		// Live on Google Play since 2026-12-20; one listing installs the phone and the Wear OS app.
+		// iOS is in App Store review: add 'iOS' and stores.appStore together once it is out, since
+		// a live app's platforms are shown as available everywhere.
+		platforms: ['Android', 'Wear OS'],
+		stores: { play: 'https://play.google.com/store/apps/details?id=dev.sadakat.qandeel' },
 		color: '#195039',
 		icon: '/icons/qiraat.svg',
 		highlights: [

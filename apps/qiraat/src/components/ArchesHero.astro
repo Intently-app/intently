@@ -6,7 +6,11 @@
  * through a corridor of arches while the lines take turns.
  */
 import { STANDING, archSvgPath } from '../lib/arch';
+import { app } from '@intently/registry';
 import StoreButton from './StoreButton.astro';
+
+// The launch note: shown only once the registry has the Play listing.
+const play = app('qiraat').stores.play;
 
 const W = 600;
 const H = 520;
@@ -48,6 +52,12 @@ const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H * 
 
 		<div class="beats wrap">
 			<div class="beat beat-1">
+				{play && (
+					<a class="launch" href={play} rel="noopener">
+						<span class="launch-tag">New</span>
+						Now on Google Play, phone and Wear OS
+					</a>
+				)}
 				<p class="eyebrow">Qira'at · قراءات · "recitations"</p>
 				<h1>Hear the Quran,<br />ayah by ayah.</h1>
 				<p class="lede">Arabic first, then its meaning in English or Bangla, with every word lit as it is recited. On iPhone and Android, on your Wear OS watch, and offline.</p>
@@ -184,6 +194,36 @@ const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H * 
 	.lede { text-shadow: 0 1px 18px rgba(10, 16, 54, 0.8); }
 
 	.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+	.launch {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 20px;
+		padding: 5px 14px 5px 5px;
+		border-radius: 999px;
+		background: rgba(10, 16, 54, 0.55);
+		border: 1px solid rgba(242, 208, 138, 0.35);
+		color: var(--text);
+		font-size: 0.88rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.launch:hover { border-color: var(--gold-bright); }
+
+	.launch:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+	.launch-tag {
+		padding: 3px 10px;
+		border-radius: 999px;
+		background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+		color: var(--on-gold);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
 
 	.beat-2, .beat-3 {
 		max-width: 560px;
