@@ -51,6 +51,7 @@ const graph: object[] = [
 		applicationCategory: 'ReferenceApplication',
 		inLanguage: ['ar', 'en', 'bn'],
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+		...(a.stores.play ? { installUrl: a.stores.play, downloadUrl: a.stores.play } : {}),
 		author: { '@type': 'Organization', '@id': `${STUDIO.url}/#organization`, name: STUDIO.name, url: STUDIO.url },
 		publisher: { '@id': `${STUDIO.url}/#organization` },
 	},

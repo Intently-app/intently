@@ -23,7 +23,10 @@ pnpm --filter @intently/qiraat-site run import-quran -- <qiraat>/core/data/src/a
 Screens in `src/assets/shots/` are the app's Roborazzi goldens (`shared/src/jvmTest/screenshots/`,
 `wear/src/test/screenshots/`).
 
-## Download button
+## Download buttons
 
-`components/StoreButton.astro` links to Google Play once `stores.play` is set for `qiraat` in
-`packages/registry/src/apps.ts`; until then it reads "Coming soon to Google Play".
+`components/StoreButton.astro` shows one button per store, from `stores.play` and `stores.appStore`
+for `qiraat` in `packages/registry/src/apps.ts`. A store without a listing reads "Coming soon to …".
+Google Play is live since 2026-12-20, one listing for the phone and the Wear OS app; the App Store is
+still in review. The home hero's "Now on Google Play" pill (`components/ArchesHero.astro`) shows only
+while there is a Play listing.
