@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy for the Respite website
-updated: 2026-11-12
+updated: 2026-12-23
 ---
 
 This policy covers the Respite website at **respite.liveintently.app** only. The apps have their
@@ -29,6 +29,7 @@ address, which Google doesn't store). It also counts a few actions on the site:
 - shares of an article or tool with the site's share buttons;
 - a finished quiz, calculator or app score, with only a broad result band (for example "mild",
   or "2 to 4 hours a day"), never your answers, ages, hours or chosen apps;
+- the first choice on the "time back" card: how much less time a day (for example "1 hour");
 - a contact message sent, without anything you wrote in it.
 
 - **In the EEA, the UK and Switzerland** it runs in Google's Consent Mode with analytics storage

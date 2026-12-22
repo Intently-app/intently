@@ -154,7 +154,7 @@ export const SIZES: Record<Format, { w: number; h: number }> = {
 export const SITE = 'respite.liveintently.app';
 
 /** Mist, from src/styles/info-pages.css and design-system.css: teal for time back, coral for the cost. */
-const PALETTE = {
+export const PALETTE = {
 	light: {
 		ground: '#f2f6f9', paper: '#ffffff', ink: '#13222d', soft: '#46596a', accent: '#2f6079', accentSoft: '#e2eef4', accentInk: '#24465a',
 		coralSoft: '#fce8e4', coralInk: '#a9493b', coral: '#e0715c', tealSoft: '#ddf1ec', tealInk: '#25705f', teal: '#3aa88f',
@@ -167,15 +167,15 @@ const PALETTE = {
 	},
 } as const;
 
-const FONT = `font-family="Nunito, 'Nunito Variable', system-ui, sans-serif"`;
+export const FONT = `font-family="Nunito, 'Nunito Variable', system-ui, sans-serif"`;
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /**
  * A soft shadow under a surface, as a few faint stacked shapes. A blur filter looks the same but costs
  * ~20× the render time (350 ms vs 20 ms for the og card), and the og card is drawn on a Worker.
  */
-function shadow(x: number, y: number, w: number, h: number, rx: number, strength: number): string {
+export function shadow(x: number, y: number, w: number, h: number, rx: number, strength: number): string {
 	// Only the band along the bottom edge shows, so only that is drawn (a full-size layer costs as much as the card).
 	const top = y + h - 3 * rx;
 	return [4, 10, 18, 28]
@@ -184,7 +184,7 @@ function shadow(x: number, y: number, w: number, h: number, rx: number, strength
 }
 
 /** A whole <svg> file placed in a box, its ids prefixed so two cards on one page don't collide. */
-function place(markup: string, prefix: string, x: number, y: number, size: number): string {
+export function place(markup: string, prefix: string, x: number, y: number, size: number): string {
 	const m = markup.match(/<svg\b[^>]*?viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/);
 	if (!m) return '';
 	const inner = m[2]

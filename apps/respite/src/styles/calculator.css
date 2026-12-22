@@ -1,0 +1,446 @@
+/* /screen-time-calculator/: the steps, the results and the time-back card, on top of info-pages.css (Mist). */
+.calc .m-tool-step {
+	margin-top: 0;
+}
+
+.step-hint {
+	margin: -0.75rem 0 1.25rem;
+	color: var(--m-ink-soft);
+}
+
+.calc-step .m-btn {
+	margin-top: 1.5rem;
+}
+
+.step-nav {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.m-btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------ step 1: slider */
+.slider-container {
+	display: grid;
+	gap: 0.5rem;
+	justify-items: center;
+	padding: 1.5rem 1rem 1rem;
+	border-radius: 22px;
+	background: var(--m-ground);
+}
+
+.slider-value-display {
+	display: flex;
+	align-items: baseline;
+	gap: 0.4rem;
+}
+
+.slider-big-number {
+	font-family: var(--font-heading);
+	font-size: 4rem;
+	font-weight: 800;
+	line-height: 1;
+	color: var(--m-accent);
+	font-variant-numeric: tabular-nums;
+}
+
+.slider-unit {
+	font-family: var(--font-heading);
+	font-weight: 800;
+	color: var(--m-ink-soft);
+}
+
+.slider-weekly {
+	color: var(--m-ink-soft);
+	font-size: 0.95rem;
+}
+
+.glass-slider {
+	width: 100%;
+	height: 12px;
+	margin: 1rem 0 0.25rem;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--slider-color, var(--m-accent)) var(--slider-pct, 25%), var(--m-paper) var(--slider-pct, 25%));
+	box-shadow: inset 0 0 0 1px var(--m-line);
+	appearance: none;
+	cursor: pointer;
+}
+
+.glass-slider::-webkit-slider-thumb {
+	width: 28px;
+	height: 28px;
+	border: 5px solid var(--m-paper);
+	border-radius: 50%;
+	background: var(--m-ink);
+	box-shadow: var(--m-shadow-sm);
+	appearance: none;
+}
+
+.glass-slider::-moz-range-thumb {
+	width: 20px;
+	height: 20px;
+	border: 5px solid var(--m-paper);
+	border-radius: 50%;
+	background: var(--m-ink);
+	box-shadow: var(--m-shadow-sm);
+}
+
+.glass-slider:focus-visible {
+	outline: 3px solid var(--m-accent);
+	outline-offset: 4px;
+}
+
+.slider-labels {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	color: var(--m-ink-soft);
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+
+/* ------------------------------------------------------------ step 2: ages */
+.age-inputs {
+	display: grid;
+	gap: 1rem;
+}
+
+@media (min-width: 620px) {
+	.age-inputs {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.age-field {
+	display: grid;
+	gap: 0.6rem;
+	padding: 1.1rem;
+	border-radius: 22px;
+	background: var(--m-ground);
+}
+
+.age-field label {
+	font-family: var(--font-heading);
+	font-weight: 800;
+}
+
+.number-input-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.number-input-wrap input {
+	width: 4.5rem;
+	padding: 0.4rem;
+	border: 0;
+	border-radius: 12px;
+	background: var(--m-paper);
+	color: var(--m-ink);
+	font-family: var(--font-heading);
+	font-size: 1.8rem;
+	font-weight: 800;
+	text-align: center;
+	appearance: textfield;
+}
+
+.number-input-wrap input::-webkit-inner-spin-button,
+.number-input-wrap input::-webkit-outer-spin-button {
+	appearance: none;
+}
+
+.num-btn {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--m-paper);
+	box-shadow: var(--m-shadow-sm);
+	color: var(--m-ink);
+	font: inherit;
+	font-size: 1.4rem;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+/* ------------------------------------------------------------ step 3: apps */
+.app-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.6rem;
+}
+
+@media (min-width: 620px) {
+	.app-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.app-card {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 0.5rem;
+	padding: 0.9rem 0.4rem 0.75rem;
+	border: 2px solid transparent;
+	border-radius: 18px;
+	background: var(--m-ground);
+	color: var(--m-ink);
+	font: inherit;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.app-card:hover {
+	border-color: var(--m-line);
+}
+
+.app-card.selected {
+	border-color: var(--m-accent);
+	background: var(--m-paper);
+}
+
+.app-card.selected::after {
+	content: '';
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--m-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+.app-card:focus-visible {
+	outline: 3px solid var(--m-accent);
+	outline-offset: 2px;
+}
+
+.app-generic {
+	width: 40px;
+	height: 40px;
+}
+
+.app-name {
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+
+/* ------------------------------------------------------------ results */
+.reveal-card {
+	display: grid;
+	justify-items: center;
+	gap: 1rem;
+	text-align: center;
+}
+
+.reveal-overline {
+	color: var(--m-ink-soft);
+	font-family: var(--font-heading);
+	font-weight: 800;
+}
+
+.big-stat {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+}
+
+.big-stat .count-up {
+	font-family: var(--font-heading);
+	font-size: clamp(3rem, 2.2rem + 4vw, 4.8rem);
+	font-weight: 800;
+	line-height: 1;
+	color: var(--m-accent);
+	font-variant-numeric: tabular-nums;
+}
+
+.big-stat-unit {
+	font-family: var(--font-heading);
+	font-size: 1.3rem;
+	font-weight: 800;
+	color: var(--m-ink-soft);
+}
+
+.stat-row {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.stat-pill {
+	display: grid;
+	min-width: 7rem;
+	padding: 0.8rem 1rem;
+	border-radius: 18px;
+	background: var(--m-ground);
+}
+
+.stat-pill-value {
+	font-family: var(--font-heading);
+	font-size: 1.6rem;
+	font-weight: 800;
+}
+
+.stat-pill-label {
+	color: var(--m-ink-soft);
+	font-size: 0.9rem;
+}
+
+.comparison-text,
+.opportunity-intro,
+.pledge-intro {
+	max-width: 32rem;
+	margin: 0;
+	color: var(--m-ink-soft);
+	line-height: 1.55;
+}
+
+.breakdown-bars {
+	width: 100%;
+}
+
+.stacked-bar {
+	display: flex;
+	width: 100%;
+	height: 18px;
+	border-radius: 999px;
+	overflow: hidden;
+	background: var(--m-ground);
+}
+
+.bar-segment {
+	height: 100%;
+}
+
+.breakdown-pills,
+.opportunity-list {
+	display: grid;
+	gap: 0.5rem;
+	width: 100%;
+	text-align: left;
+}
+
+.breakdown-pill,
+.opp-item {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.8rem 1rem;
+	border-radius: 16px;
+	background: var(--m-ground);
+	animation: calc-rise 0.4s ease both;
+}
+
+.bp-dot {
+	flex: none;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+}
+
+.bp-name {
+	flex: 1;
+	font-weight: 700;
+}
+
+.bp-stat {
+	color: var(--m-ink-soft);
+	font-size: 0.92rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.opp-emoji {
+	font-size: 1.4rem;
+}
+
+.pledge-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.6rem;
+	width: 100%;
+}
+
+.pledge-item {
+	display: grid;
+	gap: 0.2rem;
+	padding: 1rem 0.5rem;
+	border-radius: 18px;
+	background: var(--m-ground);
+}
+
+.pledge-period {
+	color: var(--m-ink-soft);
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+
+.pledge-value {
+	font-family: var(--font-heading);
+	font-size: 1.7rem;
+	font-weight: 800;
+	color: var(--m-accent);
+}
+
+.pledge-unit {
+	color: var(--m-ink-soft);
+	font-size: 0.8rem;
+}
+
+.share-section {
+	display: grid;
+	justify-items: center;
+	gap: 0.75rem;
+	width: 100%;
+}
+
+.share-main {
+	width: min(100%, 26rem);
+}
+
+.share-row {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5rem;
+	width: min(100%, 26rem);
+}
+
+/* Three equal tiles: icon over a short label. */
+.share-btn {
+	flex-direction: column;
+	gap: 0.3rem;
+	min-height: 78px;
+	padding: 0.6rem 0.4rem;
+	border-radius: 20px;
+	font-size: 0.92rem;
+	line-height: 1.15;
+}
+
+.share-x {
+	font-size: 1.3rem;
+	line-height: 22px;
+}
+
+.calc-cta {
+	justify-content: center;
+}
+
+@keyframes calc-rise {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.breakdown-pill,
+	.opp-item {
+		animation: none;
+	}
+}

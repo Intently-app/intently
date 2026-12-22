@@ -1,0 +1,42 @@
+---
+/**
+ * "Time back in 2027": pick how much less a day, see the days it gives back over the year, share the card.
+ * The first card is in the HTML; src/scripts/time-back.ts redraws it on a pick. The year is BACK_YEAR (src/lib/time-back.ts).
+ */
+import ShareButtons from './ShareButtons.astro';
+import { ART } from '../../lib/report-card-art';
+import { BACK_YEAR, backCardSvg, backSentence, CUTS, cutLabel, DEFAULT_CUT } from '../../lib/time-back';
+
+const card = (theme: 'light' | 'dark') => backCardSvg(DEFAULT_CUT, BACK_YEAR, { format: 'post', theme, art: ART, idPrefix: `t${theme[0]}-` });
+---
+
+<section class="m-tool-card tb" id="time-back" aria-labelledby="tb-title" data-share-root>
+	<div class="tb-pick">
+		<h2 id="tb-title" class="m-h2">Your time back in {BACK_YEAR}</h2>
+		<fieldset class="tb-cuts">
+			<legend>How much less phone a day?</legend>
+			{CUTS.map((cut) => (
+				<label class="tb-cut">
+					<input type="radio" name="tb-cut" value={cut} checked={cut === DEFAULT_CUT} />
+					<span>{cutLabel(cut)}</span>
+				</label>
+			))}
+		</fieldset>
+		<div class="tb-go" data-placement="time_back">
+			<p>Start with the app that eats it.</p>
+			<a href="/download/" class="m-btn" data-cta="download">Get Respite free</a>
+		</div>
+	</div>
+	<div class="tb-card">
+		<figure class="m-reportcard" role="img" aria-label={backSentence(DEFAULT_CUT, BACK_YEAR)} data-card-figure>
+			<div class="is-light" set:html={card('light')} />
+			<div class="is-dark" set:html={card('dark')} />
+		</figure>
+		<p class="m-sr" aria-live="polite" data-tb-live></p>
+		<ShareButtons />
+	</div>
+</section>
+
+<script>
+	import '../../scripts/time-back';
+</script>

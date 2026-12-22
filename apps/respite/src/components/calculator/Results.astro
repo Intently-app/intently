@@ -1,0 +1,85 @@
+---
+/** The calculator's result, one card at a time, ending in the report card to share (src/lib/report-card.ts). */
+import ShareButtons from './ShareButtons.astro';
+---
+
+<!-- Results: 4 reveal cards -->
+<div id="results-container" style="display:none;">
+
+	<!-- Card 1: Lifetime -->
+	<div class="reveal-card" id="card-lifetime">
+		<div class="reveal-overline">Your Lifetime on Screens</div>
+		<div class="big-stat">
+			<span id="lifetime-hours" class="count-up" data-value="0">0</span>
+			<span class="big-stat-unit">hours</span>
+		</div>
+		<div class="stat-row">
+			<div class="stat-pill">
+				<span class="stat-pill-value" id="lifetime-days">0</span>
+				<span class="stat-pill-label">days</span>
+			</div>
+			<div class="stat-pill">
+				<span class="stat-pill-value" id="lifetime-years">0</span>
+				<span class="stat-pill-label">years</span>
+			</div>
+		</div>
+		<div class="comparison-text" id="comparison-text"></div>
+		<button class="m-btn reveal-next-btn" data-next="card-breakdown">Next</button>
+	</div>
+
+	<!-- Card 2: App Breakdown -->
+	<div class="reveal-card" id="card-breakdown" style="display:none;">
+		<div class="reveal-overline">Your App Breakdown</div>
+		<div id="breakdown-bars" class="breakdown-bars"></div>
+		<div id="breakdown-pills" class="breakdown-pills"></div>
+		<button class="m-btn reveal-next-btn" data-next="card-opportunity">Next</button>
+	</div>
+
+	<!-- Card 3: Opportunity Cost -->
+	<div class="reveal-card" id="card-opportunity" style="display:none;">
+		<div class="reveal-overline">The Compound Effect</div>
+		<p class="opportunity-intro">Instead of <strong id="opp-hours">0</strong> hours on your phone, you could have...</p>
+		<div id="opportunity-list" class="opportunity-list"></div>
+		<button class="m-btn reveal-next-btn" data-next="card-pledge">Next</button>
+	</div>
+
+	<!-- Card 4: 1-Hour Pledge CTA -->
+	<div class="reveal-card" id="card-pledge" style="display:none;">
+		<div class="reveal-overline">The 1-Hour Pledge</div>
+		<p class="pledge-intro">What if you reduced screen time by just <strong>1 hour per day</strong>?</p>
+		<div class="pledge-grid">
+			<div class="pledge-item">
+				<span class="pledge-period">1 Year</span>
+				<span class="pledge-value" id="pledge-1y">0</span>
+				<span class="pledge-unit">hours saved</span>
+			</div>
+			<div class="pledge-item">
+				<span class="pledge-period">5 Years</span>
+				<span class="pledge-value" id="pledge-5y">0</span>
+				<span class="pledge-unit">hours saved</span>
+			</div>
+			<div class="pledge-item">
+				<span class="pledge-period">10 Years</span>
+				<span class="pledge-value" id="pledge-10y">0</span>
+				<span class="pledge-unit">hours saved</span>
+			</div>
+		</div>
+
+		<button class="m-btn reveal-next-btn" data-next="card-report">See my report card</button>
+	</div>
+
+	<!-- Card 5: the report card to share (src/lib/report-card.ts) -->
+	<div class="reveal-card" id="card-report" data-share-root style="display:none;">
+		<div class="reveal-overline">Your report card</div>
+		<figure class="m-reportcard" role="img" aria-label="Your screen time report card" data-card-figure></figure>
+
+		<ShareButtons />
+
+		<div class="m-actions calc-cta" data-placement="result">
+			<a href="/download/" class="m-btn" data-cta="download">Try Respite on one app</a>
+			<a href="/app-addiction-score/" class="m-btn is-soft" data-cta="addiction_score">Score your apps</a>
+		</div>
+
+		<button id="retake-calc" class="m-tool-retake">Start Over</button>
+	</div>
+</div>
