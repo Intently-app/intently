@@ -62,7 +62,7 @@ That is real friction, and it is Refocus's best idea.
 
 ## How does Respite work?
 
-You pick the apps (and, in Chrome and Firefox, the websites), and a short pause appears before they open. You can continue past it. You can add a daily limit; on iPhone the app then locks until midnight. And you can block set hours: during a schedule or a focus session there is no "continue" button. It keeps your history and streaks, and shows how often you turned back. There are no ads.
+You pick the apps (and, in Chrome and Firefox, the websites), and a short pause appears before they open. You can continue past it. You can add a daily limit. Choose "Lock at my limit" for it, and the app is locked until midnight once the time is used; a few more minutes then take a short wait. And you can block set hours: during a schedule or a focus session there is no "continue" button. It keeps your history and streaks, and shows how often you turned back. There are no ads.
 
 ## Where does Refocus win?
 
