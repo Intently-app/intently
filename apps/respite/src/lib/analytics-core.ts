@@ -132,7 +132,7 @@ export function ctaClickParams(cta: string, src: Utm, pg: Page, where: string) {
 	return { cta: clean(cta), page: pg.slug, section: pg.section, placement: where, ...visitor(src) };
 }
 
-/** switcher_pick: the app picked on /compare/ (its id in src/data/switcher.ts), nothing about the visitor. */
+/** switcher_pick: the app picked on /compare/ (its id in src/data/switcher.ts, with underscores: one_sec), nothing about the visitor. */
 export const switcherPickParams = (app: string) => ({ app: clean(app) });
 
 /**

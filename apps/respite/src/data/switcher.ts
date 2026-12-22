@@ -3,7 +3,7 @@
 // wording. Tested by scripts/switcher.test.mjs: every answer has all four rows, a guide and a source.
 
 export type SwitchApp = {
-	/** The hash on /compare/ (#one-sec) and the name sent with switcher_pick. Never rename: links use it. */
+	/** The hash on /compare/ (#one-sec); switcher_pick sends it with underscores (one_sec). Never rename: links use it. */
 	id: string;
 	name: string;
 	/** What stays the same. */
@@ -41,8 +41,8 @@ export const SWITCH_APPS: SwitchApp[] = [
 		id: 'opal',
 		name: 'Opal',
 		same: 'Daily limits, schedules and focus sessions for the apps you pick.',
-		gain: 'A pause every time, not only at the limit, and an extension for Chrome and Firefox.',
-		miss: 'Hard Mode, which can’t be turned off once it starts, and the Mac app.',
+		gain: 'A pause as you open the app, before any limit or session, and an extension for Chrome and Firefox.',
+		miss: 'Hard Mode, which you can’t cancel (one emergency pass a week), and the Mac app.',
 		cost: 'Opal has a free plan; Pro is around $100 a year. Respite is free.',
 		guide: { href: '/blog/opal-alternatives/', label: 'All Opal alternatives' },
 	},

@@ -13,8 +13,8 @@ own policies: [iPhone](/privacy/), [Android](/privacy/android/) and
 ## The short version
 
 - The site shows no ads and doesn't sell data.
-- We measure visits and clicks with Google Analytics. Nothing you type, and no quiz or
-  calculator answer, is sent to it.
+- We measure visits and clicks with Google Analytics. Nothing you type, and no quiz,
+  calculator or app score answer, is sent to it.
 - In the EEA, the UK and Switzerland, Google Analytics sets no cookies.
 - The contact form and the account deletion page send only what you type into them.
 
