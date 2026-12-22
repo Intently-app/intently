@@ -21,12 +21,10 @@
 			"message": "No source file over 500 lines, and no file already over it may be added to the list. Split it: move markup into src/components/, logic into src/lib/, data into src/data/."
 		},
 		"astro-check": {
-			"count": 36,
+			"count": 29,
 			"files": [
 				"astro.config.mjs",
 				"src/components/Header.astro",
-				"src/components/ui/DataViz.astro",
-				"src/components/ui/ScrollReveal.astro",
 				"src/layouts/BlogPost.astro",
 				"src/pages/blog/index.astro",
 				"src/pages/delete-account.astro",
@@ -35,20 +33,11 @@
 			"message": "Fix the type error, do not add one: run `pnpm --filter @intently/respite-site exec astro check` and type the value properly (no `any`, no @ts-ignore or @ts-expect-error)."
 		},
 		"unused-code": {
-			"count": 43,
+			"count": 34,
 			"files": [
 				"content-pipeline/lib/gsc.mjs",
 				"content-pipeline/lib/plan.mjs",
 				"content-pipeline/lib/text.mjs",
-				"src/components/SEO/VideoSchema.astro",
-				"src/components/ui/BentoGrid.astro",
-				"src/components/ui/CTABox.astro",
-				"src/components/ui/DataViz.astro",
-				"src/components/ui/DotLottie.astro",
-				"src/components/ui/GlassCard.astro",
-				"src/components/ui/PageHeader.astro",
-				"src/components/ui/ResourceCard.astro",
-				"src/components/ui/ScrollReveal.astro",
 				"src/content.ts",
 				"src/data/blockApps.ts",
 				"src/data/blogMeta.ts",
