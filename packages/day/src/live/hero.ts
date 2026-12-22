@@ -108,7 +108,9 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 	let dprCap = matchMedia('(pointer: coarse)').matches ? 1.35 : 1.5;
 	const measure = () => renderer.resize(canvas.clientWidth, canvas.clientHeight, Math.min(devicePixelRatio || 1, dprCap));
 	measure();
-	const ro = new ResizeObserver(measure);
+	// Resizing clears the canvas, so it waits for the next frame to be drawn: no blank frame in between.
+	let resized = false;
+	const ro = new ResizeObserver(() => (resized = true));
 	ro.observe(canvas);
 
 	let visible = true;
@@ -155,10 +157,14 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 			return;
 		}
 		// The scene only drifts when nobody is touching it: half rate is plenty.
-		if (!flight && !feel.busy?.() && !o.busy?.() && tick % 2 === 1) return;
+		if (!resized && !flight && !feel.busy?.() && !o.busy?.() && tick % 2 === 1) return;
 
 		const cssH = canvas.clientHeight;
 		if (!cssH) return;
+		if (resized) {
+			resized = false;
+			measure();
+		}
 		const visW = (canvas.clientWidth / cssH) * 1000;
 		const scale = cssH / 1000;
 		const box = canvas.getBoundingClientRect();
@@ -217,7 +223,7 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 		drewLast = true;
 		if (decision === 'lower') {
 			dprCap = Math.max(0.6, dprCap * 0.75);
-			measure();
+			resized = true;
 		} else if (decision === 'static' && !flight) stop('too slow');
 	};
 	requestAnimationFrame(loop);

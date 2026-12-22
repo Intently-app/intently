@@ -83,7 +83,7 @@ function trees(c: Ctx, i: number): string {
 /**
  * Grass along the near ground, in patches, and by day a few flowers: the live world's blades,
  * standing still. One hash per blade, sliced into its few numbers exactly as the shader slices it
- * (src/scripts/world/shaders.ts), so the meadow is the same meadow.
+ * (src/live/shaders.ts), so the meadow is the same meadow.
  */
 function grass(c: Ctx): string {
 	const ends = lakeEnds(c);

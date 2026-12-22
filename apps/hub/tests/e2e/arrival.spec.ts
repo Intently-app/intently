@@ -19,16 +19,33 @@ async function serveApps(page: Page) {
 		const supports = HTMLScriptElement.supports.bind(HTMLScriptElement);
 		HTMLScriptElement.supports = (type: string) => type !== 'speculationrules' && supports(type);
 	});
-	// When the arrival ends, by the page's own clock (a busy page can't answer the test right then).
-	await page.addInitScript(() => document.addEventListener('intently:arrived', () => {
-		const w = window as unknown as { __arrivedAt: number; __worldTook: boolean; __intentlyArrival?: { taken: boolean } };
-		w.__arrivedAt = performance.now();
-		w.__worldTook = !!w.__intentlyArrival?.taken;
-	}));
+	// When the arrival ends, by the page's own clock (a busy page can't answer the test right then), and
+	// how long the main thread was held until then: drawing in software, on a machine running other tests,
+	// can hold it for seconds, and no timer runs meanwhile.
+	await page.addInitScript(() => {
+		const w = window as unknown as { __arrivedAt: number; __heldFor: number; __worldTook: boolean; __intentlyArrival?: { taken: boolean } };
+		const tasks: PerformanceEntry[] = [];
+		const held = new PerformanceObserver((l) => tasks.push(...l.getEntries()));
+		held.observe({ type: 'longtask', buffered: true });
+		document.addEventListener('intently:arrived', () => {
+			const at = performance.now();
+			w.__worldTook = !!w.__intentlyArrival?.taken;
+			// The task running now is only reported once it is over.
+			setTimeout(() => {
+				tasks.push(...held.takeRecords());
+				w.__heldFor = tasks.reduce((sum, t) => sum + Math.max(0, Math.min(at, t.startTime + t.duration) - t.startTime), 0);
+				w.__arrivedAt = at;
+			}, 100);
+		});
+	});
 }
 
+/** When the arrival ended, not counting the time the main thread was held. */
 const arrivedAt = (page: Page) => page.waitForFunction(() => (window as unknown as { __arrivedAt?: number }).__arrivedAt, null, { timeout: 60_000 })
-	.then((h) => h.jsonValue() as Promise<number>);
+	.then(() => page.evaluate(() => {
+		const w = window as unknown as { __arrivedAt: number; __heldFor: number };
+		return w.__arrivedAt - w.__heldFor;
+	}));
 
 /** Layout shifts on the page so far (Chromium). */
 const shifts = (page: Page) => page.evaluate(() => new Promise<number>((done) => {
@@ -109,6 +126,7 @@ test('the whole flight: hub to Respite, and back', async ({ page }) => {
 	// Its footer's link back to Intently carries the hour, at click time (the hub is on 127.0.0.1 here).
 	await page.evaluate(() => { (window as unknown as { __intentlyHosts: Record<string, string> }).__intentlyHosts = { hub: location.origin }; });
 	await page.goBack();
-	expect(await waitForWorld(page)).toBe(true);
+	// Not a frame count: the way back is short, and at the foot of the page the world then rests.
+	await expect(page.locator('html')).toHaveClass(/world-live/, { timeout: 30_000 });
 	await expect(page.locator('html')).not.toHaveClass(/returning|diving/, { timeout: 20_000 });
 });

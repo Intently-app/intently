@@ -37,6 +37,7 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		return act.scrollHeight <= h && app.scrollHeight <= h;
 	};
 	const settle = () => {
+		root.classList.remove('stage-pending');
 		if (!canRun()) return;
 		const was = root.classList.contains('staged');
 		root.classList.add('staged');
@@ -98,6 +99,9 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		thing.style.transform = `translate(${((source[0] - cx) * (1 - e)).toFixed(1)}px, ${((source[1] - cy) * (1 - e)).toFixed(1)}px) scale(${k.toFixed(4)})`;
 	};
 
+	// Following each other: where the words have a column of their own the figure keeps to the other side;
+	// on a narrow screen it stands below them, seen from the path.
+	const column = matchMedia('(min-width: 821px)');
 	const into = window.__intentlyInto;
 	void startHero({
 		id,
@@ -106,7 +110,7 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		time: into?.time,
 		progress: () => stage.turn,
 		pose: (frame) => {
-			if (!stage.pinned) return REST;
+			if (!stage.pinned) return column.matches ? poseInside(frame, id, 0) : REST;
 			const now = performance.now();
 			stage.step(Math.min(0.1, (now - last) / 1000));
 			last = now;

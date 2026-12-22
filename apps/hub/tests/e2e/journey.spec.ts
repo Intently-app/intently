@@ -172,7 +172,9 @@ test.describe('stepping inside from the home page', () => {
 		const door = await atHour(page, 'self');
 		const popup = context.waitForEvent('page');
 		await door.click({ modifiers: ['ControlOrMeta'] });
-		await (await popup).waitForURL('**/self/');
+		// Ask the tab itself: with two scenes drawn in software, Playwright can miss its navigation.
+		const tab = await popup;
+		await expect.poll(() => tab.evaluate(() => location.pathname).catch(() => ''), { timeout: 40_000 }).toBe('/self/');
 		await expect(page.locator('html')).not.toHaveClass(/stepping/);
 	});
 });

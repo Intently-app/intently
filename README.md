@@ -14,13 +14,18 @@ one app's site can never break another app's privacy page.
 
 Shared packages: `packages/registry` (one record per app), `packages/legal` (each app's policies
 and the component that renders them), `packages/ui` (base styles and the app-site layout,
-landing, support and account-deletion sections).
+landing, support and account-deletion sections), `packages/world` (the hand-over between the hub and
+the app sites, `docs/world-dive.md`) and `packages/day` (the Intently day itself: the seven hours, their
+skies and landscapes, the live scene with the figure, and a small working piece of each app, shown on the
+hub and on the app's own site).
 
 ## Adding an app
 
 1. Add it to `packages/registry/src/apps.ts` (and its icon to `apps/hub/public/icons/`).
 2. Write its policies in `packages/legal/policies/<id>/` from what the code actually does.
 3. `node tools/create-app.mjs <id> [--accounts]`, then write `apps/<id>/src/content.ts`.
+   An app that lives in an hour of the day opens in it: in `src/pages/index.astro` use
+   `@intently/day/site/HourLanding.astro` with the app's piece, as `apps/loop` does.
 4. `pnpm install`, build, deploy the preview, then add the custom domain and its email alias.
 
 More app sites arrive in later phases; see
@@ -46,6 +51,8 @@ its pages.
 
 The hub's end-to-end tests need Playwright's browsers once: `pnpm exec playwright install chromium webkit`
 (in `apps/hub`). They build the site and run it under `wrangler dev`, so redirects are the real ones.
+The specs for the app sites and the arrivals use those sites' own builds (`pnpm run build` first), and
+skip without them.
 
 Node 26 LTS (`.nvmrc`) and pnpm (the version in `package.json` `packageManager`; `npm install` is refused).
 pnpm only runs the install scripts approved in `allowBuilds` in `pnpm-workspace.yaml`; workerd, esbuild

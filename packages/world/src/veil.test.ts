@@ -88,3 +88,11 @@ test('ids and colours are checked before they go into the page', () => {
 	assert.throws(() => veilCss('red;}body{display:none'));
 	assert.match(veilCss('#2F6079'), /background:#2F6079/);
 });
+
+test('the veil is whole until it parts: no mask, so the page never shows through early', () => {
+	const css = veilCss('#2F6079');
+	const whole = css.match(/html\.arriving::after\{[^}]*\}/)?.[0] ?? '';
+	assert.ok(whole.includes('background:#2F6079'));
+	assert.ok(!whole.includes('mask'), whole);
+	assert.match(css, /html\.arrival-parting::after\{[^}]*mask-image/);
+});

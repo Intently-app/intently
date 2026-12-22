@@ -1,14 +1,14 @@
 /**
  * The pond, live: turns its description (src/world/pond.ts) into this frame's water, the things
  * living in it and the drops falling from the spring. The home page draws the worked example; the
- * Wealth hero redraws it from the visitor's own amount (src/scripts/feel/wealth.ts).
+ * Wealth hero redraws it from the visitor's own amount (apps/hub/src/scripts/feel/wealth.ts).
  */
 import { pondAt, pondLife, pondRx, type PondKind } from '../world/pond.ts';
 import { SPOUT } from '../world/props.ts';
 import type { Sprite } from './atlas.ts';
 import type { Frame } from './timeline.ts';
 
-/** The sizes the pond's sprites are drawn at in the atlas (src/scripts/world/atlas.ts). */
+/** The sizes the pond's sprites are drawn at in the atlas (src/live/atlas.ts). */
 export const POND_SPRITES: Record<PondKind | 'drop', number> = { reed: 40, lily: 10, bloom: 10, stone: 8, boat: 16, drop: 4.5 };
 
 const isPondSprite = (kind?: string) => !!kind && kind in POND_SPRITES;

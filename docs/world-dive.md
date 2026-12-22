@@ -1,13 +1,51 @@
-# The dive: from the hub into an app's own world
+# The journey: from the hub into an hour, and into an app's own world
 
 Status: live (Intently-app/tracker#298). `DIVE_DEFAULT` in `packages/world/src/flags.ts` was turned on on
 2026-11-26 with the owner's go-ahead. Setting it to `false` switches the dive off in production.
 
-Choosing an app on liveintently.app turns the camera into the screen: the day's landscape rushes
-past, the app's colour fills the view, and the app's own site picks the flight up in its own three.js
-world and settles on its hero. The walk through the day (left to right) stays as it is.
+The walk through the day goes left to right. Everything else goes *in*:
 
-## Depth on the hub (`apps/hub/src/scripts/world/depth.ts`)
+1. **Home → hour.** Each hour has one door. The camera steps closer to the figure and the hour's page
+   opens on that same frame. (Two doors, a page about the idea and the app's site, were one too many:
+   Intently-app/tracker#459, 2026-12.)
+2. **Act → app.** The hour's page is one pinned screen. The visitor does one small thing (counts their
+   weeks, takes a breath, lights the lantern), and the app comes out of what they did, as a small working
+   piece of itself, with its store buttons.
+3. **Hour → app's site.** The camera goes on into the scene, the app's arrival colour fills the view, and
+   the app's own site picks the flight up. Loop, PaceShift, TwoHearts and Mirror open in that same hour,
+   with the same piece; Respite, Hisab and Qira'at have worlds of their own.
+
+## Stepping inside (`apps/hub/src/scripts/world/into.ts`, `dive-ui.ts`)
+
+Both pages are one origin, so the last frame can travel. The flight (760 ms) ends at the camera the hour's
+page starts from (`packages/day/src/live/pose.ts`); that frame goes into `sessionStorage` as a small JPEG,
+an inline script in `Base.astro` paints it before anything else, and the live scene takes over from it at
+the same camera and the same clock. Back works the same way round: the home page's history entry
+remembers the hour (`history.state.step`), its first paint is that frame again, and the camera steps back
+out to where the visitor was. The page has its full height from the first paint (`html.world-pending`), so
+the browser can restore the scroll exactly. Without the live world the door is a plain link.
+
+## The stage (`hour.ts`, `stage.ts`, `stage-timing.ts`)
+
+Scrolling is the only clock: 260svh of page hold one 100svh screen, and the act, when it is done, scrolls
+the visitor on. So nothing can be reached only by doing the act, going back is scrolling back, and a
+control reached with the keyboard brings its half of the stage along. When the act and the app don't
+each fit one screen (a phone on its side), or the scene can't run, nothing is pinned and the parts follow
+each other down the page. All of it is in the HTML.
+
+What the visitor did goes with them (`pieces/carry.ts`): the week they are in, the amount they picked, the
+word they chose. It stays on the page; nothing is sent.
+
+## Adding or changing an hour
+
+- Its words: `apps/hub/src/data/chapters.ts`. When, which sky and which app: `packages/day/src/hours.ts`.
+- Its act: `components/act/<Hour>Act.astro` + `scripts/feel/<hour>.ts`, which returns a `Feel`: what to
+  change in each frame, and `source`, the place on screen the app grows out of.
+- The app's piece: `packages/day/src/pieces/`. It must be true to the app, say it is a small piece of it, and
+  say the same thing without JavaScript.
+- Where the camera stands: `AIMS` in `pose.ts`, for wide and tall screens.
+
+## Depth (`packages/day/src/live/depth.ts`)
 
 The hub's world stays the raw WebGL2 renderer (decided 2026-11-25, tracker #301). A minimal three.js
 build is 485 KB raw / 121 KB gzip, the whole world today 84 KB / 32 KB, and three.js adds nothing to
@@ -31,7 +69,8 @@ it (`FILL_FS`, drawn last).
 |---|---|---|
 | Respite | Mist (`worlds/mist.ts`) in #2F6079 that keeps the dive's speed and parts from the middle; on wide screens the 3D phone flies forward out of it into the hero (`phone-journey.ts` reads `arrival-intro.ts`) | A raw WebGL2 shader for the mist, so phones get it without the phone's three.js; three.js for the phone |
 | Hisab | Thin lines of light fly out of the green, sort into the debit and credit columns of the ledger sheet's rows and settle on its totals' double rule; then the sheet writes its first entry | A 2D canvas (160 lines for a second) |
-| Loop, Qira'at, Mirror, PaceShift, TwoHearts | The shared mist in the app's colour (`packages/world/src/worlds/mist.ts`, wired in `packages/ui` `AppLayout.astro`); new sites from `templates/app` get it too | The same WebGL2 shader as Respite's mist |
+| Loop, Mirror, PaceShift, TwoHearts | The shared mist (`packages/world/src/worlds/mist.ts`, wired in `packages/ui` `AppLayout.astro`) in their hour's own sky (`arrival-color.ts`), parting onto the hour's live landscape. It waits for that landscape, so two scenes never start at once | The same WebGL2 shader as Respite's mist |
+| Qira'at, and new sites from `templates/app` | The shared mist in the app's colour | The same |
 
 ## Why it is a handoff, not a view transition
 
@@ -47,7 +86,7 @@ subdomain (a different origin, the same site). So the two pages coordinate:
    strips it with `history.replaceState`, and paints the app's colour as a fixed layer, so the first
    frame matches the hub's last one and nothing moves.
 4. The app's arrival world (`arrival.ts`) takes over from the veil, starts at the zoom rate the hub
-   left at, and settles in 500 ms. If it isn't ready within 350 ms the veil parts in CSS instead,
+   left at, and settles in 500 ms. If it isn't ready within 600 ms the veil parts in CSS instead,
    and a failsafe clears it 1.5 s after the page is shown, whatever happens.
 
 While the visitor hovers or focuses an app link, Chromium prerenders the exact URL (`speculate.ts`);
@@ -69,14 +108,19 @@ The tier travels in the fragment, so the app never measures the device again.
 
 The hub writes `{app, chapter, scroll, u}` into its own history entry before it leaves. Back (or a
 bfcache restore) flies out of the app's colour to that spot. An app's links to Intently gain
-`#from=<app>.<chapter>` at click time and land on that hour.
+`#from=<app>.<chapter>` at click time and land on that hour, on the home page or on the hour's own page.
+
+Respite, Hisab and Qira'at show whoever came from the hub a small "Back to the Intently day" (`WayBack.astro`),
+and name their hour in the footer for everyone. The four sites that open in their hour name it above the
+title and end with the whole day.
 
 ## Between the hub's own pages (`apps/hub/src/scripts/transitions.ts`)
 
 Same origin, so the browser's cross-document view transitions do it (`@view-transition` in
 `tokens.css`, off with reduced motion). The page cross-fades, and the chosen hour grows into its chapter.
-The name `chapter-hour` goes on the finale's light (or a home moment's light) on the way in, and on
-the chapter's hero on the way out. Only one element at a time carries the name, and only for the
+Stepping inside from a home moment has its own flight and skips this. The name `chapter-hour` goes on the
+strip of the day that was chosen (or the finale's light, or the door to the next hour) on the way in, and on
+the hour's screen on the way out. Only one element at a time carries the name, and only for the
 transition. The arriving side is named by an inline script in `Base.astro`'s head, because
 `pagereveal` can fire before deferred scripts run. Browsers without view transitions (Firefox today)
 just navigate, and so does a page that takes too long to first paint.
@@ -87,8 +131,11 @@ just navigate, and so does a page that takes too long to first paint.
 - `apps/hub/tests/e2e/dive.spec.ts` checks a click, the hand-over, Esc, back, `#from=`, and the cases
   that must stay plain links. `arrival.spec.ts` serves the built Respite and Hisab sites under their
   real hosts and checks each arrival and the whole flight there and back.
+- `journey.spec.ts` checks the one door, the step inside and back, and the stage; `interactives.spec.ts` the
+  acts and the pieces; `sites.spec.ts` the app sites that open in their hour, and the ways back.
 - Headless browsers draw the world in software at a few frames a second, so the specs set
-  `window.__intentlyDiveSlowmo` to watch the flight in slow motion.
+  `window.__intentlyDiveSlowmo` to watch the flight in slow motion, and `window.__intentlyPatience` to keep a
+  scene that a visitor's slow device would swap for the still page (`packages/day/src/live/budget.ts`).
 - `DIVE_LOOK=<dir> pnpm exec playwright test dive-look --project=desktop-chrome` saves frames of a dive.
 - Try it in a browser: on `localhost` and `*.workers.dev` the dive is on; elsewhere add `?dive=1`
   (`?dive=0` turns it off again).

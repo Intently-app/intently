@@ -25,7 +25,7 @@ const INTRO = `# ${STUDIO.name}
 
 > ${STUDIO.name} is a small, independent app studio. It makes calm, private apps for living each part of the day on purpose: time, attention, health, money, relationships, self and faith. Each app has its own website on a subdomain of ${STUDIO.host}. No ads and no data selling.
 
-The home page (${STUDIO.url}/) walks through one day, from dawn to night. Each hour is one part of life, with a page of its own and the app made for it.`;
+The home page (${STUDIO.url}/) walks through one day, from dawn to night. Each hour is one part of life, with a page of its own: one small thing to do there, then the app made for it.`;
 
 export function llmsTxt(): string {
 	return `${INTRO}
@@ -70,7 +70,7 @@ ${c.practice.body.join('\n\n')}
 
 ### The app for this: ${apps}
 
-${c.appLine}
+${c.inside.title} ${c.appLine}
 `;
 }
 

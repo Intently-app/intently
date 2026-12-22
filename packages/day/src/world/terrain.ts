@@ -1,7 +1,7 @@
 /**
  * The shape of the world: four layers of land, far to near, each a deterministic 1-D profile, and
  * pines along two of them. The same maths runs here (static SVG landscapes, at build time) and in
- * the live renderer's shader (src/scripts/world/scene.frag), so both draw the same hills. Keep the
+ * the live renderer's shader (src/live/shaders.ts), so both draw the same hills. Keep the
  * two in step: the hash uses 32-bit integer ops that GLSL ES 3.00 `uint` reproduces exactly.
  *
  * Coordinates: x is in screen widths along a layer (layer x = camera x * parallax), y runs from

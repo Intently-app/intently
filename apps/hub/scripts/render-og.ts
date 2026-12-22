@@ -1,6 +1,6 @@
 /**
  * Share images (Open Graph / Twitter): public/og/<scene>.jpg, 1200×630, one per scene of the day,
- * rasterised from the same SVG landscapes the pages show (src/world/render-svg.ts). No text is drawn,
+ * rasterised from the same SVG landscapes the pages show (packages/day/src/world/render-svg.ts). No text is drawn,
  * so the result doesn't depend on the fonts installed where the build runs; the card shows the title.
  * Runs before every build (`prebuild`); the output is not committed.
  */
