@@ -9,17 +9,21 @@
 </a>
 
 <script>
-	try {
-		const last = JSON.parse(localStorage.getItem('qiraat-last') ?? 'null');
-		const link = document.querySelector<HTMLAnchorElement>('[data-continue]');
-		if (link && last && /^[a-z0-9-]+$/.test(last.slug) && typeof last.name === 'string') {
-			link.href = `/surah/${last.slug}/`;
-			link.querySelector('[data-continue-name]')!.textContent = `Surah ${last.name}`;
-			link.hidden = false;
+	const show = () => {
+		try {
+			const last = JSON.parse(localStorage.getItem('qiraat-last') ?? 'null');
+			const link = document.querySelector<HTMLAnchorElement>('[data-continue]');
+			if (link && typeof last?.slug === 'string' && /^\d{1,3}-[a-z0-9-]+$/.test(last.slug) && typeof last.name === 'string' && last.name && last.name.length < 40) {
+				link.href = `/surah/${last.slug}/`;
+				link.querySelector('[data-continue-name]')!.textContent = `Surah ${last.name}`;
+				link.hidden = false;
+			}
+		} catch {
+			/* storage blocked: no link */
 		}
-	} catch {
-		/* storage blocked: no link */
-	}
+	};
+	// Also when Back brings the page from the back-forward cache, after another surah was opened.
+	window.addEventListener('pageshow', show);
 </script>
 
 <style>

@@ -1,6 +1,7 @@
 /**
- * Finding a surah the way people type it, like the app's search: Yasin or Yaseen, Ikhlas or Ikhlaas,
- * with or without the "al-", by number, or by reference (2:255), in Western, Arabic-Indic, Persian or
+ * Finding a surah the way people type it, by the same rules as the app's search (SurahSearch.kt in
+ * Intently-app/qiraat): Yasin or Yaseen, Baqara or Baqarah, with or without the "al-", الفاتحة or
+ * الفاتحه, by meaning, by number, or by reference (2:255), in Western, Arabic-Indic, Persian or
  * Bengali digits. Shared by the search dialog (every page) and the list at /surah/.
  */
 export interface Entry {
@@ -11,7 +12,9 @@ export interface Entry {
 	arabic: string;
 	meaning: string;
 	ayahs: number;
-	/** folded text to match against */
+	/** the folded names without spaces, with and without the article */
+	names: string[];
+	/** every folded word of the names and the meaning */
 	key: string;
 }
 
@@ -24,19 +27,41 @@ export const westernDigits = (s: string): string =>
 		return String(code - zero);
 	});
 
+const once = (s: string): string => s.replace(/([a-z])\1+/g, '$1');
+
+/** One spelling for all: marks and apostrophes gone, long vowels and doubled letters once, no final h. */
 export const fold = (s: string): string =>
-	westernDigits(s)
-		.toLowerCase()
-		.normalize('NFKD')
-		.replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g, '')
-		.replace(/\u0671/g, '\u0627')
-		.replace(/['’`-]/g, ' ')
-		.replace(/aa/g, 'a')
-		.replace(/ee|ii/g, 'i')
-		.replace(/oo|uu/g, 'u')
-		.replace(/^(surah?|sura|سوره|سورة) +/, '')
-		.replace(/\s+/g, ' ')
-		.trim();
+	once(
+		westernDigits(s)
+			.toLowerCase()
+			.normalize('NFKD')
+			.replace(/[\u0300-\u036f\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed'’‘ʿʾ`]/g, '')
+			.replace(/\u0671/g, 'ا')
+			.replace(/ة/g, 'ه')
+			.replace(/[ىی]/g, 'ي')
+			.replace(/ک/g, 'ك')
+			.replace(/[-\s]+/g, ' ')
+			.trim()
+			.replace(/^(sura[ht]?|سوره)( +|$)/, '')
+			.replace(/ee/g, 'i')
+			.replace(/oo/g, 'u')
+			.replace(/eh/g, 'ah'),
+	).replace(/([aeiou])h(?= |$)/g, '$1');
+
+const bare = (folded: string): string => folded.replace(/^(al|an|ar|as|ash|ad|adh|at|ath|az) (?=.)/, '').replace(/^ال(?=.)/, '');
+const join = (folded: string): string => once(folded.replace(/ /g, ''));
+
+// Common names that no folding reaches.
+const ALSO: Record<number, string[]> = { 62: ['Juma'] };
+
+export function entry(s: Omit<Entry, 'names' | 'key'>, spellings: string[]): Entry {
+	const names = [...spellings, s.name, s.arabic, ...(ALSO[s.n] ?? [])].map(fold);
+	return {
+		...s,
+		names: [...new Set(names.flatMap((n) => [join(n), join(bare(n))]))],
+		key: [...new Set([...names, fold(s.meaning)].join(' ').split(' '))].join(' '),
+	};
+}
 
 export interface Hit {
 	entry: Entry;
@@ -44,6 +69,7 @@ export interface Hit {
 	ayah?: number;
 }
 
+/** Best match first: the whole name, a whole word, the start of a name or word, then anywhere. */
 export function find(entries: Entry[], query: string): Hit[] {
 	const q = fold(query);
 	if (!q) return [];
@@ -54,13 +80,15 @@ export function find(entries: Entry[], query: string): Hit[] {
 		const ayah = Number(ref[2] || 0);
 		return ayah > entry.ayahs ? [] : [{ entry, ayah: ayah || undefined }];
 	}
-	const compact = q.replace(/ /g, '');
+	const whole = join(q);
+	const stem = join(bare(q));
 	const rank = (e: Entry): number => {
+		if (e.names.includes(whole)) return 0;
+		if (e.names.includes(stem)) return 1;
 		const words = e.key.split(' ');
-		if (words.some((w) => w === q)) return 0;
-		if (words.some((w) => w.startsWith(q))) return 1;
-		if (e.key.includes(q)) return 2;
-		return e.key.replace(/ /g, '').includes(compact) ? 3 : 9;
+		if (words.includes(q)) return 2;
+		if (e.names.some((n) => n.startsWith(whole) || n.startsWith(stem)) || words.some((w) => w.startsWith(q))) return 3;
+		return e.key.includes(q) || e.names.some((n) => n.includes(stem)) ? 4 : 9;
 	};
 	return entries
 		.map((entry) => ({ entry, r: rank(entry) }))

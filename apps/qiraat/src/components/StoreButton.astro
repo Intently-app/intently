@@ -2,8 +2,8 @@
 /**
  * The download buttons: the App Store and Google Play. Each links to its listing once the registry has
  * it (stores.appStore / stores.play in packages/registry); until then it says the app is coming, so no
- * visitor lands on a missing page. On a phone its own store comes first and the other steps back
- * (html[data-os], set by the layout). With [qr], a computer also gets a code to scan (/get/).
+ * visitor lands on a missing page. On a phone its own store comes first, on screen and in the
+ * tab order, and the other steps back (html[data-os], set by the layout). With [qr], a computer also gets a code to scan (/get/).
  */
 import QRCode from 'qrcode';
 import { app } from '@intently/registry';
@@ -37,6 +37,11 @@ const code = qr ? await QRCode.toString(`https://${a.host}/get/`, { type: 'svg',
 			),
 		)}
 	</div>
+	<script is:inline>
+		if (document.documentElement.dataset.os === 'android') {
+			for (const s of document.querySelectorAll('.stores')) s.prepend(s.querySelector('[data-store="android"]'));
+		}
+	</script>
 	{qr && (
 		<div class="scan">
 			<div class="code" role="img" aria-label="QR code that opens Qira'at in your phone's app store" set:html={code} />
@@ -54,10 +59,9 @@ const code = qr ? await QRCode.toString(`https://${a.host}/get/`, { type: 'svg',
 
 	.store { min-height: 50px; }
 
-	/* The visitor's own store first; the other one still there, quieter. */
+	/* The other phone's store: still there, quieter. */
 	:global(html[data-os='ios']) .store[data-store='android'],
 	:global(html[data-os='android']) .store[data-store='ios'] {
-		order: 2;
 		background: var(--panel);
 		color: var(--text);
 		border: 1px solid var(--control);

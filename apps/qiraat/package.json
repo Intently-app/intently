@@ -7,7 +7,8 @@
 		"dev": "astro dev",
 		"prebuild": "node ../../packages/ui/scripts/render-og.ts qiraat",
 		"build": "astro build",
-		"check": "pnpm run build && tsc --noEmit && wrangler deploy --dry-run",
+		"test": "node --test 'src/**/*.test.ts'",
+		"check": "pnpm test && pnpm run build && tsc --noEmit && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy",
 		"import-quran": "node tools/import-quran.mjs"
 	},

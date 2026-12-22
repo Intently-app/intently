@@ -18,9 +18,14 @@ function stored(key: string): string | null {
 	}
 }
 
+/** The choices the Aa panel offers; anything else in storage counts as not chosen. */
+export const SIZES = ['0.88', '1', '1.2', '1.45'];
+export const THEMES = ['auto', 'night', 'dawn'];
+const known = (list: string[], v: string | null): string | undefined => (v !== null && list.includes(v) ? v : undefined);
+
 export const readReading = (): Reading => ({
-	size: stored(KEYS.size) ?? chosen.size ?? DEFAULTS.size,
-	theme: stored(KEYS.theme) ?? chosen.theme ?? DEFAULTS.theme,
+	size: known(SIZES, stored(KEYS.size)) ?? chosen.size ?? DEFAULTS.size,
+	theme: known(THEMES, stored(KEYS.theme)) ?? chosen.theme ?? DEFAULTS.theme,
 });
 
 export function applyReading(change: Partial<Reading>): void {
@@ -43,5 +48,6 @@ export function applyReading(change: Partial<Reading>): void {
 	window.dispatchEvent(new Event('reading-change'));
 }
 
-/** Runs in <head> before the first paint, so there is no flash. Also notes the phone's own store. */
-export const HEAD_SCRIPT = `(function(){var r=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('${KEYS.theme}'),s=parseFloat(g('${KEYS.size}')),u=navigator.userAgent,d=t==='dawn'||(t!=='night'&&matchMedia('(prefers-color-scheme: light)').matches);r.dataset.theme=d?'dawn':'night';if(s>=.8&&s<=1.6)r.style.setProperty('--read',s);var m=document.querySelector('meta[name="theme-color"]');if(m&&d)m.content='#f7edd9';if(/iPhone|iPad|iPod/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1))r.dataset.os='ios';else if(/Android/.test(u))r.dataset.os='android'})()`;
+/** Runs in <head> before the first paint, so there is no flash. Also notes the phone's own store,
+ * and that scripts run: [data-needs-js] controls stay hidden without them (styles/qiraat.css). */
+export const HEAD_SCRIPT = `(function(){var r=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('${KEYS.theme}'),s=g('${KEYS.size}'),u=navigator.userAgent,d=t==='dawn'||(t!=='night'&&matchMedia('(prefers-color-scheme: light)').matches);r.dataset.js='';r.dataset.theme=d?'dawn':'night';if(${JSON.stringify(SIZES)}.indexOf(s)>=0)r.style.setProperty('--read',s);var m=document.querySelector('meta[name="theme-color"]');if(m&&d)m.content='#f7edd9';if(/iPhone|iPad|iPod/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1))r.dataset.os='ios';else if(/Android/.test(u))r.dataset.os='android'})()`;

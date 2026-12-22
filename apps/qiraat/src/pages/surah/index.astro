@@ -1,7 +1,7 @@
 ---
 import QiraatLayout from '../../layouts/QiraatLayout.astro';
 import Continue from '../../components/Continue.astro';
-import { ENTRIES } from '../../lib/entries';
+import { ENTRIES, OPENING } from '../../lib/entries';
 import { SURAHS, arabicName, duration } from '../../lib/quran';
 
 const description =
@@ -23,7 +23,7 @@ const ld = {
 	<main class="wrap">
 		<h1>The 114 surahs</h1>
 		<p class="lede">Each with its meaning, period and length, and its opening ayahs in Arabic with English.</p>
-		<form class="filters" data-filters role="search" onsubmit="return false">
+		<form class="filters" data-filters data-needs-js data-opening={OPENING} role="search" onsubmit="return false">
 			<label class="search">
 				<span class="visually-hidden">Find a surah</span>
 				<input type="search" placeholder="Kahf, 36, Yasin, الملك" autocomplete="off" autocapitalize="off" spellcheck="false" data-filter />
@@ -65,7 +65,7 @@ const ld = {
 </QiraatLayout>
 
 <script>
-	import { find, type Entry } from '../../lib/search';
+	import { find, fold, type Entry } from '../../lib/search';
 
 	const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
 	const input = form.querySelector<HTMLInputElement>('[data-filter]')!;
@@ -75,8 +75,16 @@ const ld = {
 	const entries: Entry[] = JSON.parse(document.querySelector('[data-entries]')!.textContent!);
 	const value = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
 
+	const opening = Number(form.dataset.opening);
+	const links = new Map(items.map((li) => [li.dataset.n!, li.querySelector('a')!]));
+
 	function apply() {
-		const hits = input.value.trim() ? new Set(find(entries, input.value).map((h) => String(h.entry.n))) : undefined;
+		const found = fold(input.value) ? find(entries, input.value) : undefined;
+		const hits = found && new Set(found.map((h) => String(h.entry.n)));
+		// A reference (2:255) opens at its ayah, when the page has it.
+		const ayah = found?.[0]?.ayah;
+		for (const a of links.values()) a.hash = '';
+		if (ayah && ayah <= opening) links.get(String(found![0].entry.n))!.hash = `ayah-${ayah}`;
 		const period = value('period');
 		const length = value('length');
 		let shown = 0;
@@ -86,16 +94,25 @@ const ld = {
 			if (hit) shown++;
 		}
 		empty.hidden = shown > 0;
-		count.textContent = `${shown} ${shown === 1 ? 'surah' : 'surahs'}`;
+		const later = ayah && ayah > opening && shown ? `. Its page has the opening ayahs; ${found![0].entry.n}:${ayah} is in the app` : '';
+		count.textContent = `${shown} ${shown === 1 ? 'surah' : 'surahs'}${later}`;
+		return found?.map((h) => String(h.entry.n)).find((n) => items.some((li) => li.dataset.n === n && !li.hidden));
 	}
+	// Enter opens the best match.
+	input.addEventListener('keydown', (ev) => {
+		if (ev.key !== 'Enter' || ev.isComposing) return;
+		ev.preventDefault();
+		const best = apply();
+		if (best) links.get(best)!.click();
+	});
 	form.addEventListener('input', apply);
 	document.querySelector('[data-reset]')!.addEventListener('click', () => {
 		form.reset();
 		apply();
 		input.focus();
 	});
-	// Coming back to the page, the browser restores what was typed and picked.
-	window.addEventListener('pageshow', apply);
+	// Coming back to the page, the browser may restore what was picked, and from its cache what was typed.
+	window.addEventListener('pageshow', () => void apply());
 </script>
 
 <style>
