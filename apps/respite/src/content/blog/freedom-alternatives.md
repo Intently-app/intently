@@ -110,9 +110,9 @@ If you're on iPhone and want something that feels like Freedom, Opal is the clos
 
 The "Opal Shield" feature provides harder-to-bypass blocking through device management profiles, which genuinely works -- though installing a device management profile is a privacy trade-off you should think about.
 
-The real question with Opal is whether it's worth around $100 a year. That's about two and a half times Freedom's price, and it covers iPhone, Android and Mac, but not Windows. The free tier is too limited to be useful. If you're a professional who wants group accountability features , it makes sense. For most people, that price tag is hard to justify for a tool that still shares Freedom's fundamental limitation: blocking alone doesn't change the underlying habits.
+The real question with Opal is whether it's worth around $100 a year. That's about two and a half times Freedom's price, and it covers iPhone, Android and Mac, but not Windows. The free tier is too limited to be useful. If you're a professional who wants group accountability features, it makes sense. For most people, that price tag is hard to justify for a tool that still shares Freedom's fundamental limitation: blocking alone doesn't change the underlying habits.
 
-Rating: 3.5/5 -- Well-designed but expensive, iOS-only, and philosophically still in the "blocking" camp.
+Rating: 3.5/5 -- Well-designed but expensive, and philosophically still in the "blocking" camp.
 
 ---
 
@@ -146,7 +146,7 @@ Rating: 4/5 -- Research-backed and effective at its core purpose, though narrow 
 
 ## Best for Gamified Focus: Forest
 
-Platform: iOS, Android | Price: Free, with a paid Plus subscription
+Platform: iPhone, Android, Chrome, Firefox | Price: Free, with a paid Plus subscription
 
 Forest turns focus time into a game: start a session, and a virtual tree grows while you stay off your phone. Leave the app and the tree dies. Coins you earn fund the planting of actual trees through Trees for the Future, which is a genuinely great touch.
 

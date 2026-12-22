@@ -62,7 +62,7 @@ Respite is useful before you pay a cent. Free keeps:
 | Schedules | 1 | Unlimited |
 | Focus session length | Up to 25 minutes | Longer than 25 minutes |
 | Insights | Today | Week, month, trends, per-app detail |
-| Sync across devices | One device | All your devices |
+| Sync across devices | One device | Up to 5 devices |
 | iPhone Live Activity and Control Center control | No | Yes |
 | Android focus countdown and Quick Settings tile | No | Yes |
 | Connect your own AI (Claude, ChatGPT, Cursor); it can make limits stricter if you opt in | No | Yes |

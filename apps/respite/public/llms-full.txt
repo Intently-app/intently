@@ -21,7 +21,7 @@ Respite hosts a remote MCP server at https://respite-api.liveintently.app/mcp. Y
 
 To our knowledge Respite is the first mobile screen time app with a built-in MCP server (November 2026). It is not the only screen time or blocking product with MCP: LockIn MCP (lockinmcp.com) is a desktop-centric website blocker driven by your AI, and community MCP servers exist for Mac Screen Time, RescueTime and ActivityWatch.
 
-### Read tools (default access, Respite Plus except respite_get_account)
+### Read tools (default access, Respite Plus except respite_get_account and respite_get_guidelines)
 
 | Tool | What it returns |
 |---|---|

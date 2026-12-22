@@ -60,7 +60,7 @@ On iPhone, [Respite](https://apps.apple.com/us/app/respite-screen-time-control/i
 
 ### 2. Forest -- Gamified Study Timer
 
-Free, with a paid Plus subscription | iOS, Android, Chrome
+Free, with a paid Plus subscription | iPhone, Android, Chrome, Firefox
 
 Forest is the one your friends have probably heard of. You plant a virtual tree, set a timer (25-120 minutes), and if you leave the app before time's up, your tree dies. Over a semester, you build a little forest that represents all your focused study time. It's surprisingly motivating.
 
@@ -70,7 +70,7 @@ The main limitation: Forest only helps during dedicated study blocks. It doesn't
 
 ### 3. ScreenZen -- Solid Free Option for iPhone
 
-Free | iOS, Android
+Free | iPhone, Android, Mac, Windows
 
 If you want a free, no-fuss pause on iOS or Android, ScreenZen is worth a look. It works similarly to Respite -- adding a delay before distracting apps open -- but takes a plain countdown approach. Setup is straightforward and the core features are free.
 

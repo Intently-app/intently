@@ -16,7 +16,7 @@ faq:
   - question: 'Is the game layer in Respite free?'
     answer: 'Yes. Acorns, quests, streak freezes, the shop, friends and weekly leagues are free for everyone, with no ads. Respite Plus is a separate optional upgrade for sync, schedules, longer focus sessions and richer insights, and none of the game depends on it.'
   - question: 'Which platforms have acorns, quests and leagues?'
-    answer: 'The iPhone and Android apps. The browser extension has the pieces but they depend on signing in, and the extension version that includes sign-in is not out yet, so the game does not appear there for now. We will say so here and on the What''s new page when it does.'
+    answer: 'The iPhone and Android apps, and the extension for Chrome and Firefox. Sign in with the same Google or Apple account on each, and your acorns, streak and quests stay the same everywhere.'
   - question: 'Do I need an account to earn acorns?'
     answer: 'Yes, a free one. Your acorns, streak and quests are kept by Respite''s server so they stay correct if you switch phone, so the game needs you to sign in with Google or Apple. The pause, daily limits and usage tracking still work without an account.'
   - question: 'Can I turn the game off or hide from leagues?'
@@ -70,7 +70,7 @@ New to Respite? [Download it](/download/) first and set a limit on your most aut
 
 ## What is next?
 
-The browser extension will join once its sign-in update ships. App themes are listed in the shop and will unlock when they are ready. We will keep the [What's new](/whats-new/) page up to date as things land.
+App themes are listed in the shop and will unlock when they are ready. We will keep the [What's new](/whats-new/) page up to date as things land.
 
 ## Next step
 

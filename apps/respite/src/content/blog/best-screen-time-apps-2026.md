@@ -126,7 +126,7 @@ For people who need absolute enforcement during work hours, nothing else comes c
 
 ## 7. Forest — Best for Focus Sessions
 
-**Platform**: iOS, Android | **Price**: Free, with a paid Plus subscription | **Approach**: Gamified focus timer
+**Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free, with a paid Plus subscription | **Approach**: Gamified focus timer
 
 Forest gamifies staying off your phone during timed sessions. You plant a virtual tree, and it grows as long as you don't leave the app. Use your phone and the tree dies. Real trees get planted through a partnership with Trees for the Future.
 

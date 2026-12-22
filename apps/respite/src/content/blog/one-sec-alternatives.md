@@ -97,7 +97,7 @@ Rating: 3.5/5 — Polished and well-designed, but the iOS-only limitation and fr
 
 ### Forest — A Different Problem Entirely
 
-**Platform**: iOS, Android | **Price**: Free, with a paid Plus subscription
+**Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free, with a paid Plus subscription
 
 Forest comes up in a lot of One Sec alternative searches, so it's worth addressing directly: it solves a different problem. Forest gamifies timed focus sessions — you plant a virtual tree and it grows as long as you stay off your phone. It's about sustained focus, not about that split-second moment when you reach for Instagram.
 

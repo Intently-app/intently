@@ -155,7 +155,7 @@ Opal is, without question, the most beautiful app on this list. The interface is
 
 Functionally, it's a focus-blocking app with smart scheduling -- it learns your patterns and suggests focus times. The "focus score" gives you a daily rating of how well you stayed on task, and the gemstone reward system adds light gamification without feeling juvenile.
 
-The catch is the price. At around $100 a year for Pro, it's one of the most expensive options here, and the free tier is quite limited. It's also Apple-only. And like Freedom, the underlying approach is blocking rather than building awareness, which limits its long-term impact for some people.
+The catch is the price. At around $100 a year for Pro, it's one of the most expensive options here, and the free tier is quite limited. And like Freedom, the underlying approach is blocking rather than building awareness, which limits its long-term impact for some people.
 
 If you're doing knowledge work and you don't mind paying for premium software, Opal is a polished choice. For everyone else, it's a tough sell at that price point.
 

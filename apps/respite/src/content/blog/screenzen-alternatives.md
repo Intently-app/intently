@@ -95,7 +95,7 @@ Opal is a different beast — it's primarily an app blocker, but it includes vis
 
 The price (Pro around $100/year) puts it in a completely different category from ScreenZen. It also leans more toward blocking than awareness-building. If you want a premium, all-in-one solution and budget isn't a concern, Opal delivers. For most people, it's overkill compared to ScreenZen.
 
-Rating: 3.5/5 — Polished and feature-rich, but the premium price and iOS-only availability narrow its audience.
+Rating: 3.5/5 — Polished and feature-rich, but the premium price narrows its audience.
 
 ---
 

@@ -42,11 +42,10 @@ If you're here, you're probably already weighing your options. Maybe the price t
 The complaints we see most often:
 
 - Around $100 a year is a lot when several solid alternatives are free
-- No Android support at all
 - Blocking can create a frustrating cycle -- restrict, bypass, feel guilty, repeat
 - The free tier feels more like a demo than a real product
 - Requires an account and collects usage data
-- No desktop support for browser habits
+- No Windows app, and no browser extension that we found
 
 ## Respite -- Mindful Interventions, Not Blocking
 
@@ -117,7 +116,7 @@ Rating: 4/5
 
 ## Forest -- Grow Trees, Stay Focused
 
-Platform: iOS, Android | Price: Free, with a paid Plus subscription
+Platform: iPhone, Android, Chrome, Firefox | Price: Free, with a paid Plus subscription
 
 Forest takes a completely different tack. Set a focus timer, and a virtual tree starts growing. Leave the app before the timer's up, and your tree dies. Earn enough coins, and Forest will fund the planting of a real tree through Trees for the Future.
 

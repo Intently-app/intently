@@ -11,7 +11,7 @@ const lines = [...blog, 'public/llms.txt', 'public/llms-full.txt'].flatMap((file
 const hits = (re, skip = () => false) => lines.filter((l) => re.test(l.text) && !skip(l.text)).map((l) => l.at);
 
 test('Respite Plus syncs up to 5 devices, never all of them', () => {
-	assert.deepEqual(hits(/Plus[^.]{0,60}sync\w*[^.]{0,20}\b(all|every)\b[^.]{0,20}(devices?|of them)|Plus syncs (them )?all/i), []);
+	assert.deepEqual(hits(/Plus[^.]{0,60}sync\w*[^.]{0,20}\b(all|every)\b[^.]{0,20}(devices?|of them)|Plus syncs (them )?all|\| Sync across devices \|[^|]*\| All/i), []);
 });
 
 test('MCP tools carry the respite_ prefix', () => {
@@ -20,6 +20,29 @@ test('MCP tools carry the respite_ prefix', () => {
 	assert.deepEqual(hits(bare, (t) => t.includes('block_domains')), []);
 });
 
-test('Opal and ScreenZen are not described as phone-only', () => {
+/** Lines under a heading that names the app, up to the next heading of the same or a higher level. */
+function section(app) {
+	const out = [];
+	let level = 0;
+	for (const l of lines) {
+		const h = /^(#+) /.exec(l.text);
+		if (l.at.endsWith(':1')) level = 0;
+		if (h && (!level || h[1].length <= level)) level = l.text.includes(app) && !/alternatives|\bvs\b/i.test(l.text) ? h[1].length : 0;
+		if (level) out.push(l);
+	}
+	return out;
+}
+
+test('Opal, ScreenZen and Forest are not described as phone-only', () => {
 	assert.deepEqual(hits(/ScreenZen (is|:) mobile only|Opal is (iPhone|iOS)-only|\*\*Opal\*\*[^\n]*\| (iOS|iPhone) \||\*\*ScreenZen\*\*[^\n]*\| iOS, Android \|/i), []);
+	const phoneOnly = /\b(iOS|iPhone|Apple|mobile)[- ]only(?! users)|No Android|Platforms?(:\*\*|\*\*:|:) (iOS|iPhone)(, Android)?( \||$)|\| iOS, Android(, Chrome)?$/i;
+	for (const app of ['Opal', 'ScreenZen', 'Forest']) {
+		const found = section(app);
+		assert.ok(found.length > 20, `${app} has sections to check`);
+		assert.deepEqual(found.filter((l) => phoneOnly.test(l.text)).map((l) => l.at), []);
+	}
+});
+
+test('the extension has sign-in and the game, not "later"', () => {
+	assert.deepEqual(hits(/extension[^.]{0,120}(comes? later|later (extension )?update|not out yet|does not have them yet|will join|upcoming)/i), []);
 });
