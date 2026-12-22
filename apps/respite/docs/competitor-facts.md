@@ -86,6 +86,9 @@ Used by the alternatives posts. All [V], read on the page named. Say "at the tim
 | StayFree | Android, iPhone, iPad, Windows, Mac, Chrome. Daily and session limits, schedules, statistics across devices, hides parts of feeds. The download is free; no other price stated. | https://stayfreeapps.com/ |
 | StayFocusd | Chrome, by Sensor Tower. Limits, Nuclear Option, challenge before changing settings, hides Shorts; syncs limits with Android. Price not stated. | https://chromewebstore.google.com/detail/stayfocusd/laankejkbhbdhmipfmgcngdelahlfoji |
 | Unhook | Chrome, Firefox, Edge. Hides YouTube recommendations, Shorts, comments. Donations. | https://chromewebstore.google.com/detail/unhook-remove-youtube-rec/khncfooichmfjbepaaaebmommgaepoid |
+| Flora | iPhone and Android. Focus timer that grows trees; friends plant together. Free, in-app purchases of about $1 to $2 (tree packs). Real trees: an opt-in paid service. No working browser extension found. | https://flora.appfinca.com/en/ ; https://apps.apple.com/us/app/flora-green-focus/id1225155794 |
+| Forest (details) | Free: timer, Deep Focus, Plant Together, ads outside sessions. Plus: subscription, price varies. Pro (one-time) no longer sold. Real trees: Trees for the Future, up to five per account, Plus and Pro only. | https://www.forestapp.cc/llms-full.txt |
+| News Feed Eradicator | Chrome and Firefox, AGPL-3.0, maker calls it mostly done. Supported sites are in a separate list, not read. | https://github.com/jordwest/news-feed-eradicator |
 
 Not readable on that date: the Google Play pages of ActionDash and YourHour, and the store pages of BlockSite and News Feed
 Eradicator. Name no price or update date for them.

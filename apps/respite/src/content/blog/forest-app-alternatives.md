@@ -1,209 +1,124 @@
 ---
-title: 'Best Forest App Alternatives 2026: Free & Paid Compared'
-description: 'Apps like Forest for focus and screen time: Flora, One Sec, Respite, Opal and ScreenZen compared, with where Forest still wins and what each costs.'
+title: 'Best Forest App Alternatives 2026 (and What Forest Costs)'
+description: 'Is the Forest app still free? What it costs now, the closest alternatives such as Flora, and what to use for the hours when no focus timer is running.'
 pubDate: 2026-02-01
 updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'The best Forest app alternatives are Flora (the same tree-growing timer with group sessions), Respite (free, an always-on mindful pause with streaks, on iPhone, Android, Chrome and Firefox), One Sec (a breathing pause, free for one app) and ScreenZen (free countdown delays). Forest only helps during timed sessions, so the alternatives mostly cover the rest of your day.'
+answer: 'The closest alternative to the Forest app is Flora, a free focus timer that also grows trees and lets friends plant together. Forest itself is now free with ads, plus an optional Plus subscription; the old one-time purchase is no longer sold. If you mainly pick up your phone between sessions, a timer won''t help. Use a pause app such as Respite or ScreenZen, both free.'
 keyTakeaways:
-  - 'Flora is the closest Forest swap: same timer, with shared focus rooms.'
-  - 'Respite is a free, always-on pause with streaks on iPhone, Android, Chrome and Firefox.'
-  - 'One Sec and ScreenZen target the reflex of opening apps, which Forest can''t touch.'
-  - 'Opal is the hard blocker if you need your phone to stop you.'
-  - 'Forest pairs well with any of these: it covers sessions, they cover the day.'
+  - 'Forest is free with some ads. Plus is a subscription, and its price varies by region.'
+  - 'Flora is the nearest swap: same idea, friends included, free to start.'
+  - 'A focus timer works only after you press start.'
+  - 'Forest for sessions and a pause app for the rest of the day go well together.'
 section: 'App Comparisons'
-tags: ['forest app alternatives', 'forest alternative free', 'apps like forest', 'focus apps', 'screen time', 'digital wellbeing']
+tags: ['forest app alternatives', 'forest app alternative', 'forest alternative free', 'apps like forest', 'forest app cost', 'flora alternatives', 'focus apps', 'screen time']
 heroImage: '/images/blog/forest-app-alternatives.jpg'
 heroImageAlt: 'A garden-shop rack of seed packets showing a cactus, bean, sunflower, mushrooms and an acorn seedling being picked.'
 faq:
-  - question: 'What are the best alternatives to the Forest app?'
-    answer: 'Flora is the closest match with shared focus rooms. For help outside timed sessions, Respite (free pause, tracking and streaks on iPhone, Android, Chrome and Firefox), One Sec (breathing pause, free for one app) and ScreenZen (free countdown delay) work all day. Opal is a hard blocker for iPhone.'
-  - question: 'Is the Forest app worth it?'
-    answer: 'Yes, for what it does. Forest is a well-designed gamified focus timer with a real-tree-planting tie-in, and it is free, with a paid Plus subscription. The limitation is that it only works during sessions you start, so it can''t help with compulsive checking outside focused work.'
-  - question: 'What is the best free alternative to Forest?'
-    answer: 'It depends on what you want. Respite is free on iPhone, Android, Chrome and Firefox and adds streaks to an always-on pause. Flora is free to start for a Forest-like timer with social features. ScreenZen is free on iOS and Android for simple awareness delays.'
-  - question: 'Does Forest actually help with phone addiction?'
-    answer: 'Forest helps you stay off your phone during sessions you choose to run, but it can''t step in when you reach for an app on autopilot. For that, apps that work all day, such as Respite, One Sec or ScreenZen, are better suited. Many people use Forest alongside one.'
-  - question: 'Can I plant real trees with Forest alternatives?'
-    answer: 'Forest partners with Trees for the Future to plant real trees, and Flora also works with partner organizations. Most other alternatives focus on digital habit change rather than tree planting, and Respite has no tree-planting feature.'
-  - question: 'Do I need more than a focus timer?'
-    answer: 'If you only struggle during work or study sessions, a timer like Forest may be all you need. If you check your phone all day, open apps without thinking or lose hours to scrolling, add a tool that works beyond timed sessions.'
-  - question: 'Can I use Forest and another app together?'
-    answer: 'Yes, and many people do. Forest suits structured focus sessions like studying or deep work, while apps such as Respite or One Sec handle always-on screen time management. The two complement each other: Forest for when you sit down to focus, and a pause-based app for the rest of your day.'
-  - question: 'Which Forest alternative is best for students?'
-    answer: 'Flora suits group study sessions with classmates. Respite helps with overall phone habits through the day and is free on iPhone, Android, Chrome and Firefox. Opal works for strict focus blocks on iPhone. For students on a budget, Forest itself plus a free tool like Respite or ScreenZen covers most needs. Pick what fits your study routine.'
+  - question: 'Is the Forest app free?'
+    answer: 'Yes. The free version has the focus timer, group planting and app blocking during a session, and it shows ads outside sessions. Forest Plus is an optional subscription that removes the ads and adds more; its price depends on your region, so check the store. The one-time Forest Pro is no longer sold to new users.'
+  - question: 'What app is similar to Forest?'
+    answer: 'Flora is the most similar. You start a timer, a plant grows, and it dies if you leave the app. Friends can plant together. It is free with small in-app purchases. For focus sessions without trees, your phone has Focus built in, and Respite has free sessions of up to 25 minutes.'
+  - question: 'Does Forest really plant trees?'
+    answer: 'Forest says that it works with the nonprofit Trees for the Future. People with Plus, or the older Pro, can spend the coins they earn on real trees, up to five per account. Free users can''t order a tree themselves. Flora offers real trees as well, as a paid option that you choose to join.'
+  - question: 'Is there a Forest alternative for the whole day?'
+    answer: 'Forest works during sessions you start. For the rest of the day you need something that reacts when you open an app. Respite puts a pause there on iPhone, Android, Chrome and Firefox, with daily limits and streaks. ScreenZen makes you wait and can lock your limits. Both are free.'
 ---
 
-Forest is one of the most beloved digital wellness apps out there, and honestly, it deserves the reputation. The concept is dead simple: start a focus timer, a virtual tree grows while you stay off your phone, and if you bail early, the tree dies. Over time you build a little forest that represents your focused hours. With 10 million+ downloads and more than 2 million real trees planted through Trees for the Future, it's done genuine good in the world.
+Forest is lovely. You press start, a tree grows, and it dies if you touch your phone. Millions of study sessions have been saved by not wanting to kill a cartoon tree.
 
-So why would you look elsewhere?
+People look for something else for two reasons: the pricing changed, or they noticed that the trees only help while the timer is running. Those need different apps.
 
-Not because Forest is bad -- it's great at what it does. But at its core, Forest is a focus timer. It kicks in when you consciously start a session: a study block, a work sprint, a meeting. What it can't touch is the rest of your day. The compulsive phone-checking. The "I'll just look at one thing" that turns into an hour on Instagram. The zombie-scroll at 11pm. For those problems, you need a different tool.
+## How much does Forest cost now?
 
-This guide covers the best alternatives depending on what you're actually trying to solve.
+- **Free**, with the timer, group planting and app blocking during a session. It shows ads, but not while you focus.
+- **Forest Plus**, a subscription without ads and with more statistics and settings. The price varies by region, so we won't quote one.
+- **Forest Pro**, the old one-time purchase, is no longer sold to new users. If you bought it years ago, you're lucky.
 
-## Is Forest still worth using?
+So if you left because "Forest costs money now", have another look. The free version is still a complete timer.
 
-Credit where it's due. Forest gets a lot right:
+## Which apps are like Forest?
 
-- The gamification actually works. Growing trees feels more rewarding than staring at usage bar charts.
-- Real-world impact through Trees for the Future (2 million+ real trees and counting).
-- Free to use, with a paid Plus subscription, in a world where blockers charge around $100 a year at the time of writing.
-- Social planting with friends for group accountability.
-- Genuinely beautiful design -- the forest visualization is charming in a way most productivity apps aren't.
+| App | What it does | Works | Runs on | Price at the time of writing |
+|---|---|---|---|---|
+| **Forest** | Grows trees while you focus | In sessions | iPhone, Android, Chrome, Firefox | Free with ads; optional Plus |
+| **Flora** | Grows trees, with friends | In sessions | iPhone, Android | Free; small in-app purchases |
+| **Respite** | A pause before apps; streaks | All day | iPhone, Android, Chrome, Firefox | Free; optional Plus |
+| **ScreenZen** | A wait, limits, lock mode | All day | iPhone, Android, Mac, Windows | Free, donations |
+| **One Sec** | Breathing before apps | All day | iPhone, Android, Mac, browsers | Free for one app; Pro around $20 a year |
+| **Opal** | Blocks in sessions and by schedule | Both | iPhone, Android, Mac | Free plan; Pro around $100 a year |
+| **Freedom** | Blocks phone and computer | In sessions | Mac, Windows, iPhone, Android, Chromebook | Free plan; around $40 a year |
 
-Where it falls short is less about flaws and more about scope. It only runs during active timer sessions. It can't step in when you mindlessly open TikTok at a red light. It doesn't show you how you actually spend your phone time. And let's be honest -- after a few months of daily use, the novelty of growing another tree starts to wear thin for a lot of people.
+## Flora: if you want the same thing
 
-If any of that resonates, here's what else is out there.
+**Runs on**: iPhone, Android | **Price**: Free, with small in-app purchases
 
-| App | What it does | Price | Platform |
-|---|---|---|---|
-| **Forest** | Gamified focus timer | Free, with a paid Plus subscription | iPhone, Android, Chrome, Firefox |
-| **Flora** | Focus timer with group rooms | Free to start, in-app purchases | iOS, Android |
-| **Respite** | Always-on mindful pause, streaks | Free (optional Plus) | iPhone, Android, Chrome, Firefox |
-| **One Sec** | Breathing pause | Paid | iOS, Android |
-| **ScreenZen** | Countdown delay, open counter | Free | iPhone, Android, Mac, Windows |
-| **Opal** | Hard blocking | Paid | iPhone, Android, Mac |
+Flora is Forest with a different gardener. A plant grows while you leave the phone alone and dies when you leave the app. You can challenge friends: if everyone holds out, everyone gets an extra tree.
 
-## Flora -- Forest's Social Cousin
+Real trees are possible too, through a paid option that you have to choose. Some reviewers complain about trees that died without a reason, so test it before an important study week.
 
-Flora is the most obvious swap if you like Forest's core loop but wish it had more of a social layer. The mechanics are nearly identical: start a timer, grow a plant, kill it if you leave. Flora also partners with organizations that plant real trees, so you keep that feel-good element.
+**Choose it if** you like Forest's idea and want to do it with friends without a subscription.
 
-The difference is group sessions. You and your friends, classmates, or coworkers all join a shared focus room -- and if anyone bails early, everyone's plant dies. It sounds dramatic, but the peer pressure genuinely works. The "study room" feature makes it easy to hop into ongoing group sessions, too.
+## Respite: if the problem is between sessions
 
-Flora is free to start, with in-app purchases ($1-$10) for premium plants and features. It runs on both iOS and Android.
+**Runs on**: iPhone, Android, Chrome, Firefox | **Price**: Free (optional Plus upgrade)
 
-The catch? It's still fundamentally a focus timer. If your issue goes beyond study sessions -- if you're reaching for your phone 80 times a day on autopilot -- Flora won't solve that any more than Forest does. The community is also smaller, so finding active group sessions with strangers can be hit or miss.
+Say you focus for two hours with Forest, and it goes well. Then the timer ends, and you pick up the phone thirty times before dinner. No tree was in danger.
 
-Rating: 3.5/5 -- A natural upgrade from Forest if social accountability is what you've been missing.
+Respite, which we make, works in those hours. You choose the apps, a short pause comes before they open, and you decide. It has daily limits too.
 
-## One Sec -- The Research-Backed Pattern Breaker
+If the reward is what you like about Forest, there is one here as well: streaks, acorns and a small garden for days under your limits. It needs a free sign-in, and it never rewards you for using your phone more. There are also focus sessions, up to 25 minutes for free.
 
-One Sec tackles a completely different problem than Forest. Instead of helping you focus during work, it intercepts the unconscious habit of tapping Instagram, TikTok, or Reddit without even thinking about it. You don't start a session. One Sec runs in the background and, when you open a distracting app, drops in a brief breathing exercise before the app loads.
+**What you would miss:** the tree that grows as you work, and planting real ones. Respite doesn't do that.
 
-The idea sounds almost too simple, but a study with the Max Planck Institute found it reduced social media usage by 57%. Not through blocking -- just by creating a tiny gap between impulse and action.
+There is a [one-screen version of this switch](/compare/#forest), and a longer one in [Respite vs Forest](/blog/respite-vs-forest/).
 
-You can customize the breath duration (5-30 seconds), add intention prompts ("Why are you opening this?"), and track how often you opened an app versus how often you actually went through with using it. That last metric is eye-opening. You'll probably discover you close the app after the breathing pause more often than you'd expect.
+## ScreenZen and One Sec: if you want no game at all
 
-One Sec is free for one app, and One Sec Pro is around $20 a year, which is modest but still a fee for a single-purpose tool. On iOS, it relies on the Shortcuts system, which means per-app setup and occasional breakage after OS updates. There's no gamification, no streaks, no forest to build -- if you need that kind of long-term engagement hook, you won't find it here.
+**ScreenZen** makes you wait before an app opens and can lock your limits. It is free on four platforms and has no garden, no score and no fuss.
 
-Rating: 4/5 -- If your actual problem is compulsive app-checking rather than a lack of focus sessions, One Sec is more relevant to you than Forest ever was. The narrow scope is the main sticking point.
+**One Sec** asks you to breathe first. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) reported 57% fewer openings. It is free for one app. [Apps like One Sec](/blog/one-sec-alternatives/) has more of this kind.
 
-## Respite -- Free, Always-On, and Gamified
+## Opal and Freedom: if a dying tree doesn't scare you
 
-We built Respite to sit in the space between Forest's gamification and One Sec's intervention approach. It creates full-screen moments of awareness when you open distracting apps -- not just during scheduled focus blocks, but all day. Over time, those pauses help you build an internal "wait, do I actually want to do this?" reflex that replaces the need for external timers or blockers.
+Some people look at the withered tree, shrug, and open Instagram. Then you need a block and not a symbol.
 
-On top of the interventions, there are streaks, achievements, and milestone celebrations to keep you engaged. It has no ads, needs no account (sign in only if you want sync), and keeps your usage history on your device unless you turn sync on.
+**Freedom** covers the computer too, with free sessions of up to two hours. **Opal** has a Hard Mode that can't be cancelled, in the paid plan. See [best app blockers](/blog/best-app-blocker/) for the whole range.
 
-Pricing: the core app is free. An optional Plus upgrade adds sync across devices and extras.
+## Do I need an app for focus sessions at all?
 
-The honest limitations: there's no tree-planting or forest visualization, and no group features. On iPhone, [Respite on the App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293) is built on Apple's Screen Time API rather than overlaying apps. See [Respite vs Forest](/blog/respite-vs-forest/) for a head-to-head.
+Maybe not. Your phone can do a plain version:
 
-Rating: 4/5 -- A strong free option if you want Forest-style motivation applied to your whole day, not just timed sessions.
+- **iPhone:** Settings › Focus. Create one for work, choose who may reach you, and hide the pages with distracting apps.
+- **Android:** Digital Wellbeing › Focus mode. Choose the apps to pause and press start, or set a schedule.
 
-[Download Respite Free](/download/)
+Put the phone in another room and use a kitchen timer, and you have the strictest version of all. What Forest and Flora add is that it's fun. For many people that is the part that works.
 
-## Opal -- The Hard Blocker for iPhone
+## How do I combine Forest with something else?
 
-Opal is for the people who've tried gentle nudges and still find themselves scrolling at 2am. It takes a fundamentally different stance from Forest: instead of rewarding you for staying away, it physically blocks apps during focus sessions.
+This is what we'd suggest for a student or anyone who works at a desk:
 
-The standout feature is "Opal Shield," which installs a device management profile to make blocks genuinely hard to bypass. Unlike Forest, where you can just close the app and move on (tree be damned), Opal makes cheating difficult enough that most people don't bother.
+1. **Forest or Flora** for each study block, 25 to 50 minutes.
+2. **A pause** on your two worst apps, all day, for the time between.
+3. **A schedule** that closes them at night.
 
-It's beautifully designed for iPhone, offers team and group focus sessions, and includes a focus score with streaks. The app categories (Social, News, Entertainment) make setup quick.
+They don't get in each other's way, because each has its own hours. More ideas are in [screen time apps for students](/blog/screen-time-apps-for-students/).
 
-But it comes at a cost -- literally. Opal Pro is around $100 a year (also sold monthly or as a lifetime plan), which is a hard sell next to Forest, which is free with a paid Plus subscription. The device management profile that powers Opal Shield also raises fair privacy questions; you're giving an app significant control over your phone. And blocking without building awareness can feel punitive. You're white-knuckling through restrictions rather than changing the underlying habit. The free version is very limited.
+## Which one should I pick?
 
-Rating: 3.5/5 -- If willpower alone isn't cutting it and you need hard restrictions on iPhone, Opal is the most polished option. Just go in with open eyes about the price and the privacy trade-off.
+- **"I like Forest, but I want friends in it."** Flora. Or try Plant Together, which is in Forest's free version.
+- **"I'm fine while I work and hopeless afterwards."** Respite or ScreenZen.
+- **"I ignore the tree."** Freedom or Opal.
+- **"I just don't want a subscription."** Stay with Forest's free version.
 
-## ScreenZen -- The Low-Key Awareness Tool
+## Next step
 
-ScreenZen is the opposite end of the spectrum from Opal. It doesn't block anything. It doesn't make you breathe. It just tells you what you're doing: "You've opened Instagram 23 times today." That's it. A short delay timer, a counter, and then you're free to proceed.
+If the trees still work for you, keep them. For the rest of the day, [download Respite](/download/) and put a pause on the two apps you open most.
 
-It's free, works on iOS and Android, and takes about two minutes to set up. There's something disarming about its simplicity. No gamification, no social features, no elaborate dashboards -- just a mirror held up to your habits.
+Sources (accessed 23 December 2026): [Forest](https://www.forestapp.cc/), [Forest's plan details](https://www.forestapp.cc/llms-full.txt), [Flora](https://flora.appfinca.com/en/), [ScreenZen](https://www.screenzen.co/), [Freedom plans](https://freedom.to/premium), [Opal pricing](https://opalapp.com/pricing). Something out of date? Tell us at support@liveintently.app.
 
-For people with mild phone overuse, that mirror is often enough. For people with stronger compulsive habits, it probably won't provide enough friction on its own. The nudge becomes easy to dismiss after a while. Think of it less as a Forest replacement and more as a lightweight companion -- use ScreenZen for passive awareness throughout the day and Forest for your dedicated focus blocks.
+## Related articles
 
-Pricing: free core experience, optional premium features.
-
-Rating: 3/5 -- Best used alongside another tool rather than as a standalone replacement for Forest.
-
-## Clearspace -- Physical Exercise Unlocks Apps
-
-Platform: iOS | Price: Freemium
-
-Clearspace brings a completely different kind of friction: you have to do pushups, squats, or other physical exercises before opening a distracting app. Your phone's camera verifies you're actually doing them. It's "embodied friction" -- if you want TikTok badly enough to drop and give it 10, then sure, go ahead.
-
-It's a creative approach that fitness-minded users genuinely enjoy. The physical effort creates friction that's harder to dismiss than a countdown timer, and you either break the scroll urge or get a mini workout. The limitations: iOS-only, freemium pricing, and it's not exactly practical to do squats in the library.
-
-Rating: 3.5/5
-
-## Nudge: open-source pauses for Android
-
-Platform: Android | Price: Free, open source
-
-Nudge puts a countdown, a breathing exercise or a hold-to-open button before the apps you pick. It can also block apps, set daily limits and schedules, and block Reels and Shorts. It is on F-Droid, has no ads, and says it has no internet access. (This section used to describe FlowBuddy as an open-source Android app. The FlowBuddy we can find is an iPhone app with a paid upgrade.)
-
-The trade-off is polish: it has many settings, and you need to be comfortable installing from F-Droid.
-
-## Refocus: strict blocking on iPhone
-
-Platform: iPhone | Price: Free to start; Pro around $50 a year at the time of writing
-
-Refocus blocks apps and websites on a schedule, after a time limit or by place. Strict mode makes a block hard to undo: a passcode, an NFC tag, a wait, or a text you have to copy. It suits people who override anything softer.
-
-We found no Android version from the same developer. For the full comparison, see [Respite vs Refocus](/blog/respite-vs-refocus/).
-
-## Which Forest alternative should I pick?
-
-The right alternative depends entirely on what's not working for you about Forest.
-
-If the core experience is fine but you wish it were more social, Flora is the natural next step. Same concept, better group features.
-
-If your real problem isn't focus sessions but the 50 times a day you reach for your phone without thinking, One Sec or Respite will help more than any focus timer can. One Sec is the proven option with published research behind it; Respite is free and adds gamification to keep things engaging (iPhone, Android, Chrome and Firefox).
-
-If gentle approaches haven't been enough and you need your phone to actively stop you, Opal is the most polished hard blocker on iPhone -- though Opal Pro is around $100 a year.
-
-And if you just want a quiet nudge without any complexity, ScreenZen pairs nicely with Forest to cover the hours outside your focus sessions.
-
-### Using Forest Alongside Something Else
-
-This is worth mentioning: you don't have to pick one or the other. Forest is genuinely good at structured focus sessions. Several of these apps are good at always-on habit management. Using both isn't redundant -- it's filling different gaps.
-
-Some combinations that work well together:
-
-- Forest + Respite: Forest for study/work sprints, Respite for always-on mindful interventions the rest of the day
-- Forest + One Sec: Forest for focus blocks, One Sec for breaking the autopilot when you reach for social media
-- Forest + ScreenZen: Forest for timed focus, ScreenZen for passive habit awareness in between
-
-If Forest is working for you, keep using it. The goal isn't to replace it -- it's to cover the parts of your day it can't reach.
-
----
-
-## Does Forest have AI features?
-
-We found no AI feature and no MCP connector for Forest in November 2026. Among the alternatives, only a few use AI at all; the landscape is in [best AI app blockers and screen time apps](/blog/best-ai-app-blockers-screen-time-apps-2026/).
-
-Respite runs no AI of its own; with Respite Plus you can connect your own Claude, ChatGPT or Cursor over MCP and ask about your real usage, limits and progress. Opt in and it can also make your limits stricter. To our knowledge Respite is the first mobile screen time app with a built-in MCP server (November 2026). See [AI and screen time](/ai/).
-
-## Getting Started
-
-- Want Forest with social accountability? Try Flora
-- Need to break compulsive app-checking? Try One Sec
-- Want free streaks for all-day habits? Try Respite (iPhone, Android, Chrome and Firefox)
-- Need hard blocking on iPhone? Try Opal
-- Prefer the gentlest possible nudge? Try ScreenZen
-
-Forest is a great app. If it's doing the job for you, stick with it. These alternatives are for the gaps it doesn't cover. When you're ready to cover the rest of your day, [download Respite](/download/) and set a pause on your two most-opened apps. More options in our [best screen time apps](/blog/best-screen-time-apps-2026/) roundup and the guide to [screen time apps for students](/blog/screen-time-apps-for-students/).
-
----
-
-## Related Articles
-
-- [Best Apple Screen Time Alternatives](/blog/apple-screen-time-alternatives/)
-- [How to Stop Phone Addiction: 15 Expert Strategies](/blog/how-to-stop-phone-addiction/)
-- [How to Reduce Screen Time](/blog/how-to-reduce-screen-time/)
 - [Respite vs Forest](/blog/respite-vs-forest/)
-
----
-
-*Last updated: November 1, 2026. We regularly review and update this guide to ensure accuracy. Have a suggestion or correction? Email us at support@liveintently.app*
+- [Gamified screen time apps](/blog/gamified-screen-time-apps/)
+- [Focus session apps for iPhone](/blog/focus-session-app-iphone/)

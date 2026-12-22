@@ -1,250 +1,153 @@
 ---
-title: 'How to Reduce Screen Time: 10 Strategies That Work'
-description: 'How to reduce screen time without willpower: track it, set realistic limits, go grayscale, add pauses and build phone-free zones. 10 practical steps.'
+title: 'How to Reduce Screen Time: 10 Changes, Easiest First'
+description: 'How to reduce screen time without relying on willpower: ten changes for iPhone and Android, ordered by effort, with the exact settings and a two-week plan.'
 pubDate: 'Jan 12 2026'
-updatedDate: 2026-11-17
+updatedDate: 2026-12-23
+author: 'Respite Team'
+answer: 'To reduce screen time, change your phone before you try to change yourself. Look at last week''s report and pick your worst app. Turn off its notifications, move it off the first screen and set a daily limit. Charge the phone outside the bedroom, and put a pause in front of apps you open without thinking. Do one or two at a time and compare after two weeks.'
+keyTakeaways:
+  - 'Pick one app, not all of them. For most people one or two make up most of the time.'
+  - 'Notifications, home screen and charger take ten minutes and need no willpower.'
+  - 'Long sessions need a limit. Many short opens need a pause.'
+  - 'Decide what you will do instead, or the time fills up with another screen.'
+  - 'Judge by the weekly report, not by how strict you feel.'
+section: 'Digital Wellbeing'
+tags: ['how to reduce screen time', 'reduce screen time', 'screen time', 'digital habits', 'mindful tech', 'self-improvement']
 heroImage: '/images/blog/how-to-reduce-screen-time.jpg'
 heroImageAlt: 'A hedge clipped into a phone shape, trimmed smaller than its faint old outline, with shears and clippings.'
-author: 'Respite Team'
-answer: 'To reduce screen time, track your real usage for a week, then cut your worst app by about 10 to 15 percent each week with a limit in iPhone Screen Time or Android Digital Wellbeing. Turn off non-essential notifications, keep the phone out of the bedroom, and add a short pause before the apps you open on autopilot. Replace the freed time with something specific.'
-keyTakeaways:
-  - 'Track for a week first; most people are surprised, and awareness alone often nudges numbers down.'
-  - 'Cut gradually, around 10 to 15 percent a week, because extreme limits tend to backfire.'
-  - 'Notifications, grayscale and a phone-free bedroom remove cues without any willpower.'
-  - 'A pause before distracting apps beats a hard block for building awareness.'
-  - 'Plan a specific replacement for each chunk of time you free up.'
-tags: ['screen time', 'digital habits', 'mindful tech', 'productivity', 'self-improvement']
-section: 'Digital Wellbeing'
-faq:
-  - question: 'How long does it take to reduce screen time?'
-    answer: 'It varies by person, and there is no fixed timeline. Many people see their numbers fall within the first couple of weeks of tracking and a few changes, such as notifications off and the phone out of the bedroom. Lasting habits take longer. Start small, review weekly, and expect the trend to be uneven rather than a straight line.'
-  - question: 'Is all screen time bad?'
-    answer: 'No. Screen time spent learning, creating or connecting meaningfully is very different from passive consumption such as mindless scrolling or binge watching. Focus first on reducing the low-value, automatic kind, and keep the time you would choose again on reflection.'
-  - question: 'What is a healthy amount of screen time?'
-    answer: 'There is no single number that suits everyone, and what you do matters more than the total. A useful test is how you feel and what it replaces: if your screen time is cutting into sleep, movement, work or relationships, it is too much for you. Many people aim for a lower recreational total than they currently have.'
-  - question: 'Should I delete social media entirely?'
-    answer: 'Not necessarily. The goal is intentional use, not elimination. If you can use social media on purpose for a short, bounded time without it spiralling, keep it. If you cannot, a temporary break while you build new habits can help. See our guide on being productive without deleting social media.'
-  - question: 'Will reducing screen time make me less productive?'
-    answer: 'It tends to be the opposite for most people. Less automatic phone use usually means fewer interruptions, better focus on the work in front of you, better sleep and less context-switching, all of which support productivity. The gain comes from removing the low-value use, not from avoiding useful tools.'
-  - question: 'How can I reduce screen time on iPhone and Android?'
-    answer: 'On iPhone, open Settings, then Screen Time, to see usage and set Time Allowances and a Screen Time Schedule (App Limits and Downtime on iOS 26 and earlier). On Android, use Digital Wellbeing to see usage and set app timers, Bedtime mode and Focus mode. Built-in limits are easy to dismiss, so pair them with a pause app like Respite, which adds a moment of choice before the apps you pick open.'
 howToSteps:
-  - name: 'Track your usage without judgment'
-    text: 'Observe your patterns for one week without trying to change anything: which apps, which times of day, and what triggers mindless scrolling.'
-  - name: 'Set realistic limits'
-    text: 'Reduce by about 10 to 15 percent each week with Screen Time on iPhone or Digital Wellbeing on Android instead of making extreme cuts.'
-  - name: 'Try grayscale'
-    text: 'Remove colour from your display to make the phone less appealing, using the colour filter in accessibility settings.'
-  - name: 'Create phone-free zones and times'
-    text: 'No phone in the bedroom overnight, phone-free meals, and a screen-free first part of the morning.'
-  - name: 'Turn off non-essential notifications'
-    text: 'Keep calls, messages from important contacts and calendar alerts. Disable social media, news, promotions and game alerts.'
-  - name: 'Add a pause before distracting apps'
-    text: 'Use an app like Respite that adds a moment of awareness before apps open, rather than blocking them entirely.'
-  - name: 'Build replacement habits'
-    text: 'Plan a specific alternative for each chunk of time you free up, such as a walk, a book or a stretch.'
+  - name: 'Pick one app'
+    text: 'Open last week''s report in Screen Time on iPhone or Digital Wellbeing on Android and choose the app you would most like less of.'
+  - name: 'Remove the triggers'
+    text: 'Turn off its notifications and move it off the first screen of your phone.'
+  - name: 'Move the charger'
+    text: 'Charge the phone outside the bedroom and use an alarm clock.'
+  - name: 'Set a daily limit'
+    text: 'Set a limit about a quarter below your current daily average, so that you can keep it.'
+  - name: 'Add a pause'
+    text: 'If you open the app many times a day without deciding to, put a short pause in front of it.'
+  - name: 'Choose a replacement'
+    text: 'Decide on one thing to do in the freed time and put it where the phone used to be.'
+  - name: 'Compare after two weeks'
+    text: 'Look at the same report again. Keep what worked, and change one thing if the number did not move.'
+faq:
+  - question: 'What is the fastest way to reduce screen time?'
+    answer: 'Do three things tonight: turn off notifications from your most-used app, move it off the first screen, and charge the phone in another room. It takes about ten minutes. It removes the red dots, the easy tap and the last hour in bed, which are the three moments when most people scroll without meaning to.'
+  - question: 'How much screen time is too much?'
+    answer: 'There is no agreed limit for adults. A better test is what it replaces. If your phone regularly takes time from sleep, movement, work or people you care about, it is too much for you, even if the number looks normal. If it doesn''t, a high number may just mean that you read or work on a screen.'
+  - question: 'How long does it take to reduce screen time?'
+    answer: 'Changes to your phone show up in the first week, because there are simply fewer triggers. The habit takes longer, and the first weeks go up and down. Compare whole weeks rather than days, and give each change two weeks before you decide whether it did anything.'
+  - question: 'Why does my screen time keep going back up?'
+    answer: 'Usually for one of three reasons. The limit was so strict that you switched it off. The time moved to another app or your laptop. Or nothing took the place of scrolling, so boredom brought you back. Loosen the limit, look at the whole report, and choose something specific to do instead.'
+  - question: 'Do I have to delete social media?'
+    answer: 'No. Many people do well by keeping it and making it harder to open by accident. Deleting is worth a try if an app reliably makes you feel worse, or if every softer change has failed. You can also delete just the app and use the website, which is slower and duller, and that helps.'
 ---
 
-Most of us spend more time on our phones than we mean to. The fix isn't more willpower; it's a handful of small changes to your phone and your day that make the automatic stuff harder and the intentional stuff easier. Here are ten, in a sensible order. Pick two or three to start.
+You have probably tried to use your phone less by deciding to. It lasts until about Wednesday.
 
-## Why does screen time matter so much?
-
-Let's be honest: most of us spend way more time on our phones than we'd like to admit. You probably know the feeling -- you pick up your phone to check one thing and suddenly 45 minutes have vanished into a scroll hole. It's not a character flaw. Smartphones and the apps on them are deliberately designed to hold your attention through variable rewards, infinite scrolling, and dopamine-triggering notifications.
-
-The effects are real, though. Too much screen time messes with your sleep, chips away at your ability to focus, and can leave you feeling drained instead of rested. The good news? Even small reductions tend to have an outsized impact on how you feel day to day.
-
-## Why do most screen time fixes fail?
-
-Traditional approaches to cutting screen time lean on willpower or straight-up blocking. You've probably tried some version of these:
-
-- Deleting apps entirely (only to reinstall them days later)
-- Using app blockers that prevent access (which just feels punishing)
-- Setting timers that you repeatedly override
-- Making resolutions that fizzle within weeks
-
-These methods tend to fail because they treat the symptom, not the cause. Restriction without awareness doesn't stick. What actually works is building self-awareness around your habits -- understanding why you reach for your phone in the first place.
-
-## What are the best ways to reduce screen time?
-
-### 1. Track Your Current Usage Without Judgment
-
-You can't change what you don't notice. Most people are genuinely surprised when they see their actual screen time numbers for the first time.
-
-Start by installing a usage tracking app that runs quietly in the background. For one week, simply observe your patterns without trying to change anything. Look for:
-
-- Which apps consume the most time
-- When you reach for your phone most often
-- What triggers mindless scrolling
-- How you feel after extended sessions
-
-You may already have what you need: iPhone Screen Time (Settings > Screen Time) and Android Digital Wellbeing both show your usage by app. Respite tracks it too, with streaks, and keeps your usage history on your device unless you turn on sync (no account needed). Often, the awareness alone is enough to nudge your numbers down.
-
-### 2. Set Realistic Daily Limits (Not Arbitrary Ones)
-
-If you go from three hours of Instagram to 30 minutes overnight, you're going to bounce back hard. Extreme restrictions tend to backfire -- the desire to rebel kicks in and you end up scrolling even more.
-
-Instead, reduce by 10-15% weekly. If you currently spend 2 hours on social media, aim for 1 hour 45 minutes this week, then 1 hour 30 minutes next week. It feels almost too easy, and that's the point. Stretch goals work. Fantasy goals don't.
-
-Set the limits in Settings > Screen Time > Time Allowances on iPhone (by category; App Limits on iOS 26 and earlier), or with app timers in Digital Wellbeing on Android. Respite also has daily limits and timers. If you want to see how the hours add up first, try the [screen time calculator](/screen-time-calculator/).
-
-### 3. Enable Grayscale Mode
-
-Color is one of the biggest attention grabbers on your screen. Those red notification badges, bright images, and vibrant app icons? They're doing more to keep you engaged than you'd think.
-
-Switching to grayscale makes your phone noticeably less appealing -- more like a tool, less like a slot machine.
-
-How to enable:
-- iPhone: Settings, then Accessibility, then Display & Text Size, then Color Filters, then Grayscale
-- Android: Settings, then Accessibility, then Color & Contrast, then Grayscale (varies by manufacturer)
-
-Try it for a week. You'll be surprised how much less tempting your phone becomes.
-
-### 4. Create Phone-Free Zones and Times
-
-If your phone isn't within reach, you can't pick it up. Simple, but it works remarkably well.
-
-Set up some clear boundaries:
-
-- Bedroom: No phones after 9 PM or in the bedroom overnight (get yourself an actual alarm clock)
-- Dining table: All meals are phone-free
-- First hour: No screens for the first 60 minutes after waking
-- Bathroom: Leave your phone outside -- this is prime mindless scrolling territory
-
-Physical separation creates friction, and friction is your friend when you're trying to be more intentional.
-
-### 5. Turn Off All Non-Essential Notifications
-
-Every buzz, banner, and badge is an engineered interruption designed to pull you back into an app. Most of them aren't worth your attention.
-
-Audit your notifications ruthlessly:
-
-- Keep: Calls, messages from important contacts, calendar alerts
-- Disable: Social media, news, promotional emails, app suggestions, game alerts
-
-On iPhone, go to Settings, then Notifications, and disable everything except essential apps. On Android: Settings, then Notifications, then App notifications.
-
-The first couple of days you might feel some FOMO. After that, most people describe it as a genuine relief. You're back in control.
-
-### 6. Use Mindful Interventions, Not Hard Blocks
-
-Blocking apps completely feels like punishment, and people tend to find workarounds fast. A better approach is creating a moment of pause -- just enough space to make a conscious choice.
-
-This is where Respite comes in. Instead of preventing access to Instagram, it adds a short, gentle pause before the app opens. You can always proceed, but that brief pause is often enough to break the autopilot loop. [Download Respite](/download/) to try it free on iPhone, Android, Chrome or Firefox.
-
-The difference between a mindful nudge and a hard block is large. One builds self-awareness over time; the other can just build frustration. We explain the trade-off in [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/), and the reasoning in [the science of friction](/blog/science-of-friction/).
-
-### 7. Build Replacement Habits
-
-Here's a pattern that trips people up: they cut screen time but don't replace it with anything, so they feel restless and drift right back to old habits.
-
-For every chunk of screen time you cut, have something ready to fill the gap:
-
-- Morning scrolling becomes a morning walk or journaling
-- Evening YouTube becomes reading or evening stretches
-- Waiting in line becomes breathing exercises or people-watching
-- Bored at home becomes board games, cooking, or instrument practice
-
-The more specific you are, the better. "When I feel the urge to scroll, I'll do [this specific thing]" works much better than a vague intention to use your phone less.
-
-### 8. Charge Your Phone Outside the Bedroom
-
-Phones in bedrooms are sleep killers. Between the blue light, the late-night "just one more scroll" sessions, and waking up to notifications, it's a recipe for poor rest.
-
-Get an alarm clock (they're cheap) and charge your phone in another room overnight. This one change tends to improve sleep quality noticeably -- and you get a calmer start to your morning instead of waking up to a wall of notifications.
-
-### 9. Use Focus Modes and Do Not Disturb Strategically
-
-Different parts of your day need different levels of connectivity. Your phone should adapt to what you're doing, not constantly compete for your attention.
-
-Create custom focus modes (Focus on iPhone; Focus mode and Do Not Disturb in Digital Wellbeing on Android):
-
-- Work mode: Only work apps and urgent contacts available
-- Family mode: Only calls and family messaging
-- Sleep mode: Everything off except emergency contacts
-- Creative mode: All notifications disabled, only creative tools accessible
-
-Schedule these automatically. Both iOS and Android make this straightforward, and once it's set up, your phone works with you instead of against you.
-
-### 10. Practice the "Phone Stack" with Friends
-
-When you're eating out with friends, everyone puts their phone face-down in a stack on the table. First person to check theirs picks up the bill (or does the dishes, or buys the next round -- whatever stakes your group agrees on).
-
-It's simple, a bit silly, and it works. Turning screen time reduction into a social thing makes it way more sustainable than going it alone. Plus, you actually end up having a real conversation.
-
-## How Respite Helps You Reduce Screen Time
-
-These strategies work well on their own, but they're even better together -- and that's where Respite fits in.
-
-Respite is a free digital wellbeing app for iPhone, Android, Chrome and Firefox that combines usage tracking, a pause before the apps you pick, daily limits and timers, and streaks in one place. Here's how it supports the strategies above:
-
-- Tracking: see where your time goes, by app and over time
-- A mindful pause: a gentle moment of awareness before apps open, without blocking them
-- Limits and timers: set realistic daily limits for your problem apps
-- Privacy: your usage history stays on your device unless you turn on sync, and no account is needed (sign in only for sync or Plus)
-- Streaks: build momentum with daily streak counts
-
-Unlike blocking apps that rely on restriction, Respite helps you build awareness so you can make conscious choices. For a comparison with other tools see the [best screen time apps in 2026](/blog/best-screen-time-apps-2026/).
-
-## Measuring Your Progress
-
-Here are some useful metrics to keep an eye on:
-
-Quantitative:
-- Total daily screen time (aim for a 15-20% reduction over a month)
-- App-specific usage, especially for your problem apps
-- Number of phone pickups per day
-- How long you go in the morning before checking your phone
-
-Qualitative:
-- How you feel after phone sessions -- energized or drained?
-- Quality of sleep
-- Depth of focus during work
-- How present you feel during conversations
-
-Don't expect a straight line. Some weeks you'll nail it, other weeks you'll slip. That's normal. Pay attention to the overall trend, not any single day.
-
-## Common Challenges and How to Overcome Them
-
-### "I need my phone for work"
-
-Separate work and personal use as much as you can. Use work apps during work hours only. Focus modes are great for this -- disable personal apps during work and work apps during personal time.
-
-### "I'm bored without my phone"
-
-This is more common than people admit. But here's the thing: boredom is actually useful. It's when creativity and reflection happen. Try sitting with it for five minutes before reaching for your phone. You might be surprised what comes up.
-
-### "My friends get upset when I don't respond immediately"
-
-Set expectations early. Let people know you check messages at specific times -- morning, lunch, evening, whatever works for you. The people who matter will get it. And if someone expects you to be available 24/7, that's worth a separate conversation.
-
-### "I keep breaking my own rules"
-
-Be kind to yourself here. Changing habits is genuinely hard, and it's rarely a straight line. Every time you catch yourself in the middle of mindless scrolling, that's actually a win -- you noticed. Don't beat yourself up; adjust your approach and keep going.
-
-## What about kids and families?
-
-Most of these methods work for kids with adjustments: more parental involvement, clearer boundaries and an emphasis on replacement activities. Model the behavior you want to see, because kids pick up on their parents' phone habits fast. Our [guide for parents](/blog/screen-time-for-parents/) goes deeper.
+That isn't weakness. Deciding is slow and opening an app is fast. So this list starts with changes to your phone that work while you aren't paying attention, and leaves the ones that need effort for later.
 
 ## Where should I start?
 
-Reducing screen time isn't about following a rigid set of rules perfectly. It's about paying attention, making more deliberate choices, and gradually shifting how you interact with your devices.
+With the report you already have. On iPhone it's in **Settings › Screen Time**. On Android it's in **Settings › Digital Wellbeing & parental controls**. Look at last week, not today.
 
-Pick one strategy from this list and try it for a week. If it clicks, add another. If it doesn't, try a different one. There's no single right approach -- what matters is finding what works for you.
+Find the app you would most like less of, then look at how you use it:
 
-And give yourself some grace along the way. You're pushing back against systems that entire teams of engineers built to keep you engaged. The fact that you're thinking about it at all puts you ahead of most people.
+| What the report shows | What is going on | What helps most |
+|---|---|---|
+| Many opens, few minutes each | A reflex | A pause (change 6) |
+| Few opens, very long stays | You get lost inside | A limit or a schedule (changes 4 and 5) |
+| Mostly after 10 pm | Tired scrolling | Move the charger (change 3) |
+| Spread over ten apps | Boredom | A replacement (change 8) |
+
+Write the weekly number down. You'll want it in two weeks.
+
+## Ten minutes, no willpower
+
+### 1. Turn off notifications that aren't from people
+
+Keep calls, messages from real people and your calendar. Turn off likes, news, offers and reminders to come back. This is the change with the best return, because every buzz you don't get is an opening you don't have to resist.
+
+### 2. Move the app off your first screen
+
+Put maps, camera and notes there instead. Your app is still two swipes away. Those two swipes are often enough to remember that you wanted something else.
+
+### 3. Charge the phone outside the bedroom
+
+It ends the last scroll of the day and the first one. You need an alarm clock, and that is the whole cost. If nights are your main problem, read [how to stop scrolling at night](/blog/stop-scrolling-at-night/).
+
+## Fifteen minutes, one decision
+
+### 4. Set a limit you can keep
+
+Don't go from two hours to twenty minutes. Take your daily average and cut about a quarter. A limit that you keep for a month does more than one that you delete on day two.
+
+- **iPhone:** Settings › Screen Time › Time Allowances. On iOS 26 and earlier it's App Limits. The steps are in [how to block apps on iPhone](/blog/how-to-block-apps-iphone/).
+- **Android:** Digital Wellbeing › App timers. Set the PIN too, as described in [making Digital Wellbeing stricter](/blog/google-digital-wellbeing-alternatives/).
+
+### 5. Close certain hours completely
+
+A limit counts minutes. A schedule protects time: no social apps before 9 am, for example, or after 10 pm. It is easier to live with, because the question doesn't come up again every evening. See [how to schedule app blocking](/blog/schedule-app-blocking-iphone-android/).
+
+### 6. Put a pause before the app you open on autopilot
+
+If you open the same app forty times a day, a limit comes too late. You need something between your thumb and the feed.
+
+[Respite](/download/), our free app for iPhone, Android, Chrome and Firefox, puts a short pause there. You choose the apps, and you can always go on. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) of a similar app, One Sec, reported 57% fewer openings. [Apps like One Sec](/blog/one-sec-alternatives/) lists the other options.
+
+### 7. Try gray for a week
+
+Without color, feeds are dull and red dots aren't red. On iPhone: Settings › Accessibility › Display & Text Size › Color Filters. On Android, Bedtime mode can do it, on a schedule. Some people love it, and some switch it off the first time they look at a photo. A week is enough to know.
+
+## The ones that take some effort
+
+### 8. Decide what comes instead
+
+This is where most attempts fail. If you save an hour and have no plan for it, the hour goes to another screen.
+
+Be exact. "Read more" isn't a plan. "The book is on the pillow, and the phone is in the kitchen" is. Easy things count: a walk round the block, one song, a phone call.
+
+### 9. Give the phone a place
+
+At home, it lives on a shelf by the door, not in your pocket. At meals, it isn't on the table. When you need it, you get up. You will be surprised how often you don't.
+
+### 10. Tell one person
+
+Say what you are changing and ask them to do it too. Partners, flatmates and children make very good inspectors.
+
+## What doesn't work well?
+
+- **Changing ten things on Sunday.** By Tuesday you won't know which one annoyed you.
+- **Deleting everything.** It works for some. Others reinstall within days and feel worse.
+- **A number from the internet.** "Two hours a day" may be right for someone else.
+- **Shame.** Feeling bad is one of the reasons people pick up the phone.
+
+## A two-week plan
+
+| Days | Do this |
+|---|---|
+| 1 | Note last week's number. Do changes 1, 2 and 3. |
+| 2 to 4 | Nothing new. Notice when you reach for the phone. |
+| 5 | Add one of 4, 5 or 6, whichever fits your report. |
+| 6 to 13 | Keep going. If you break a limit, make it looser instead of removing it. |
+| 14 | Compare the two weeks. Keep what worked. |
+
+A good result is a drop you can feel, such as an evening that belongs to you. To see what it adds up to, put your numbers in the [screen time calculator](/screen-time-calculator/).
+
+## What if I need my phone for work?
+
+Then don't count work. Look only at the apps you use for yourself. Focus on iPhone and Focus mode on Android can keep the two apart: during work hours, the private apps are quiet, and afterwards the work apps are. More in [digital wellbeing at work](/blog/digital-wellbeing-at-work/).
+
+## When should I get help?
+
+If your phone use costs you sleep, work or relationships and you can't change it, or if you mostly scroll to get away from feeling low or anxious, talk to a doctor or a therapist. [Where to find help](/blog/phone-addiction-help/) has places to start.
 
 ## Next step
 
-Want to know where you stand? Take the free [Phone Addiction Quiz](/quiz/) first, then [download Respite](/download/) and add a pause to your top two apps.
+Do the first three changes before you go to bed tonight. If you find yourself in the same app tomorrow without knowing how, that is the one to put a [pause](/download/) on.
 
----
+## Related articles
 
-**Related Articles:**
-- [Understanding Digital Wellbeing and Why It Matters](/blog/what-is-digital-wellbeing/)
-- [Stop Checking Phone First Thing in Morning](/blog/stop-checking-phone-morning/)
-- [Stop Scrolling at Night](/blog/stop-scrolling-at-night/)
-- [Productive Without Deleting Social Media](/blog/productive-without-deleting-social/)
-- [Privacy-First Screen Time Tracking: Why It Matters](/blog/privacy-first-screen-time-tracking/)
-- [Best Digital Wellbeing Apps 2026](/blog/best-digital-wellbeing-apps-2026/)
-- [7-Day Digital Detox Challenge](/blog/digital-detox-challenge/)
-- [Best Screen Time Apps for Students](/blog/screen-time-apps-for-students/)
+- [What is digital wellbeing?](/blog/what-is-digital-wellbeing/)
+- [Best digital wellbeing apps](/blog/best-digital-wellbeing-apps-2026/)
+- [What to do instead of scrolling](/blog/healthy-alternatives-scrolling/)
