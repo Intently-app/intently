@@ -27,13 +27,13 @@ howToSteps:
     text: "Go to Passcode & Management > Lock Screen Time Settings and set a passcode. On iOS 26 and earlier, Lock Screen Time Settings is on the main Screen Time page. Let someone else choose the code."
 faq:
   - question: 'Can I block just one app on iPhone?'
-    answer: 'On iOS 26 and earlier, yes: App Limits, Add Limit, then pick the app inside its category. On iOS 27, Apple''s allowances are set per category, so TikTok and Instagram share one time. For one app on its own, use an app such as Respite, ScreenZen or Opal, which let you choose apps one by one.'
+    answer: 'On iOS 26 and earlier, yes: App Limits, Add Limit, then pick the app inside its category. On iOS 27, Apple''s allowances are set per category, so you can''t give one app its own time. For one app on its own, use an app such as Respite, ScreenZen or Opal, which let you choose apps one by one.'
   - question: 'How do I block an app without deleting it?'
     answer: 'Give its category the shortest daily time you can, take the app off the Always Allowed list, and lock Screen Time with a passcode. Your account and messages stay as they are. If you only want it gone at night or at work, use a Screen Time Schedule instead, so that it comes back by itself.'
   - question: 'How do I stop myself from ignoring the limit?'
     answer: 'Set a Screen Time passcode that you don''t know. Ask a friend or partner to type it in and keep it. Every way around the limit then goes through a person, which is usually enough. If nobody can help, use a blocker with a mode you can''t cancel, such as Opal''s Hard Mode or Freedom''s Locked Mode.'
   - question: 'Can I block apps on iPhone for free?'
-    answer: 'Yes. Screen Time is part of iOS and covers daily limits, set hours and a passcode. ScreenZen and Respite are free apps that add a wait or a pause before an app opens, and let you pick apps one by one. Respite can also lock a schedule while it runs. You need a paid app mainly for longer blocks across your phone and computer.'
+    answer: 'Yes. Screen Time is part of iOS and covers daily limits, set hours and a passcode. ScreenZen and Respite are free apps that add a wait or a pause before an app opens, and let you pick apps one by one. Respite can also lock a schedule while it runs.'
   - question: 'Why does my iPhone still open a blocked app?'
     answer: 'Check four things. The app may be on the Always Allowed list. The limit may be on a different category than you think. You may have tapped Ignore Limit for today. Or you are opening the website in Safari: iOS 27 can cover an app''s own site, while on older versions you add the site to the limit yourself.'
 ---
@@ -113,16 +113,16 @@ Screen Time falls short in three cases:
 | What is missing | Apps that do it | Price at the time of writing |
 |---|---|---|
 | One app at a time, on iOS 27 | Respite, ScreenZen | Free |
-| A block you can't cancel | Opal (Hard Mode), Freedom (Locked Mode), Refocus | Paid plans, around $40 to $100 a year |
+| A block you can't cancel | Opal (Hard Mode), Freedom (Locked Mode) | Paid plans, around $40 to $100 a year |
 | Phone and computer together | Freedom | Free for sessions up to two hours; around $40 a year for the rest |
 
-All of them use Apple's own Screen Time tools underneath, so you give permission once when you set them up. The full list, from strict to gentle, is in [best app blockers](/blog/best-app-blocker/).
+The full list, from strict to gentle, is in [best app blockers](/blog/best-app-blocker/).
 
 ## What if I keep turning the block off?
 
 That tells you something. A block is good at protecting time you planned. It is bad at the thirty small opens you never decided to make, and you will switch it off to get to the one that matters.
 
-For those, put a pause in front of the app instead. **Respite** is our free app for this. You pick the apps one by one, Apple's Screen Time screen appears before they open, and you decide. You can add a daily limit; when it runs out, the app stays locked until midnight. It needs no account unless you want sync.
+For those, put a pause in front of the app instead. **Respite** is our free app for this. You pick the apps one by one, Apple's Screen Time screen appears before they open, and you decide. You can add a daily limit; when it runs out, the app is locked until midnight; after a short wait you can still take a few more minutes. It needs no account unless you want sync.
 
 A pair that works for many people: a schedule for the night, a pause for the day.
 

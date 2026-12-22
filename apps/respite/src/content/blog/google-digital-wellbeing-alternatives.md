@@ -9,7 +9,7 @@ keyTakeaways:
   - 'Try the App limits PIN first. It fixes the biggest weakness in a minute.'
   - 'Digital Wellbeing acts when time runs out. A pause app acts before you open.'
   - 'Respite, ScreenZen and Nudge are free on Android.'
-  - 'Keep Bedtime mode. Few other apps turn the screen gray and quiet at night.'
+  - 'Keep Bedtime mode. It turns the screen gray and quiet at night.'
 section: 'App Comparisons'
 tags: ['google digital wellbeing alternatives', 'digital wellbeing alternative', 'digital wellbeing', 'Android', 'screen time', 'privacy', 'app alternatives']
 heroImage: '/images/blog/google-digital-wellbeing-alternatives.jpg'
@@ -20,7 +20,7 @@ faq:
   - question: 'Is Digital Wellbeing good enough on its own?'
     answer: 'For many people, yes. It has app timers, Focus mode, Bedtime mode and a clear dashboard, and it costs nothing. It stops being enough when you keep deleting your own timers, or when the problem is opening apps without thinking, because it does nothing at that moment.'
   - question: 'Can I turn off or uninstall Digital Wellbeing?'
-    answer: 'On most phones it is a system app, so you can''t fully remove it, though you can turn off its usage access in its settings. There is little reason to. Other screen time apps don''t depend on it and don''t clash with it, as long as you don''t set a timer for the same app in both.'
+    answer: 'You don''t need to. Delete its timers and turn off its schedules, and it stops stepping in; its charts stay useful. If you keep both, don''t set a timer for the same app in each, or you will be stopped twice. Whether it can be removed completely depends on the phone maker.'
   - question: 'Which alternative works on iPhone and a computer too?'
     answer: 'Respite runs on iPhone, Android, Chrome and Firefox. ScreenZen runs on iPhone, Android, Mac and Windows. StayFree covers Android, iPhone, Windows, Mac and Chrome. Freedom blocks phones and computers together, with a free plan for sessions of up to two hours. Digital Wellbeing itself is only on Android.'
 ---
@@ -50,7 +50,7 @@ If this solves it, close this page. You don't need another app.
 |---|---|---|
 | A pause before an app opens | Most opens aren't decisions | Respite, ScreenZen, One Sec, Nudge |
 | Blocking only Reels or Shorts | You need the chat, not the feed | Respite, Nudge |
-| Rules you can't undo alone | The PIN needs a second person | ScreenZen's lock mode |
+| Rules that are hard to undo | The PIN needs a second person | ScreenZen's lock mode |
 | Statistics from all your devices | Your laptop counts too | StayFree |
 | A reason to keep going | Numbers alone get boring | Respite, Forest |
 
@@ -94,7 +94,7 @@ Nudge is a free, open-source blocker on F-Droid. It can delay an app, block it, 
 ## One Sec, Freedom and Forest: for one clear need
 
 - **One Sec** asks you to breathe before an app opens. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) reported 57% fewer openings. It is free for one app.
-- **Freedom** blocks your phone and computer in one session, which none of the others here promises.
+- **Freedom** blocks your phone and computer in one session.
 - **Forest** grows a tree while you leave the phone alone. Good for a study hour, no help between them. See [Forest alternatives](/blog/forest-app-alternatives/).
 
 ## Will two apps clash with each other?

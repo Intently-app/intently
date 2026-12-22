@@ -98,7 +98,7 @@ Use a schedule in your phone's own settings to shut distracting apps at night or
 
 A few seconds between the tap and the app are often enough to notice what you are doing. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) of one such app, One Sec, reported 57% fewer openings.
 
-[Respite](/download/), our app, does this for free on iPhone, Android, Chrome and Firefox. You choose the apps, and you can continue past the pause. It is one option of several; [best digital wellbeing apps](/blog/best-digital-wellbeing-apps-2026/) compares them by problem.
+**Respite**, our app, does this for free on iPhone, Android, Chrome and Firefox. You choose the apps, and you can continue past the pause. It is one option of several; [best digital wellbeing apps](/blog/best-digital-wellbeing-apps-2026/) compares them by problem.
 
 ## What does research say?
 
@@ -129,6 +129,10 @@ If you keep losing sleep, work or relationships to your phone and can't change i
 - **Days 5 to 7:** notice what you reach for when it isn't there.
 
 At the end, keep what you barely noticed and drop what annoyed you. That is all digital wellbeing is: small changes that you don't have to think about any more.
+
+## Next step
+
+Do day 1 now: open last week's report and find your worst app. If you open it without meaning to, [Respite](/download/) can put a pause in front of it, free.
 
 ## Related articles
 

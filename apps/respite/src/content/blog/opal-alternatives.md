@@ -22,7 +22,7 @@ faq:
   - question: 'What is the best Opal alternative for Android?'
     answer: 'Opal is on Android too, so you may not need one. If the price is the reason, ScreenZen and Respite are free there, and Nudge is a free, open-source blocker from F-Droid. Google''s Digital Wellbeing covers simple timers and is already on most Android phones, with a PIN if you want it to be harder to undo.'
   - question: 'How do I cancel Opal?'
-    answer: 'Cancel where you paid. On iPhone, open Settings, tap your name, then Subscriptions. On Android, open Google Play, then Payments and subscriptions. Deleting the app doesn''t stop the renewal. End any running session first, because an active block can make it harder to change things on your phone.'
+    answer: 'Cancel where you paid. On iPhone, open Settings, tap your name, then Subscriptions. On Android, open Google Play, then Payments and subscriptions. Deleting the app doesn''t stop the renewal.'
 ---
 
 Opal is well made. It looks good, it blocks properly, and its Hard Mode is one of the few that you really can't cancel.
@@ -60,7 +60,7 @@ If you have one problem app, that can be enough. Use it for two weeks before you
 
 What the free plan leaves out is Hard Mode. In Hard Mode you can't end or change a block, except with one emergency pass a week.
 
-## ScreenZen: the free one that does the most
+## ScreenZen: free, with limits and a lock
 
 **Runs on**: iPhone, Android, Mac, Windows | **Price**: Free (donations)
 
@@ -72,9 +72,9 @@ You give up Opal's design and its reports. We found no browser extension. If the
 
 **Runs on**: iPhone, Android, Chrome, Firefox | **Price**: Free (optional Plus upgrade)
 
-Opal and Respite step in at different moments. An Opal rule starts when a session begins or a limit runs out. Respite, which we make, starts when your thumb lands on the app: a short pause, then you decide.
+Opal and Respite step in at different moments. An Opal rule works during a session, on a schedule, or once you use up a time or a number of opens. Respite, which we make, starts when your thumb lands on the app: a short pause, then you decide.
 
-That suits you if you open apps without meaning to. For the app you can't trust yourself with, add a daily limit. In Chrome and Firefox it covers websites as well.
+That suits you if you open apps without meaning to. For an app that takes too much time, add a daily limit; when it runs out, the app is locked until midnight; after a short wait you can still take a few more minutes. In Chrome and Firefox it covers websites as well.
 
 For set hours, use a schedule or a focus session: while one runs, there is no "continue" button. One schedule and sessions of up to 25 minutes are free.
 
@@ -86,7 +86,7 @@ The [short version of this switch](/compare/#opal) fits on one screen, and [Resp
 
 ## Jomo and Refocus: strict on iPhone, for less
 
-**Jomo** is the nearest thing to Opal at a lower price: schedules, limits, focus timers and a Strict Mode that locks your rules for seven days or behind a password. To open a blocked app you can be asked to do a small exercise first. It is around $30 a year and runs on iPhone and Mac.
+**Jomo** is another strict blocker at a lower price. Its Strict Mode locks your rules for seven days or behind a password. To open a blocked app you can be asked to do a small exercise first. It is around $30 a year and runs on iPhone and Mac.
 
 **Refocus** goes further in making you work for it. To undo a block you may need to scan an NFC tag or copy out a text. It can also block by place, such as the library. Pro is around $50 a year. See [Respite vs Refocus](/blog/respite-vs-refocus/).
 
@@ -96,7 +96,7 @@ The [short version of this switch](/compare/#opal) fits on one screen, and [Resp
 
 Opal covers Mac but not Windows. Freedom covers both, and one session blocks your phone and your computer together. The free plan allows sessions of up to two hours. More in [apps like Freedom](/blog/freedom-alternatives/).
 
-If only the computer matters, **Cold Turkey** is a one-time purchase and stricter than either.
+If only the computer matters, **Cold Turkey** is a one-time purchase. Its paid version can lock a block and protect it with a password.
 
 ## Is a free app really enough?
 

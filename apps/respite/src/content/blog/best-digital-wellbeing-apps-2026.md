@@ -22,9 +22,9 @@ faq:
   - question: 'Is there a digital wellbeing extension for the browser?'
     answer: 'Yes. Respite has one for Chrome and Firefox, with a pause and daily limits for the sites you pick. LeechBlock is a free site blocker for Firefox, Chrome and Edge. StayFree and StayFocusd track and limit sites in Chrome, and Forest''s extension runs focus sessions in Chrome and Firefox.'
   - question: 'Do digital wellbeing apps actually work?'
-    answer: 'They can, when the app fits the problem. A study of One Sec in PNAS reported 57% fewer openings with a pause before the app. Blocking works while it is on. Statistics alone change little for most people. Whatever you choose, compare your phone''s own weekly report before and after two weeks.'
+    answer: 'They can, when the app fits the problem. A study of One Sec in PNAS reported 57% fewer openings with a pause before the app. That is one study of one app, so test for yourself. Whatever you choose, compare your phone''s own weekly report before and after two weeks.'
   - question: 'Which digital wellbeing apps are good for teenagers?'
-    answer: 'Start with the phone''s own family tools, Family Sharing on iPhone or Google Family Link on Android, because the limits are set together with a parent. For older teenagers a pause or focus app they chose themselves usually lasts longer than one that was installed for them. Forest and Respite both reward good days, which helps.'
+    answer: 'Start with the phone''s own family tools, Family Sharing on iPhone or Google Family Link on Android, because the limits are set together with a parent. With older teenagers, let them choose the app and set it up together. Forest and Respite both reward good days, which helps.'
 ---
 
 Most lists of digital wellbeing apps rank ten apps from best to worst. That isn't how it works. An app that is perfect for someone who loses evenings to YouTube is useless for someone who checks Instagram sixty times a day.
@@ -78,7 +78,7 @@ A schedule can be locked while it runs.
 
 **Skip it if** you want to block whole programs on a computer. In the browser it covers websites only.
 
-**One Sec** has the best evidence of any app here: a [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) that reported 57% fewer app openings. Before an app opens you breathe, turn the phone round or type a line of text. It covers one app for free.
+**One Sec** has a study behind it, [published in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120), which reported 57% fewer app openings. Before an app opens you breathe, turn the phone round or type a line of text. It covers one app for free.
 
 **Skip it if** you need five apps covered and don't want a subscription. There are [free apps like One Sec](/blog/one-sec-alternatives/).
 
@@ -106,7 +106,7 @@ A schedule can be locked while it runs.
 
 ## For people who like nice tools: Opal
 
-**Opal** blocks by schedule, time or number of opens, and it is the best-looking app here. Hard Mode can't be cancelled, but it is in Pro, at around $100 a year.
+**Opal** blocks by schedule, time or number of opens, and it is the best-looking app here. Hard Mode can't be cancelled, apart from one emergency pass a week, and it is in Pro, at around $100 a year.
 
 **Skip it if** you only want limits. [Cheaper Opal alternatives](/blog/opal-alternatives/) do those.
 

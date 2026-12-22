@@ -57,7 +57,7 @@ The timed unlock is the clever part: a pause at the start and an end you didn't 
 
 You pick the apps (and, in Chrome and Firefox, the websites). Before one opens, a short pause appears. On Android and in the browser it can be a question, a breathing exercise or your own numbers. On iPhone it is Apple's Screen Time screen, so it looks plainer.
 
-You can go on past the pause. For apps where that isn't enough, you set a daily limit, or block set hours with a schedule. On iPhone the app locks when the limit is used up and opens again at midnight.
+You can go on past the pause. For apps where that isn't enough, you set a daily limit, or block set hours with a schedule. When the limit is used up, the app is locked until midnight; after a short wait you can still take a few more minutes.
 
 ## Where does FlowBuddy win?
 
