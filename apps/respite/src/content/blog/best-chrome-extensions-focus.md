@@ -99,7 +99,7 @@ Its maker describes it as mostly finished. When a site changes its design, the f
 
 **Price**: Free with ads; optional Plus | **Also for**: iPhone, Android, Firefox
 
-Start a session, and a tree grows while you stay with your work. It is a timer with feelings, and its Deep Focus keeps you off other sites. It helps you begin, and does nothing until you press the button. See [apps like Forest](/blog/forest-app-alternatives/).
+Start a session, and a tree grows while you stay with your work. It is a timer with feelings, and its Deep Focus keeps you off other sites. It is for the moment you want to begin. See [apps like Forest](/blog/forest-app-alternatives/).
 
 ### StayFree: for the numbers
 

@@ -1,14 +1,14 @@
 ---
 title: 'Best Forest App Alternatives 2026 (and What Forest Costs)'
-description: 'Is the Forest app still free? What it costs now, the closest alternatives such as Flora, and what to use for the hours when no focus timer is running.'
+description: 'Is the Forest app still free? What it costs now, the closest alternatives such as Flora, and what to use when you open apps without thinking.'
 pubDate: 2026-02-01
 updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'The closest alternative to the Forest app is Flora, a free focus timer that also grows trees and lets friends plant together. Forest itself is now free with ads, plus an optional Plus subscription; the old one-time purchase is no longer sold. If you mainly pick up your phone between sessions, a timer won''t help. Use a pause app such as Respite or ScreenZen, both free.'
+answer: 'The closest alternative to the Forest app is Flora, a free focus timer that also grows trees and lets friends plant together. Forest itself is now free with ads, plus an optional Plus subscription; the old one-time purchase is no longer sold. If you mainly open apps without thinking, a timer won''t catch that. Use a pause app such as Respite or ScreenZen, both free.'
 keyTakeaways:
   - 'Forest is free with some ads. Plus is a subscription, and its price varies by region.'
   - 'Flora is the nearest swap: same idea, friends included, free to start.'
-  - 'A focus timer works only after you press start.'
+  - 'Forest can also block on a schedule: one app for free, more with Plus.'
   - 'Forest for sessions and a pause app for the rest of the day go well together.'
 section: 'App Comparisons'
 tags: ['forest app alternatives', 'forest app alternative', 'forest alternative free', 'apps like forest', 'forest app cost', 'flora alternatives', 'focus apps', 'screen time']
@@ -16,32 +16,32 @@ heroImage: '/images/blog/forest-app-alternatives.jpg'
 heroImageAlt: 'A garden-shop rack of seed packets showing a cactus, bean, sunflower, mushrooms and an acorn seedling being picked.'
 faq:
   - question: 'Is the Forest app free?'
-    answer: 'Yes. The free version has the focus timer, group planting and app blocking during a session, and it shows ads outside sessions. Forest Plus is an optional subscription that removes the ads and adds more; its price depends on your region, so check the store. The one-time Forest Pro is no longer sold to new users.'
+    answer: 'Yes. The free version has the focus timer, group planting, app blocking during a session and a scheduled block for one app, and it shows ads outside sessions. Forest Plus is an optional subscription that removes the ads and adds more; its price depends on your region, so check the store. The one-time Forest Pro is no longer sold to new users.'
   - question: 'What app is similar to Forest?'
     answer: 'Flora is the most similar. You start a timer, a plant grows, and it dies if you leave the app. Friends can plant together. It is free with small in-app purchases. For focus sessions without trees, your phone has Focus built in, and Respite has free sessions of up to 25 minutes.'
   - question: 'Does Forest really plant trees?'
     answer: 'Forest says that it works with the nonprofit Trees for the Future. People with Plus, or the older Pro, can spend the coins they earn on real trees, up to five per account. Free users can''t order a tree themselves. Flora offers real trees as well, as a paid option that you choose to join.'
   - question: 'Is there a Forest alternative for the whole day?'
-    answer: 'Forest works during sessions you start. For the rest of the day you need something that reacts when you open an app. Respite puts a pause there on iPhone, Android, Chrome and Firefox, with daily limits and streaks. ScreenZen makes you wait and can lock your limits. Both are free.'
+    answer: 'Forest can block an app at hours you set, with Time Guard: one app for free, more with Plus. If you want something that reacts each time you open an app, you need a pause. Respite puts a pause there on iPhone, Android, Chrome and Firefox, with daily limits and streaks. ScreenZen makes you wait and can lock your limits. Both are free.'
 ---
 
 Forest is lovely. You press start, a tree grows, and it dies if you touch your phone. It's surprising how far you'll go to save a cartoon tree.
 
-People look for something else for two reasons: the pricing changed, or they noticed that the trees only help while the timer is running. Those need different apps.
+People look for something else for two reasons: the pricing changed, or they noticed that the trees don't stop them from opening apps on autopilot. Those need different apps.
 
 ## How much does Forest cost now?
 
-- **Free**, with the timer, group planting and app blocking during a session. It shows ads, but not while you focus.
+- **Free**, with the timer, group planting, app blocking during a session, and Time Guard, which blocks one app at hours you set. It shows ads, but not while you focus.
 - **Forest Plus**, a subscription without ads and with extras such as your own list of allowed apps and more coins per session. The price varies by region, so we won't quote one.
 - **Forest Pro**, the old one-time purchase, is no longer sold to new users. If you bought it years ago, you're lucky.
 
-So if you left because "Forest costs money now", have another look. The free version is still a complete timer.
+So if you left because "Forest costs money now", have another look. The free version is still a complete timer, and more.
 
 ## Which apps are like Forest?
 
 | App | What it does | Works | Runs on | Price at the time of writing |
 |---|---|---|---|---|
-| **Forest** | Grows trees while you focus | In sessions | iPhone, Android, Chrome, Firefox | Free with ads; optional Plus |
+| **Forest** | Grows trees while you focus | In sessions; blocks on a schedule | iPhone, Android, Chrome, Firefox | Free with ads; optional Plus |
 | **Flora** | Grows trees, with friends | In sessions | iPhone, Android | Free; small in-app purchases |
 | **Respite** | A pause before apps; streaks | All day | iPhone, Android, Chrome, Firefox | Free; optional Plus |
 | **ScreenZen** | A wait, limits, lock mode | All day | iPhone, Android, Mac, Windows | Free, donations |
@@ -55,17 +55,17 @@ So if you left because "Forest costs money now", have another look. The free ver
 
 Flora is Forest with a different gardener. A plant grows while you leave the phone alone and dies when you leave the app. You can challenge friends: if everyone holds out, everyone gets an extra tree.
 
-Real trees are possible too, through a paid option that you have to choose. In the App Store, its makers have answered a complaint that server updates killed trees by mistake, so test it before an important study week.
+Real trees are possible too, through a paid option that you have to choose. Try a few short sessions before you rely on it in an important study week.
 
 **Choose it if** you like Forest's idea and want to do it with friends without a subscription.
 
-## Respite: if the problem is between sessions
+## Respite: if you open apps without thinking
 
 **Runs on**: iPhone, Android, Chrome, Firefox | **Price**: Free (optional Plus upgrade)
 
-Say you focus for two hours with Forest, and it goes well. Then the timer ends, and you pick up the phone thirty times before dinner. No tree was in danger.
+Say you focus for two hours with Forest, and it goes well. Then the timer ends, and you pick up the phone thirty times before dinner. No tree was in danger. Forest's Time Guard can block an app at set hours, but not every reach for the phone comes at a set hour.
 
-Respite, which we make, works in those hours. You choose the apps, a short pause comes before they open, and you decide. It has daily limits too, and one free schedule that blocks set hours.
+Respite, which we make, works at that moment. You choose the apps, a short pause comes before they open, and you decide. It has daily limits too, and one free schedule that blocks set hours.
 
 If the reward is what you like about Forest, there is one here as well: streaks, acorns and a small garden for days under your limits. It needs a free sign-in, and it never rewards you for using your phone more. There are also focus sessions, up to 25 minutes for free.
 

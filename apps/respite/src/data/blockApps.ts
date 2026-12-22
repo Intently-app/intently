@@ -326,7 +326,7 @@ export const BLOCK_APPS: BlockApp[] = [
 		respite: {
 			line: 'A pause before X opens and a daily limit. It can lock X when the time is used.',
 			shots: [
-				{ slug: 'limits-android', title: 'Locked until midnight', line: "With \"Lock at my limit\", X closes when the time is used." },
+				{ slug: 'limits-android', title: 'A lock, if you choose it', line: "With \"Lock at my limit\", X closes when the time is used." },
 				{ slug: 'pause-ios', title: 'A pause on iPhone', line: 'A short check-in before the app opens.' },
 			],
 			chips: ['Pause before X', 'Daily limit', '1 schedule free'],
@@ -479,7 +479,7 @@ export const BLOCK_APPS: BlockApp[] = [
 		respite: {
 			line: 'A Bedtime schedule (22:00 to 07:00, yours to change) that a snooze cannot lift, a pause before Netflix, and a daily limit that can lock it.',
 			shots: [
-				{ slug: 'limits-ios', title: 'A heads-up first', line: 'A warning before the limit, then it locks for the day.' },
+				{ slug: 'limits-ios', title: 'A heads-up first', line: 'A warning before the limit runs out.' },
 				{ slug: 'pause-ios', title: 'A pause before the next episode', line: 'A short check-in before the app opens.' },
 			],
 			chips: ['Bedtime schedule', 'Daily limit', '1 schedule free'],

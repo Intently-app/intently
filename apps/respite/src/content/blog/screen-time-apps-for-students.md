@@ -2,12 +2,12 @@
 title: 'Screen Time Apps for Students: Stay Focused (2026)'
 description: 'The best screen time apps for students in 2026: Respite, Forest, ScreenZen, Freedom and Cold Turkey compared, plus study and exam-week strategies.'
 pubDate: 2026-02-01
-updatedDate: 2026-11-01
+updatedDate: 2026-12-23
 author: "Respite Team"
 answer: 'The best screen time apps for students are Respite (free, a short pause before distracting apps on iPhone, Android, Chrome and Firefox), Forest (a gamified study timer, free with a paid Plus subscription), ScreenZen (free countdown delays) and, for exam week, Freedom or Cold Turkey for hard blocks. Use a pause app all day and a timer or blocker for study sessions.'
 keyTakeaways:
   - 'Respite is free and runs all day in the background, with a Chrome and Firefox extension for laptop browsing.'
-  - 'Forest covers timed study blocks; it does nothing between sessions.'
+  - 'Forest covers timed study blocks, and can block an app at set hours.'
   - 'Freedom and Cold Turkey are for short, high-stakes windows like finals, not everyday use.'
   - 'Phone in another room beats any app: change your environment first.'
   - 'With ADHD, a gentle pause often works better than hard blocking; talk to a professional if it is hard.'
@@ -66,7 +66,7 @@ Forest is the one your friends have probably heard of. You plant a virtual tree,
 
 The social features are worth mentioning -- you can plant trees together with friends for group study accountability, which adds a layer of gentle peer pressure. Forest also partners with Trees for the Future to plant real trees with in-app currency, so there's an environmental angle too.
 
-The main limitation: Forest only helps during dedicated study blocks. It doesn't do anything about the other 14 hours of the day when you're impulsively opening apps between classes or before bed.
+The main limitation: Forest is built around dedicated study blocks. Its Time Guard can also block an app at set hours (one for free), but it doesn't step in at the moment you open an app between classes without thinking.
 
 ### 3. ScreenZen -- Solid Free Option for iPhone
 

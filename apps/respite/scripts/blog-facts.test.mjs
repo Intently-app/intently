@@ -65,3 +65,7 @@ test('Refocus is a strict iPhone blocker: not on Android, not a reminder app', (
 	assert.ok(about('Refocus').length > 40, 'there are lines to check');
 	assert.deepEqual(wrong('Refocus', /Refocus[^.|]{0,80}(remind|nudge|\bon (your )?Android)|(iOS|iPhone),? (and|or|,)? ?Android \||Platforms?:?\**:? *(iOS|iPhone), Android(?!, Chrome)|time budgets?\b|mindful reminder/i), []);
 });
+
+test('Forest is not said to work only in sessions: Time Guard blocks at set hours, free for one app', () => {
+	assert.deepEqual(hits(/Forest[^.|]{0,40}\b(only (works|helps)|does nothing|does nothing until|is not part of your day)\b|(does nothing|is not watching) between sessions|Between sessions it is not watching|Between sessions, Forest is not/i), []);
+});
