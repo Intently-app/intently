@@ -71,7 +71,7 @@ This is ours. You choose the sites, and a short pause appears before they load: 
 
 It works without an account. The same app is on your phone, so both places can follow the same idea.
 
-For fixed hours, a schedule or a focus session blocks the site with no "continue" button. One schedule and sessions of up to 25 minutes are free.
+For fixed hours, a schedule or a focus session blocks the site with no "continue" button. One schedule and sessions of up to 25 minutes are free. **Strict mode** removes the way past a used-up limit, and switching it off takes effect only at midnight.
 
 **Skip it if** you want one big blocklist and nothing else. LeechBlock is simpler for that.
 
