@@ -3,7 +3,7 @@ title: Privacy Policy for Respite for Chrome and Firefox
 updated: 2026-12-23
 ---
 
-> **Updated 23 December 2026.** Correction: in Chrome, sharing anonymous usage and crash data is on by default, and you can turn it off in You → Help and about → Privacy. This page said it was off until you switched it on, which is true only in Firefox. It now also lists the error reports and sign-in results that are part of it.
+> **Updated 23 December 2026.** Correction: in Chrome, sharing anonymous usage and crash data is on by default, and you can turn it off in You → Help and about → Privacy. This page said it was off until you switched it on, which is true only in Firefox. It also said your answers to the ten questions are never sent; while sharing is on, seven of the ten are, and so is your answer to "Who is Respite for?". The page now lists these, and the error reports and sign-in results.
 >
 > **Updated 22 December 2026.** This version says what our server keeps for each Respite Plus purchase, renewal and refund: the store, product, country, price in US dollars and time.
 
@@ -271,23 +271,27 @@ exists. If you are not signed in either, Respite makes no network requests.
   failure it was (the error's name and message with any web address, e-mail address, host
   name or long number removed and cut to 80 characters, never a stack or file name), which
   part of Respite it was in, and the version. At most five an hour.
+- If you answer the optional ten questions: the seven multiple-choice answers (how much you think
+  you use, when, what sets it off, why you use Respite, what is hardest, the kind of reminder you
+  like and how aware of the time you are). The three where you rate yourself are not sent.
 - A few broad facts about your setup, in buckets: how long you have had Respite, how many
   sites you track, light or heavy use and how often you kept to your limits over the last
   seven days, your most-used tracked site (named only if it is a well-known one), your
-  streak, your pause mode, whether strict mode and reminders are on, and which permissions
-  Respite has.
+  streak, your pause mode, whether strict mode and reminders are on, which permissions
+  Respite has, the usage pattern Respite works out to time your pauses, whether you answered the
+  ten questions, and your answer to "Who is Respite for?" (study, work or family).
 - A random id made when sharing starts. It is not linked to you, your Respite
   account, your browser account or anything else, and it is deleted when you switch statistics off. Switching
   them on again makes a new one.
 
 **How sites are named.** A well-known site from Respite's built-in list (YouTube,
 Instagram and similar) is named. Any other site, including every address you typed in
-yourself, is sent only as "other". Its address never leaves your device.
+yourself, is sent only as "other" with a broad category, such as "other, game" or "other, unknown". Its address never leaves your device.
 
 **On every event:** the platform (`web`), the version of the statistics format, and how many
 days you have had Respite.
 
-**Never sent:** addresses of pages, page content, what you type, your answers to the ten
+**Never sent:** addresses of pages, page content, what you type, how you rated yourself in the ten
 questions, the reason you give when you continue past a pause, the text of an AI pause message, or
 your browsing on sites you have not added.
 
@@ -339,7 +343,8 @@ had set up because of them (locks, reminders, the video counter), hands back the
 optional permissions, and starts Respite over as if newly installed. If usage
 and crash data was on, the random id and anything not yet sent are deleted without
 sending anything. If you are signed in, it signs this browser out; your synced data
-stays on your account until you delete the account. This cannot be undone.
+stays on your account until you delete the account. If you had
+switched off sharing usage and crash data, it stays off. This cannot be undone.
 
 Remove a single site on the Sites page to stop tracking it. Removing the extension
 from your browser also deletes everything Respite stored.
