@@ -1,5 +1,7 @@
 ---
 import QiraatLayout from '../../layouts/QiraatLayout.astro';
+import Continue from '../../components/Continue.astro';
+import { ENTRIES, OPENING } from '../../lib/entries';
 import { SURAHS, arabicName, duration } from '../../lib/quran';
 
 const description =
@@ -21,13 +23,31 @@ const ld = {
 	<main class="wrap">
 		<h1>The 114 surahs</h1>
 		<p class="lede">Each with its meaning, period and length, and its opening ayahs in Arabic with English.</p>
-		<label class="search glass">
-			<span class="visually-hidden">Find a surah</span>
-			<input type="search" placeholder="Find a surah: Kahf, 36, Yasin, الملك" autocomplete="off" data-filter />
-		</label>
+		<form class="filters" data-filters data-needs-js data-opening={OPENING} role="search" onsubmit="return false">
+			<label class="search">
+				<span class="visually-hidden">Find a surah</span>
+				<input type="search" placeholder="Kahf, 36, Yasin, الملك" autocomplete="off" autocapitalize="off" spellcheck="false" data-filter />
+			</label>
+			<fieldset>
+				<legend class="visually-hidden">Period</legend>
+				{[['', 'All'], ['Meccan', 'Meccan'], ['Medinan', 'Medinan']].map(([v, label]) => (
+					<label class="chip"><input type="radio" name="period" value={v} checked={v === ''} /><span>{label}</span></label>
+				))}
+			</fieldset>
+			<fieldset>
+				<legend class="visually-hidden">Length of the recitation</legend>
+				{[['', 'Any length'], ['short', 'Under 5 min'], ['medium', '5 to 20 min'], ['long', 'Over 20 min']].map(([v, label]) => (
+					<label class="chip"><input type="radio" name="length" value={v} checked={v === ''} /><span>{label}</span></label>
+				))}
+			</fieldset>
+		</form>
+		<div class="status">
+			<p class="muted" data-count role="status">114 surahs</p>
+			<Continue />
+		</div>
 		<ol class="list" data-list>
 			{SURAHS.map((s) => (
-				<li data-key={`${s.number} ${s.name} ${s.simpleName} ${s.simpleName.replace(/-/g, ' ')} ${s.meaning} ${arabicName(s)}`.toLowerCase()}>
+				<li data-n={s.number} data-period={s.revelation} data-length={s.seconds < 300 ? 'short' : s.seconds <= 1200 ? 'medium' : 'long'}>
 					<a class="glass row" href={`/surah/${s.slug}/`}>
 						<span class="num"><span>{s.number}</span></span>
 						<span class="names">
@@ -39,54 +59,112 @@ const ld = {
 				</li>
 			))}
 		</ol>
-		<p class="muted empty" data-empty hidden>No surah matches. Try its number.</p>
+		<p class="empty" data-empty hidden>No surah matches. <button class="button ghost" type="button" data-reset>Show all 114</button></p>
+		<script is:inline type="application/json" data-entries set:html={JSON.stringify(ENTRIES)} />
 	</main>
 </QiraatLayout>
 
 <script>
-	const input = document.querySelector<HTMLInputElement>('[data-filter]');
+	import { find, fold, type Entry } from '../../lib/search';
+
+	const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
+	const input = form.querySelector<HTMLInputElement>('[data-filter]')!;
 	const items = [...document.querySelectorAll<HTMLLIElement>('[data-list] li')];
-	const empty = document.querySelector<HTMLElement>('[data-empty]');
-	// Forgiving, like the app's search: Ikhlas/Ikhlaas, Yasin/Yaseen, with or without the "al-".
-	const fold = (s: string) =>
-		s
-			.toLowerCase()
-			.normalize('NFKD')
-			.replace(/[ً-ٰٟۖ-ۭ]/g, '')
-			.replace(/['’`-]/g, ' ')
-			.replace(/aa/g, 'a')
-			.replace(/ee|ii/g, 'i')
-			.replace(/oo|uu/g, 'u')
-			.replace(/\s+/g, ' ')
-			.trim();
-	const keys = items.map((li) => fold(li.dataset.key ?? ''));
-	input?.addEventListener('input', () => {
-		const q = fold(input.value);
+	const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+	const count = document.querySelector<HTMLElement>('[data-count]')!;
+	const entries: Entry[] = JSON.parse(document.querySelector('[data-entries]')!.textContent!);
+	const value = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
+
+	const opening = Number(form.dataset.opening);
+	const links = new Map(items.map((li) => [li.dataset.n!, li.querySelector('a')!]));
+
+	function apply() {
+		const found = fold(input.value) ? find(entries, input.value) : undefined;
+		const hits = found && new Set(found.map((h) => String(h.entry.n)));
+		// A reference (2:255) opens at its ayah, when the page has it.
+		const ayah = found?.[0]?.ayah;
+		for (const a of links.values()) a.hash = '';
+		if (ayah && ayah <= opening) links.get(String(found![0].entry.n))!.hash = `ayah-${ayah}`;
+		const period = value('period');
+		const length = value('length');
 		let shown = 0;
-		items.forEach((li, i) => {
-			const hit = !q || (/^\d+$/.test(q) ? keys[i].split(' ')[0] === q : keys[i].includes(q));
+		for (const li of items) {
+			const hit = (!hits || hits.has(li.dataset.n!)) && (!period || li.dataset.period === period) && (!length || li.dataset.length === length);
 			li.hidden = !hit;
 			if (hit) shown++;
-		});
-		if (empty) empty.hidden = shown > 0;
+		}
+		empty.hidden = shown > 0;
+		const later = ayah && ayah > opening && shown ? `. Its page has the opening ayahs; ${found![0].entry.n}:${ayah} is in the app` : '';
+		count.textContent = `${shown} ${shown === 1 ? 'surah' : 'surahs'}${later}`;
+		return found?.map((h) => String(h.entry.n)).find((n) => items.some((li) => li.dataset.n === n && !li.hidden));
+	}
+	// Enter opens the best match.
+	input.addEventListener('keydown', (ev) => {
+		if (ev.key !== 'Enter' || ev.isComposing) return;
+		ev.preventDefault();
+		const best = apply();
+		if (best) links.get(best)!.click();
 	});
+	form.addEventListener('input', apply);
+	document.querySelector('[data-reset]')!.addEventListener('click', () => {
+		form.reset();
+		apply();
+		input.focus();
+	});
+	// Coming back to the page, the browser may restore what was picked, and from its cache what was typed.
+	window.addEventListener('pageshow', () => void apply());
 </script>
 
 <style>
 	h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 8px; }
 
-	.search { display: block; margin: 28px 0; padding: 4px; max-width: 560px; }
+	.filters { display: flex; flex-wrap: wrap; gap: 14px 24px; margin: 28px 0 16px; align-items: center; }
+
+	.search { flex: 1 1 100%; }
 
 	.search input {
 		width: 100%;
-		padding: 14px 18px;
-		background: transparent;
-		border: 0;
+		max-width: 560px;
+		min-height: 56px;
+		padding: 0 18px;
+		background: var(--surface);
+		border: 1px solid var(--control);
+		border-radius: 18px;
 		color: var(--text);
 		font: inherit;
 		font-size: 1.05rem;
-		outline: none;
 	}
+
+	fieldset { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+
+	.chip { position: relative; cursor: pointer; }
+
+	.chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+
+	.chip span {
+		display: grid;
+		place-items: center;
+		min-height: 44px;
+		padding: 0 16px;
+		border: 1px solid var(--control);
+		border-radius: 999px;
+		font-size: 0.92rem;
+		font-weight: 600;
+	}
+
+	.chip:hover span { background: var(--surface-hover); }
+
+	.chip input:checked + span { background: var(--button); border-color: transparent; color: var(--on-gold); }
+
+	.chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+	.status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 16px; }
+
+	.status p { margin: 0; }
+
+	.empty { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+	.empty[hidden] { display: none; }
 
 	.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
@@ -96,7 +174,7 @@ const ld = {
 		margin: 0;
 		display: grid;
 		gap: 10px;
-		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
 	}
 
 	.row {
@@ -109,14 +187,14 @@ const ld = {
 		color: var(--text);
 	}
 
-	.row:hover { border-color: rgba(242, 208, 138, 0.4); }
+	.row:hover { border-color: var(--edge); }
 
 	.num {
 		width: 34px;
 		height: 34px;
 		display: grid;
 		place-items: center;
-		border: 1px solid rgba(227, 188, 106, 0.5);
+		border: 1px solid var(--edge);
 		border-radius: 9px;
 		transform: rotate(45deg);
 		font-size: 0.8rem;

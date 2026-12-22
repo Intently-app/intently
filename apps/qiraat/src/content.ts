@@ -18,7 +18,7 @@ export const content: SiteContent = {
 		{ q: 'Which translations are included?', a: 'Saheeh International for English and Muhiuddin Khan for Bangla, plus word-by-word meanings in both.' },
 		{ q: 'Does it work without internet?', a: 'Yes, for any surah you have downloaded. The Quran text and translations are built in.' },
 		{ q: 'Does it work on a watch?', a: "Yes. Qira'at has a Wear OS app that downloads and plays surahs on the watch, with a tile to continue listening." },
-		{ q: 'Is there an iPhone app?', a: 'Yes. Qira\'at for iPhone has the same reader, player, Reels and offline downloads, and it is in App Store review now. The Wear OS watch app pairs with Android phones only.' },
+		{ q: 'Is there an iPhone app?', a: 'Yes. Qira\'at for iPhone has the same reader, player, Reels and offline downloads. It is free on the App Store and needs iOS 16 or later. The Wear OS watch app pairs with Android phones only.' },
 		{ q: 'What does Qira\'at mean?', a: 'قراءات means "recitations", from the same root as iqra\', the first word revealed (Al-\'Alaq 96:1).' },
 	],
 	legal: { privacy: true, terms: true },

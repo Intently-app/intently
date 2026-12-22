@@ -334,7 +334,7 @@ export const CHAPTERS: Chapter[] = [
 			],
 		},
 		apps: [app('qiraat')],
-		appLine: "Qira'at keeps the Quran close: recitations and translations downloaded for offline listening, on your phone and your Wear OS watch, kept in sync. Now on Google Play. No account, no analytics, no ads.",
+		appLine: "Qira'at keeps the Quran close: recitations and translations downloaded for offline listening, on iPhone, Android and your Wear OS watch. On the App Store and Google Play. No account, no analytics, no ads.",
 		verse: {
 			arabic: 'ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ',
 			translation: 'Those who have believed and whose hearts are assured by the remembrance of Allāh. Unquestionably, by the remembrance of Allāh hearts are assured.',
