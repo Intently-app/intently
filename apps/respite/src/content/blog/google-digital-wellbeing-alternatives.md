@@ -95,7 +95,7 @@ Nudge is a free, open-source blocker on F-Droid. It can delay an app, block it, 
 
 - **One Sec** asks you to breathe before an app opens. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) reported 57% fewer openings. It is free for one app.
 - **Freedom** blocks your phone and computer in one session.
-- **Forest** grows a tree while you leave the phone alone. Good for a study hour, no help between them. See [Forest alternatives](/blog/forest-app-alternatives/).
+- **Forest** grows a tree while you leave the phone alone. Good for a study hour. It can also block an app at set hours. See [Forest alternatives](/blog/forest-app-alternatives/).
 
 ## Will two apps clash with each other?
 

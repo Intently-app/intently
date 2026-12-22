@@ -1,187 +1,154 @@
 ---
-title: 'How to Stop Doomscrolling: 7 Strategies That Work'
-description: 'How to stop doomscrolling: why bad news hooks your brain, plus 7 practical strategies, from a pause before news apps to a screen-free hour before bed.'
+title: 'How to Stop Doomscrolling: What to Do Now, and Tomorrow'
+description: 'How to stop doomscrolling tonight, and keep it from starting tomorrow: seven steps for news and social apps that keep you informed and let you sleep.'
 pubDate: 2026-02-01
-updatedDate: 2026-11-17
+updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'To stop doomscrolling, interrupt the autopilot open with a pause, then replace the all-day drip with two or three timed news check-ins. Clean up your feeds by unfollowing outrage accounts and muting trigger words, ground yourself with a quick sensory exercise when you catch a spiral, and keep screens out of the hour before bed.'
+answer: 'To stop doomscrolling right now, put the phone face down in another room and name five things you can see. To stop it from starting, read the news at set times from a source that ends, like a newsletter. Then put a pause or a time limit on the feed you fall into, mute the topics that hook you, and keep the phone out of the bedroom.'
 keyTakeaways:
-  - 'Doomscrolling is driven by negativity bias, unpredictable rewards and feeds with no end.'
-  - 'A pause before news and social apps catches the automatic open that starts the spiral.'
-  - 'Replace the all-day drip with two or three timed check-ins of 10 to 15 minutes.'
-  - 'Unfollow outrage accounts, mute trigger words and use curated newsletters.'
-  - 'Protect the hour before bed, the highest-impact change for most people.'
+  - 'In the middle of it? Stand up. Moving the phone works better than deciding.'
+  - 'Feeds never end. Choose news that does: a newsletter, a bulletin, one front page.'
+  - 'Two news times a day keep you informed. Checking twenty times adds worry, not facts.'
+  - 'Bedtime is where it does the most harm, and it is the easiest to fix.'
 section: 'Digital Wellbeing'
-tags: ['stop doomscrolling', 'how to stop doomscrolling', 'doomscrolling addiction', 'negative news scrolling', 'digital wellbeing', 'mindful phone use']
+tags: ['stop doomscrolling', 'how to stop doomscrolling', 'breaking doomscrolling habit', 'doomscrolling addiction', 'negative news scrolling', 'digital wellbeing']
 heroImage: '/images/blog/how-to-stop-doomscrolling.jpg'
 heroImageAlt: 'A tap dripping dark drops into a phone-shaped basin, with a valve redirecting the flow into two clean cups.'
-faq:
-  - question: 'What exactly is doomscrolling?'
-    answer: 'Doomscrolling is the compulsive habit of continuing to scroll through negative or distressing news and social media content even when it makes you feel worse. The word became common during the COVID-19 pandemic, but the behaviour is older, driven by our attention to threats and the endless feeds of modern apps.'
-  - question: 'Why can''t I stop doomscrolling even when I want to?'
-    answer: 'Several things work together: negativity bias (we pay extra attention to threats), unpredictable rewards (you never know what the next headline will be), and feeds with no end. Together they create a loop that mostly runs on autopilot, bypassing the part of you that wants to stop. The fix is to interrupt it at the point of opening the app.'
-  - question: 'How does doomscrolling affect mental health?'
-    answer: 'Heavy consumption of distressing news has been linked with stress, anxiety and poorer sleep, and many people notice a more fearful view of the world after long sessions. It is not the same for everyone. If doomscrolling is worsening your anxiety, mood or sleep, it is worth talking to a mental health professional alongside the strategies here.'
-  - question: 'Is doomscrolling worse than regular social media scrolling?'
-    answer: 'It can feel worse because the content is distressing, which tends to leave you more anxious and keeps you reading for reassurance that never comes. Passive scrolling can still eat time and attention, but doomscrolling adds the emotional cost. The remedies overlap: fewer automatic opens, bounded sessions and better feeds.'
-  - question: 'What time of day is doomscrolling most harmful?'
-    answer: 'Late at night and first thing in the morning are the riskiest. Bedtime doomscrolling makes it harder to wind down, and a morning dose of bad news sets a worried tone for the day. Keeping those two windows phone-free is a high-impact change for many people.'
-  - question: 'Can an app help me stop doomscrolling?'
-    answer: 'Yes, as a support. An app like Respite puts a short pause before the news and social apps you pick, so you decide on purpose whether to scroll. It does not block you, and it works best alongside scheduled check-ins, a cleaner feed and a screen-free bedtime. It is free on iPhone, Android, Chrome and Firefox.'
 howToSteps:
-  - name: 'Identify your triggers'
-    text: 'Track when and why you doomscroll for one week. Common triggers are anxiety, boredom, loneliness and gaps between tasks.'
-  - name: 'Interrupt the autopilot'
-    text: 'Add a short pause before your news and social apps, for example with Respite, so opening them is a decision.'
-  - name: 'Schedule your news'
-    text: 'Replace continuous checking with two or three 10 to 15 minute check-ins at set times, and keep news apps closed otherwise.'
-  - name: 'Clean up your feeds'
-    text: 'Unfollow outrage accounts, mute trigger keywords, and use curated newsletters and solution-focused outlets.'
-  - name: 'Use a quick grounding exercise'
-    text: 'When you catch a spiral, name five things you can see, hear and touch to bring your attention back to your surroundings.'
-  - name: 'Turn concern into action'
-    text: 'Do one small real thing about what worries you, such as donating, volunteering or helping a neighbour.'
-  - name: 'Protect the hour before bed'
-    text: 'Keep screens out of the last hour before sleep and charge your phone outside the bedroom.'
+  - name: 'Break the moment'
+    text: 'Stand up, put the phone face down in another room and name five things you can see.'
+  - name: 'Set two news times'
+    text: 'Choose two times a day, about ten minutes each, and not in the last hour before bed.'
+  - name: 'Pick a source that ends'
+    text: 'Use a newsletter, a short bulletin or one front page instead of a feed.'
+  - name: 'Put a pause on the feed'
+    text: 'Add a pause or a daily limit to the app you usually fall into, so opening it is a decision.'
+  - name: 'Mute what hooks you'
+    text: 'Mute the words and accounts that pull you in, and turn off breaking-news alerts.'
+  - name: 'Do one small thing'
+    text: 'If a topic worries you, do one real thing about it: donate, write, or help someone near you.'
+  - name: 'Keep it out of the bedroom'
+    text: 'Charge the phone in another room and leave something calmer by the bed.'
+faq:
+  - question: 'How do I stop doomscrolling at night?'
+    answer: 'Charge the phone outside the bedroom and put a book or a radio where it used to be. If you need it near you, use a schedule that closes news and social apps an hour before bed. At night you are tired and the worst stories feel urgent, so make the decision at noon and let the phone carry it out.'
+  - question: 'Why do I doomscroll when it makes me feel worse?'
+    answer: 'Because bad news gets our attention first, and because reading feels like doing something about it. You are looking for the post that makes things clear or safe, and the feed never delivers it. It also has no end, so nothing tells you to stop. That is a common reaction, not a flaw in you.'
+  - question: 'How do I stay informed without doomscrolling?'
+    answer: 'Use sources that finish. A morning newsletter, a ten-minute bulletin or the front page of one newspaper tells you what happened and then lets you go. Most big stories change once or twice a day, not every five minutes. If something is urgent where you live, your local warning service or a friend will reach you.'
+  - question: 'Is doomscrolling a mental illness?'
+    answer: 'No, it is a habit and not a diagnosis. It can go together with anxiety or low mood, and it can make both feel worse. If you can''t stop, if you sleep badly because of it, or if the worry stays with you all day, talk to a doctor or a therapist. They hear this often.'
 ---
 
-Doomscrolling is one of those habits most of us recognize in ourselves but struggle to explain. You know it's not helping. You know you'll feel worse when you put your phone down. And yet the thumb keeps moving. If that tension sounds familiar, this guide is for you.
+If you're reading this in the middle of it: stand up. Take the phone to another room, put it face down, and name five things you can see. That's all for now. The rest of this page will still be here tomorrow.
 
-We'll break down what's actually happening in your brain when you doomscroll, why it's so hard to stop, and -- most importantly -- seven strategies that work without requiring you to go off the grid.
+If you're reading it calmly, good. Then we can stop it from starting.
 
 ## What is doomscrolling?
 
-Doomscrolling is the compulsive, extended scrolling through negative or distressing content online -- bad news, outrage, fear-driven commentary -- past the point where it's useful or healthy. The term took off during the COVID-19 pandemic, but the behavior was around long before that.
+It is reading bad news past the point where you learn anything, and feeling worse with every post. Being informed has an end. Doomscrolling doesn't.
 
-What separates doomscrolling from regular browsing comes down to a few things: the content is mostly negative, you keep going well past the point of learning anything new, and you reliably feel worse afterward. It's not staying informed. It's being pulled into a cycle that feeds on your anxiety.
+A quick test: after ten minutes, could you tell someone one new thing you found out? If you can, that was reading. If all you have is a heavy feeling, it was the other thing. More in [what is doomscrolling?](/blog/what-is-doomscrolling/)
 
-## Why does your brain get hooked on doomscrolling?
+## Why is it so hard to stop?
 
-Three things work together to make doomscrolling so sticky.
+- **Threats go first.** Our attention jumps to danger. That was useful when the danger was nearby.
+- **It feels like doing something.** Reading about a crisis feels more responsible than looking away, even when it changes nothing.
+- **Nothing says stop.** A newspaper has a last page. A feed doesn't.
 
-**Your brain treats bad news like a survival threat.** We're wired to pay more attention to danger than comfort. Psychologists call this negativity bias. It kept our ancestors alive -- you needed to notice the predator more than the sunset. Today, that same wiring treats alarming headlines like genuine threats, demanding your attention even when there's nothing you can do about the story.
+So the plan isn't to care less. It is to put an end back in.
 
-**Each scroll works like a slot machine pull.** You don't know what the next headline will be -- boring, scary, infuriating, surprisingly hopeful. That unpredictability is what B.F. Skinner called a variable ratio reinforcement schedule, and it's one of the most powerful reward patterns in behavioral science. Dopamine is associated with anticipation of a reward as much as the reward itself, and that anticipation is part of what keeps your thumb moving.
+## Which steps stop it from starting?
 
-**There's no natural stopping point.** Modern feeds are designed without an end. No last page, no "you're all caught up." Without that cue, your brain never gets the signal that you're done. So you just... keep going.
+### 1. Give the news two times a day
 
-These three forces -- threat wiring, unpredictable rewards, and bottomless feeds -- combine into a compulsion loop that mostly runs on autopilot. Most people don't consciously decide to doomscroll. They just look up and realize they've been doing it for 40 minutes.
+After breakfast and after work, for example, ten minutes each. Write them down. When you get the urge at 11:20, you aren't telling yourself "no", you're telling yourself "at six".
 
-## What does doomscrolling do to you?
+Leave out the last hour before bed.
 
-This isn't just a time sink. For many people it takes a real toll.
+### 2. Choose news that ends
 
-**Anxiety and stress.** A steady stream of bad news can keep you in a state of alertness, as if you were facing a real threat. For many people that shows up as a persistent feeling of dread or unease, even hours after they've stopped scrolling.
+This matters more than any app setting.
 
-**Sleep disruption.** Doomscrolling before bed is especially unhelpful. The combination of stressful content, blue light, and mental arousal can make it harder to fall asleep and can reduce sleep quality. If nighttime scrolling is your main problem, our guide on [how to stop scrolling at night](/blog/stop-scrolling-at-night/) goes deeper on this.
+| Instead of | Use |
+|---|---|
+| The feed | One newsletter |
+| Live blogs | An evening bulletin |
+| Twenty accounts | One front page you trust |
+| Breaking-news alerts | Your local warning service, and nothing else |
 
-**A warped sense of reality.** The communication researcher George Gerbner called it "mean world syndrome": heavy consumption of negative media can make the world seem more dangerous and hopeless than it actually is. That distortion fuels more anxiety, which drives more scrolling. It's a feedback loop.
+You will know about as much as before. You'll just know it once.
 
-**Eroded focus.** Constant rapid-fire content trains your brain to expect quick stimulation, making it harder to read books, stay in conversations, or do deep work over time. For more on this pattern, see our piece on [the psychology of app addiction](/blog/psychology-of-app-addiction/).
+### 3. Put a pause in front of the feed
 
-## How do I stop doomscrolling? Seven strategies
+Most doomscrolling starts without a decision: a gap, a thumb, a feed. A pause before the app opens is a small question at the right moment.
 
-### 1. Figure Out Your Triggers
+[Respite](/download/) does this for free on iPhone, Android, Chrome and Firefox. Add it to the one or two apps you fall into. You can continue past it, and some days you will have a good reason to.
 
-Before you try to fix the habit, spend a week just watching it. Track when you doomscroll (morning? bedtime? lunch break?), where you are, what triggered it (boredom, anxiety, a notification), how long you scrolled, and how you felt before and after.
+If you nearly always continue, use a limit instead: Time Allowances on iPhone, which cover a whole category (App Limits on iOS 26 and earlier can pick one app), or an app timer on Android. The [block guides](/block/) show how for the big apps.
 
-A simple notes app works, or you can use the usage tracking in iPhone Screen Time, Android Digital Wellbeing or Respite. Many people find that two or three triggers account for most of their scrolling. Once you see the pattern, the rest of these strategies become much easier to aim.
+### 4. Mute the hook
 
-### 2. Interrupt the Autopilot
+There is usually one topic that gets you every time. Mute its words for a month. You will still hear about it, because everyone will tell you. Unfollow accounts whose only news is that everything is terrible, even if you agree with them.
 
-Doomscrolling thrives on automatic behavior -- you tap the app before you've even thought about it. The most effective counter is a moment of conscious awareness right at that point of entry.
+For X, where this is hardest, there is a [separate guide](/blog/stop-twitter-doomscrolling/).
 
-Respite does exactly this. When you tap a news or social media app you've picked, it adds a short, gentle pause first. You can always proceed. The point isn't to block anything -- it's to give your rational brain a chance to weigh in before habit takes over. That brief pause is enough to ask yourself: "Am I opening this for a reason, or am I about to spiral?" The idea is explained in [the science of friction](/blog/science-of-friction/).
+### 5. Turn worry into one small act
 
-[Download Respite](/download/) and set it up on your go-to doomscrolling apps: Twitter/X, Reddit, news apps, Facebook. For platform-specific tips see [Twitter/X doomscrolling](/blog/stop-twitter-doomscrolling/).
+Scrolling is worry with nowhere to go. Give it somewhere: a donation, a letter, an hour of helping, a call to someone the news is about. It needn't fix the problem. It changes what you do with the feeling.
 
-### 3. Schedule Your News
+### 6. Protect the bed
 
-Replace the all-day drip feed with two or three intentional check-ins:
+At night you are tired, alone with it, and nothing can be done until morning. Charge the phone in another room. If that isn't possible, set a schedule that closes news and social apps an hour before you sleep. See [how to stop scrolling at night](/blog/stop-scrolling-at-night/).
 
-1. Pick your times (e.g., 8 AM, 12 PM, 6 PM)
-2. Set a 10-15 minute timer for each session
-3. Check your sources deliberately
-4. When the timer's up, close the app
-5. Outside those windows, news apps stay closed
+### 7. Plan for the bad days
 
-You'll still be informed. You'll just get there in a fraction of the time, without the compulsive background hum. If you want a backstop, set a Time Allowance (App Limit on iOS 26 and earlier) in iPhone Screen Time or an app timer in Android Digital Wellbeing for your news apps.
+On a day with really big news, the rules will break. Decide now what you'll do: one trusted source, at three fixed times, and somebody to talk to. Then go back to normal the next day, without punishing yourself.
 
-### 4. Clean Up Your Feeds
+## What if I've already started?
 
-What you consume matters as much as how much. A few moves that make a real difference:
+You notice it at minute twenty. Don't try to finish the thread. Do these in order:
 
-- Unfollow accounts that run on outrage and fear
-- Mute keywords that reliably send you into a spiral (most platforms support this)
-- Subscribe to curated newsletters that summarize the day in 5-10 minutes
-- Follow solution-focused journalism -- outlets that pair problems with constructive responses
-- Switch to chronological feeds where possible, so the algorithm can't optimize for rage-bait
+1. **Lock the phone.** Don't close the tabs first.
+2. **Move.** Another room, the balcony, the kitchen.
+3. **Use your hands** for five minutes: dishes, tea, a shower.
+4. **Say what you were looking for.** "I wanted to know if it's getting better." You often can't find that out tonight.
 
-Think of it like your diet. You wouldn't eat only sugar and expect to feel good. Same goes for information. Our guide on [staying productive without deleting social media](/blog/productive-without-deleting-social/) covers this in more detail.
+And count it as a success. You noticed at minute twenty, and last month it was minute ninety.
 
-### 5. Use a quick grounding exercise
+## What if my job is the news?
 
-When you catch yourself mid-spiral, try this: name 5 things you can see, 5 things you can hear, and 5 things you can touch within arm's reach.
+Or your family lives where the news is. Then "read less" isn't an answer, and you need edges instead:
 
-Doomscrolling can pull you into a trance where you lose awareness of your body and surroundings. This exercise brings you back into the present moment. And once you're actually present, the choice to keep scrolling almost never wins.
+- **One place.** Read at a desk, on the computer, and not on the phone in bed.
+- **One question.** Before you open anything, say what you need to know. Stop when you know it.
+- **A handover.** After work, do one thing that marks the end: a walk, a shower, cooking.
+- **One person** who will call you if something really happens. That lets you put the phone down.
 
-### 6. Turn Concern into Action
+## How do I help someone else stop?
 
-Part of what keeps the cycle going is that doomscrolling creates a feeling of engagement without any actual engagement. You feel like you're "staying informed," but you're not doing anything about what you're reading. That breeds helplessness, which fuels more anxiety, which drives more scrolling.
+Don't send them articles about doomscrolling. Suggest something for the time it usually happens: a walk after dinner, a film, a call. If you live together, charge the phones in the same place at night. It is much easier when nobody is the only one.
 
-Break it by doing something -- anything. Donate to an organization working on an issue you care about. Volunteer locally. Write to a representative. Help a neighbor. Even small actions tend to feel better than hours of scrolling ever will.
+## How do I know that it's getting better?
 
-### 7. Protect the Hour Before Bed
+Not by reading no news. Look for these:
 
-This is the single highest-impact change for most people. Build a wind-down routine that keeps screens out of the bedroom:
+- You can say what happened today in two sentences.
+- You fall asleep at the time you planned.
+- You notice sooner when it starts.
 
-- 60 minutes before bed: screens off, phone charging in another room
-- Read something physical (not news)
-- Stretch or do gentle yoga
-- Journal three things that went well today
-- Try 4-7-8 breathing: inhale for 4 counts, hold for 7, exhale for 8
+Your phone's weekly report shows the minutes. Compare whole weeks, because one bad news day can spoil a daily number.
 
-Over time, your brain starts associating these cues with calm and sleep, making the routine easier to stick with. For more on this, read our full guide on [how to stop scrolling at night](/blog/stop-scrolling-at-night/).
+## When should I talk to someone?
 
-## How can Respite help with doomscrolling?
+If you scroll for hours although you want to stop, if you sleep badly most nights, or if the dread stays when the phone is off, talk to a doctor or a therapist. It is a very ordinary thing to bring up. [Phone use and anxiety](/blog/phone-addiction-anxiety/) says more about how the two feed each other.
 
-Doomscrolling runs on autopilot. Respite interrupts that autopilot at exactly the right moment -- the split second between tapping the app and entering the feed. That's all it takes to shift from reactive habit to conscious choice.
+## Next step
 
-Here's what it looks like in practice:
+Choose your two news times now and put them in your calendar. Then pick the one feed you fall into and put a [pause](/download/) in front of it.
 
-- Usage tracking that reveals your doomscrolling patterns
-- A mindful pause before the news and social apps you pick
-- Daily limits and timers as a backstop
-- Streaks so you can see your trends improve
-- Free on iPhone, Android, Chrome and Firefox; your usage history stays on your device unless you turn on sync, and no account is needed
+## Related articles
 
-It's not a blocker. It doesn't punish you. It builds self-awareness so you learn to catch yourself before the spiral starts.
-
-## Can an AI help me stop doomscrolling?
-
-It can help you plan: ask it to find which hours and apps your doomscrolling lives in, then set a limit and a bedtime schedule around them. It cannot interrupt the scroll itself, so pair the plan with a pause. If you connect Claude or ChatGPT to Respite Plus, it can read your own usage and how often you walked away from a limit; see [30 prompts to ask Claude or ChatGPT about your screen time](/blog/chatgpt-claude-screen-time-prompts/).
-
-## When should I get professional support?
-
-For many people, these strategies are a good start. But if you're doomscrolling for hours daily despite wanting to stop, losing significant sleep, experiencing worsening anxiety or depression, or finding it hard to focus on work and relationships -- it's worth talking to a mental health professional. These strategies can complement therapy, but they're not a substitute for it. If anxiety is a big part of the picture, read [phone addiction and anxiety](/blog/phone-addiction-anxiety/).
-
-## Next step: be intentional, not unplugged
-
-You can be well-informed and mentally healthy at the same time. It just requires being deliberate about when, how, and what you consume. Bounded check-ins instead of a constant drip. Curated sources instead of algorithmic feeds. Action instead of paralysis.
-
-Pick one strategy from this list and try it for a week. If it helps, layer in another. Gradual momentum beats a dramatic overhaul every time.
-
-Ready to start? [Download Respite](/download/) and add a pause to your go-to doomscrolling apps, or take the [Phone Addiction Quiz](/quiz/) first to see where you stand.
-
----
-
-**Related Articles:**
-- [How to Stop Checking Your Phone First Thing in the Morning](/blog/stop-checking-phone-morning/)
-- [Stop Scrolling at Night: A Complete Guide](/blog/stop-scrolling-at-night/)
-- [Stop Scrolling TikTok Without Deleting](/blog/stop-tiktok-scrolling/)
-- [How to Stop YouTube Binge Watching](/blog/stop-youtube-binge/)
-- [Reduce Instagram Usage Without Deleting](/blog/reduce-instagram-usage/)
-- [How to Reduce Screen Time: 10 Strategies That Work](/blog/how-to-reduce-screen-time/)
-- [The Psychology of App Addiction](/blog/psychology-of-app-addiction/)
-- [Stop Twitter Doomscrolling](/blog/stop-twitter-doomscrolling/)
-- [How to Stop Reddit Scrolling](/blog/stop-reddit-scrolling/)
+- [What to do instead of scrolling](/blog/healthy-alternatives-scrolling/)
+- [How to stop scrolling Reddit](/blog/stop-reddit-scrolling/)
+- [How to reduce screen time](/blog/how-to-reduce-screen-time/)

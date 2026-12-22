@@ -2,11 +2,11 @@
 title: 'Respite vs Forest (2026): Focus Timer or Habit Pause?'
 description: 'Respite vs Forest compared: a gamified focus timer versus a pause before distracting apps. See price, platforms and which one fits your problem.'
 pubDate: 2026-02-01
-updatedDate: 2026-11-03
+updatedDate: 2026-12-23
 author: 'Respite Team'
 answer: 'Pick Forest if you want a gamified focus timer for study or work sessions, where a virtual tree grows while you stay off your phone. Pick Respite if your problem is the impulsive reach for Instagram or TikTok all day; it adds a free pause before the apps you choose, on iPhone, Android, Chrome and Firefox. They solve different problems, and many people use both.'
 keyTakeaways:
-  - 'Forest is a session-based focus timer; Respite works automatically whenever you open a chosen app.'
+  - 'Forest is built around focus sessions; Respite steps in when you open a chosen app.'
   - 'Forest is free, with a paid Plus subscription; Respite is free, with an optional Plus for sync.'
   - 'Forest has a real-tree-planting partnership with Trees for the Future.'
   - 'Respite adds usage tracking and daily limits; Forest tracks focus sessions.'
@@ -24,7 +24,7 @@ faq:
   - question: 'Does Forest plant real trees?'
     answer: 'Yes. Forest runs a partnership with Trees for the Future, so coins earned from focus sessions can go toward planting real trees. It is one of the app''s most distinctive features and a genuine reason to choose it.'
   - question: 'Can Forest reduce screen time?'
-    answer: 'It helps during the sessions you start, because leaving the app kills your tree. It does not intervene outside those sessions, and you have to remember to begin each one. Respite works automatically whenever you open a tracked app, so it targets the impulsive checks between sessions.'
+    answer: 'It helps during the sessions you start, because leaving the app kills your tree. Outside sessions, its Time Guard can block an app at hours you set, one for free. Respite steps in whenever you open an app you chose, so it targets the impulsive checks at any other time.'
   - question: 'Can I use Respite and Forest together?'
     answer: 'Yes, and they pair well. Use Forest for deliberate focus blocks while studying or working, and Respite for the rest of the day, when the problem is automatic app opening rather than sustained focus.'
 ---
@@ -54,7 +54,7 @@ Forest and Respite are easy to confuse because both help you use your phone more
 
 You start a timer and a virtual tree begins to grow. Leave the app and the tree dies. Finish and you earn coins for new species or for planting real trees through Trees for the Future. You can also grow trees alongside friends. The mechanic is simple and surprisingly effective.
 
-Forest only works when you start a session, though. Between sessions it is not watching.
+Outside sessions, Forest has Time Guard, which blocks an app at hours you set: one for free, more with Plus. It doesn't ask you anything when you open an app at other times.
 
 ## How does Respite work?
 
@@ -82,7 +82,7 @@ Respite needs no account for core features, and your usage history stays on your
 
 ## What does each look like day to day?
 
-A Forest day has intentional moments in it. You sit down to study, start a timer, plant a tree and leave the phone alone. When the session ends you collect coins and perhaps start another. Between sessions, Forest is not part of your day.
+A Forest day has intentional moments in it. You sit down to study, start a timer, plant a tree and leave the phone alone. When the session ends you collect coins and perhaps start another. Between sessions, Forest stays in the background, unless you set a Time Guard schedule.
 
 A Respite day has no start button. You go about your business, and whenever you tap a chosen app a short pause appears. Most pauses end with you continuing; some end with you closing the app and getting on with something else. Your usage history shows how often each happened.
 
@@ -105,7 +105,7 @@ No account is needed unless you want sync.
 
 ## What are the honest trade-offs?
 
-Forest gives you meaning and fun but depends on you starting each session. Respite is automatic but has nothing as charming as a growing forest. If you only fix the first problem you will still scroll between sessions; if you only fix the second, you may still struggle to sit down and focus.
+Forest gives you meaning and fun but its main part depends on you starting each session. Respite is automatic but has nothing as charming as a growing forest. If you only fix the first problem you will still scroll between sessions; if you only fix the second, you may still struggle to sit down and focus.
 
 ## Switching, or using both
 

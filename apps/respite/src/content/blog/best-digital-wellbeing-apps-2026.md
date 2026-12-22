@@ -98,7 +98,9 @@ A schedule can be locked while it runs.
 
 **Forest** grows a tree while you leave your phone alone, and kills it if you leave. You can plant with friends. The core is free; the free version shows some ads outside sessions.
 
-**Skip it if** your problem is between sessions. Forest does nothing until you press start. See [apps like Forest](/blog/forest-app-alternatives/).
+It can also block an app at set hours, one for free.
+
+**Skip it if** you want to be asked each time you open an app. Forest has no pause like that that we could find. See [apps like Forest](/blog/forest-app-alternatives/).
 
 **Freedom** blocks your phone and computer in the same session, so you can't escape from one to the other. The free plan has sessions of up to two hours. Schedules and Locked Mode are paid.
 
