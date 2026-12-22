@@ -46,3 +46,8 @@ test('Opal, ScreenZen and Forest are not described as phone-only', () => {
 test('the extension has sign-in and the game, not "later"', () => {
 	assert.deepEqual(hits(/extension[^.]{0,120}(comes? later|later (extension )?update|not out yet|does not have them yet|will join|upcoming)/i), []);
 });
+
+test('FlowBuddy and Refocus are iPhone apps, not free Android ones', () => {
+	const old = (t) => /corrected|used to describe|that was wrong|we could not find|we found no|it is not\.|\bnone\b|for Android\?/i.test(t);
+	assert.deepEqual(hits(/FlowBuddy[^.|]{0,80}(open[- ]source|Android)|Refocus[^.|]{0,60}(iOS and Android|iOS, Android|on Android\b(?!\?))|(iOS|iPhone), Android \| Price: Freemium/i, old), []);
+});

@@ -2,7 +2,7 @@
 title: 'Best Apple Screen Time Alternatives 2026 for iPhone'
 description: 'Apple Screen Time too easy to bypass? Compare iPhone alternatives: Respite, One Sec, ScreenZen, Opal and Freedom, free and paid, with honest trade-offs.'
 pubDate: 2026-02-01
-updatedDate: 2026-11-17
+updatedDate: 2026-12-23
 author: 'Respite Team'
 answer: 'The best Apple Screen Time alternatives for iPhone are Respite (free, a mindful pause before the apps you pick), ScreenZen (free countdown delays), One Sec (paid breathing pause), and Opal or Freedom if you want hard blocks. Screen Time is free and fine for parental controls, but its Ignore Limit button makes it easy for adults to bypass.'
 keyTakeaways:
@@ -171,21 +171,21 @@ The honest downside is that the novelty can wear off. After a few weeks, you mig
 
 Rating: 3.5/5
 
-### FlowBuddy -- Free, Open-Source Breathing Pauses (Android)
+### Nudge: open-source pauses for Android
 
-FlowBuddy is a free, open-source One Sec alternative built for Android. It inserts a breathing exercise before distracting apps open -- same core mechanic, no subscription, no account, no data collection. The code is fully transparent and community-maintained.
+Platform: Android | Price: Free, open source
 
-It's intentionally minimal: no analytics, no gamification, no premium tier. If you're on Android and want a breathing pause with zero cost and zero data collection, FlowBuddy delivers exactly that. Not relevant for iPhone-only users, but worth knowing about if you carry both platforms.
+Nudge puts a countdown, a breathing exercise or a hold-to-open button before the apps you pick. It can also block apps, set daily limits and schedules, and block Reels and Shorts. It is on F-Droid, has no ads, and says it has no internet access. (This section used to describe FlowBuddy as an open-source Android app. The FlowBuddy we can find is an iPhone app with a paid upgrade.)
 
-Rating: 3/5
+The trade-off is polish: it has many settings, and you need to be comfortable installing from F-Droid.
 
-### Refocus -- Time Limits With Mindful Reminders
+### Refocus: strict blocking on iPhone
 
-Refocus combines daily time limits with gentle nudges. Set a limit per app, and when you approach it, Refocus sends a mindful reminder rather than a hard block. You can keep going, but the reminder creates a conscious decision point.
+Runs on: iPhone | Price: Free to start; Pro around $50 a year at the time of writing
 
-It works on both iOS and Android, the free tier is generous, and the approach sits between hard blocking and pure mindfulness. For iPhone users who want more structure than a breathing pause but less rigidity than Opal or Freedom, Refocus fills a useful middle ground.
+Refocus blocks apps and websites on a schedule, after a time limit or by place. Strict mode makes a block hard to undo: a passcode, an NFC tag, a wait, or a text you have to copy. It suits people who override anything softer.
 
-Rating: 3.5/5
+We found nothing by the same developer on Google Play. For the full comparison, see [Respite vs Refocus](/blog/respite-vs-refocus/).
 
 ## Which Screen Time alternative should I pick?
 

@@ -1,120 +1,98 @@
 ---
-title: 'Respite vs FlowBuddy (2026): Free Pause Apps for Android'
-description: 'Respite vs FlowBuddy compared: a full free pause-and-tracking app versus a minimal open-source breathing pause. See which suits you on Android.'
+title: 'Respite vs FlowBuddy (2026): Two Pause Apps Compared'
+description: 'Respite vs FlowBuddy: an iPhone blocker you unlock by breathing, or a free pause with limits on your phones and in your browser. Prices and trade-offs.'
 pubDate: 2026-02-28
-updatedDate: 2026-11-01
+updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'Pick FlowBuddy if you are on Android and want the simplest possible free breathing pause, with open-source code you can inspect. Pick Respite if you also want usage tracking, limits, streaks and an extension for Chrome and Firefox, or if you use iPhone. Both are free to use and both add a moment of friction before a distracting app opens.'
+answer: 'Pick FlowBuddy if you only use an iPhone and want your apps locked until you have done a breathing exercise. Pick Respite if you also use Android, Chrome or Firefox, or if you want a lighter pause with daily limits and streaks, free for every app. FlowBuddy is free to start with a paid upgrade; Respite is free, with an optional Plus.'
 keyTakeaways:
-  - 'FlowBuddy is a free, open-source breathing pause for Android only.'
-  - 'Respite is free on iPhone, Android, Chrome and Firefox, with an optional Plus for sync.'
-  - 'Respite adds usage tracking, limits and streaks; FlowBuddy deliberately has none.'
-  - 'FlowBuddy wins on transparency and minimalism, Respite on features and platforms.'
+  - 'FlowBuddy is an iPhone app. Respite is on iPhone, Android, Chrome and Firefox.'
+  - 'FlowBuddy blocks first and opens after a breath. Respite pauses and lets you choose.'
+  - 'FlowBuddy has a paid upgrade; what Respite charges for is sync and extras, not the pause.'
+  - 'Correction: we used to describe FlowBuddy as an open-source Android app. It is not.'
 section: 'App Comparisons'
-tags: ['respite', 'flowbuddy', 'free screen time app', 'app comparison', 'digital wellbeing', 'one sec alternative android']
+tags: ['respite', 'flowbuddy', 'free screen time app', 'app comparison', 'digital wellbeing', 'breathing pause iphone']
 heroImage: '/images/blog/respite-vs-flowbuddy.jpg'
 heroImageAlt: 'A clear glass box with one gear puffing a breath cloud, beside a multitool fanned open with pause, chart and flame blades.'
 faq:
   - question: 'Which is better: Respite or FlowBuddy?'
-    answer: 'FlowBuddy is better if you want only a breathing pause on Android, with open-source code. Respite is better if you want more: usage tracking, limits, streaks, and support for iPhone, Chrome and Firefox. Both are free to use, so the cheapest test is to install each for a week and see which pause you actually notice.'
+    answer: 'FlowBuddy is better if you use only an iPhone and like to earn your apps back by breathing. Respite is better if you have more than one kind of device, or if a wall in front of every app would make you give up. Both have a free version, so try one for a week, then the other.'
   - question: 'Is FlowBuddy free?'
-    answer: 'Yes. FlowBuddy is a free, open-source app with no subscription. Respite is also free to use, with an optional Respite Plus upgrade for sync across devices and extras. Neither needs a payment to get the core pause.'
-  - question: 'Is there a free alternative to FlowBuddy?'
-    answer: 'Yes. Respite is a free alternative with more features, on iPhone, Android, Chrome and Firefox. ScreenZen is another free option with timed delays. Our [One Sec alternatives guide](/blog/one-sec-alternatives/) compares them all.'
-  - question: 'Is FlowBuddy really open source?'
-    answer: 'Yes, its code is publicly available, so anyone can inspect what it does and contribute. Respite is not open source; instead, no account is needed for core features and your usage history stays on your device unless you turn on sync. Both routes can build trust in different ways.'
-  - question: 'Is there a free One Sec alternative for Android?'
-    answer: 'Yes, two. FlowBuddy offers the closest like-for-like breathing pause for free. Respite adds a pause plus tracking, limits and streaks, also free. See [Respite vs One Sec](/blog/respite-vs-one-sec/) for how the original compares.'
-  - question: 'Does FlowBuddy work on iPhone or Chrome?'
-    answer: 'FlowBuddy is built for Android. Respite is available on iPhone, Android and as an extension for Chrome and Firefox, which also covers distracting websites on your computer.'
+    answer: 'It is free to download with in-app purchases. Its App Store page lists monthly, yearly and lifetime plans, around $10 a year at the time of writing; prices vary by country. Respite is free for as many apps as you add, and its optional Plus adds sync, more schedules and longer focus sessions.'
+  - question: 'Is there a FlowBuddy for Android?'
+    answer: 'We found none; its App Store page says it is for iPhone only. For a similar pause on Android, Respite is free and works without an account. If open-source code matters to you, Nudge has a breathing option and Pause has a plain countdown. Both are free on F-Droid.'
+  - question: 'Can I use both on one iPhone?'
+    answer: 'You can, but give each its own apps. Both use Apple''s Screen Time tools, and two screens in front of the same app are annoying and hard to tell apart. A fair test is two apps on each for two weeks. Then keep the one that made you turn back more often.'
 ---
 
-If you want a free pause before distracting apps open on Android, you will find both Respite and FlowBuddy. They share a basic idea but sit at opposite ends of a spectrum. FlowBuddy does one thing. Respite does that thing and wraps tools around it.
+Respite and FlowBuddy both step in when you open an app that eats your time. The difference is what happens next. FlowBuddy keeps the app locked until you have done a breathing exercise. Respite pauses, then leaves the choice to you.
+
+**A correction first.** Until December 2026 this page described FlowBuddy as a free, open-source app for Android. We could not find such an app. The FlowBuddy we can find is an iPhone app with a paid upgrade, so we rewrote the page. If you came for the open-source Android option, go to [Nudge and Pause](/blog/one-sec-alternatives/#nudge-and-pause-open-source-android-only).
 
 ## Respite vs FlowBuddy at a glance
 
 | | Respite | FlowBuddy |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome, Firefox | Android |
-| Price model | Free; optional Plus for sync and extras | Free, open source |
-| Approach | A short, gentle pause before chosen apps and sites | A breathing pause before chosen apps |
-| Account | Optional; sign in only for sync | No account |
-| Privacy | Usage history stays on your device unless you sync | Open source, minimal by design |
-| Tracking | Usage history, limits, timers, streaks | None |
-| Best for | A fuller free toolkit | The simplest possible pause |
+| Platforms | iPhone, Android, Chrome, Firefox | iPhone |
+| What you see | A short pause; you decide | A block; breathe to open |
+| After that | The app stays open, up to your limit | Open for 5 or 10 minutes |
+| Daily limits | Yes | Not stated on its store page |
+| Schedules | Yes; more than one with Plus | Yes |
+| Price at the time of writing | Free; optional Plus | Free to start; around $10 a year |
+| Account | Only for sync and the game | Not stated on its store page |
 
 ## Which should you pick?
 
-**Choose FlowBuddy if** you only want a breathing pause on Android, you value being able to read the code, and you do not need stats.
+**Choose FlowBuddy if** you only use an iPhone, a question is too easy to wave away, and doing something with your body helps you stop.
 
-**Choose Respite if** you want to see how your habits change, you use iPhone, Chrome or Firefox too, or you like streaks and limits for motivation.
+**Choose Respite if** your time also goes on an Android phone or in a browser, you want limits and history as well, or strict blockers have annoyed you before.
 
 ## How does FlowBuddy work?
 
-When you open a tracked app, FlowBuddy shows a breathing animation, and then the app opens. That is the whole product, on purpose. It is community-built, so updates follow contributors rather than a fixed schedule.
+It uses Apple's Screen Time tools to block the apps, categories and websites you pick. When you want one, you do a breathing exercise and it opens for five or ten minutes. Then it closes again. You can also set times when apps are allowed.
+
+The timed unlock is the clever part: a pause at the start and an end you didn't have to choose.
 
 ## How does Respite work?
 
-Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API. No ads, and a light game layer with a mascot called Biscuit.
+You pick the apps (and, in Chrome and Firefox, the websites). Before one opens, a short pause appears. On Android and in the browser it can be a question, a breathing exercise or your own numbers. On iPhone it is Apple's Screen Time screen, so it looks plainer.
 
-## Is FlowBuddy free? Pricing compared
+You can always go on. For apps where that isn't enough, you set a daily limit. On iPhone the app locks when the limit is used up and opens again at midnight.
 
-Both are free to use. FlowBuddy has no paid tier. Respite has an optional Respite Plus for sync across devices, more schedules, longer focus sessions and richer insights.
+## Where does FlowBuddy win?
 
-## Where FlowBuddy wins
+- **It is harder to skip.** You have to breathe before anything opens.
+- **Sessions end by themselves** after five or ten minutes.
+- **It does one job.** There is less to set up.
 
-- Fully open source, so anyone can verify what it does.
-- Minimal by design: nothing to configure, nothing to learn.
-- No account and no stats, which is as light as a pause app gets.
-- A direct, free, Android-only analogue of One Sec's breathing pause.
+## Where does Respite win?
+
+- **More devices.** iPhone, Android, Chrome and Firefox.
+- **More for free.** No limit on how many apps get the pause.
+- **More to see.** Your history, streaks, and how often you turned back.
 
 ## What about privacy?
 
-FlowBuddy earns trust through open code. Respite earns it by needing no account for core features and keeping your usage history on your device unless you turn on sync. See [privacy-first screen time tracking](/blog/privacy-first-screen-time-tracking/) and [free screen time apps for Android](/blog/free-screen-time-app-android/).
+Respite needs no account for the pause, limits and history, and your usage history stays on your device unless you turn on sync. For FlowBuddy, read the privacy label on its App Store page. Our list of [what to check in any screen time app](/blog/privacy-first-screen-time-tracking/) applies to both, and to us.
 
-## What does each look like day to day?
+## What does a normal day look like?
 
-FlowBuddy is a speed bump and nothing more. You tap a chosen app, you see a breathing animation, you proceed. There is no dashboard to check and nothing to tweak, which is its charm.
+With FlowBuddy, your apps are closed by default. Each visit costs a breath, and you get a few minutes. If you go in ten times, you breathe ten times, and that is the point.
 
-Respite is the same speed bump with a bit of life around it. You get a short pause, and you can also see your usage history, build a streak, and set a daily limit if one app keeps winning. If you do not want any of that, you can simply ignore it.
+With Respite, your apps are open but no longer instant. You stop for a moment, and some of the time you put the phone down. The app you can't be trusted with gets a limit.
 
-## How do I set up Respite?
+## How long should you test them?
 
-1. Install Respite on Android (or iPhone, or add the Chrome or Firefox extension).
-2. Pick the apps you open without thinking.
-3. Turn on the pause, granting the permissions the app asks for.
-4. Optionally set a daily limit or timer.
-5. Check your history after a week.
-
-No account is needed; sign in only for sync.
-
-## Who is each app for?
-
-- **A privacy-minded Android user who reads source code:** FlowBuddy.
-- **Someone who wants to see their numbers fall:** Respite.
-- **A person who also uses an iPhone, Chrome or Firefox:** Respite, because FlowBuddy is Android only.
-- **A tinkerer who might contribute:** FlowBuddy, since it is community-built and open.
-
-## What are the honest trade-offs?
-
-FlowBuddy has fewer moving parts and nothing to break, but updates depend on volunteers, and with no stats you cannot tell whether it is working. Respite gives you evidence and more platforms, at the cost of being a larger app with more to look at. The pause itself is of the same kind in both, so the real choice is about what surrounds it. See [free screen time apps for Android](/blog/free-screen-time-app-android/) for a wider look.
-
-## Switching from FlowBuddy to Respite
-
-Move apps across one at a time rather than all at once. Keep FlowBuddy on a couple of apps while you try Respite on the others, then compare how each pause feels. Do not keep both on the same app for long, since a double pause quickly becomes irritating.
-
-## How long should I try each?
-
-Two weeks is a fair trial for either app. Put the pause on three apps, leave everything else alone, and notice how often you close an app after the pause. FlowBuddy will not count this for you, so jot down a rough tally; Respite's history does it automatically. If after two weeks you are still tapping through every time, the problem may be the choice of apps or the habit's strength, not the tool. Try swapping which apps carry the pause before you give up on the idea.
+Two weeks each, on the same two apps. In the first days any new screen works, so ignore those. In the second week, count how often you turned back. If the number is close to zero with both, you need a [stricter blocker](/blog/best-app-blocker/), not a third pause app.
 
 ## Next step
 
-Both cost nothing, so try one for two weeks. [Download Respite](/download/) if you want tracking and iPhone, Chrome or Firefox coverage, and compare with [Respite vs ScreenZen](/blog/respite-vs-screenzen/) if you want another free option.
+If you use anything besides an iPhone, start with Respite. [Download it](/download/), add two apps, and leave the rest alone for two weeks.
+
+*Based on FlowBuddy's [App Store page](https://apps.apple.com/us/app/id6479961860), read on 23 December 2026. Features and prices change. Corrections: support@liveintently.app*
 
 ## Related articles
 
-- [Best One Sec Alternatives 2026](/blog/one-sec-alternatives/)
-- [Free Screen Time Apps for Android](/blog/free-screen-time-app-android/)
-- [Mindful Interventions vs Blocking](/blog/mindful-tech-interventions-vs-blocking/)
-
-*This comparison is based on publicly available information as of November 2026. Features may change. Corrections: support@liveintently.app*
+- [Apps like One Sec](/blog/one-sec-alternatives/)
+- [Free screen time apps for Android](/blog/free-screen-time-app-android/)
+- [Respite vs ScreenZen](/blog/respite-vs-screenzen/)

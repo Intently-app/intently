@@ -1,184 +1,140 @@
 ---
-title: 'Best One Sec Alternatives 2026 (Free Apps Like One Sec)'
-description: 'Free apps like One Sec that pause you before Instagram, TikTok or YouTube opens. Respite, ScreenZen and ClearSpace compared for Android and iPhone.'
+title: 'Apps Like One Sec: 7 Alternatives, Most of Them Free (2026)'
+description: 'One Sec is free for one app only. These apps like One Sec pause as many apps as you want: what each one costs, what it adds and what you would miss.'
 pubDate: 2026-02-01
-updatedDate: 2026-11-25
+updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'The best free One Sec alternatives are Respite (a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), ScreenZen (free countdown delays on iOS and Android) and ClearSpace (a pause plus exercises on iOS). All three keep One Sec''s core idea, a moment of friction before you open a distracting app, without One Sec Pro, around $20 a year.'
+answer: 'The closest free apps like One Sec are Respite and ScreenZen. Both put a pause before as many apps as you like, where One Sec is free for one app and around $20 a year for more. Respite runs on iPhone, Android, Chrome and Firefox and adds limits and streaks. ScreenZen runs on iPhone, Android, Mac and Windows. On Android, Nudge and Pause are free and open source.'
 keyTakeaways:
-  - 'One Sec works: a Max Planck study found 57% fewer app opens with its breathing pause.'
-  - 'Respite is free on iPhone, Android, Chrome and Firefox; an optional Plus adds sync across devices.'
-  - 'ScreenZen is the simplest free option if you only want a timed delay.'
-  - 'Pick by platform first: not every alternative runs on Android or in your browser.'
+  - 'One Sec is free for one app. If one app is your whole problem, you may not need to switch.'
+  - 'Respite and ScreenZen are free for every app you add, on iPhone and Android.'
+  - 'Nudge and Pause are free, open-source pause apps for Android.'
+  - 'One Sec keeps two real advantages: a published study and the widest choice of exercises.'
+  - 'Use one pause app per phone. Two prompts in a row teach you to tap through both.'
 section: 'App Comparisons'
-tags: ['one sec alternatives', 'one sec alternative android', 'one sec alternative free', 'screen time', 'mindful pause', 'digital wellbeing', 'free one sec alternative android']
+tags: ['one sec alternatives', 'apps like one sec', 'one sec alternative android', 'one sec alternative free', 'screen time', 'mindful pause', 'digital wellbeing', 'free one sec alternative android']
 heroImage: '/images/blog/one-sec-alternatives.jpg'
 heroImageAlt: 'Five paper pinwheels on a grassy hill spinning in one curling breeze that rises and falls like a breath.'
 faq:
-  - question: "Is there a free version of One Sec?"
-    answer: "One Sec is free for one app, but fuller use needs One Sec Pro, a paid subscription (around $20/year). For a free alternative with similar mindful pause functionality, Respite offers full-screen interventions, usage tracking, and gamification at zero cost on iPhone, Android, Chrome and Firefox. ScreenZen offers free delay-based pauses on both iOS and Android."
-  - question: "What's the best One Sec alternative for Android?"
-    answer: "Respite is a strong One Sec alternative for Android. It was built for Android from the ground up and offers mindful interventions, comprehensive tracking, gamification, and offline privacy — all completely free. The same app is also on iPhone, Chrome and Firefox. ScreenZen is another good free option available on Android."
-  - question: "Does One Sec work on Android?"
-    answer: "One Sec has added Android support, but it was designed primarily for iOS and the Android experience may be more limited in some areas. For a full Android-native mindful pause experience, Respite was purpose-built for Android."
-  - question: "What app pauses you before opening social media?"
-    answer: "Several apps add a pause before social media: Respite (free, mindful interventions on iPhone, Android, Chrome and Firefox), One Sec (paid, breathing exercise on iOS/Android), ScreenZen (free, countdown delay on iOS/Android), and ClearSpace (freemium, visual pause on iOS). Each takes a slightly different approach to the same core idea."
-  - question: "Is the One Sec pause approach effective?"
-    answer: "Yes. One Sec has a real study conducted with the Max Planck Institute showing a 57% reduction in app opens. The broader research on pause-based interventions supports this approach — creating a moment of awareness between impulse and action helps many people make more intentional choices."
-  - question: "Can I get One Sec features without paying?"
-    answer: "You can get similar pause-based features for free. Respite provides mindful interventions, usage tracking, and gamification at no cost (iPhone, Android, Chrome and Firefox). ScreenZen offers free delay-based pauses on iOS and Android. The main trade-off is that these are different implementations of the same core idea — not exact One Sec replicas."
+  - question: 'Is there an app like One Sec but free?'
+    answer: 'Yes. Respite and ScreenZen both put a pause before the apps you choose and are free for as many apps as you add. Respite works on iPhone, Android, Chrome and Firefox, ScreenZen on iPhone, Android, Mac and Windows. On Android there are also two free, open-source pause apps on F-Droid: Nudge and Pause. One Sec itself is free as long as you use it with one app.'
+  - question: 'How much does One Sec cost?'
+    answer: 'One Sec is free for one app of your choice. One Sec Pro, which covers more apps, is around $20 a year at the time of writing, with monthly, family and lifetime options too. Prices are set in the stores and vary by country, so check the price inside the app before you subscribe. The One Sec browser extension is described as free.'
+  - question: 'What is the best One Sec alternative for Android?'
+    answer: 'Respite if you want a pause plus daily limits, usage history and streaks in one free app. ScreenZen if you want a pause with limits and a stricter lock mode. Nudge or Pause if open-source code matters most to you. One Sec is on Android as well, so there is no need to leave it just because you changed phones.'
+  - question: 'Does pausing before an app opens really work?'
+    answer: 'There is good evidence for it. A study of One Sec with the Max Planck Institute, published in PNAS in 2023, reported 57% fewer openings of the chosen apps. It tested One Sec, not the other apps on this page. They share the idea, but no one has shown that they give the same result.'
   - question: 'Can I use One Sec and Respite together?'
-    answer: 'You can, but running two pause apps on the same apps tends to create doubled-up prompts and intervention fatigue. Pick one and stick with it for a few weeks to see whether it helps, or split them by device or by app so they do not overlap.'
-  - question: 'Which is better: pausing or blocking apps?'
-    answer: 'It depends on the goal. A pause builds awareness and leaves the choice to you, while blocking gives stronger enforcement but does not change the underlying habit. Many people combine them: a pause for everyday use and a blocker for specific high-distraction periods, such as deadlines.'
+    answer: 'You can, but not on the same app. Two prompts in a row are annoying, and you soon tap through both without reading. If you want to compare them, give each its own apps for two weeks, for example One Sec for Instagram and Respite for the rest, and keep the one you still notice at the end.'
 ---
 
-One Sec deserves credit for popularizing the "pause before scrolling" idea, and they backed it with real science — a study with the Max Planck Institute showed their breathing intervention cut social media app opens by 57%. That's a legit, published result.
+You liked what One Sec did for one app. Then you tried to add a second, and met the subscription.
 
-But One Sec isn't the only game in town anymore. One Sec is free for one app, and One Sec Pro is around $20 a year at the time of writing. That's modest, but it's still a fee for what is essentially a single intervention. Some people want more tools, better tracking, or just don't want to pay for a breathing timer.
+That is the most common reason people look for apps like One Sec, and it has a simple answer: the pause itself is free elsewhere. What differs is what sits around it, and which of your devices it covers.
 
-This guide covers the mindful pause category specifically — apps that create a moment of awareness before you open distracting apps, rather than blocking them outright. If you're after hard blockers, check our [Freedom alternatives guide](/blog/freedom-alternatives/) instead.
+## Which apps are like One Sec?
 
-## Why Pause-Based Apps Work
+| App | What happens when you open an app | Runs on | Price at the time of writing |
+|---|---|---|---|
+| **One Sec** | Breathing or another short exercise | iPhone, iPad, Android, Mac, browser extension | Free for one app; Pro around $20 a year |
+| **Respite** | A short pause; you decide | iPhone, Android, Chrome, Firefox | Free; optional Plus |
+| **ScreenZen** | A wait before the app opens | iPhone, Android, Mac, Windows | Free, donations |
+| **Clearspace** | Breathing or push-ups to earn time | iPhone | Free to start; Premium around $45 a year |
+| **Jomo** | An unlock exercise on blocked apps | iPhone, Mac | First rule free; around $30 a year |
+| **FlowBuddy** | Breathing to unlock a blocked app | iPhone | Free to start; paid upgrade |
+| **Nudge** | Countdown, breathing or hold to open | Android | Free, open source |
+| **Pause** | A countdown, then open or cancel | Android | Free, open source |
 
-Before we get into the comparisons, it's worth understanding the science here.
+If you only want the short version of the switch, the [One Sec to Respite answer](/compare/#one-sec) lists what stays the same, what you gain and what you would miss.
 
-Every phone habit runs on the same loop: a cue (boredom, anxiety, a notification) triggers a routine (open Instagram), which delivers a reward (dopamine from new content). A pause-based intervention wedges a moment of awareness between the cue and the routine. That brief interruption — even just 5-10 seconds — is often enough to break the autopilot.
-
-One Sec's Max Planck study showed this in action: users with a breathing exercise before social media opened those apps 57% less. Not because they were blocked, but because the pause made them realize what they were doing.
-
-You don't need to lock yourself out of apps. You just need a moment to ask: "Do I actually want to do this right now?" Several apps now take different approaches to creating that moment.
-
-## The Alternatives
-
-### Respite — The Full Toolkit, Zero Cost
+## Respite: the pause, for every app, free
 
 **Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free (optional Plus upgrade)
 
-If One Sec is a scalpel — one focused intervention — Respite is more of a Swiss Army knife. It wraps full-screen mindful interventions in a broader system that includes usage tracking, streaks, achievements, and an extension for Chrome and Firefox for desktop habits. All free, no ads, no account required.
+Respite does the part you already know. You open Instagram, a short pause appears, and you decide whether to go on. There is no limit on how many apps you add.
 
-The tracking is what sets it apart from One Sec. You get daily, weekly, and monthly breakdowns of your app usage, so you can actually see whether your habits are changing over time. The gamification layer (streaks and achievements) helps keep you motivated past the first week, which is where most people drop off with these tools.
+What it adds around the pause:
 
-It works offline and keeps your usage history on your device — no account, sync only if you sign in. Get it on iPhone from the [App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), on Android from Google Play, or add the extension to Chrome or Firefox.
+- **Daily limits** for apps, categories and, in the browser, websites.
+- **Your own numbers**: how long you spent, and how often you turned back.
+- **Reels and Shorts blocking** on Android and in Chrome and Firefox, while the rest of the app stays open.
+- **A light game layer**: streaks and acorns for the days you stay under your limits. It needs a free sign-in, and you can leave it off.
 
-Rating: 4/5 — The most full-featured free option in this space.
+**What you would miss.** On Android, Chrome and Firefox the pause can be a breathing exercise, a question or your own stats. On iPhone it is Apple's own Screen Time screen, so it looks plainer than One Sec's breathing animation. Nobody has published a study of Respite, either.
 
-[Try Respite for free](/download/)
+You need an account only for sync and the game. Usage history stays on your device unless you turn on sync. See [Respite vs One Sec](/blog/respite-vs-one-sec/) for the long comparison.
 
----
+## ScreenZen: the simplest free one
 
-### ScreenZen — No Frills, Just Friction
+**Platform**: iPhone, Android, Mac, Windows | **Price**: Free (donations)
 
-**Platform**: iPhone, Android, Mac, Windows | **Price**: Free
+ScreenZen makes you wait before an app opens. It also has daily limits, schedules and a lock mode that makes your rules harder to undo. It costs nothing on any of its four platforms.
 
-ScreenZen strips the concept down to its simplest form: a countdown timer (5-30 seconds) before you can open an app. No breathing exercises, no motivational prompts. Just a delay that makes you wait.
+It suits you if you want a rule and no decoration. The weak spot of any plain wait is habit: after a few weeks you can sit through it without thinking. We found no browser extension. More on that in [ScreenZen alternatives](/blog/screenzen-alternatives/).
 
-This simplicity is both its strength and its weakness. Setup takes about two minutes, it barely uses any battery, and it's free on every platform it runs on. But a plain countdown is easier to zone out through than a breathing exercise or mindful prompt. Users often report that the delays start to feel routine after a few weeks, which can erode effectiveness. There's also minimal tracking — you won't get much insight into how your habits are actually changing.
+## Clearspace: earn your minutes
 
-Still, for anyone who wants basic pause friction without paying for One Sec, it's one of the simplest free options available.
+**Platform**: iPhone | **Price**: Free to start; Premium around $45 a year
 
-Rating: 3.5/5 — Great entry point, especially on iOS. May need to be paired with other tools for long-term habit change.
+Clearspace shows how many visits you have left today, then lets you leave or earn more time, by breathing or by doing push-ups. It also has friend challenges and focus schedules.
 
----
+Choose it if a physical task works better on you than a question. Skip it if you want to pay less than One Sec, because it costs more. Its App Store page lists iPhone only.
 
-### ClearSpace — The Visual Alternative (iOS Only)
+## Jomo and FlowBuddy: a blocker with a pause at the door
 
-**Platform**: iOS | **Price**: Freemium
+**Platform**: Jomo on iPhone and Mac; FlowBuddy on iPhone | **Price**: free to start, paid upgrades
 
-ClearSpace is probably the closest head-to-head competitor to One Sec on iPhone. It shows a calming visual pause screen with breathing animations when you open a flagged app — think One Sec, but with more emphasis on aesthetics and design.
+Both block the app first and give it back after an exercise. FlowBuddy asks you to breathe and then opens the app for five or ten minutes. Jomo has more than ten unlock exercises, two of them free, and a strict mode that locks your rules for a week. Jomo is around $30 a year.
 
-The animations are well-crafted, and the breathing exercises feel similar to One Sec's approach. There's also a usage tracking dashboard, though it's not as detailed as what you'd get from a dedicated tracker. The app looks and feels premium.
+This order is stricter than One Sec. It fits people who say "yes" to every prompt.
 
-The catch? It's iOS-only, some features sit behind a paywall, and the app has a smaller community with less frequent updates than One Sec. It also lacks the research backing that One Sec can point to. If you're an iPhone user who finds One Sec's interface too barebones and you don't mind paying for a freemium model, ClearSpace is worth trying.
+## Nudge and Pause: open source, Android only
 
-Rating: 3.5/5 — Polished and well-designed, but the iOS-only limitation and freemium model narrow its audience.
+**Platform**: Android | **Price**: Free, on F-Droid
 
----
+**Nudge** offers a countdown, a breathing exercise or a hold-to-open button, plus time limits, schedules and a stricter mode. **Pause** does one thing: a countdown, then "open anyway" or "cancel", with a count of how often you opened it in the last day.
 
-### Forest — A Different Problem Entirely
+Neither asks for internet access, according to their F-Droid pages. You give up polish, and you need to be comfortable installing from F-Droid.
 
-**Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free, with a paid Plus subscription
+## When should you stay with One Sec?
 
-Forest comes up in a lot of One Sec alternative searches, so it's worth addressing directly: it solves a different problem. Forest gamifies timed focus sessions — you plant a virtual tree and it grows as long as you stay off your phone. It's about sustained focus, not about that split-second moment when you reach for Instagram.
+Stay if one of these is you:
 
-And at what it does, Forest is great. The gamification is motivating, and the real-tree-planting feature (through a partnership with Trees for the Future) adds a sense of purpose that most productivity apps lack. But it won't intercept compulsive app-checking between focus sessions. If that's your struggle, the pause-based tools above are what you need.
+- **One app is the whole problem.** The free version covers it.
+- **You want evidence.** One Sec is the only app here with a published study. It reported [57% fewer app openings](https://www.pnas.org/doi/10.1073/pnas.2213114120).
+- **You get bored of one exercise.** It offers breathing, a mirror, turning the phone, typing random text, journaling and more. No free app here has that range.
+- **You browse in Safari.** Its extension covers Safari as well as Chrome, Firefox and Edge.
 
-Rating: 3.5/5 as a One Sec alternative (different mechanism), but 4/5 as a focus timer in its own right.
+Around $20 a year is a fair price for that. The free apps win when you want several apps covered and don't need the extras.
 
----
+## How do I switch without losing the habit?
 
-### FlowBuddy -- Free, Open-Source Breathing Pauses (Android)
+1. **Pick two apps, not ten.** Take the ones you open without deciding to.
+2. **Set up the new pause** for those two.
+3. **Turn One Sec off for the same apps.** If you set it up with iPhone Shortcuts automations, delete those too, or both prompts will appear.
+4. **Wait two weeks** before you judge. In the first days any new screen gets your attention.
+5. **Check the count.** If you still open the app as often, change something: move it off the home screen, or add a daily limit.
 
-**Platform**: Android | **Price**: Free (open-source)
+If you subscribed to One Sec, cancel it in your App Store or Google Play subscriptions. Deleting the app does not stop the renewal.
 
-FlowBuddy is a free, community-built alternative to One Sec designed specifically for Android. It triggers a breathing exercise before distracting apps open -- the same core mechanic as One Sec, but with no subscription, no account, and no data collection. The code is fully open-source.
+## What if a pause isn't enough?
 
-There's no tracking, no gamification, and no polished onboarding -- it's intentionally minimal. If you want One Sec's breathing pause on Android without paying anything or sharing any data, FlowBuddy is the most direct replacement available. Development depends on community contributors, so updates aren't on a fixed schedule.
+Some people see the prompt, tap "continue" and carry on. That is useful to know, not a failure. You may need a limit that ends the session, or a blocker for set hours. [Best app blockers](/blog/best-app-blocker/) covers those, and [Freedom alternatives](/blog/freedom-alternatives/) covers blocking on a computer.
 
-Rating: 3/5 -- The closest free analog to One Sec on Android, with the trade-off of minimal features.
-
----
-
-### Refocus -- Time Limits With Mindful Reminders
-
-**Platform**: iOS, Android | **Price**: Freemium (generous free tier)
-
-Refocus takes a slightly different approach from One Sec: instead of a pause before every app open, it combines daily time limits with mindful reminders. Set a limit per app, and when you approach it, Refocus nudges you with a gentle reminder rather than cutting you off. You can always keep going, but the nudge creates a moment of conscious choice.
-
-It works cross-platform, the free tier is genuinely useful, and the approach blends structure with awareness. The analytics are basic, and the reminders can become routine over time, but it's a solid option for people who want more structure than a pure pause app provides.
-
-Rating: 3.5/5 -- A good fit if you want time-based guardrails alongside mindful nudges, rather than a per-open breathing exercise.
-
----
-
-## Where One Sec Still Wins
-
-It wouldn't be honest to write an alternatives guide without being upfront about what One Sec does well:
-
-- The Max Planck Institute study (57% reduction in app opens) is real and impressive. No other app here has comparable published research.
-- There's something to be said for a tool that does one thing well and doesn't try to be everything.
-- On iOS, One Sec's Shortcuts integration feels native and polished.
-- It's available on both iOS and Android, though iPhone is clearly its home turf.
-
-The reasons to explore alternatives mostly come down to price (Pro is a subscription for what is a single feature), limited scope (no tracking, gamification, or desktop support), and platform — if you're on Android, other options may feel more at home on your device.
-
----
-
-## Picking the Right One
-
-This really depends on two things: what phone you use and how much structure you want.
-
-On Android, Respite is the standout. You get mindful interventions, usage tracking, gamification, and an extension for Chrome and Firefox — all free. It's the most well-rounded option regardless of platform, and it won't cost you anything.
-
-On iPhone with a budget of zero, Respite is free there too, and ScreenZen is the simplest choice if a plain countdown is all you want. If you're willing to pay, ClearSpace offers a more visually engaging breathing-pause experience, and One Sec itself remains solid if you want the research-backed original.
-
-If your issue is more about sustained focus than impulsive app-checking, Forest is the right tool — it's just solving a different problem.
-
-And if you want the broadest set of tools around the pause concept — tracking, gamification, desktop coverage — Respite covers the most ground, on iPhone, Android, Chrome and Firefox.
-
----
+If your trouble is staying on one task and not opening apps, a focus timer such as [Forest](/blog/forest-app-alternatives/) fits better.
 
 ## Does One Sec have AI features?
 
-Per its App Store version notes, One Sec has added a "conversational reflection" step that uses an on-device language model. If you are weighing AI features, in-app coaches such as FOMO and Zensi are iPhone-only and cost around $9 to $10 a month, while Respite lets your own AI read your usage. Jomo, another name you will see, is an iPhone scheduled-focus app; we found no AI feature for it.
+Its App Store notes describe a conversational reflection step that uses a language model on the device. Respite works the other way round: it runs no AI of its own, and with Respite Plus you can connect your own Claude, ChatGPT or Cursor to ask about your usage. To our knowledge it is the first mobile screen time app with a built-in MCP server (November 2026). See [AI and screen time](/ai/).
 
-Respite runs no AI of its own; with Respite Plus you can connect your own Claude, ChatGPT or Cursor over MCP and ask about your real usage, limits and progress. Opt in and it can also make your limits stricter. To our knowledge Respite is the first mobile screen time app with a built-in MCP server (November 2026). See [AI and screen time](/ai/).
+## Next step
 
-## Getting Started
+Try the pause on the two apps you open most, and give it two weeks. [Download Respite](/download/) for iPhone, Android, Chrome or Firefox. It is free for all of them.
 
-If you're curious about the pause-based approach, the fastest way to find out is to just try one. Grab Respite (iPhone, Android, Chrome and Firefox) or ScreenZen (iOS/Android) — both are free — and use it for a couple of weeks. You'll know pretty quickly whether it changes your relationship with your apps.
+Sources (accessed 23 December 2026): the apps' own sites and store pages: [One Sec platforms](https://one-sec.app/platforms/), [ScreenZen](https://www.screenzen.co/), [Clearspace](https://www.getclearspace.com/), [Jomo pricing](https://jomo.so/pricing), [Nudge](https://f-droid.org/packages/dev.astraedus.nudge/) and [Pause](https://f-droid.org/packages/com.dtsykunov.pause/) on F-Droid. Something out of date? Tell us at support@liveintently.app.
 
-[Take the Phone Habit Quiz](/quiz/)
+## Related articles
 
----
-
-## Related Articles
-
-- [Best Opal Alternatives 2026](/blog/opal-alternatives/)
-- [Best Freedom Alternatives 2026](/blog/freedom-alternatives/)
-- [Best Apple Screen Time Alternatives 2026](/blog/apple-screen-time-alternatives/)
-- [How to Stop Phone Addiction: 15 Expert Strategies](/blog/how-to-stop-phone-addiction/)
-
----
-
-*Last updated: November 25, 2026. We regularly review and update this guide to ensure accuracy. Have a suggestion or correction? Email us at support@liveintently.app*
+- [Respite vs One Sec](/blog/respite-vs-one-sec/)
+- [Apps that make you pause before opening Instagram or TikTok](/blog/apps-that-make-you-pause-before-opening-instagram-tiktok/)
+- [The science of friction](/blog/science-of-friction/)

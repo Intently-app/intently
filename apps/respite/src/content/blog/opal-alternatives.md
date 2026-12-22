@@ -2,7 +2,7 @@
 title: 'Best Opal Alternatives 2026: Free & Paid Apps Compared'
 description: 'Looking for an Opal alternative? Respite, One Sec, ScreenZen and more compared on price, privacy and how they cut screen time. Free options included.'
 pubDate: 2026-02-01
-updatedDate: 2026-11-17
+updatedDate: 2026-12-23
 author: 'Respite Team'
 answer: 'The best Opal alternatives are Respite (free, a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), ScreenZen (free countdown delays on iOS and Android), One Sec (free for one app, Pro around $20 a year, a breathing pause) and Cold Turkey (around $40 one-time desktop blocking). Opal Pro costs around $100 a year, so most of these are cheaper or free.'
 keyTakeaways:
@@ -156,31 +156,23 @@ Rating: 3.5/5
 
 ---
 
-## FlowBuddy -- Free, Open-Source Breathing Pauses
+## Nudge: open-source pauses for Android
 
-Platform: Android | Price: Free (open-source)
+Platform: Android | Price: Free, open source
 
-FlowBuddy is essentially a free, open-source alternative to One Sec for Android. It inserts a breathing exercise before distracting apps open -- similar to One Sec's core mechanic, but without the subscription fee or data collection.
+Nudge puts a countdown, a breathing exercise or a hold-to-open button before the apps you pick. It can also block apps, set daily limits and schedules, and block Reels and Shorts. It is on F-Droid, has no ads, and says it has no internet access. (This section used to describe FlowBuddy as an open-source Android app. The FlowBuddy we can find is an iPhone app with a paid upgrade.)
 
-There's no tracking, no account, no cloud sync. You install it, pick your apps, and it works. The breathing exercise is simple and effective, and the open-source nature means the code is fully transparent and community-maintained.
-
-The trade-off is that "no-frills" really means no frills. There's no usage tracking, no gamification, no progress visualization, and no polished onboarding experience. Development depends on community contributors, so updates can be inconsistent. If you want a free breathing pause on Android and don't need anything beyond that, FlowBuddy delivers exactly what it promises.
-
-Rating: 3/5
+The trade-off is polish: it has many settings, and you need to be comfortable installing from F-Droid.
 
 ---
 
-## Refocus -- Mindful Reminders With Time Limits
+## Refocus: strict blocking on iPhone
 
-Platform: iOS, Android | Price: Freemium (generous free tier)
+Platform: iPhone | Price: Free to start; Pro around $50 a year at the time of writing
 
-Refocus combines time-limit-based usage management with mindful reminders. Set a daily limit for each app, and when you approach it, Refocus sends a gentle nudge rather than a hard block. You can keep going, but the reminder creates a moment of awareness that helps you decide if you actually want to.
+Refocus blocks apps and websites on a schedule, after a time limit or by place. Strict mode makes a block hard to undo: a passcode, an NFC tag, a wait, or a text you have to copy. It suits people who override anything softer.
 
-The cross-platform support is a plus -- it works on both iOS and Android -- and the free tier is genuinely useful without aggressive upselling. The approach sits between hard blocking and pure mindful intervention: you get structure from the time limits plus awareness from the reminders.
-
-Where it falls short is depth. The analytics are basic compared to Respite or ActionDash, and the reminder system can start to feel routine after a few weeks. It's a solid middle-ground option for people who want some structure without the rigidity of a hard blocker.
-
-Rating: 3.5/5
+We found no Android version from the same developer. For the full comparison, see [Respite vs Refocus](/blog/respite-vs-refocus/).
 
 ---
 
