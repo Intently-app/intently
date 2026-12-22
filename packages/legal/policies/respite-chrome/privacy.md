@@ -1,9 +1,9 @@
 ---
 title: Privacy Policy for Respite for Chrome
-updated: 2026-11-12
+updated: 2026-12-22
 ---
 
-> **Updated 12 November 2026.** This version covers the reason you can give when you continue past a pause, the Pause history screen, short messages and focus sessions that an AI app you connect can add, and corrects what we said about managing connections in the app. The changes are also listed on [What's new](/whats-new/).
+> **Updated 22 December 2026.** This version says what our server keeps for each Respite Plus purchase, renewal and refund: the store, product, country, price in US dollars and time.
 
 Respite: Screen Time Control is the browser extension of Respite, for Chrome and other
 Chromium browsers. The [iPhone app](/privacy/) and the [Android app](/privacy/android/) have
@@ -128,8 +128,11 @@ when you delete your account.
 (bought in the phone app; there is no purchase in the extension), your other devices'
 daily totals so you can see them together and, if you choose, count them toward your
 limits. Without Plus, one device syncs. Our server learns whether you have Plus from
-RevenueCat, which manages purchases for the phone apps, and keeps only when Plus ends and
-which store and product it came from.
+RevenueCat, which manages purchases for the phone apps, and keeps the result: when Plus ends,
+the store and the product. For each purchase, renewal and refund it also keeps the store, the
+product, your country, the price in US dollars and the time, to see where and at what price Plus
+sells. Deleting your account deletes these records. A purchase made before you sign in is kept
+without an account ID.
 
 **Pause messages from your AI.** If you connect an AI app and allow it, it can add short messages to
 your pauses. We store the text, which AI wrote it and when, and sync it to your devices. With Respite
