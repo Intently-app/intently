@@ -92,8 +92,9 @@ estimate is not saved. You can skip this step.
 
 ## Account and sync (optional)
 
-You don't need an account. Without one, everything above stays in this browser and
-Respite talks to no server of ours.
+You don't need an account. Without one, none of the above is synced to our server.
+What can still leave this browser is the usage and crash data described below and, when you open
+Account and devices, a request asking our server which sign-in buttons to show.
 
 If you sign in (You → Account and devices), Respite backs up your goals and keeps them
 the same on your phone and your other browsers.
