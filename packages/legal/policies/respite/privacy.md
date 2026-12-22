@@ -154,7 +154,7 @@ We use this only to fix bugs and improve Respite. It isn't used for advertising.
 Respite Plus is bought through the App Store. We use **RevenueCat** to manage the purchase.
 RevenueCat receives your purchase information from Apple, your Respite account ID (or an
 anonymous ID if you aren't signed in) and basic device details, and tells Respite whether Plus is
-active. Our server asks RevenueCat the same question and keeps only the result: when Plus ends,
+active. Our server asks RevenueCat the same question and keeps the result: when Plus ends,
 the store and the product. Apple handles your payment; we never see your card.
 
 For each purchase, renewal and refund our server also keeps the store, the product, your country, the

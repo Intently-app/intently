@@ -142,7 +142,7 @@ join a league.
 Respite Plus is bought through Google Play. We use **RevenueCat** to manage the purchase.
 RevenueCat receives your purchase information from Google Play, your Respite account ID (or an
 anonymous ID if you aren't signed in) and basic device details, and tells Respite whether Plus is
-active. Our server asks RevenueCat the same question and keeps only the result: when Plus ends,
+active. Our server asks RevenueCat the same question and keeps the result: when Plus ends,
 the store and the product. Google Play handles your payment; we never see your card.
 
 For each purchase, renewal and refund our server also keeps the store, the product, your country, the
