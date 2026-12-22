@@ -21,7 +21,7 @@ crash data (on by default in Chrome, which you can turn off; off by default in F
 
 ## The short version
 
-- You don't need an account. Without one, nothing leaves your device except the
+- You don't need an account. Without one, your data stays on your device, except the
   usage and crash data described below.
 - Signing in, with Google or Apple, is optional. It syncs your goals, daily totals per
   site, journey progress and, if you join them, leagues and friends to our server.
@@ -253,11 +253,14 @@ back in Firefox's own add-on settings. A copy of Respite built without analytics
 has none of this and no switch.
 
 **While it is off:** nothing is collected for sending, nothing is sent, and no identifier
-exists. If you are not signed in either, Respite makes no network requests.
+exists. If you are not signed in either, Respite makes no network requests, with one exception: opening
+You → Account and devices asks our server which sign-in buttons to show. That request carries nothing about you
+or your browsing.
 
 **While it is on, Respite sends:**
 
-- What happened inside Respite, as counts and choices: a pause was shown, you went back or
+- What happened inside Respite, as counts and choices: a pause was shown, skipped or put off and
+  why, which kinds of pause work best for you, you went back or
   continued and how long that took, a lock or a Shorts/Reels block was shown, a goal was met
   or missed, a streak grew or ended, a setting was changed, which Respite page was opened,
   a reminder was shown or clicked.
@@ -266,7 +269,7 @@ exists. If you are not signed in either, Respite makes no network requests.
   missed because the browser was closed is caught up for at most seven days.
 - If you use an account: that a sign-in (Google or Apple) worked or failed (the kind of
   failure only), that you signed out or deleted the account, and that a sync ran and how
-  long it took. Never your e-mail address or what was synced.
+  long it took, and the kind of error if it failed. Never your e-mail address or what was synced.
 - Errors in Respite itself: when something in Respite fails, a short note of what kind of
   failure it was (the error's name and message with any web address, e-mail address, host
   name or long number removed and cut to 80 characters, never a stack or file name), which
@@ -277,8 +280,8 @@ exists. If you are not signed in either, Respite makes no network requests.
 - A few broad facts about your setup, in buckets: how long you have had Respite, how many
   sites you track, light or heavy use and how often you kept to your limits over the last
   seven days, your most-used tracked site (named only if it is a well-known one), your
-  streak, your pause mode, whether strict mode and reminders are on, which permissions
-  Respite has, the usage pattern Respite works out to time your pauses, whether you answered the
+  streak, your pause mode and length, whether strict mode, locks, Shorts/Reels limits and reminders
+  are on, which permissions Respite has, whether you use Chrome or Firefox, the usage pattern Respite works out from your use and your answers to time your pauses, whether you answered the
   ten questions, and your answer to "Who is Respite for?" (study, work or family).
 - A random id made when sharing starts. It is not linked to you, your Respite
   account, your browser account or anything else, and it is deleted when you switch statistics off. Switching
@@ -308,10 +311,10 @@ The full list of events and their fields is in the extension's source code.
 
 ## What Respite does not do
 
-- It does not send anything anywhere unless you sign in or usage and crash data is on.
+- It does not send your data anywhere unless you sign in or usage and crash data is on.
 - It does not record sites you have not added.
 - It does not read page content, forms, passwords or messages.
-- It does not sell data, show ads or build a profile of you.
+- It does not sell data, show ads or use what it knows for advertising.
 - It does not run an AI on your data. An AI app sees your data only if you connect it, as
   described above.
 
