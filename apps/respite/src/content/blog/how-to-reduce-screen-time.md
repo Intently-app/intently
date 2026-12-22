@@ -6,7 +6,7 @@ updatedDate: 2026-12-23
 author: 'Respite Team'
 answer: 'To reduce screen time, change your phone before you try to change yourself. Look at last week''s report and pick your worst app. Turn off its notifications, move it off the first screen and set a daily limit. Charge the phone outside the bedroom, and put a pause in front of apps you open without thinking. Do one or two at a time and compare after two weeks.'
 keyTakeaways:
-  - 'Pick one app, not all of them. For most people one or two make up most of the time.'
+  - 'Pick one app, not all of them. Look for the one or two at the top of your report.'
   - 'Notifications, home screen and charger take ten minutes and need no willpower.'
   - 'Long sessions need a limit. Many short opens need a pause.'
   - 'Decide what you will do instead, or the time fills up with another screen.'
@@ -93,7 +93,7 @@ A limit counts minutes. A schedule protects time: no social apps before 9 am, fo
 
 If you open the same app forty times a day, a limit comes too late. You need something between your thumb and the feed.
 
-[Respite](/download/), our free app for iPhone, Android, Chrome and Firefox, puts a short pause there. You choose the apps, and you can always go on. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) of a similar app, One Sec, reported 57% fewer openings. [Apps like One Sec](/blog/one-sec-alternatives/) lists the other options.
+[Respite](/download/), our free app for iPhone, Android, Chrome and Firefox, puts a short pause there. You choose the apps, and you can go on past the pause. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) of a similar app, One Sec, reported 57% fewer openings. [Apps like One Sec](/blog/one-sec-alternatives/) lists the other options.
 
 ### 7. Try gray for a week
 

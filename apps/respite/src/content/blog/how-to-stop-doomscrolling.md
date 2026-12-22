@@ -83,7 +83,7 @@ You will know about as much as before. You'll just know it once.
 
 Most doomscrolling starts without a decision: a gap, a thumb, a feed. A pause before the app opens is a small question at the right moment.
 
-[Respite](/download/) does this for free on iPhone, Android, Chrome and Firefox. Add it to the one or two apps you fall into. You can always continue, and some days you will have a good reason to.
+[Respite](/download/) does this for free on iPhone, Android, Chrome and Firefox. Add it to the one or two apps you fall into. You can continue past it, and some days you will have a good reason to.
 
 If you nearly always continue, use a limit instead: Time Allowances on iPhone (App Limits on iOS 26 and earlier), or an app timer on Android. The [block guides](/block/) show how for each app.
 

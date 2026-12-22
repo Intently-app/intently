@@ -71,7 +71,9 @@ This is ours. You choose the sites, and a short pause appears before they load: 
 
 It works without an account. The same app is on your phone, so both places can follow the same idea.
 
-**Skip it if** you want to be locked out. You can always continue.
+For fixed hours, a schedule or a focus session blocks the site with no "continue" button. One schedule and sessions of up to 25 minutes are free.
+
+**Skip it if** you want one big blocklist and nothing else. LeechBlock is simpler for that.
 
 ### Unhook: for YouTube
 
@@ -108,7 +110,7 @@ StayFree shows how long you spend on each site and adds your other devices to it
 ## How do I set one up so that it lasts?
 
 1. **Choose one site**, not ten. The one you type without looking.
-2. **Add the extension from the Chrome Web Store** and check the maker's name. Popular ones have copies.
+2. **Add the extension from the Chrome Web Store** and check the maker's name, because names are easy to copy.
 3. **Read what it asks for.** A site blocker has to see the addresses you open. It doesn't need your contacts or your location.
 4. **Allow it in Incognito.** Open `chrome://extensions`, choose Details, and turn on "Allow in Incognito". Otherwise a private window goes around everything.
 5. **Lock the settings**, if the extension can, on a day when you feel sensible.

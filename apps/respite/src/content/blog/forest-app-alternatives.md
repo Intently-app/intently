@@ -25,7 +25,7 @@ faq:
     answer: 'Forest works during sessions you start. For the rest of the day you need something that reacts when you open an app. Respite puts a pause there on iPhone, Android, Chrome and Firefox, with daily limits and streaks. ScreenZen makes you wait and can lock your limits. Both are free.'
 ---
 
-Forest is lovely. You press start, a tree grows, and it dies if you touch your phone. Millions of study sessions have been saved by not wanting to kill a cartoon tree.
+Forest is lovely. You press start, a tree grows, and it dies if you touch your phone. It's surprising how far you'll go to save a cartoon tree.
 
 People look for something else for two reasons: the pricing changed, or they noticed that the trees only help while the timer is running. Those need different apps.
 
@@ -65,7 +65,7 @@ Real trees are possible too, through a paid option that you have to choose. Some
 
 Say you focus for two hours with Forest, and it goes well. Then the timer ends, and you pick up the phone thirty times before dinner. No tree was in danger.
 
-Respite, which we make, works in those hours. You choose the apps, a short pause comes before they open, and you decide. It has daily limits too.
+Respite, which we make, works in those hours. You choose the apps, a short pause comes before they open, and you decide. It has daily limits too, and one free schedule that blocks set hours.
 
 If the reward is what you like about Forest, there is one here as well: streaks, acorns and a small garden for days under your limits. It needs a free sign-in, and it never rewards you for using your phone more. There are also focus sessions, up to 25 minutes for free.
 
