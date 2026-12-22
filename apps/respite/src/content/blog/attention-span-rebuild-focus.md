@@ -23,7 +23,7 @@ faq:
   - question: 'How long does it take to rebuild your attention span?'
     answer: 'There is no fixed timeline. Many people notice it becoming easier to stay with a task within a few weeks of consistent practice, such as daily reading, single-tasking and fewer interruptions, and further gains take longer. Start with 10 to 15 minutes of focused work and extend gradually, as you would build physical endurance.'
   - question: 'What is the best way to rebuild focus?'
-    answer: 'Start with single-tasking: one task at a time with your phone out of sight. Read a physical book for a little longer each day, work in timed focus blocks that you gradually extend, and turn off notifications. A pause before the apps you open on autopilot, such as the one Respite adds on iPhone, Android and Chrome, helps catch reflex checking.'
+    answer: 'Start with single-tasking: one task at a time with your phone out of sight. Read a physical book for a little longer each day, work in timed focus blocks that you gradually extend, and turn off notifications. A pause before the apps you open on autopilot, such as the one Respite adds on iPhone, Android, Chrome and Firefox, helps catch reflex checking.'
   - question: 'Does multitasking actually hurt productivity?'
     answer: 'Often, yes. What we call multitasking is usually rapid task-switching, and each switch has a cost in time and errors. Stanford research by Clifford Nass and colleagues found that heavy media multitaskers did worse on some tests of filtering distractions and switching tasks, although later work has been mixed. Single-tasking is a safer bet for demanding work.'
   - question: 'Can meditation help rebuild attention span?'
@@ -132,7 +132,7 @@ Your environment determines your behavior more than your intentions. For focus s
 
 ### 5. Use Mindful Interventions
 
-Use a pause on your phone and in your Chrome browser. [Respite](/download/) puts a short pause before the apps and websites you pick, so when you reflexively reach for a distraction during a focus period, you get a chance to redirect. You're not blocked; you're given a moment to notice what you're doing. The idea is explained in [the science of friction](/blog/science-of-friction/).
+Use a pause on your phone and in your browser (Chrome or Firefox). [Respite](/download/) puts a short pause before the apps and websites you pick, so when you reflexively reach for a distraction during a focus period, you get a chance to redirect. You're not blocked; you're given a moment to notice what you're doing. The idea is explained in [the science of friction](/blog/science-of-friction/).
 
 Over time, these moments of awareness compound. You start catching the impulse before your hand even reaches your phone.
 
@@ -166,7 +166,7 @@ The key is creating the conditions for that readaptation: reducing digital inter
 
 ## Next step
 
-Ready to start rebuilding? [Download Respite](/download/) to cut the autopilot phone checks that fragment your focus throughout the day. It is free on iPhone, Android and Chrome.
+Ready to start rebuilding? [Download Respite](/download/) to cut the autopilot phone checks that fragment your focus throughout the day. It is free on iPhone, Android, Chrome and Firefox.
 
 ---
 

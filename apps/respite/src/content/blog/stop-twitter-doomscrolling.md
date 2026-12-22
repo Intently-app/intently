@@ -77,7 +77,7 @@ When you leave notifications on, every buzz trains your brain to associate Twitt
 
 Most doomscrolling starts without a conscious decision. You're between tasks, a little bored, a little anxious -- and suddenly you're 20 minutes into a thread about something that's ruining your mood.
 
-Respite puts a brief pause between you and the app -- just a moment to notice what you're doing and decide if this is actually what you want right now. You can always continue. But that moment of awareness is often enough to short-circuit the autopilot. On your phone it works on the Twitter/X app; in Chrome it can pause x.com and twitter.com as well. [Download Respite](/download/) to try it on any app that tends to pull you in. The reasoning is in [the science of friction](/blog/science-of-friction/).
+Respite puts a brief pause between you and the app -- just a moment to notice what you're doing and decide if this is actually what you want right now. You can always continue. But that moment of awareness is often enough to short-circuit the autopilot. On your phone it works on the Twitter/X app; in Chrome and Firefox it can pause x.com and twitter.com as well. [Download Respite](/download/) to try it on any app that tends to pull you in. The reasoning is in [the science of friction](/blog/science-of-friction/).
 
 If you want a built-in backstop as well, use Time Allowances (App Limits on iOS 26 and earlier) in iPhone Screen Time or an app timer in Android Digital Wellbeing.
 
@@ -148,7 +148,7 @@ Respite supports the strategies above by creating a moment of awareness before y
 - Gentle pause screens before each session
 - Usage tracking and streaks so you can see your patterns over time
 - Daily limits and timers
-- Free on iPhone, Android and Chrome; an optional Plus adds sync
+- Free on iPhone, Android, Chrome and Firefox; an optional Plus adds sync
 
 If the doomscrolling is part of a broader pattern, the [Phone Addiction Quiz](/quiz/) is a good first step, and if anxiety is part of the picture, read [phone addiction and anxiety](/blog/phone-addiction-anxiety/).
 

@@ -27,7 +27,7 @@ faq:
   - question: 'What causes compulsive social media use?'
     answer: 'Usually a mix of platform design and personal factors. Feeds use variable rewards, infinite scroll and social validation, while loneliness, stress, boredom or conditions such as ADHD or anxiety can make them harder to resist. It is not a character flaw, and understanding the pattern is the first step to changing it.'
   - question: 'How do I stop using social media so much?'
-    answer: 'You rarely need to quit entirely. Track your usage, move apps off your home screen, turn off non-essential notifications, charge your phone outside the bedroom and add a pause before the apps you open on autopilot, which Respite does on iPhone, Android and Chrome. Replace the need it meets with something specific, and seek help if it is not working.'
+    answer: 'You rarely need to quit entirely. Track your usage, move apps off your home screen, turn off non-essential notifications, charge your phone outside the bedroom and add a pause before the apps you open on autopilot, which Respite does on iPhone, Android, Chrome and Firefox. Replace the need it meets with something specific, and seek help if it is not working.'
 ---
 
 Somewhere between "I just like staying connected" and "I can't put this thing down" is a gray area most of us live in. Maybe you've noticed your screen time creeping up, or a friend made a comment about you always being on your phone. Maybe you've tried setting limits and quietly abandoned them a week later. Whatever brought you here, the fact that you're asking the question matters.
@@ -174,7 +174,7 @@ Seeing your actual numbers is often the thing that turns vague worry into real m
 
 Set up a pause for whichever apps give you the most trouble. A pause is a short moment before the app opens, and the question to ask yourself in it is, "Do I actually want to do this right now?"
 
-That single question is surprisingly powerful. A pause doesn't block anything; it interrupts the autopilot, and for habits that run on autopilot that interruption changes the equation. Respite does this on iPhone, Android and Chrome.
+That single question is surprisingly powerful. A pause doesn't block anything; it interrupts the autopilot, and for habits that run on autopilot that interruption changes the equation. Respite does this on iPhone, Android, Chrome and Firefox.
 
 ### Step 4: Change Your Environment
 
@@ -234,7 +234,7 @@ Respite is built for this kind of change:
 - Free, with no ads and an optional Plus upgrade for sync; no account needed unless you want sync
 - Your usage history stays on your device unless you turn on sync
 - You can always continue past the pause, which preserves your autonomy
-- Works on iPhone, Android and Chrome
+- Works on iPhone, Android, Chrome and Firefox
 
 Blockers can trigger frustration and workarounds for some people; a pause aims to build awareness instead. Many people find they notice the urge sooner over time.
 
@@ -254,7 +254,7 @@ A therapist or doctor can provide structured support that goes beyond what any s
 
 If you recognized yourself in several of these signs, here's what matters most: you noticed. That awareness is the foundation everything else builds on. You're not broken, and you're not weak. You're dealing with platforms designed to capture attention.
 
-The way out isn't about punishment or going cold turkey. It's about building awareness, making intentional choices, and being patient with yourself. Start with our [Phone Addiction Quiz](/quiz/) for a personalized picture of your habits, then [download Respite](/download/) (free on iPhone, Android and Chrome) to start building the mindful habits that make change possible.
+The way out isn't about punishment or going cold turkey. It's about building awareness, making intentional choices, and being patient with yourself. Start with our [Phone Addiction Quiz](/quiz/) for a personalized picture of your habits, then [download Respite](/download/) (free on iPhone, Android, Chrome and Firefox) to start building the mindful habits that make change possible.
 
 You deserve to use technology on your terms.
 

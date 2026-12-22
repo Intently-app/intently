@@ -4,11 +4,11 @@ description: 'Respite vs One Sec compared: price, platforms, privacy and approac
 pubDate: 2026-02-01
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Pick One Sec if you want a research-backed breathing exercise and are happy to pay for it (a Max Planck study found 57% fewer app opens). Pick Respite if you want a free pause before your chosen apps on iPhone, Android and Chrome, plus usage tracking and streaks. Both put a moment of friction between the urge and the scroll.'
+answer: 'Pick One Sec if you want a research-backed breathing exercise and are happy to pay for it (a Max Planck study found 57% fewer app opens). Pick Respite if you want a free pause before your chosen apps on iPhone, Android, Chrome and Firefox, plus usage tracking and streaks. Both put a moment of friction between the urge and the scroll.'
 keyTakeaways:
   - 'One Sec has the strongest evidence: a Max Planck study found 57% fewer social media app opens.'
   - 'One Sec is free for one app, then Pro is a paid subscription (around $20 a year at the time of writing); Respite is free, with an optional Plus for sync.'
-  - 'Respite runs on iPhone, Android and Chrome; no account is needed unless you want sync.'
+  - 'Respite runs on iPhone, Android, Chrome and Firefox; no account is needed unless you want sync.'
   - 'Both use a pause, not a hard block, so you always keep the final say.'
 section: 'App Comparisons'
 tags: ['respite', 'one sec', 'screen time app', 'app comparison', 'digital wellbeing', 'one sec alternatives', 'one sec app review']
@@ -16,17 +16,17 @@ heroImage: '/images/blog/respite-vs-one-sec.jpg'
 heroImageAlt: 'Two hourglasses paused mid-fall; the right one branches into three lower bulbs, one shaped like a browser window.'
 faq:
   - question: 'Which is better: Respite or One Sec?'
-    answer: 'It depends on what you value. One Sec is the better pick if you want a guided breathing exercise with published research behind it and do not mind paying. Respite is the better pick if you want a free pause, usage tracking and streaks across iPhone, Android and Chrome. Both use the same core idea, a pause before you open a distracting app.'
+    answer: 'It depends on what you value. One Sec is the better pick if you want a guided breathing exercise with published research behind it and do not mind paying. Respite is the better pick if you want a free pause, usage tracking and streaks across iPhone, Android, Chrome and Firefox. Both use the same core idea, a pause before you open a distracting app.'
   - question: 'Is One Sec free?'
     answer: 'One Sec is free for one app, with full features behind One Sec Pro, a paid subscription (around $20 a year at the time of writing). Respite is free to use, with an optional Respite Plus upgrade for sync across devices and extras. If price is the deciding factor, Respite costs nothing to try.'
   - question: 'Does One Sec actually work?'
     answer: 'There is good evidence that it does. A study with the Max Planck Institute found that One Sec''s breathing pause led to 57% fewer opens of the targeted social media apps. That is a strong result for a single app, although long-term results in everyday use are less documented for any pause app, including Respite.'
   - question: 'Can I use Respite on iPhone?'
-    answer: 'Yes. Respite is available on iPhone through the [App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), as well as on Android and as a Chrome extension. The iPhone app is built on Apple''s Screen Time API and adds an app lock that refreshes at midnight.'
+    answer: 'Yes. Respite is available on iPhone through the [App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), as well as on Android and as an extension for Chrome and Firefox. The iPhone app is built on Apple''s Screen Time API and adds an app lock that refreshes at midnight.'
   - question: 'Which is more private: Respite or One Sec?'
     answer: 'Respite needs no account for its core features, and your usage history stays on your device unless you turn on sync by signing in with Google or Apple. One Sec is also privacy-conscious but offers optional cloud sync. Check each app''s privacy policy for the details that matter to you.'
   - question: 'Is there a free alternative to One Sec?'
-    answer: 'Yes. Respite is a free alternative that puts a pause before the apps you choose, on iPhone, Android and Chrome. ScreenZen is another free option with timed delays. See our [One Sec alternatives guide](/blog/one-sec-alternatives/) for the full list.'
+    answer: 'Yes. Respite is a free alternative that puts a pause before the apps you choose, on iPhone, Android, Chrome and Firefox. ScreenZen is another free option with timed delays. See our [One Sec alternatives guide](/blog/one-sec-alternatives/) for the full list.'
 ---
 
 Respite and One Sec are the two apps in this space that share the same philosophy: a moment of awareness before you open an app beats a locked screen. That makes the comparison less about which one works and more about which one fits your phone, your budget and your habits.
@@ -35,7 +35,7 @@ Respite and One Sec are the two apps in this space that share the same philosoph
 
 | | Respite | One Sec |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome | iPhone, Android, Chrome |
+| Platforms | iPhone, Android, Chrome, Firefox | iPhone, Android, Chrome |
 | Price model | Free; optional Plus for sync and extras | Free for one app; Pro subscription (around $20 a year at the time of writing) |
 | Approach | A short, gentle pause before chosen apps and sites | A guided breathing pause before chosen apps |
 | Account | Optional; sign in only for sync | Not required for core use |
@@ -61,7 +61,7 @@ The trade-off, which some users report, is that a fixed exercise can become rout
 
 ## How does Respite work?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue or close the app; the friction is a moment of thought, not a lock.
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue or close the app; the friction is a moment of thought, not a lock.
 
 Around that pause it adds usage tracking, daily limits and timers, streaks, and a light game layer with a mascot named Biscuit. The iPhone app uses Apple's Screen Time API and adds an app lock that refreshes at midnight. There are no ads.
 
@@ -88,11 +88,11 @@ Both apps bet that a pause builds awareness while a block only enforces. Our pos
 
 With One Sec, you pick the apps that matter, and from then on every launch of those apps starts with the breathing animation. You breathe, answer whether you still want in, and either continue or close. Because the exercise is the same each time, it quickly becomes a rhythm. People who like breathwork tend to enjoy that rhythm; people who do not may find it a speed bump they learn to tune out.
 
-With Respite, the pause appears in the same place, before the apps (and on Chrome, the websites) you chose, but it is one part of a wider set of tools. You might spend a week just watching your usage history, then set a daily limit on the two apps that swallow the most time. The streaks and the small game layer are there if you want a nudge to keep going, and ignorable if you do not.
+With Respite, the pause appears in the same place, before the apps (and on Chrome and Firefox, the websites) you chose, but it is one part of a wider set of tools. You might spend a week just watching your usage history, then set a daily limit on the two apps that swallow the most time. The streaks and the small game layer are there if you want a nudge to keep going, and ignorable if you do not.
 
 ## How do I set up Respite?
 
-1. Install Respite on your phone (and add the Chrome extension if you scroll on a laptop).
+1. Install Respite on your phone (and add the Chrome or Firefox extension if you scroll on a laptop).
 2. Pick the three or four apps you open most on autopilot. Fewer is better at first.
 3. Turn on the pause for those apps and grant the permissions the app asks for. On iPhone this uses Apple's Screen Time API.
 4. Optionally add a daily limit or timer for your worst offender. On iPhone the app lock refreshes at midnight.

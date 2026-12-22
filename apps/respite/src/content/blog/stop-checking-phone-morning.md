@@ -183,7 +183,7 @@ Set your schedule, pick your enforcement method, and commit to it for a couple o
 
 Respite is designed for exactly this kind of morning habit change, and it works differently from hard blockers.
 
-**Setting up a morning pause:** Add the social media, email and news apps you reach for first. The pause appears before the app loads, giving you a moment to catch yourself before the scroll starts. It's free on iPhone, Android and Chrome, with no account needed (sign in only for sync).
+**Setting up a morning pause:** Add the social media, email and news apps you reach for first. The pause appears before the app loads, giving you a moment to catch yourself before the scroll starts. It's free on iPhone, Android, Chrome and Firefox, with no account needed (sign in only for sync).
 
 **How it differs from hard blocking:** Respite never locks you out. You can always tap through and open the app if you genuinely need to. The difference is that you'll be making a conscious choice rather than acting on autopilot. Hard blocking can create frustration and resentment -- you end up fighting the tool instead of building the habit. A mindful pause builds awareness that can eventually make the tool less necessary. See [do app blockers work?](/blog/do-app-blockers-work/) for the longer version.
 

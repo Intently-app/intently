@@ -6,10 +6,10 @@ updatedDate: 2026-11-03
 heroImage: '/images/blog/respite-vs-google-digital-wellbeing.jpg'
 heroImageAlt: 'A long staircase with a plain built-in handrail and a sunlit landing halfway up with a cushioned window seat.'
 author: 'Respite Team'
-answer: 'Stay with Google Digital Wellbeing if you are on Android and want free, built-in usage stats and app timers with zero setup. Add Respite if timers keep getting dismissed and you want a gentle pause before the apps you choose, plus streaks and richer tracking, on iPhone, Android and Chrome. They do not conflict, so you can run both.'
+answer: 'Stay with Google Digital Wellbeing if you are on Android and want free, built-in usage stats and app timers with zero setup. Add Respite if timers keep getting dismissed and you want a gentle pause before the apps you choose, plus streaks and richer tracking, on iPhone, Android, Chrome and Firefox. They do not conflict, so you can run both.'
 keyTakeaways:
   - 'Digital Wellbeing is built into Android and free; it offers stats, app timers and focus mode.'
-  - 'Respite adds a pause before chosen apps, and works on iPhone, Android and Chrome.'
+  - 'Respite adds a pause before chosen apps, and works on iPhone, Android, Chrome and Firefox.'
   - 'Respite is free, with an optional Plus for sync; no account is needed for core features.'
   - 'You can run both: Digital Wellbeing for focus mode, Respite for the pause.'
 tags: ['app comparison', 'Google Digital Wellbeing', 'screen time', 'digital wellbeing', 'privacy']
@@ -19,9 +19,9 @@ faq:
   - question: 'Is Google Digital Wellbeing free?'
     answer: 'Yes. It is free and built into Android, so there is nothing to buy. Respite is also free to use, with an optional Respite Plus upgrade that adds sync across devices and extras.'
   - question: 'Is there a free alternative to Google Digital Wellbeing?'
-    answer: 'Yes. Respite is a free alternative that adds a pause before the apps you pick, plus usage tracking, limits and streaks, and it also runs on iPhone and Chrome. See our [Digital Wellbeing alternatives](/blog/google-digital-wellbeing-alternatives/) for more.'
+    answer: 'Yes. Respite is a free alternative that adds a pause before the apps you pick, plus usage tracking, limits and streaks, and it also runs on iPhone, Chrome and Firefox. See our [Digital Wellbeing alternatives](/blog/google-digital-wellbeing-alternatives/) for more.'
   - question: 'Does Digital Wellbeing work on iPhone?'
-    answer: 'No. Google Digital Wellbeing is part of Android. On iPhone the built-in equivalent is Apple Screen Time. Respite is available on iPhone, Android and Chrome, and the iPhone app is built on Apple''s Screen Time API.'
+    answer: 'No. Google Digital Wellbeing is part of Android. On iPhone the built-in equivalent is Apple Screen Time. Respite is available on iPhone, Android, Chrome and Firefox, and the iPhone app is built on Apple''s Screen Time API.'
   - question: 'Can I use Respite and Digital Wellbeing together?'
     answer: 'Yes. They work independently. A common setup is Digital Wellbeing''s focus mode for hard boundaries during work and Respite for an everyday pause. Run both for a week or two and keep whichever you actually notice.'
   - question: 'Which is more private?'
@@ -34,7 +34,7 @@ Google Digital Wellbeing is already on most Android phones, so it is the natural
 
 | | Google Digital Wellbeing | Respite |
 |---|---|---|
-| Platforms | Android | iPhone, Android, Chrome |
+| Platforms | Android | iPhone, Android, Chrome, Firefox |
 | Price model | Free, built in | Free; optional Plus for sync and extras |
 | Approach | Usage stats, app timers, focus mode | A short pause before chosen apps and sites |
 | Account | Part of your Google setup | Optional; sign in only for sync |
@@ -46,7 +46,7 @@ Google Digital Wellbeing is already on most Android phones, so it is the natural
 
 **Keep Digital Wellbeing if** you are just starting to notice your screen time, you want something with no setup, and basic stats and a focus mode are enough.
 
-**Add Respite if** you set app timers and tapped through them, you want a pause that makes you think, you want streaks and richer tracking, or you also use iPhone or Chrome.
+**Add Respite if** you set app timers and tapped through them, you want a pause that makes you think, you want streaks and richer tracking, or you also use iPhone, Chrome or Firefox.
 
 ## Do Digital Wellbeing app timers work?
 
@@ -54,7 +54,7 @@ Digital Wellbeing lets you set a daily timer per app. When it runs out, the app 
 
 ## How does Respite work?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. No ads.
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. No ads.
 
 ## Is Google Digital Wellbeing free? Pricing compared
 
@@ -87,7 +87,7 @@ With Respite, the app is part of the moment of opening. A short pause appears wh
 
 ## How do I set up Respite?
 
-1. Install Respite from Google Play (or the App Store or Chrome Web Store for your other devices).
+1. Install Respite from Google Play (or the App Store, Chrome Web Store or Firefox Add-ons for your other devices).
 2. Pick the two or three apps you most want to open on purpose.
 3. Turn on the pause and grant the permissions the app requests.
 4. Optionally set a daily limit or timer.
@@ -100,7 +100,7 @@ No account is needed; sign in only for sync.
 - **Someone just curious about their screen time:** start with Digital Wellbeing, which is already there.
 - **Someone who sets timers and taps through them:** add Respite.
 - **A person with both an Android phone and an iPhone:** Respite covers both, and Digital Wellbeing does not exist on iPhone.
-- **A browser-heavy worker:** Respite's Chrome extension handles websites.
+- **A browser-heavy worker:** Respite's extension for Chrome and Firefox handles websites.
 
 ## What are the honest trade-offs?
 

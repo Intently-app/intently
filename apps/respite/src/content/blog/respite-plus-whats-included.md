@@ -24,7 +24,7 @@ faq:
   - question: 'Do I need an account to buy Respite Plus?'
     answer: 'No. You can buy Plus in the iPhone or Android app without signing in, and the local features unlock straight away. To sync Plus across your other devices, sign in with Google or Apple; your purchase then follows you. Sign-in is also needed for the game, which is free.'
   - question: 'Can I use Respite Plus on the browser extension?'
-    answer: 'The extension does not sell anything. It uses your account''s Plus once you are signed in. Sign-in for the store versions of the extension is coming in an upcoming update, so for now you buy Plus on iPhone or Android and the browser follows when that update is out.'
+    answer: 'The extension does not sell anything. It uses your account''s Plus once you are signed in. Buy Plus on iPhone or Android, then sign in to the extension with the same account.'
   - question: 'What happens to my schedules if Plus ends?'
     answer: 'Nothing is deleted. Your first schedule keeps running and the rest are paused, and they come back the moment Plus does. Sync stops on all but one device. Focus sessions return to the 25-minute limit and insights return to the basic view.'
 ---

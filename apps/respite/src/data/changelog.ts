@@ -2,6 +2,7 @@
 // Entries with `draft: true` are hidden in production (they show in `astro dev` with a Draft label). To publish one,
 // delete `draft: true`, set its date to the release date, and publish the announcement post it links to.
 
+/** 'Chrome' is the browser extension; /whats-new/ shows it as "Chrome and Firefox" (one extension, both browsers). */
 export type ChangelogPlatform = 'iPhone' | 'Android' | 'Chrome';
 
 export interface ChangelogEntry {

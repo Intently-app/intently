@@ -4,7 +4,8 @@ updated: 2026-12-23
 ---
 
 This policy covers the Respite website at **respite.liveintently.app** only. The apps have their
-own policies: [iPhone](/privacy/), [Android](/privacy/android/) and [Chrome](/privacy/chrome/).
+own policies: [iPhone](/privacy/), [Android](/privacy/android/) and
+[Chrome and Firefox](/privacy/chrome/).
 
 **Developer:** MD Sadakat Hussain Fahad, publishing as Intently ·
 **Contact:** [support@liveintently.app](mailto:support@liveintently.app)
@@ -23,8 +24,8 @@ own policies: [iPhone](/privacy/), [Android](/privacy/android/) and [Chrome](/pr
 campaign tags), the device type, browser and rough location (country and city, from the IP
 address, which Google doesn't store). It also counts a few actions on the site:
 
-- clicks on App Store, Google Play and Chrome Web Store buttons, and on the site's main buttons
-  (such as "Download" or "Take the quiz"), with the page and the part of the page they were on;
+- clicks on App Store, Google Play, Chrome Web Store and Firefox Add-ons buttons, and on the site's
+  main buttons (such as "Download" or "Take the quiz"), with the page and the part of the page they were on;
 - closing the "Get it free" bar at the bottom of a blog article;
 - shares of an article or tool with the site's share buttons;
 - a finished quiz, calculator or app score, with only a broad result band (for example "mild",
@@ -53,7 +54,7 @@ arrived with are kept in your browser's session storage until you close the tab.
 
 **Picking the right store:** the page reads your browser's user agent (the device and browser
 name every browser sends) to point the "Get the app" buttons at your store: Google Play on Android,
-the App Store on iPhone and iPad, the Chrome Web Store in Chrome or Edge. The QR codes on the site
+the App Store on iPhone and iPad, the Chrome Web Store in Chrome or Edge, Firefox Add-ons in Firefox. The QR codes on the site
 open `/get`, which reads the user agent on the server for the same reason and redirects you. In
 both cases it is used only for that choice and not stored.
 

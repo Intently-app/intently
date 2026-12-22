@@ -21,11 +21,11 @@ faq:
   - question: 'Is Google Digital Wellbeing good enough?'
     answer: 'For basic needs, yes: it gives screen time stats, app timers, Focus mode and Wind Down for free. But timers are easy to override, there are no mindful interventions, analytics are shallow and your data is tied to your Google account. Many people outgrow it quickly.'
   - question: 'What is the best free alternative to Google Digital Wellbeing?'
-    answer: 'Respite is free on Android (and iPhone and Chrome), with no ads, usage tracking and streaks; an optional Plus upgrade adds sync and extras. StayFree and YourHour are free with ads. ActionDash has a free tier, with a one-time purchase for the full version.'
+    answer: 'Respite is free on Android (and iPhone, Chrome and Firefox), with no ads, usage tracking and streaks; an optional Plus upgrade adds sync and extras. StayFree and YourHour are free with ads. ActionDash has a free tier, with a one-time purchase for the full version.'
   - question: 'Which Digital Wellbeing alternative is the most private?'
     answer: 'Respite needs no account and keeps your usage history on your device unless you turn on sync. ActionDash and One Sec are also reasonably private. Apps that rely on cloud AI or required accounts, such as Socratic and Freedom, collect more. Always read each privacy policy.'
   - question: 'Can I use Digital Wellbeing alternatives on multiple devices?'
-    answer: 'It depends on the app. Respite runs on iPhone, Android and Chrome, and its optional Plus upgrade syncs across devices. Freedom blocks across all platforms. ActionDash, StayFree and YourHour are Android-only. Check platforms before you commit.'
+    answer: 'It depends on the app. Respite runs on iPhone, Android, Chrome and Firefox, and its optional Plus upgrade syncs across devices. Freedom blocks across all platforms. ActionDash, StayFree and YourHour are Android-only. Check platforms before you commit.'
   - question: 'Do I need to pay for a screen time app?'
     answer: 'No. Respite''s core app is free, and StayFree and YourHour are free with ads. Paid apps range from paid upgrades like ActionDash and Forest Plus to yearly subscriptions like Freedom and One Sec, which add specific features but are not necessary for most people.'
   - question: 'Do screen time apps drain battery?'
@@ -80,7 +80,7 @@ What makes it stand out:
 - Automatic usage tracking with daily, weekly, and monthly breakdowns
 - Streaks, achievements, and milestone celebrations to keep you motivated
 - No account needed (sign in only if you want sync across devices)
-- Available on iPhone ([App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293)), Android and Chrome
+- Available on iPhone ([App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293)), Android, Chrome and Firefox
 - Free core app with no ads; an optional Plus upgrade adds sync and extras
 
 The privacy angle is worth emphasizing. Your usage history stays on your device unless you turn on sync, and there's no account to create. For anyone who's uncomfortable with the idea of a company cataloging their app habits, that's a meaningful difference.
@@ -213,7 +213,7 @@ Cross-platform support is a plus, and the free tier is genuinely useful. The app
 | App Blocking | Optional | Basic | Yes | Yes | Basic | Delay only | Focus mode | Advanced |
 | Gamification | Streaks + achievements | Basic | Basic | Score system | Challenges | None | Tree growing | None |
 | Privacy | No account, history on device | Anonymous analytics | Collects data | Collects data | Cloud AI | Good | Good | Account required |
-| Cross-Platform | iPhone, Android and Chrome | Android only | Android only | Android only | iOS + Android | iOS + Android | iOS + Android | All platforms |
+| Cross-Platform | iPhone, Android, Chrome and Firefox | Android only | Android only | Android only | iOS + Android | iOS + Android | iOS + Android | All platforms |
 | Price | Free (optional Plus) | Freemium | Free (ads) | Free (ads) | Paid subscription | Free for one app; Pro ~$20/yr | Free + paid Plus | ~$40/yr |
 
 ---

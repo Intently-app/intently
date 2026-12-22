@@ -155,9 +155,9 @@ Willpower alone isn't enough. When you reduce screen time, fill the space with a
 
 ## How Respite Helps
 
-Respite is designed around the idea that much problematic screen time starts with unconscious habits, not deliberate choices. It adds a short pause before the apps (and, on Chrome, the websites) you pick, so you open them on purpose. Usage tracking, streaks and daily limits show whether your habits are shifting, and your usage history stays on your device unless you turn on sync.
+Respite is designed around the idea that much problematic screen time starts with unconscious habits, not deliberate choices. It adds a short pause before the apps (and, on Chrome and Firefox, the websites) you pick, so you open them on purpose. Usage tracking, streaks and daily limits show whether your habits are shifting, and your usage history stays on your device unless you turn on sync.
 
-It is free on iPhone, Android and Chrome, with an optional Plus upgrade for sync. It is not a treatment for any mental health condition, but awareness is a useful foundation for changing how you use screens.
+It is free on iPhone, Android, Chrome and Firefox, with an optional Plus upgrade for sync. It is not a treatment for any mental health condition, but awareness is a useful foundation for changing how you use screens.
 
 ## The Bottom Line
 

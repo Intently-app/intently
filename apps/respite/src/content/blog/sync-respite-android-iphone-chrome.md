@@ -1,9 +1,9 @@
 ---
-title: 'How to Sync Respite Between Android, iPhone and Chrome'
-description: 'Step-by-step: sync Respite between Android, iPhone and Chrome with one account. Sign in, add devices, match apps, and fix common sync problems.'
+title: 'How to Sync Respite on Android, iPhone, Chrome and Firefox'
+description: 'Step-by-step: sync Respite between Android, iPhone, Chrome and Firefox with one account. Sign in, add devices, match apps, and fix common sync problems.'
 pubDate: 2026-11-03
 author: 'Respite Team'
-answer: 'To sync Respite across Android, iPhone and Chrome, update all three, open You, then Account and devices (in the extension, its sign-in page), and sign in with the same Google or Apple account on each. A free account syncs one device; Respite Plus syncs every device. On iPhone, match your apps to their counterparts.'
+answer: 'To sync Respite across Android, iPhone, Chrome and Firefox, update each, open You, then Account and devices (in the extension, its sign-in page), and sign in with the same Google or Apple account on each. A free account syncs one device; Respite Plus syncs every device. On iPhone, match your apps to their counterparts.'
 keyTakeaways:
   - 'Use the same Google or Apple account on every device you want to sync.'
   - 'A free account syncs one device; Respite Plus syncs them all.'
@@ -42,7 +42,7 @@ You have Respite on your phone and want the same limits on your laptop, or you h
 
 ## What you need
 
-- Respite on at least two of: Android, iPhone, and the Chrome (or Chromium) extension
+- Respite on at least two of: Android, iPhone, and the Chrome (or Chromium) or Firefox extension
 - The same Google or Apple account for all of them
 - [Respite Plus](/blog/respite-plus-whats-included/) if you want more than one device syncing at a time
 
@@ -84,7 +84,7 @@ Turn it on, and a daily limit counts your **total** time on an app or site acros
 
 ## What about my privacy?
 
-Your usage history stays on your device unless you turn on sync, and sync only runs for signed-in accounts. We do not show ads or sell data, and each platform's privacy policy lists what it handles; start with the [privacy policy](/privacy/) for iPhone, [Android](/privacy/android/) and [Chrome](/privacy/chrome/).
+Your usage history stays on your device unless you turn on sync, and sync only runs for signed-in accounts. We do not show ads or sell data, and each platform's privacy policy lists what it handles; start with the [privacy policy](/privacy/) for iPhone, [Android](/privacy/android/) and [Chrome and Firefox](/privacy/chrome/).
 
 ## Next step
 

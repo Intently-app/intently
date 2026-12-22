@@ -128,7 +128,7 @@ If trying again and again still leaves you stuck, or your phone use is tied up w
 
 ## Next step
 
-Pick one of the three approaches and try it for a week. If you want the pause option, [download Respite](/download/) (free on iPhone, Android and Chrome), or take the [Phone Addiction Quiz](/quiz/) first.
+Pick one of the three approaches and try it for a week. If you want the pause option, [download Respite](/download/) (free on iPhone, Android, Chrome and Firefox), or take the [Phone Addiction Quiz](/quiz/) first.
 
 ---
 

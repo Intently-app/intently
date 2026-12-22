@@ -152,7 +152,7 @@ Knowing alternatives isn't enough — you need to make them easier to reach for 
 
 **Redesign your environment.** Keep a book on your nightstand instead of a charger. Put a journal on the coffee table. Leave a guitar out of its case. The easier the alternative is to access, the more likely you are to choose it.
 
-**Use friction on your phone.** Apps like [Respite](/download/) put a short pause before the apps you pick — a moment where you can choose one of these alternatives instead. It's free on iPhone, Android and Chrome. That gap between impulse and action is where the new habit gets built; see [the science of friction](/blog/science-of-friction/) for why.
+**Use friction on your phone.** Apps like [Respite](/download/) put a short pause before the apps you pick — a moment where you can choose one of these alternatives instead. It's free on iPhone, Android, Chrome and Firefox. That gap between impulse and action is where the new habit gets built; see [the science of friction](/blog/science-of-friction/) for why.
 
 **Don't try to replace all scrolling at once.** Pick one situation — morning scrolling, lunch break scrolling, bedtime scrolling — and introduce one alternative there. Once that feels natural, tackle the next one. For specific situations, see [stopping scrolling at night](/blog/stop-scrolling-at-night/) and [how to stop doomscrolling](/blog/how-to-stop-doomscrolling/).
 

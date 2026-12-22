@@ -4,10 +4,10 @@ description: 'Looking for an Opal alternative? Respite, One Sec, ScreenZen and m
 pubDate: 2026-02-01
 updatedDate: 2026-11-17
 author: 'Respite Team'
-answer: 'The best Opal alternatives are Respite (free, a mindful pause before the apps you pick, on iPhone, Android and Chrome), ScreenZen (free countdown delays on iOS and Android), One Sec (free for one app, Pro around $20 a year, a breathing pause) and Cold Turkey (around $40 one-time desktop blocking). Opal Pro costs around $100 a year and is iPhone-only, so most of these are cheaper or free.'
+answer: 'The best Opal alternatives are Respite (free, a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), ScreenZen (free countdown delays on iOS and Android), One Sec (free for one app, Pro around $20 a year, a breathing pause) and Cold Turkey (around $40 one-time desktop blocking). Opal Pro costs around $100 a year and is iPhone-only, so most of these are cheaper or free.'
 keyTakeaways:
   - 'Opal Pro is around $100/year and iPhone-only; Respite and ScreenZen are free alternatives.'
-  - 'Respite runs on iPhone, Android and Chrome; sign-in is optional and only needed for sync.'
+  - 'Respite runs on iPhone, Android, Chrome and Firefox; sign-in is optional and only needed for sync.'
   - 'Cold Turkey (around $40 once) is the pick for hard desktop blocking.'
   - 'Opal still wins on polished iPhone blocking and team focus features.'
 section: 'App Comparisons'
@@ -16,13 +16,13 @@ heroImage: '/images/blog/opal-alternatives.jpg'
 heroImageAlt: 'A velvet rope guards a dark premium doorway beside a wide open park entrance with a bird bath and a sunny path.'
 faq:
   - question: 'What are the best alternatives to Opal?'
-    answer: 'Respite (free pause before the apps you pick, iPhone, Android, Chrome), ScreenZen (free countdown delay, iOS and Android), One Sec (free for one app, Pro around $20 a year, breathing pause), Cold Turkey (around $40 one-time desktop blocking) and Apple Screen Time (free, built in). Choose by whether you want to block apps or build awareness.'
+    answer: 'Respite (free pause before the apps you pick, iPhone, Android, Chrome, Firefox), ScreenZen (free countdown delay, iOS and Android), One Sec (free for one app, Pro around $20 a year, breathing pause), Cold Turkey (around $40 one-time desktop blocking) and Apple Screen Time (free, built in). Choose by whether you want to block apps or build awareness.'
   - question: 'Is Opal worth around $100 a year?'
     answer: 'For most people probably not. Opal''s core features, blocking and usage tracking, have free or cheaper equivalents in Respite, ScreenZen and Apple Screen Time. It can be worth it if you specifically want its focus score, polished iPhone design or team features.'
   - question: 'What is the best free alternative to Opal?'
-    answer: 'Respite is a strong free option: mindful pauses, usage tracking and streaks on iPhone, Android and Chrome, with no ads. You can use it without an account and sign in only for sync. ScreenZen is the other good free choice if you prefer a plain countdown delay.'
+    answer: 'Respite is a strong free option: mindful pauses, usage tracking and streaks on iPhone, Android, Chrome and Firefox, with no ads. You can use it without an account and sign in only for sync. ScreenZen is the other good free choice if you prefer a plain countdown delay.'
   - question: 'Can I block apps without paying for Opal?'
-    answer: 'Yes. Apple Screen Time on every iPhone offers free app limits, ScreenZen adds free delays, and Respite adds a free pause on iPhone, Android and Chrome (its iPhone app also has an app lock that refreshes at midnight). Cold Turkey Pro is a one-time purchase of around $40 for desktop blocking.'
+    answer: 'Yes. Apple Screen Time on every iPhone offers free app limits, ScreenZen adds free delays, and Respite adds a free pause on iPhone, Android, Chrome and Firefox (its iPhone app also has an app lock that refreshes at midnight). Cold Turkey Pro is a one-time purchase of around $40 for desktop blocking.'
   - question: 'Is there an Opal alternative for Android?'
     answer: 'Opal is iPhone-only. On Android, Respite is a free option with mindful pauses and tracking, and ScreenZen, One Sec, Forest and Freedom also run on Android. Google Digital Wellbeing is built into most Android phones.'
   - question: 'Does Opal actually reduce screen time?'
@@ -50,7 +50,7 @@ The complaints we see most often:
 
 ## Respite -- Mindful Interventions, Not Blocking
 
-Platform: iPhone, Android, Chrome | Price: Free (optional Plus upgrade)
+Platform: iPhone, Android, Chrome, Firefox | Price: Free (optional Plus upgrade)
 
 Respite doesn't block anything. Instead, when you open a distracting app, a full-screen pause appears -- a moment to ask yourself, "Do I actually want to do this right now?" It sounds simple, and it is, but that tiny gap between impulse and action turns out to be powerful.
 
@@ -190,7 +190,7 @@ Rating: 3.5/5
 | App | Approach | Price | Platform |
 |---|---|---|---|
 | **Opal** | Blocking, focus score | Pro ~$100/yr | iPhone |
-| **Respite** | Mindful pause, tracking | Free (optional Plus) | iPhone, Android, Chrome |
+| **Respite** | Mindful pause, tracking | Free (optional Plus) | iPhone, Android, Chrome, Firefox |
 | **One Sec** | Breathing pause | Free for one app; Pro ~$20/yr | iOS, Android |
 | **ScreenZen** | Countdown delay | Free | iOS, Android |
 | **Cold Turkey** | Hard desktop blocking | ~$40 one-time | Windows, Mac |
@@ -211,7 +211,7 @@ Want to build awareness, not just block things? Respite (mindful pauses), One Se
 
 Need it on iPhone today? One Sec, ScreenZen, Forest, and Apple Screen Time all work on iOS now. Respite is on the [App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293) too, and it's free.
 
-Mostly a desktop problem? Cold Turkey for blocking. Respite's Chrome extension for browser habits.
+Mostly a desktop problem? Cold Turkey for blocking. Respite's extension for Chrome and Firefox for browser habits.
 
 Care about privacy? Respite needs no account (sign in only for sync) and keeps your usage history on your device. Cold Turkey doesn't require a cloud account for basic use.
 

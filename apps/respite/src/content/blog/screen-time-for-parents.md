@@ -222,7 +222,7 @@ If you're in the "Time to Act" category, consider talking to your pediatrician o
 - Focus modes and Do Not Disturb scheduling
 
 ### For Parents: Building Your Own Habits
-- **[Respite](/download/)** — Free app that adds a short pause before the apps you pick, with usage tracking and streaks. No account needed (sign in only for sync). Available on [iPhone](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), Android and Chrome.
+- **[Respite](/download/)** — Free app that adds a short pause before the apps you pick, with usage tracking and streaks. No account needed (sign in only for sync). Available on [iPhone](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), Android, Chrome and Firefox.
 - **Phone-free charging station** — A central spot where all family devices charge overnight
 - **Grayscale mode** — Makes your phone less visually stimulating (Settings > Accessibility > Display)
 
@@ -243,7 +243,7 @@ You don't need to overhaul everything at once. Pick one change:
 
 Small, consistent changes compound over time. Your family's relationship with screens won't transform overnight, but it will shift -- one phone-free dinner at a time.
 
-For your own habits, [download Respite](/download/) (free on iPhone, Android and Chrome). For teens specifically, our guide to [screen time and mental health](/blog/screen-time-and-mental-health/) covers what the research does and doesn't show, and [how much screen time is too much](/blog/how-much-screen-time-is-too-much/) goes deeper on guidelines.
+For your own habits, [download Respite](/download/) (free on iPhone, Android, Chrome and Firefox). For teens specifically, our guide to [screen time and mental health](/blog/screen-time-and-mental-health/) covers what the research does and doesn't show, and [how much screen time is too much](/blog/how-much-screen-time-is-too-much/) goes deeper on guidelines.
 
 ---
 

@@ -1,12 +1,12 @@
 ---
-title: Privacy Policy for Respite for Chrome
-updated: 2026-12-22
+title: Privacy Policy for Respite for Chrome and Firefox
+updated: 2026-12-23
 ---
 
 > **Updated 22 December 2026.** This version says what our server keeps for each Respite Plus purchase, renewal and refund: the store, product, country, price in US dollars and time.
 
-Respite: Screen Time Control is the browser extension of Respite, for Chrome and other
-Chromium browsers. The [iPhone app](/privacy/) and the [Android app](/privacy/android/) have
+Respite: Screen Time Control is the browser extension of Respite, for Chrome, other
+Chromium browsers and Firefox. The [iPhone app](/privacy/) and the [Android app](/privacy/android/) have
 their own policies.
 
 **Developer:** MD Sadakat Hussain Fahad, publishing as Intently ·

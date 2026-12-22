@@ -32,10 +32,10 @@ const r = app('respite');
 // Visible below (Questions) and in FAQPage schema. The first answer is the entity description from
 // docs/content-guide.md, word for word: it is what AI answer engines should quote for "what is Respite".
 const homeFaqs = [
-	{ question: "What is Respite?", answer: "Respite: Screen Time Control is a free screen time app for Android, iPhone and Chrome by Intently. It puts a short pause before the apps and sites you pick, with limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT, Cursor) over MCP." },
-	{ question: "Is Respite free?", answer: "Yes. Respite is free on iPhone, Android and Chrome, with no ads. The pause, usage tracking, daily limits and streaks all work without paying. An optional upgrade, Respite Plus, adds sync on up to 5 devices, unlimited schedules, longer focus sessions, richer insights and bring your own AI. At the time of writing Plus is $4.99 a month, $29.99 a year or $59.99 once; prices vary by country." },
+	{ question: "What is Respite?", answer: "Respite: Screen Time Control is a free screen time app for Android, iPhone, Chrome and Firefox by Intently. It puts a short pause before the apps and sites you pick, with limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT, Cursor) over MCP." },
+	{ question: "Is Respite free?", answer: "Yes. Respite is free on iPhone, Android, Chrome and Firefox, with no ads. The pause, usage tracking, daily limits and streaks all work without paying. An optional upgrade, Respite Plus, adds sync on up to 5 devices, unlimited schedules, longer focus sessions, richer insights and bring your own AI. At the time of writing Plus is $4.99 a month, $29.99 a year or $59.99 once; prices vary by country." },
 	{ question: "Does Respite need an account?", answer: "No. The core features work without signing in. You only need an account (Google or Apple sign-in) if you want to sync across devices with Respite Plus. Without one, your usage history stays on your device." },
-	{ question: "Does Respite work on iPhone?", answer: "Yes. Respite is available for iPhone, Android and Chrome. The iPhone app is built on Apple's Screen Time, so the pause appears as Apple's Screen Time shield before the apps you pick, with daily limits and an app lock that refreshes at midnight." },
+	{ question: "Does Respite work on iPhone?", answer: "Yes. Respite is available for iPhone, Android, Chrome and Firefox. The iPhone app is built on Apple's Screen Time, so the pause appears as Apple's Screen Time shield before the apps you pick, with daily limits and an app lock that refreshes at midnight." },
 	{ question: "How is Respite different from app blockers?", answer: "Blockers shut an app down. Respite puts a short, gentle pause in front of the apps you pick, so you open them on purpose instead of by reflex. You can leave or continue after a moment, and Respite also tracks usage, keeps streaks and lets you set daily limits." },
 	{ question: "Can I connect ChatGPT or Claude to Respite?", answer: "Yes, with Respite Plus. Respite has a built-in MCP server, so you can add it as a connector in Claude, ChatGPT or Cursor and ask about your real usage. If you allow it, your AI can also make your limits stricter; anything looser waits for your approval in the app. Respite runs no AI of its own." },
 	{ question: "Does Respite collect my data?", answer: "Your usage history stays on your device unless you turn on sync. Respite shows no ads and never sells your data. On iPhone, Apple's Screen Time keeps the apps you pick private, even from Respite. Each version's privacy policy lists exactly what it collects." },
@@ -65,9 +65,9 @@ const areas = [
 ];
 
 const devices = [
-	{ id: 'ios', name: 'iPhone', icon: 'Smartphone', needs: 'iOS 17.4 or later', store: 'appstore' as const, href: r.stores.appStore!, chips: ['Built on Screen Time', 'Three ways to pause', 'App lock at your limit'] },
-	{ id: 'android', name: 'Android', icon: 'Smartphone', needs: 'Android 8.0 or later', store: 'playstore' as const, href: r.stores.play!, chips: ['Pause before apps', { label: 'Reels and Shorts block', href: '/block/reels-and-shorts/' }, 'Home screen widgets'] },
-	{ id: 'chrome', name: 'Chrome', icon: 'Monitor', needs: 'On your computer', store: 'chromestore' as const, href: r.stores.chrome!, chips: ['Pause before sites', 'Focus mode', 'Time per website'] },
+	{ id: 'ios', name: 'iPhone', icon: 'Smartphone', needs: 'iOS 17.4 or later', buttons: [{ store: 'appstore' as const, href: r.stores.appStore! }], chips: ['Built on Screen Time', 'Three ways to pause', 'App lock at your limit'] },
+	{ id: 'android', name: 'Android', icon: 'Smartphone', needs: 'Android 8.0 or later', buttons: [{ store: 'playstore' as const, href: r.stores.play! }], chips: ['Pause before apps', { label: 'Reels and Shorts block', href: '/block/reels-and-shorts/' }, 'Home screen widgets'] },
+	{ id: 'chrome', name: 'Chrome and Firefox', icon: 'Monitor', needs: 'On your computer', buttons: [{ store: 'chromestore' as const, href: r.stores.chrome! }, { store: 'firefoxstore' as const, href: r.stores.firefox! }], chips: ['Pause before sites', 'Focus mode', 'Time per website'] },
 ];
 
 const latestPosts = (await getPublishedPosts())
@@ -79,7 +79,7 @@ const latestPosts = (await getPublishedPosts())
 <html lang="en">
 	<head>
 		<BaseHead
-			title="Respite: Free Screen Time App for iPhone, Android & Chrome"
+			title="Respite: Free Screen Time App for iPhone, Android, Chrome & Firefox"
 			description="Stop losing hours to mindless scrolling. Respite adds a gentle pause before distracting apps open, so you choose what matters. Free, private, no ads."
 		/>
 		<WebSiteSchema />
@@ -102,6 +102,12 @@ const latestPosts = (await getPublishedPosts())
 			platform="chrome"
 			downloadUrl={r.stores.chrome!}
 		/>
+		<ProductSchema
+			name="Respite for Firefox"
+			description="Free Firefox add-on: a short pause before the sites you pick, daily limits, focus mode and time per website. No ads, account optional."
+			platform="firefox"
+			downloadUrl={r.stores.firefox!}
+		/>
 		<FAQSchema faqs={homeFaqs} />
 	</head>
 	<body class="m-page">
@@ -115,7 +121,7 @@ const latestPosts = (await getPublishedPosts())
 				<div class="hm-hero-sticky" data-story-sticky>
 				<div class="hm-hero-copy">
 					<h1 id="hm-title">Pause before the scroll.</h1>
-					<p class="m-dek">A gentle pause before the apps you pick, so opening them is a choice. Free on iPhone, Android and Chrome.</p>
+					<p class="m-dek">A gentle pause before the apps you pick, so opening them is a choice. Free on iPhone, Android, Chrome and Firefox.</p>
 					<div class="m-actions hm-hero-actions" data-placement="hero">
 						<a href="/download/" class="m-btn" data-cta="download">Download free</a>
 						<a href="#how" class="m-btn is-soft">See how it works</a>
@@ -235,7 +241,7 @@ const latestPosts = (await getPublishedPosts())
 			<section class="m-section" id="get" aria-labelledby="get-title">
 				<div class="hm-center-head">
 					<h2 id="get-title" class="m-h2">Wherever you scroll</h2>
-					<p class="m-caption">Free on all three. Each works on its own, no account needed.</p>
+					<p class="m-caption">All free. Each works on its own, no account needed.</p>
 				</div>
 				<div class="hm-devices" data-placement="platforms">
 					{devices.map((d) => (
@@ -246,7 +252,7 @@ const latestPosts = (await getPublishedPosts())
 							<ul class="hm-chips">
 								{d.chips.map((c) => (typeof c === 'string' ? <li>{c}</li> : <li><a href={c.href}>{c.label}</a></li>))}
 							</ul>
-							<div class="hm-device-store"><StoreButton store={d.store} href={d.href} /></div>
+							<div class="hm-device-store">{d.buttons.map((b) => <StoreButton store={b.store} href={b.href} />)}</div>
 						</section>
 					))}
 				</div>
@@ -278,7 +284,7 @@ const latestPosts = (await getPublishedPosts())
 							<span></span>
 						</li>
 					</ul>
-					<p class="m-caption">Privacy policy for <a href="/privacy/">iPhone</a>, <a href="/privacy/android/">Android</a> and <a href="/privacy/chrome/">Chrome</a></p>
+					<p class="m-caption">Privacy policy for <a href="/privacy/">iPhone</a>, <a href="/privacy/android/">Android</a> and <a href="/privacy/chrome/">Chrome and Firefox</a></p>
 				</div>
 			</section>
 
@@ -731,6 +737,9 @@ const latestPosts = (await getPublishedPosts())
 	}
 
 	.hm-device-store {
+		display: grid;
+		justify-items: center;
+		gap: 0.6rem;
 		margin-top: auto;
 		padding-top: 0.75rem;
 	}

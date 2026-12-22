@@ -4,9 +4,9 @@ description: 'Respite vs ClearSpace compared: a free mindful pause versus an iPh
 pubDate: 2026-02-28
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Pick ClearSpace if you are on iPhone and want friction that is stronger than a pause, such as exercises or other tasks before an app opens; some features are paid. Pick Respite if you want a free, gentler pause before the apps you choose that works anywhere, on iPhone, Android and Chrome. Respite asks you to think; ClearSpace asks for effort.'
+answer: 'Pick ClearSpace if you are on iPhone and want friction that is stronger than a pause, such as exercises or other tasks before an app opens; some features are paid. Pick Respite if you want a free, gentler pause before the apps you choose that works anywhere, on iPhone, Android, Chrome and Firefox. Respite asks you to think; ClearSpace asks for effort.'
 keyTakeaways:
-  - 'ClearSpace is an iPhone app; Respite runs on iPhone, Android and Chrome.'
+  - 'ClearSpace is an iPhone app; Respite runs on iPhone, Android, Chrome and Firefox.'
   - 'ClearSpace is freemium; Respite is free, with an optional Plus for sync.'
   - 'ClearSpace adds physical or task-based friction; Respite adds a short pause and you can always continue.'
   - 'A pause works in any setting, including meetings, transit and bed.'
@@ -16,13 +16,13 @@ heroImage: '/images/blog/respite-vs-clearspace.jpg'
 heroImageAlt: 'A phone forms the handle of a heavy kettlebell; beside it another phone rests in a shady hammock next to tea.'
 faq:
   - question: 'Which is better: Respite or ClearSpace?'
-    answer: 'It depends on your style. ClearSpace is better if you are on iPhone and want stronger, effort-based friction before apps open. Respite is better if you want a free, gentle pause that works in any setting and across iPhone, Android and Chrome. If you are unsure, start with the free one and see whether a pause is enough.'
+    answer: 'It depends on your style. ClearSpace is better if you are on iPhone and want stronger, effort-based friction before apps open. Respite is better if you want a free, gentle pause that works in any setting and across iPhone, Android, Chrome and Firefox. If you are unsure, start with the free one and see whether a pause is enough.'
   - question: 'Is ClearSpace free?'
     answer: 'ClearSpace is freemium: it offers a free tier, with some features behind a paid plan. Check the App Store for current details. Respite is free to use, with an optional Respite Plus upgrade that adds sync across devices and extras.'
   - question: 'Is there a free alternative to ClearSpace?'
-    answer: 'Yes. Respite is free and puts a pause before the apps you choose on iPhone, Android and Chrome. It also tracks usage and keeps streaks. For more options, see our [One Sec alternatives](/blog/one-sec-alternatives/), which include ClearSpace and other pause apps.'
+    answer: 'Yes. Respite is free and puts a pause before the apps you choose on iPhone, Android, Chrome and Firefox. It also tracks usage and keeps streaks. For more options, see our [One Sec alternatives](/blog/one-sec-alternatives/), which include ClearSpace and other pause apps.'
   - question: 'Is ClearSpace available on Android?'
-    answer: 'ClearSpace is an iPhone app, so Android users need another option. Respite is available on Android, iPhone and as a Chrome extension, which also covers distracting websites on your computer.'
+    answer: 'ClearSpace is an iPhone app, so Android users need another option. Respite is available on Android, iPhone and as an extension for Chrome and Firefox, which also covers distracting websites on your computer.'
   - question: 'Which is more private: Respite or ClearSpace?'
     answer: 'Respite needs no account for core features, and your usage history stays on your device unless you turn on sync. ClearSpace has its own account and data practices, so read its privacy policy; features that use the camera or motion sensors deserve a closer look.'
   - question: 'Does friction like exercise actually reduce screen time?'
@@ -35,7 +35,7 @@ Respite and ClearSpace both put friction between you and a distracting app, but 
 
 | | Respite | ClearSpace |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome | iPhone |
+| Platforms | iPhone, Android, Chrome, Firefox | iPhone |
 | Price model | Free; optional Plus for sync and extras | Freemium |
 | Approach | A short, gentle pause before chosen apps and sites | Effort-based friction before apps open |
 | Account | Optional; sign in only for sync | See ClearSpace's setup |
@@ -47,7 +47,7 @@ Respite and ClearSpace both put friction between you and a distracting app, but 
 
 **Choose ClearSpace if** you are on iPhone, you have found pauses too easy to dismiss, and you like friction that takes real effort.
 
-**Choose Respite if** you want to pay nothing, you use Android or Chrome as well, or you need something that works in meetings, on the bus or in bed.
+**Choose Respite if** you want to pay nothing, you use Android, Chrome or Firefox as well, or you need something that works in meetings, on the bus or in bed.
 
 ## How does ClearSpace work?
 
@@ -55,7 +55,7 @@ ClearSpace intercepts the apps you flag on iPhone and asks for something before 
 
 ## How does Respite work?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. No ads.
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. No ads.
 
 ## Is ClearSpace free? Pricing compared
 
@@ -83,7 +83,7 @@ With Respite, opening a chosen app means a short pause. It takes seconds and wor
 
 ## How do I set up Respite?
 
-1. Install Respite on your iPhone (or Android, or add the Chrome extension).
+1. Install Respite on your iPhone (or Android, or add the extension to Chrome or Firefox).
 2. Pick the apps you reach for without thinking.
 3. Turn on the pause and grant the permissions requested. On iPhone this uses Apple's Screen Time API.
 4. Optionally set a daily limit; the iPhone app lock refreshes at midnight.
@@ -96,7 +96,7 @@ No account is needed unless you want sync.
 - **An iPhone user at home most evenings** who wants a stronger barrier: ClearSpace is worth a try.
 - **Someone who travels or works in shared spaces:** a quiet pause fits better.
 - **A person on Android:** ClearSpace is not an option, so Respite or another pause app is.
-- **Someone who also scrolls on a laptop:** Respite's Chrome extension is the only one of the two that covers it.
+- **Someone who also scrolls on a laptop:** Respite's extension for Chrome and Firefox is the only one of the two that covers it.
 
 ## What are the honest trade-offs?
 

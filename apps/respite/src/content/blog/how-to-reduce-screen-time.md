@@ -129,7 +129,7 @@ The first couple of days you might feel some FOMO. After that, most people descr
 
 Blocking apps completely feels like punishment, and people tend to find workarounds fast. A better approach is creating a moment of pause -- just enough space to make a conscious choice.
 
-This is where Respite comes in. Instead of preventing access to Instagram, it adds a short, gentle pause before the app opens. You can always proceed, but that brief pause is often enough to break the autopilot loop. [Download Respite](/download/) to try it free on iPhone, Android or Chrome.
+This is where Respite comes in. Instead of preventing access to Instagram, it adds a short, gentle pause before the app opens. You can always proceed, but that brief pause is often enough to break the autopilot loop. [Download Respite](/download/) to try it free on iPhone, Android, Chrome or Firefox.
 
 The difference between a mindful nudge and a hard block is large. One builds self-awareness over time; the other can just build frustration. We explain the trade-off in [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/), and the reasoning in [the science of friction](/blog/science-of-friction/).
 
@@ -175,7 +175,7 @@ It's simple, a bit silly, and it works. Turning screen time reduction into a soc
 
 These strategies work well on their own, but they're even better together -- and that's where Respite fits in.
 
-Respite is a free digital wellbeing app for iPhone, Android and Chrome that combines usage tracking, a pause before the apps you pick, daily limits and timers, and streaks in one place. Here's how it supports the strategies above:
+Respite is a free digital wellbeing app for iPhone, Android, Chrome and Firefox that combines usage tracking, a pause before the apps you pick, daily limits and timers, and streaks in one place. Here's how it supports the strategies above:
 
 - Tracking: see where your time goes, by app and over time
 - A mindful pause: a gentle moment of awareness before apps open, without blocking them

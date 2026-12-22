@@ -116,7 +116,7 @@ It can help to keep a short list somewhere visible as a reminder, especially in 
 
 If keeping your phone in another room isn't realistic for you right now, a pause can bridge the gap. The idea is to create a moment of awareness before you autopilot into scrolling.
 
-Respite puts a short, gentle pause before the apps you pick, so the late-night tap on Instagram, TikTok or YouTube becomes a decision. You can always continue -- it's not a blocker. But that brief pause is often enough to snap you out of the automatic behavior and let you make a conscious choice instead. It's free on iPhone, Android and Chrome; [download Respite](/download/) and add your two or three worst night-time apps.
+Respite puts a short, gentle pause before the apps you pick, so the late-night tap on Instagram, TikTok or YouTube becomes a decision. You can always continue -- it's not a blocker. But that brief pause is often enough to snap you out of the automatic behavior and let you make a conscious choice instead. It's free on iPhone, Android, Chrome and Firefox; [download Respite](/download/) and add your two or three worst night-time apps.
 
 ## What should a bedtime routine look like?
 

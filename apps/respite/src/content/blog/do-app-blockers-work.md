@@ -25,7 +25,7 @@ faq:
   - question: 'When should I use an app blocker?'
     answer: 'Use one for bounded, high-stakes periods: exam week, a deadline, a focused writing session, or a no-social-media rule at bedtime. Treat it as a supplement rather than a foundation, and pair it with something that builds awareness for the rest of the day.'
   - question: 'Are screen time apps worth it?'
-    answer: 'Often, yes, but you may not need to pay. Respite is free on iPhone, Android and Chrome, with an optional Plus for sync. Paid tools can be worth it if they offer something specific you need, such as cross-device blocking. Try a free option for two weeks first.'
+    answer: 'Often, yes, but you may not need to pay. Respite is free on iPhone, Android, Chrome and Firefox, with an optional Plus for sync. Paid tools can be worth it if they offer something specific you need, such as cross-device blocking. Try a free option for two weeks first.'
   - question: 'What is the most effective way to reduce screen time?'
     answer: 'A mix tends to work best: see your usage clearly, add a pause before the apps you open on autopilot, change your environment (phone out of sight, notifications off, charger outside the bedroom), and block only for specific high-stakes windows. See [how to reduce screen time](/blog/how-to-reduce-screen-time/).'
 ---
@@ -74,7 +74,7 @@ The problem is treating a blocker as the whole plan.
 A layered approach:
 
 1. **See your usage.** You cannot change what you cannot see.
-2. **Add a pause** before the apps you open on autopilot. Respite does this for free on iPhone, Android and Chrome.
+2. **Add a pause** before the apps you open on autopilot. Respite does this for free on iPhone, Android, Chrome and Firefox.
 3. **Change your environment:** phone out of sight during focus, fewer notifications, charger outside the bedroom.
 4. **Block only for specific windows** where you need zero distractions. Compare options in [Respite vs Opal](/blog/respite-vs-opal/) and [Respite vs Freedom](/blog/respite-vs-freedom/).
 5. **Replace the habit** with something you enjoy more.

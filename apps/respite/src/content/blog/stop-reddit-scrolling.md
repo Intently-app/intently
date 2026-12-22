@@ -9,7 +9,7 @@ keyTakeaways:
   - 'Reddit hooks you with variety and unpredictable rewards, so there is never a natural stopping point.'
   - 'Skip the front page and r/all; a single subreddit has an end, the front page does not.'
   - 'Give Reddit set windows with a timer instead of leaving it open for every idle moment.'
-  - 'Add a pause before Reddit loads, on your phone and in Chrome, to catch the autopilot open.'
+  - 'Add a pause before Reddit loads, on your phone and in Chrome or Firefox, to catch the autopilot open.'
   - 'Name your trigger (boredom, avoidance, curiosity) and pick a replacement for each.'
 section: 'Digital Wellbeing'
 tags: ['stop reddit scrolling', 'reddit addiction', 'reduce reddit usage', 'mindful reddit', 'digital wellbeing', 'stop scrolling']
@@ -26,11 +26,11 @@ faq:
     answer: 'There is no universal threshold. Reddit is too much when it makes you miss obligations, lose sleep, neglect relationships or feel worse afterwards. A useful test is intent: time you chose and enjoyed is fine, while hours of unplanned front-page browsing you barely remember is the pattern worth changing.'
   - question: 'Should I delete my Reddit account to stop scrolling?'
     answer: 'Usually not. Deleting removes communities and answers you may genuinely rely on. A better approach is shifting from passive browsing of the front page to active use of specific subreddits for specific purposes. If you try that for a few weeks and still cannot cope, a break or deletion is a reasonable next step.'
-  - question: 'Does the Respite Chrome extension work for Reddit?'
-    answer: 'Yes. Respite''s Chrome extension puts a short pause before the websites you choose, including reddit.com, so you open it on purpose rather than typing the address when bored. You can always continue. It is free, and the Respite phone app does the same for the Reddit app on iPhone and Android.'
+  - question: 'Does the Respite browser extension work for Reddit?'
+    answer: 'Yes. Respite''s extension for Chrome and Firefox puts a short pause before the websites you choose, including reddit.com, so you open it on purpose rather than typing the address when bored. You can always continue. It is free, and the Respite phone app does the same for the Reddit app on iPhone and Android.'
 howToSteps:
   - name: 'Add a pause before Reddit opens'
-    text: 'Use Respite on your phone and the Chrome extension on your computer to put a short pause before Reddit, so the open becomes a decision.'
+    text: 'Use Respite on your phone and the Chrome or Firefox extension on your computer to put a short pause before Reddit, so the open becomes a decision.'
   - name: 'Replace front-page browsing with specific subreddits'
     text: 'Stop browsing the front page or r/all. Go directly to two or three subreddits you value and unsubscribe from high-volume, low-value ones.'
   - name: 'Set Reddit windows'
@@ -59,7 +59,7 @@ Once you're on the front page, the variable rewards kick in and pulling away get
 
 **On your phone:** [Respite](/download/) puts a short, gentle pause before the apps you pick. Add Reddit, and every tap on the icon becomes a small decision: do I actually want this right now? You can always continue.
 
-**On your computer:** Respite's Chrome extension catches the automatic "bored, type reddit.com, scroll" habit that most desktop users have. The pause appears before the page loads.
+**On your computer:** Respite's extension for Chrome and Firefox catches the automatic "bored, type reddit.com, scroll" habit that most desktop users have. The pause appears before the page loads.
 
 Most Reddit sessions start unconsciously. You don't plan to spend 90 minutes there -- you plan to "quickly check," and 90 minutes later you realize what happened. The pause interrupts that autopilot. The science behind it is in [the science of friction](/blog/science-of-friction/).
 
@@ -105,7 +105,7 @@ The formula is simple: "When I feel [trigger], instead of opening Reddit, I'll [
 
 ## What should I do first?
 
-1. Add a pause before Reddit with [Respite](/download/) on your phone and in Chrome. It's free; sign in only if you want sync.
+1. Add a pause before Reddit with [Respite](/download/) on your phone and in Chrome or Firefox. It's free; sign in only if you want sync.
 2. Bookmark 3-5 specific subreddits and delete your front-page bookmark.
 3. Decide when you'll use Reddit and for how long.
 4. Switch to old.reddit.com on desktop.

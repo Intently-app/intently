@@ -176,7 +176,7 @@ Many people find a pause easier to keep up than a block, because it builds aware
 
 ### Respite on iPhone
 
-Respite is a free mindful pause app for iPhone, Android and Chrome. On iPhone it is [on the App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), built on Apple's Screen Time API, and it adds an app lock that refreshes at midnight for daily limits. It tracks your usage with history kept on your device, needs no account (sign in only if you want sync), and helps you build awareness rather than dependence on a blocker.
+Respite is a free mindful pause app for iPhone, Android, Chrome and Firefox. On iPhone it is [on the App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), built on Apple's Screen Time API, and it adds an app lock that refreshes at midnight for daily limits. It tracks your usage with history kept on your device, needs no account (sign in only if you want sync), and helps you build awareness rather than dependence on a blocker.
 
 Other pause-based options on iOS are One Sec (paid) and ScreenZen (free). For more, see the [Apple Screen Time alternatives](/blog/apple-screen-time-alternatives/) guide.
 

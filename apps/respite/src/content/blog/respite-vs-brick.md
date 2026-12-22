@@ -4,7 +4,7 @@ description: 'Respite vs Brick compared: a free mindful pause app versus a physi
 pubDate: 2026-02-01
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Pick Brick if software pauses are too easy for you to tap through and you want a physical barrier: you tap an NFC device to unlock apps (a one-time hardware purchase). Pick Respite if you want a free app that adds a gentle pause before the apps you choose, on iPhone, Android and Chrome, with no hardware to carry.'
+answer: 'Pick Brick if software pauses are too easy for you to tap through and you want a physical barrier: you tap an NFC device to unlock apps (a one-time hardware purchase). Pick Respite if you want a free app that adds a gentle pause before the apps you choose, on iPhone, Android, Chrome and Firefox, with no hardware to carry.'
 keyTakeaways:
   - 'Brick is a physical NFC device; Respite is software with nothing extra to buy or carry.'
   - 'Brick is a one-time hardware purchase; Respite is free, with an optional Plus for sync.'
@@ -20,7 +20,7 @@ faq:
   - question: 'Is Brick worth the money?'
     answer: 'It can be if you have tried software approaches and keep tapping through them. A physical tap to unlock is a strong barrier. If you have not tried a free pause app yet, try that first, since Respite costs nothing and you can always add a device later.'
   - question: 'Is there a free alternative to Brick?'
-    answer: 'Yes. Respite is free on iPhone, Android and Chrome and adds a pause before the apps you pick. It is gentler than Brick because you can always continue. On iPhone you can also switch on an optional app lock that refreshes at midnight. See our [Brick alternatives](/blog/best-app-blocker/) overview for blockers.'
+    answer: 'Yes. Respite is free on iPhone, Android, Chrome and Firefox and adds a pause before the apps you pick. It is gentler than Brick because you can always continue. On iPhone you can also switch on an optional app lock that refreshes at midnight. See our [Brick alternatives](/blog/best-app-blocker/) overview for blockers.'
   - question: 'How does Brick work?'
     answer: 'Brick is a small physical NFC device. You choose which apps to block, and to unlock them you tap your phone against the device. If it is in another room, the urge to scroll often passes before you get there. If you lose it, you depend on Brick''s override options.'
   - question: 'Does Respite need an account or internet?'
@@ -36,7 +36,7 @@ Respite and Brick are barely competitors; they are two theories of behaviour cha
 | | Respite | Brick |
 |---|---|---|
 | Type | Software app | Physical NFC device plus app |
-| Platforms | iPhone, Android, Chrome | iOS and Android |
+| Platforms | iPhone, Android, Chrome, Firefox | iOS and Android |
 | Price model | Free; optional Plus for sync and extras | One-time hardware purchase |
 | Approach | A short pause before chosen apps and sites | Tap the device to unlock blocked apps |
 | Account | Optional; sign in only for sync | Check Brick's setup |
@@ -48,7 +48,7 @@ Respite and Brick are barely competitors; they are two theories of behaviour cha
 
 **Choose Brick if** you have tried software pauses and always tap through, your routine lets you place the device sensibly, and you are happy to pay once for a physical barrier.
 
-**Choose Respite if** you want to spend nothing, you want coverage on your phone and in Chrome, or you would rather build the habit of asking "do I want this?" than lean on a lock.
+**Choose Respite if** you want to spend nothing, you want coverage on your phone and in Chrome or Firefox, or you would rather build the habit of asking "do I want this?" than lean on a lock.
 
 ## How does Brick work?
 
@@ -56,7 +56,7 @@ You place a small NFC device somewhere deliberate, such as a drawer or another r
 
 ## How does Respite work?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and has an optional app lock that refreshes at midnight. No ads.
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and has an optional app lock that refreshes at midnight. No ads.
 
 ## Is Brick worth it, and what does Respite cost?
 
@@ -85,7 +85,7 @@ With Respite, the apps stay open to you, but each chosen app greets you with a s
 
 ## How do I set up Respite?
 
-1. Install Respite on your phone and add the Chrome extension if relevant.
+1. Install Respite on your phone and add the Chrome or Firefox extension if relevant.
 2. Pick the apps you open on autopilot.
 3. Turn on the pause for them, granting the permissions requested. On iPhone this uses Apple's Screen Time API.
 4. Optionally set a daily limit; the iPhone app lock refreshes at midnight, which gives you a firmer edge without extra hardware.

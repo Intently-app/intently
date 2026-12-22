@@ -106,7 +106,7 @@ The goal isn't to cut screens out of your life -- that's not realistic and it's 
 
 ## Next step
 
-Ready to find out where you stand? [Download Respite](/download/) (free on iPhone, Android and Chrome) to track your usage and add a pause before the apps you open on autopilot.
+Ready to find out where you stand? [Download Respite](/download/) (free on iPhone, Android, Chrome and Firefox) to track your usage and add a pause before the apps you open on autopilot.
 
 ---
 

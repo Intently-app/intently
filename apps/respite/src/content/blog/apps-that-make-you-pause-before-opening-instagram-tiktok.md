@@ -4,7 +4,7 @@ description: 'The best apps that add a pause before Instagram, TikTok or any app
 pubDate: 2026-11-03
 updatedDate: 2026-11-17
 author: 'Respite Team'
-answer: 'Several apps make you pause before opening Instagram or TikTok. one sec adds a breathing or reflection pause on iPhone and Android, ScreenZen adds delay timers, and Respite adds a short, gentle pause on iPhone, Android and Chrome with limits and streaks. A pause does not block anything: it gives you a few seconds to decide whether you really want to open the app.'
+answer: 'Several apps make you pause before opening Instagram or TikTok. one sec adds a breathing or reflection pause on iPhone and Android, ScreenZen adds delay timers, and Respite adds a short, gentle pause on iPhone, Android, Chrome and Firefox with limits and streaks. A pause does not block anything: it gives you a few seconds to decide whether you really want to open the app.'
 keyTakeaways:
   - 'A pause app puts a few seconds of friction in front of an app you pick; it does not block it.'
   - 'The established options are one sec, ScreenZen and Respite; several newer indie apps exist, mostly on iPhone.'
@@ -20,7 +20,7 @@ faq:
   - question: 'Do pause apps actually reduce screen time?'
     answer: 'The evidence is early. one sec reports a reduction of about 57 percent in opens of targeted apps in a study it cites, though the attribution of that study is disputed, so treat it as the company''s figure. Behavioural science supports friction in general, because small obstacles interrupt autopilot. Results vary, so compare your own opens and minutes after a week.'
   - question: 'What is the best free app to pause before opening social media?'
-    answer: 'Respite and ScreenZen are both free to use; one sec is free for one app, with a paid Pro for more. Respite adds usage tracking, limits and streaks across iPhone, Android and Chrome, while ScreenZen focuses on delay timers. Try the free versions side by side on your worst app for a week and keep whichever you actually leave the app with.'
+    answer: 'Respite and ScreenZen are both free to use; one sec is free for one app, with a paid Pro for more. Respite adds usage tracking, limits and streaks across iPhone, Android, Chrome and Firefox, while ScreenZen focuses on delay timers. Try the free versions side by side on your worst app for a week and keep whichever you actually leave the app with.'
   - question: 'Can I pause before opening apps on iPhone without an app?'
     answer: 'Partly. Apple''s Screen Time can set time allowances and a Screen Time Schedule (App Limits and Downtime on iOS 26 and earlier), and shows a block screen when time is up, but it does not pause every open, and its Ignore Limit button is easy to tap. A pause app adds a moment of friction each time you open a chosen app. See our guide to blocking apps on iPhone for the built-in options.'
   - question: 'Which apps should I put a pause on first?'
@@ -41,7 +41,7 @@ It intercepts the opening of an app you chose and puts something in front of it 
 
 | App | The pause | Platforms | Price (at the time of writing) |
 |---|---|---|---|
-| Respite | Short, gentle check-in; leave or continue after a moment. Limits, streaks, free game layer | iPhone, Android, Chrome | Free; optional Plus |
+| Respite | Short, gentle check-in; leave or continue after a moment. Limits, streaks, free game layer | iPhone, Android, Chrome, Firefox | Free; optional Plus |
 | one sec | Breathing and other interventions; newer versions add on-device reflection | iPhone (an Android version exists) | Free for one app; Pro around $20 a year |
 | ScreenZen | Delay timers and pause prompts; open-rate stats | iPhone, Android | Free |
 | MindPause, Focus Pause, Naze, Mivo, others | Breathing, purpose questions or reflection prompts | Mostly iPhone; Naze is Android | Varies |
@@ -54,7 +54,7 @@ For the small indie apps in the last row we have only their store listings to go
 
 **ScreenZen** is simple and free: a delay before the app opens, plus stats on how often the delay turned you away. If you want the minimum, it is a good minimum. See [Respite vs ScreenZen](/blog/respite-vs-screenzen/).
 
-**Respite** adds a short pause and then everything around it: usage tracking, per-app limits, schedules, streaks and a free game layer (acorns, quests, a weekly chest), plus sync across iPhone, Android and Chrome with Respite Plus. On Android and Chrome the pause rotates reflection questions, a short breathing exercise, your own usage stats and activity suggestions; on iPhone the pause is Apple's Screen Time shield. You cannot write your own pause messages. It is free to start, and Plus adds sync and bring your own AI, where Claude or ChatGPT can read your usage to help you tune it ([how that works](/ai/)).
+**Respite** adds a short pause and then everything around it: usage tracking, per-app limits, schedules, streaks and a free game layer (acorns, quests, a weekly chest), plus sync across iPhone, Android, Chrome and Firefox with Respite Plus. On Android, Chrome and Firefox the pause rotates reflection questions, a short breathing exercise, your own usage stats and activity suggestions; on iPhone the pause is Apple's Screen Time shield. You cannot write your own pause messages. It is free to start, and Plus adds sync and bring your own AI, where Claude or ChatGPT can read your usage to help you tune it ([how that works](/ai/)).
 
 ## What's the right way to set up a pause?
 
@@ -68,7 +68,7 @@ If you use an AI, a weekly check is a good fit: connect Claude or ChatGPT to you
 
 ## Does the pause work the same on iPhone and Android?
 
-Not quite, and it affects which app suits you. On iPhone, apps are built on Apple's Screen Time framework, which keeps the choice of apps private and lets an app place a shield in front of them; what the shield can show is limited, so pauses on iPhone tend to be simpler. On Android, an app can show richer screens, which is why Android pauses often include breathing animations, questions and usage stats. If you use both, pick an app that exists on both and keeps your settings in step; Respite does this with Respite Plus sync, and one sec has an Android version. The browser is the third place people scroll, and a pause there (Respite has a Chrome extension) closes the loophole of opening Instagram in a tab instead.
+Not quite, and it affects which app suits you. On iPhone, apps are built on Apple's Screen Time framework, which keeps the choice of apps private and lets an app place a shield in front of them; what the shield can show is limited, so pauses on iPhone tend to be simpler. On Android, an app can show richer screens, which is why Android pauses often include breathing animations, questions and usage stats. If you use both, pick an app that exists on both and keeps your settings in step; Respite does this with Respite Plus sync, and one sec has an Android version. The browser is the third place people scroll, and a pause there (Respite has an extension for Chrome and Firefox) closes the loophole of opening Instagram in a tab instead.
 
 ## What makes a pause stop working?
 
@@ -93,7 +93,7 @@ Try the free versions on your single worst app for a week. Whichever one you kee
 
 ## Next step
 
-Pick your worst app, pause it today, and look at the numbers on Sunday. [Download Respite](/download/) to set it up on iPhone, Android or Chrome.
+Pick your worst app, pause it today, and look at the numbers on Sunday. [Download Respite](/download/) to set it up on iPhone, Android, Chrome or Firefox.
 
 ## Related articles
 

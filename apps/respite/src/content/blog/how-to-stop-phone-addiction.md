@@ -27,7 +27,7 @@ faq:
   - question: 'Can phone addiction cause anxiety and depression?'
     answer: 'Research has linked heavy or compulsive phone use with higher anxiety, low mood and poorer sleep, though the direction of cause is debated and individuals differ. If your phone use is worsening how you feel, it is worth talking to a mental health professional alongside making practical changes.'
   - question: 'What is the best free app to stop phone addiction?'
-    answer: 'It depends on what you need, but Respite is a free option that adds a short pause before the apps you pick, tracks usage and keeps streaks, with daily limits and timers on iPhone, Android and Chrome. An optional Plus adds sync. Built-in Screen Time and Digital Wellbeing are also free; see our comparison of the best apps.'
+    answer: 'It depends on what you need, but Respite is a free option that adds a short pause before the apps you pick, tracks usage and keeps streaks, with daily limits and timers on iPhone, Android, Chrome and Firefox. An optional Plus adds sync. Built-in Screen Time and Digital Wellbeing are also free; see our comparison of the best apps.'
 howToSteps:
   - name: 'Add a pause before distracting apps'
     text: 'Use an app like Respite to put a short pause before the apps you open on autopilot, so you choose rather than react.'
@@ -176,7 +176,7 @@ As a planner, yes. Give ChatGPT or Claude your real numbers and it can spot patt
 
 ## How can Respite help?
 
-Respite is built specifically for this. Instead of blocking apps and creating frustration, it puts a short, gentle pause before the apps you pick, helping you make conscious choices about your phone use. It also tracks usage and streaks, with daily limits and timers. Your history stays on your device unless you turn on sync, and no account is needed. It's free on iPhone, Android and Chrome, with an optional Plus for sync. See how it compares in the [best digital wellbeing apps of 2026](/blog/best-digital-wellbeing-apps-2026/).
+Respite is built specifically for this. Instead of blocking apps and creating frustration, it puts a short, gentle pause before the apps you pick, helping you make conscious choices about your phone use. It also tracks usage and streaks, with daily limits and timers. Your history stays on your device unless you turn on sync, and no account is needed. It's free on iPhone, Android, Chrome and Firefox, with an optional Plus for sync. See how it compares in the [best digital wellbeing apps of 2026](/blog/best-digital-wellbeing-apps-2026/).
 
 ## Next step
 

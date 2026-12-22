@@ -1,14 +1,14 @@
 ---
 title: 'Best Digital Wellbeing Apps 2026: 11 Free and Paid Picks'
-description: 'The 11 best digital wellbeing apps for Android, iPhone and Chrome in 2026: what each costs, what it limits and who it suits, in one comparison table.'
+description: 'The 11 best digital wellbeing apps for Android, iPhone, Chrome and Firefox in 2026: what each costs, what it limits and who it suits, in one table.'
 pubDate: "Jan 12 2026"
 updatedDate: 2026-11-17
 heroImage: '/images/blog/best-digital-wellbeing-apps-2026.jpg'
 heroImageAlt: 'Eleven differently shaped apothecary jars on a diagonal shelf; one glows softly with a small acorn inside.'
 author: "Respite Team"
-answer: 'The best digital wellbeing apps in 2026 are Respite (free, a mindful pause before the apps you pick, on iPhone, Android and Chrome), Google Digital Wellbeing (built into Android), Apple Screen Time (built into iPhone), Freedom and Opal for hard blocking, One Sec for a breathing pause and Forest for focus sessions. The right one depends on whether you want awareness or enforcement.'
+answer: 'The best digital wellbeing apps in 2026 are Respite (free, a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), Google Digital Wellbeing (built into Android), Apple Screen Time (built into iPhone), Freedom and Opal for hard blocking, One Sec for a breathing pause and Forest for focus sessions. The right one depends on whether you want awareness or enforcement.'
 keyTakeaways:
-  - 'Best free pick: Respite (iPhone, Android, Chrome), with an optional Plus for sync.'
+  - 'Best free pick: Respite (iPhone, Android, Chrome, Firefox), with an optional Plus for sync.'
   - 'Best built-in: Google Digital Wellbeing on Android, Apple Screen Time on iPhone.'
   - 'Best for hard blocking: Freedom (all devices) or Opal (iPhone).'
   - 'Best breathing pause: One Sec; best focus timer: Forest.'
@@ -16,13 +16,13 @@ keyTakeaways:
 tags: ["digital wellbeing", "screen time apps", "app reviews", "mindful tech", "productivity", "mindful phone app free"]
 faq:
   - question: 'What is the best digital wellbeing app?'
-    answer: 'It depends on what you need. Respite is a strong free choice if you want a mindful pause before distracting apps on iPhone, Android and Chrome. Freedom or Opal suit people who want hard blocking, One Sec is a paid breathing pause, and the built-in Digital Wellbeing and Screen Time are fine for basic stats.'
+    answer: 'It depends on what you need. Respite is a strong free choice if you want a mindful pause before distracting apps on iPhone, Android, Chrome and Firefox. Freedom or Opal suit people who want hard blocking, One Sec is a paid breathing pause, and the built-in Digital Wellbeing and Screen Time are fine for basic stats.'
   - question: 'What is a digital wellbeing app?'
     answer: 'A digital wellbeing app helps you use your phone more intentionally. Some track screen time, some set limits or block apps, and some, like Respite and One Sec, add a short pause before you open a distracting app so you choose on purpose.'
   - question: 'Is Google Digital Wellbeing good enough?'
     answer: 'For a first look at your habits, yes. It shows daily screen time, app timers, bedtime mode and Focus mode for free. But timers are easy to override and it offers nothing to help you change behavior, so many people move to a dedicated app after a few weeks.'
   - question: 'What is the best free digital wellbeing app?'
-    answer: 'Respite, ScreenZen and the built-in tools (Google Digital Wellbeing, Apple Screen Time) are free. Respite adds a pause, tracking and streaks on iPhone, Android and Chrome, with no ads and an optional Plus upgrade for sync. ScreenZen is a simple free countdown delay.'
+    answer: 'Respite, ScreenZen and the built-in tools (Google Digital Wellbeing, Apple Screen Time) are free. Respite adds a pause, tracking and streaks on iPhone, Android, Chrome and Firefox, with no ads and an optional Plus upgrade for sync. ScreenZen is a simple free countdown delay.'
   - question: 'Are digital wellbeing apps safe for privacy?'
     answer: 'It varies a lot. Screen time apps see which apps you use and when, so check whether an account is required and where data goes. Respite works without an account and keeps usage history on your device unless you turn on sync; Freedom and Opal require accounts.'
   - question: 'Do digital wellbeing apps actually work?'
@@ -48,7 +48,7 @@ Some apps nail all of these. Most nail one or two. Let's get into it.
 ## 1. Respite -- Best for Privacy-First Mindful Interventions
 
 **Price:** Free, with an optional Plus upgrade for sync and extras
-**Platforms:** iPhone, Android, Chrome
+**Platforms:** iPhone, Android, Chrome, Firefox
 **Approach:** Mindful interventions without blocking
 
 ### The Philosophy

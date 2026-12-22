@@ -145,7 +145,7 @@ clusters:
   - id: chrome-desktop
     label: Chrome and desktop focus
     audience: 'People who lose hours to websites on a laptop: students, developers, remote workers'
-    angle: A pause before distracting sites in Chrome, synced with the phone, instead of a hard blocklist you disable
+    angle: A pause before distracting sites in Chrome or Firefox, synced with the phone, instead of a hard blocklist you disable
     seed_queries: [block websites chrome, chrome extension focus, website time limit chrome, block youtube on chrome, too many tabs focus]
     match: [chrome, extension, website, browser, desktop]
     posts: [best-chrome-extensions-focus, stayfocusd-alternatives]

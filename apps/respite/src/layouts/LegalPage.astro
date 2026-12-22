@@ -18,11 +18,11 @@ interface Props {
 
 const { policy, title, description, crumb } = Astro.props;
 const origin = new URL(Astro.url.pathname, Astro.site).toString();
-// The three apps each have a policy; the terms for iPhone and Android differ and Chrome has none.
+// Each app has a policy (the browser extension's covers Chrome and Firefox); the terms for iPhone and Android differ and the extension has none.
 const links = [
 	{ label: 'Privacy (iPhone)', href: '/privacy/' },
 	{ label: 'Privacy (Android)', href: '/privacy/android/' },
-	{ label: 'Privacy (Chrome)', href: '/privacy/chrome/' },
+	{ label: 'Privacy (Chrome and Firefox)', href: '/privacy/chrome/' },
 	{ label: 'Privacy (this website)', href: '/privacy/website/' },
 	{ label: 'Terms (iPhone)', href: '/terms/' },
 	{ label: 'Terms (Android)', href: '/terms/android/' },

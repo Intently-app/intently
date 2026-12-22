@@ -141,7 +141,7 @@ If you see yourself more in the right column, the strategies above will help shi
 
 Willpower alone is unreliable, especially against an app that's been optimized to hold your attention. The right tools make a real difference.
 
-Respite is built for this. It puts a short pause before the apps you pick, tracks your usage and streaks, and has daily limits and timers. It's free on iPhone, Android and Chrome, no account needed (sign in only if you want sync), and your usage history stays on your device unless you turn sync on. Not sure how bad it is? Try the [Phone Addiction Quiz](/quiz/) first.
+Respite is built for this. It puts a short pause before the apps you pick, tracks your usage and streaks, and has daily limits and timers. It's free on iPhone, Android, Chrome and Firefox, no account needed (sign in only if you want sync), and your usage history stays on your device unless you turn sync on. Not sure how bad it is? Try the [Phone Addiction Quiz](/quiz/) first.
 
 ## Next step
 

@@ -27,7 +27,7 @@ faq:
   - question: 'Will I feel uncomfortable during a digital detox?'
     answer: 'Many people do at first. Common experiences include restlessness, phantom vibrations, boredom and a worry about missing messages. These tend to ease within days to a couple of weeks as the habit loosens. If you feel significant anxiety or distress, slow down, use a gentler version, and consider talking to a professional.'
   - question: 'How do I make digital detox benefits last?'
-    answer: 'Move from a one-off detox to everyday habits: keep phone-free mornings or bedtimes, charge the phone outside the bedroom, check your usage weekly and keep the hobbies you picked up. A pause before the apps you open on autopilot, which Respite adds on iPhone, Android and Chrome, helps catch drift early.'
+    answer: 'Move from a one-off detox to everyday habits: keep phone-free mornings or bedtimes, charge the phone outside the bedroom, check your usage weekly and keep the hobbies you picked up. A pause before the apps you open on autopilot, which Respite adds on iPhone, Android, Chrome and Firefox, helps catch drift early.'
 ---
 
 Everyone talks about digital detox in vague terms — "it's good for you," "you'll feel better," "try going phone-free for a weekend." But what actually happens? What does the research say, and what do people commonly report when they meaningfully reduce their screen time?
@@ -153,7 +153,7 @@ The benefits described here don't require giving up your phone entirely. The big
 
 You can keep using your phone for calls, messages, maps, music, and intentional purposes while still experiencing most of these benefits. The goal is intentional use, not elimination.
 
-A tool like [Respite](/download/) helps by adding a short pause before the apps you pick, catching autopilot scrolling while leaving intentional use untouched. It is free on iPhone, Android and Chrome.
+A tool like [Respite](/download/) helps by adding a short pause before the apps you pick, catching autopilot scrolling while leaving intentional use untouched. It is free on iPhone, Android, Chrome and Firefox.
 
 ## Making Benefits Last
 

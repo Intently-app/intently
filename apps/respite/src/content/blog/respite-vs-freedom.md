@@ -4,9 +4,9 @@ description: 'Respite vs Freedom compared: a free mindful pause versus a paid cr
 pubDate: 2026-02-01
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Pick Freedom if you need apps and websites blocked on every device, including Windows and Mac, during work hours; it is a paid subscription. Pick Respite if you want a free pause before the apps you choose, plus usage tracking and streaks, on iPhone, Android and Chrome. Freedom enforces focus; Respite helps you notice autopilot.'
+answer: 'Pick Freedom if you need apps and websites blocked on every device, including Windows and Mac, during work hours; it is a paid subscription. Pick Respite if you want a free pause before the apps you choose, plus usage tracking and streaks, on iPhone, Android, Chrome and Firefox. Freedom enforces focus; Respite helps you notice autopilot.'
 keyTakeaways:
-  - 'Freedom blocks across iOS, Android, Windows, Mac and Chrome; Respite covers iPhone, Android and Chrome.'
+  - 'Freedom blocks across iOS, Android, Windows, Mac and Chrome; Respite covers iPhone, Android, Chrome and Firefox.'
   - 'Freedom is a paid subscription (around $40 a year at the time of writing); Respite is free.'
   - 'Freedom''s Locked Mode cannot be switched off mid-session; Respite always lets you continue.'
   - 'Respite adds usage tracking and streaks, which a pure blocker lacks.'
@@ -16,11 +16,11 @@ heroImage: '/images/blog/respite-vs-freedom.jpg'
 heroImageAlt: 'A laptop, tablet and phone threaded on one padlocked steel cable, beside a phone at an open door with a bell.'
 faq:
   - question: 'Which is better: Respite or Freedom?'
-    answer: 'It depends on the problem. Freedom is better when you need strict blocking across all your devices during work or study, including Windows and Mac. Respite is better when you want a free, gentler pause and tracking to change everyday habits on iPhone, Android and Chrome. Some people use Freedom for work hours and Respite the rest of the time.'
+    answer: 'It depends on the problem. Freedom is better when you need strict blocking across all your devices during work or study, including Windows and Mac. Respite is better when you want a free, gentler pause and tracking to change everyday habits on iPhone, Android, Chrome and Firefox. Some people use Freedom for work hours and Respite the rest of the time.'
   - question: 'Is Freedom free?'
     answer: 'Freedom offers a limited free trial, but real use needs a paid plan. Pricing has included monthly, yearly (around $40 a year at the time of writing) and lifetime options; check Freedom''s site for current prices. Respite is free to use, with an optional Respite Plus upgrade for sync across devices and extras.'
   - question: 'Is there a free alternative to Freedom?'
-    answer: 'Yes, if you want a pause rather than a hard lock. Respite is free on iPhone, Android and Chrome and adds a gentle pause before the apps and sites you pick. If you need true blocking, see our [Freedom alternatives guide](/blog/freedom-alternatives/) for other options.'
+    answer: 'Yes, if you want a pause rather than a hard lock. Respite is free on iPhone, Android, Chrome and Firefox and adds a gentle pause before the apps and sites you pick. If you need true blocking, see our [Freedom alternatives guide](/blog/freedom-alternatives/) for other options.'
   - question: 'Does Freedom''s Locked Mode really work?'
     answer: 'Yes, that is what it is designed for. Once a Locked Mode session starts you cannot turn it off until the timer ends, which makes it effective for deadlines. The trade-off is that it enforces focus only while it is on. Respite takes the opposite approach and always lets you continue after the pause.'
   - question: 'Which is more private: Respite or Freedom?'
@@ -37,7 +37,7 @@ We build Respite, so we are biased. We also think Freedom is the right tool for 
 
 | | Respite | Freedom |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome | iOS, Android, Windows, Mac, Chrome |
+| Platforms | iPhone, Android, Chrome, Firefox | iOS, Android, Windows, Mac, Chrome |
 | Price model | Free; optional Plus for sync and extras | Limited trial, then paid plans (around $40 a year at the time of writing) |
 | Approach | A short pause before chosen apps and sites | Scheduled blocking with Locked Mode |
 | Account | Optional; sign in only for sync | Account required |
@@ -61,12 +61,12 @@ One Sec, which uses a similar pause, published a study with the Max Planck Insti
 
 - Cross-device blocking: block Instagram once and it is blocked on phone, laptop and desktop.
 - Locked Mode: you cannot end a session early or uninstall your way out.
-- Native Windows and Mac apps; Respite only has the Chrome extension on desktop.
+- Native Windows and Mac apps; Respite only has the browser extension (Chrome and Firefox) on desktop.
 - Recurring schedules and separate blocklists for work, study or sleep.
 
 ## What does Respite offer instead?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. Around that it adds usage tracking, daily limits and timers, streaks, and a light game layer. The iPhone app uses Apple's Screen Time API and adds an app lock that refreshes at midnight. No ads.
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. Around that it adds usage tracking, daily limits and timers, streaks, and a light game layer. The iPhone app uses Apple's Screen Time API and adds an app lock that refreshes at midnight. No ads.
 
 The honest limit: Respite cannot stop you if you are determined to tap through.
 
@@ -82,7 +82,7 @@ Respite lives in the small moments. You pick up your phone, tap a chosen app, an
 
 ## How do I set up Respite?
 
-1. Install Respite on your phone and, if your distractions are websites, add the Chrome extension.
+1. Install Respite on your phone and, if your distractions are websites, add the Chrome or Firefox extension.
 2. Pick the apps and sites you open without thinking.
 3. Turn on the pause for them, granting the permissions the app asks for. On iPhone this uses Apple's Screen Time API.
 4. Add a daily limit or timer if one app keeps winning. The iPhone app lock refreshes at midnight.
@@ -94,7 +94,7 @@ No account is needed; sign in only for sync.
 
 - **A freelance writer on a deadline** who needs everything blocked on laptop and phone alike: Freedom.
 - **Someone whose problem is the 3 pm reflex check** rather than a lack of focus time: Respite.
-- **A team that uses Windows or Mac desktops all day:** Freedom, because Respite's desktop coverage is the Chrome extension only.
+- **A team that uses Windows or Mac desktops all day:** Freedom, because Respite's desktop coverage is the browser extension (Chrome and Firefox) only.
 - **A person who dislikes subscriptions:** Respite, with the option to add Freedom later for the one stretch of the year that needs it.
 
 ## What are the honest trade-offs?

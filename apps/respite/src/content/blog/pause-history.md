@@ -1,10 +1,10 @@
 ---
 title: 'Pause History: See Every Pause and What You Chose'
-description: 'Respite Pause history lists your last 14 days of pauses on iPhone, Android and Chrome, and what you chose at each one: walked away, continued or snoozed.'
+description: 'Respite Pause history lists 14 days of pauses on iPhone, Android, Chrome and Firefox and what you chose at each: walked away, continued or snoozed.'
 pubDate: 2026-11-18
 draft: true
 author: 'Respite Team'
-answer: 'Pause history is a free screen in Respite Insights on iPhone, Android and Chrome. It lists every pause on that device from the last 14 days and what you chose at each one: walked away, continued, snoozed, continued past the limit or closed. It also shows your reason if you gave one. Pauses are grouped by day, and you can filter by app or site.'
+answer: 'Pause history is a free screen in Respite Insights on iPhone, Android, Chrome and Firefox. It lists every pause on that device from the last 14 days and what you chose at each one: walked away, continued, snoozed, continued past the limit or closed. It also shows your reason if you gave one. Pauses are grouped by day, and you can filter by app or site.'
 keyTakeaways:
   - 'Open Insights and tap Pause history ("Every pause and what you chose").'
   - 'It covers the last 14 days on the device you are using, grouped by day.'
@@ -16,7 +16,7 @@ heroImage: '/images/blog/pause-history.jpg'
 heroImageAlt: 'An open card-file drawer full of index cards, several with green check tabs, while one orange card is lifted out above the rest.'
 howToSteps:
   - name: 'Open Insights'
-    text: 'Open Insights in Respite on iPhone, Android or in the Chrome extension.'
+    text: 'Open Insights in Respite on iPhone, Android or in the extension for Chrome and Firefox.'
   - name: 'Tap Pause history'
     text: 'Under the walk-aways card, tap Pause history. It shows on the Day, Week and Month views, for this device.'
   - name: 'Read a day'
@@ -25,11 +25,11 @@ howToSteps:
     text: 'Tap an app or site in the row of chips at the top to see only its pauses. Tap All apps to see everything again.'
 faq:
   - question: 'What is Pause history in Respite?'
-    answer: 'Pause history is a screen in Insights that lists every pause Respite showed on this device in the last 14 days, and what you chose at each one: walked away, continued, snoozed, continued past the limit or closed. Your reason shows next to it when you gave one. It is free on iPhone, Android and Chrome.'
+    answer: 'Pause history is a screen in Insights that lists every pause Respite showed on this device in the last 14 days, and what you chose at each one: walked away, continued, snoozed, continued past the limit or closed. Your reason shows next to it when you gave one. It is free on iPhone, Android, Chrome and Firefox.'
   - question: 'How far back does Pause history go?'
     answer: 'Fourteen days, counting today. Days are grouped as Today, Yesterday and then the date, with a short line for each day such as "6 pauses, 2 walk-aways". For longer trends, the Day, Week and Month views in Insights summarise the same pauses.'
   - question: 'Does Pause history show pauses from my other devices?'
-    answer: 'No. Each device shows its own pauses: your phone lists the phone''s, and the Chrome extension lists the browser''s. Pause history only reads what Respite already keeps on that device, so it adds no new tracking and sends nothing new to your account.'
+    answer: 'No. Each device shows its own pauses: your phone lists the phone''s, and the browser extension (Chrome or Firefox) lists the browser''s. Pause history only reads what Respite already keeps on that device, so it adds no new tracking and sends nothing new to your account.'
   - question: 'What does "Continued past the limit" mean?'
     answer: 'It means the pause came because you had used up the app''s daily limit, and you chose to keep going anyway. "Continued" is a pause before a limit was reached. Walk-aways show in green; nothing is shown in red, because a pause is there to help you choose, not to judge you.'
   - question: 'Is Pause history part of Respite Plus?'
@@ -38,7 +38,7 @@ faq:
 
 A pause only takes a few seconds, and then the moment is gone. Did you walk away from Instagram at 11 pm, or keep scrolling? Was that the third time today? Pause history keeps those moments so you can look back at them.
 
-Pause history is a new free screen in Respite's Insights, on [iPhone, Android and Chrome](/download/). It lists the pauses from the last 14 days on the device you're using, and what you chose at each one.
+Pause history is a new free screen in Respite's Insights, on [iPhone, Android, Chrome and Firefox](/download/). It lists the pauses from the last 14 days on the device you're using, and what you chose at each one.
 
 ## What does Pause history show?
 
@@ -55,7 +55,7 @@ Walk-aways are marked in green. Everything else stays neutral; nothing is shown 
 
 ## How do I open it?
 
-1. Open **Insights** in Respite, on your phone or in the Chrome extension.
+1. Open **Insights** in Respite, on your phone or in the Chrome or Firefox extension.
 2. Under the card that counts your walk-aways, tap **Pause history**, "Every pause and what you chose".
 3. To see one app, tap its chip at the top. **All apps** brings everything back.
 

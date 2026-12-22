@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy for Respite
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 > **Updated 22 December 2026.** This version says what our server keeps for each Respite Plus purchase, renewal and refund: the store, product, country, price in US dollars and time.
@@ -8,7 +8,7 @@ updated: 2026-12-22
 Respite helps you notice and cut back on compulsive app use by
 showing a short pause before the apps you choose. This policy explains what the iPhone and iPad
 app collects, why, and where it goes. The [Android app](/privacy/android/) and the
-[Chrome extension](/privacy/chrome/) have their own policies.
+[extension for Chrome and Firefox](/privacy/chrome/) have their own policies.
 
 **Developer:** MD Sadakat Hussain Fahad, publishing as Intently ·
 **Contact:** [support@liveintently.app](mailto:support@liveintently.app)
@@ -98,7 +98,7 @@ saved with the match, and the app is then identified by its catalogue ID from th
 minutes in it, on every device, are recorded under that ID.
 
 When you have **Respite Plus**, your other devices' data (for example, your minutes on Android or
-in Chrome) is stored on our server and shown on all your signed-in devices. Without Plus, one
+in your browser) is stored on our server and shown on all your signed-in devices. Without Plus, one
 device syncs, which is enough to back up and restore. Backups happen when you sign in and then
 regularly while you use Respite.
 

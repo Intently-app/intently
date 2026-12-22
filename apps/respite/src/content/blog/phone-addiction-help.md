@@ -56,11 +56,11 @@ Once you know your triggers, you can target interventions where they'll actually
 
 This is the single most effective change for most people. Instead of blocking apps, you add a brief pause before they open.
 
-Respite puts a short, gentle pause before the apps you pick (and, on Chrome, the websites). A good question to ask yourself in that moment is *"What am I hoping to get from this right now?"* You can always continue. The pause just creates a gap between impulse and action.
+Respite puts a short, gentle pause before the apps you pick (and, on Chrome and Firefox, the websites). A good question to ask yourself in that moment is *"What am I hoping to get from this right now?"* You can always continue. The pause just creates a gap between impulse and action.
 
 That gap matters because most phone sessions start unconsciously. You don't decide to spend 45 minutes on Reddit -- your thumb navigates there on autopilot while your conscious mind is somewhere else. A brief moment of awareness interrupts the autopilot and gives you an actual choice.
 
-Respite is free on iPhone, Android and Chrome, and you do not need an account unless you want sync.
+Respite is free on iPhone, Android, Chrome and Firefox, and you do not need an account unless you want sync.
 
 ## Set Goals That Don't Set You Up to Fail
 
@@ -136,7 +136,7 @@ Setbacks are part of the process, not a sign of failure. If you have a bad day, 
 
 ## Getting Started
 
-[Download Respite](/download/) -- it's free and takes a couple of minutes to set up. You choose the apps (and, on Chrome, the sites) that get a short pause, and you get usage tracking, streaks and daily limits to see your patterns. Your usage history stays on your device unless you turn on sync.
+[Download Respite](/download/) -- it's free and takes a couple of minutes to set up. You choose the apps (and, on Chrome and Firefox, the sites) that get a short pause, and you get usage tracking, streaks and daily limits to see your patterns. Your usage history stays on your device unless you turn on sync.
 
 A hypothetical example: Dan, a freelance designer, tracked a week and found his heaviest use was 9 to 11 pm, when he was tired and procrastinating on invoices. He moved the charger to the hall, added a pause to two apps, and kept a paperback on the couch. He still slipped some nights, but within a few weeks he was falling asleep earlier and noticed the pull more quickly.
 

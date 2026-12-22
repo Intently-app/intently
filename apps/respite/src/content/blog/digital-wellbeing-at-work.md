@@ -74,7 +74,7 @@ For many people this single change cuts pickups noticeably. Most things that fee
 
 ### 3. Mindful Interventions for Work Hours
 
-Add your most distracting apps to [Respite](/download/), which is free on iPhone, Android and Chrome. On Chrome the same pause works for distracting websites, which suits desk work. When you absent-mindedly tap Instagram or open a news site, you get a brief pause, and a moment to ask yourself: "Is this what I want to be doing right now?"
+Add your most distracting apps to [Respite](/download/), which is free on iPhone, Android, Chrome and Firefox. In Chrome and Firefox the same pause works for distracting websites, which suits desk work. When you absent-mindedly tap Instagram or open a news site, you get a brief pause, and a moment to ask yourself: "Is this what I want to be doing right now?"
 
 You can always continue -- it's not a block. But that moment of awareness catches the autopilot reach and gives you a genuine choice. Many people find they sometimes put the phone down, not because they're forced to, but because they realise they didn't actually want to scroll.
 

@@ -74,7 +74,7 @@ These strategies are designed around how ADHD tends to work rather than against 
 
 For many people this is the most useful single change. Instead of blocking apps (which can trigger frustration and workarounds), you add a brief moment of awareness before they open.
 
-A pause suits ADHD because it doesn't block anything. Respite puts a short, gentle pause before the apps you pick (and, on Chrome, the websites), and you can always continue. It is compassionate, not punitive: a moment to ask "Do I still want to open this?"
+A pause suits ADHD because it doesn't block anything. Respite puts a short, gentle pause before the apps you pick (and, on Chrome and Firefox, the websites), and you can always continue. It is compassionate, not punitive: a moment to ask "Do I still want to open this?"
 
 The core problem usually isn't that you consciously choose to spend three hours scrolling. It's that the behaviour happens automatically. A pause inserts a tiny window of awareness into that loop, and that is often enough to make a different choice. Our guide on [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/) explains why.
 
@@ -160,7 +160,7 @@ The goal isn't eliminating phone use -- it's shifting the balance from compulsiv
 
 ## Next step
 
-Start with one strategy. Environmental design -- putting your phone in another room during focus time -- is usually the easiest first step because it doesn't require any willpower. Add a pause with [Respite](/download/) (free on iPhone, Android and Chrome) as your second step. Then layer in the others as you find what works for you. If phone use feels out of control despite your efforts, or you think you may have ADHD, talk to your doctor.
+Start with one strategy. Environmental design -- putting your phone in another room during focus time -- is usually the easiest first step because it doesn't require any willpower. Add a pause with [Respite](/download/) (free on iPhone, Android, Chrome and Firefox) as your second step. Then layer in the others as you find what works for you. If phone use feels out of control despite your efforts, or you think you may have ADHD, talk to your doctor.
 
 Progress won't be linear. Some days will be harder than others. That's expected, and that's okay. What matters is the overall trend, not any single day.
 

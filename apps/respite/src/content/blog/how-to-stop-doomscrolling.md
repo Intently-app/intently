@@ -27,7 +27,7 @@ faq:
   - question: 'What time of day is doomscrolling most harmful?'
     answer: 'Late at night and first thing in the morning are the riskiest. Bedtime doomscrolling makes it harder to wind down, and a morning dose of bad news sets a worried tone for the day. Keeping those two windows phone-free is a high-impact change for many people.'
   - question: 'Can an app help me stop doomscrolling?'
-    answer: 'Yes, as a support. An app like Respite puts a short pause before the news and social apps you pick, so you decide on purpose whether to scroll. It does not block you, and it works best alongside scheduled check-ins, a cleaner feed and a screen-free bedtime. It is free on iPhone, Android and Chrome.'
+    answer: 'Yes, as a support. An app like Respite puts a short pause before the news and social apps you pick, so you decide on purpose whether to scroll. It does not block you, and it works best alongside scheduled check-ins, a cleaner feed and a screen-free bedtime. It is free on iPhone, Android, Chrome and Firefox.'
 howToSteps:
   - name: 'Identify your triggers'
     text: 'Track when and why you doomscroll for one week. Common triggers are anxiety, boredom, loneliness and gaps between tasks.'
@@ -153,7 +153,7 @@ Here's what it looks like in practice:
 - A mindful pause before the news and social apps you pick
 - Daily limits and timers as a backstop
 - Streaks so you can see your trends improve
-- Free on iPhone, Android and Chrome; your usage history stays on your device unless you turn on sync, and no account is needed
+- Free on iPhone, Android, Chrome and Firefox; your usage history stays on your device unless you turn on sync, and no account is needed
 
 It's not a blocker. It doesn't punish you. It builds self-awareness so you learn to catch yourself before the spiral starts.
 
