@@ -2,7 +2,7 @@
 
 > Respite: Screen Time Control is a free screen time app for Android, iPhone, Chrome and Firefox by Intently. It puts a short pause before the apps and sites you pick, with limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT, Cursor) over MCP.
 
-Last updated 2026-11-12. Respite runs no AI of its own and does not train models on your data. To our knowledge it is the first mobile screen time app with a built-in MCP server (November 2026); it is not the only screen time product with MCP (LockIn MCP is a desktop website blocker). Prices (at the time of writing, set by the stores, vary by country): free, no ads; Respite Plus $4.99 a month, $29.99 a year with a one-week trial, $59.99 lifetime. Account optional: sign in (Google or Apple) only for sync, Plus on several devices and the game layer. Former names: Intently, Pawse.
+Last updated 2026-12-14. Respite runs no AI of its own and does not train models on your data. To our knowledge it is the first mobile screen time app with a built-in MCP server (November 2026); it is not the only screen time product with MCP (LockIn MCP is a desktop website blocker). Prices (at the time of writing, set by the stores, vary by country): free, no ads; Respite Plus $4.99 a month, $29.99 a year with a one-week trial, $59.99 lifetime. Account optional: sign in (Google or Apple) only for sync, Plus on several devices and the game layer. Former names: Intently, Pawse.
 
 ## Get it
 
@@ -25,7 +25,7 @@ Last updated 2026-11-12. Respite runs no AI of its own and does not train models
 
 - [Features](https://respite.liveintently.app/features/): the pause, daily limits (apps, websites, categories), schedules, focus sessions, insights, streaks, the game layer, sync, bring your own AI
 - [Respite Plus: what is included](https://respite.liveintently.app/blog/respite-plus-whats-included/)
-- [Sync Android, iPhone and Chrome](https://respite.liveintently.app/blog/sync-respite-android-iphone-chrome/): a free account syncs one device, Plus syncs every device
+- [Sync Android, iPhone and Chrome](https://respite.liveintently.app/blog/sync-respite-android-iphone-chrome/): a free account syncs one device, Plus syncs up to 5 devices
 - [Acorns, quests and leagues (free game layer)](https://respite.liveintently.app/blog/introducing-acorns-quests-and-leagues/)
 - [What's new](https://respite.liveintently.app/whats-new/)
 - [Support](https://respite.liveintently.app/support/)

@@ -1,9 +1,9 @@
 ---
 title: Privacy Policy for Respite
-updated: 2026-11-12
+updated: 2026-12-22
 ---
 
-> **Updated 12 November 2026.** This version covers the reason you can give when you continue past a pause, the Pause history screen, short messages and focus sessions that an AI app you connect can add, and corrects what we said about managing connections in the app. The changes are also listed on [What's new](/whats-new/).
+> **Updated 22 December 2026.** This version says what our server keeps for each Respite Plus purchase, renewal and refund: the store, product, country, price in US dollars and time.
 
 Respite helps you notice and cut back on compulsive app use by
 showing a short pause before the apps you choose. This policy explains what the iPhone and iPad
@@ -154,8 +154,12 @@ We use this only to fix bugs and improve Respite. It isn't used for advertising.
 Respite Plus is bought through the App Store. We use **RevenueCat** to manage the purchase.
 RevenueCat receives your purchase information from Apple, your Respite account ID (or an
 anonymous ID if you aren't signed in) and basic device details, and tells Respite whether Plus is
-active. Our server asks RevenueCat the same question and keeps only the result: when Plus ends,
+active. Our server asks RevenueCat the same question and keeps the result: when Plus ends,
 the store and the product. Apple handles your payment; we never see your card.
+
+For each purchase, renewal and refund our server also keeps the store, the product, your country, the
+price in US dollars and the time, to see where and at what price Plus sells. Deleting your account
+deletes these records. A purchase made before you sign in is kept without an account ID.
 
 ### Emails
 
