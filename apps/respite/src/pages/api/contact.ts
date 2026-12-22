@@ -9,12 +9,13 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { EmailMessage } from 'cloudflare:email';
+import { env } from 'cloudflare:workers';
 
 const DESTINATION_EMAIL = 'sadakatpc1@gmail.com';
 const FROM_EMAIL = 'noreply@liveintently.app';
 const FROM_NAME = 'Respite Contact Form';
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   try {
     const formData = await request.formData();
 
@@ -52,7 +53,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const text = `New contact form submission:\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}\n\n---\nSent from the Respite contact form at respite.liveintently.app`;
     const raw = buildMessage({ replyTo: email, subject: `Contact Form: ${subject}`, text });
 
-    await locals.runtime.env.EMAIL.send(new EmailMessage(FROM_EMAIL, DESTINATION_EMAIL, raw));
+    await env.EMAIL.send(new EmailMessage(FROM_EMAIL, DESTINATION_EMAIL, raw));
 
     return new Response(
       JSON.stringify({

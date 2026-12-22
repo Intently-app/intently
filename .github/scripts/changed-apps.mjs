@@ -4,7 +4,7 @@
 //   node .github/scripts/changed-apps.mjs --apps respite,hub          exactly these
 //   node .github/scripts/changed-apps.mjs --apps all                  every deployable app
 //
-// Prints a JSON array of {app, worker, workspace, host, hasTest, hasBuild} and, under GitHub Actions, writes it
+// Prints a JSON array of {app, worker, workspace, host, hasTest, hasBuild, hasQuality} and, under GitHub Actions, writes it
 // to $GITHUB_OUTPUT as `apps` (plus `count`).
 //
 // An app is changed when a file under apps/<app>/ changes, when a workspace package it depends on
@@ -52,6 +52,8 @@ const apps = readdirSync('apps', { withFileTypes: true })
 			host: (wrangler.routes ?? []).find((r) => r.custom_domain)?.pattern ?? '',
 			hasBuild: Boolean(pkg.scripts?.build),
 			hasTest: Boolean(pkg.scripts?.test),
+			// The record 0034 ratchet (quality/check.mjs): run by CI on pull requests, never by deploys.
+			hasQuality: Boolean(pkg.scripts?.quality),
 			uses: packages.filter((p) => p.name in deps).map((p) => p.dir),
 		};
 	});
