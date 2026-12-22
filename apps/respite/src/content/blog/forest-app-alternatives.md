@@ -2,7 +2,7 @@
 title: 'Best Forest App Alternatives 2026: Free & Paid Compared'
 description: 'Apps like Forest for focus and screen time: Flora, One Sec, Respite, Opal and ScreenZen compared, with where Forest still wins and what each costs.'
 pubDate: 2026-02-01
-updatedDate: 2026-11-03
+updatedDate: 2026-12-23
 author: 'Respite Team'
 answer: 'The best Forest app alternatives are Flora (the same tree-growing timer with group sessions), Respite (free, an always-on mindful pause with streaks, on iPhone, Android, Chrome and Firefox), One Sec (a breathing pause, free for one app) and ScreenZen (free countdown delays). Forest only helps during timed sessions, so the alternatives mostly cover the rest of your day.'
 keyTakeaways:
@@ -137,25 +137,21 @@ It's a creative approach that fitness-minded users genuinely enjoy. The physical
 
 Rating: 3.5/5
 
-## FlowBuddy -- Free, Open-Source Breathing Pause
+## Nudge: open-source pauses for Android
 
-Platform: Android | Price: Free (open-source)
+Platform: Android | Price: Free, open source
 
-FlowBuddy is a free, community-maintained alternative to One Sec for Android. When you open a distracting app, it triggers a breathing exercise -- same core concept, no subscription, no tracking, no account required. The code is fully open-source.
+Nudge puts a countdown, a breathing exercise or a hold-to-open button before the apps you pick. It can also block apps, set daily limits and schedules, and block Reels and Shorts. It is on F-Droid, has no ads, and says it has no internet access. (This section used to describe FlowBuddy as an open-source Android app. The FlowBuddy we can find is an iPhone app with a paid upgrade.)
 
-It's no-frills by design: no analytics, no gamification, no polished onboarding. But if you want a free breathing pause on Android with zero data collection, FlowBuddy delivers exactly that. Updates depend on community contributors, so development pace varies.
+The trade-off is polish: it has many settings, and you need to be comfortable installing from F-Droid.
 
-Rating: 3/5
+## Refocus: strict blocking on iPhone
 
-## Refocus -- Time Limits With Gentle Reminders
+Platform: iPhone | Price: Free to start; Pro around $50 a year at the time of writing
 
-Platform: iOS, Android | Price: Freemium (generous free tier)
+Refocus blocks apps and websites on a schedule, after a time limit or by place. Strict mode makes a block hard to undo: a passcode, an NFC tag, a wait, or a text you have to copy. It suits people who override anything softer.
 
-Refocus combines time-based usage limits with mindful reminders. Set a daily limit for each app, and when you approach it, Refocus sends a gentle nudge rather than a hard block. You can always keep going, but the reminder creates a conscious decision point.
-
-It works cross-platform, the free tier is genuinely useful, and the approach blends structure with awareness. Analytics are basic, and the reminders can become routine over time, but it's a solid option for people who want guardrails without the rigidity of hard blocking.
-
-Rating: 3.5/5
+We found no Android version from the same developer. For the full comparison, see [Respite vs Refocus](/blog/respite-vs-refocus/).
 
 ## Which Forest alternative should I pick?
 

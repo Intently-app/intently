@@ -1,257 +1,153 @@
 ---
-title: 'Best Freedom Alternatives 2026: Free Apps Like Freedom'
-description: 'Apps like Freedom, including free ones. Respite, Cold Turkey, Opal and more compared on blocking style, price and privacy, with Freedom vs Cold Turkey.'
+title: 'Apps Like Freedom: 7 Alternatives, Most of Them Free (2026)'
+description: 'Apps like Freedom for your phone and computer: Cold Turkey, LeechBlock, Respite, ScreenZen and Opal compared by price, devices and how strict they are.'
 pubDate: 2026-02-01
-updatedDate: 2026-11-03
+updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'The best apps like Freedom are Respite (free, a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), Cold Turkey (around $40 one-time, unbypassable desktop blocking) and ScreenZen (free countdown delays on iOS and Android). Freedom vs Cold Turkey comes down to devices: Freedom syncs blocks everywhere, Cold Turkey is Windows and Mac only.'
+answer: 'The best apps like Freedom depend on the device. For a computer, Cold Turkey is a one-time purchase of around $40 and LeechBlock is free. For a phone, Respite and ScreenZen are free and add a pause or limits instead of a wall. Freedom also has a free plan, with sessions of up to two hours. Only its paid plan adds schedules and Locked Mode.'
 keyTakeaways:
-  - 'Free Freedom alternatives exist: Respite (iPhone, Android, Chrome, Firefox) and ScreenZen (iOS, Android).'
-  - 'Freedom vs Cold Turkey: Freedom is around $40 a year and cross-device, Cold Turkey is around $40 once and desktop-only.'
-  - 'Blocking tools enforce; pause tools build awareness. Many people use one of each.'
-  - 'Combining free tools can cover phone and browser for $0 to around $40 once instead of around $40 every year.'
+  - 'Freedom has a free plan: sessions up to two hours, synced across your devices.'
+  - 'Computer only? Cold Turkey is around $40 once. LeechBlock is a free browser extension.'
+  - 'Phone only? Respite and ScreenZen are free and work on iPhone and Android.'
+  - 'To block every device for longer than two hours, or on a schedule, Freedom''s paid plan is the one.'
 section: 'App Comparisons'
-tags: ['freedom alternatives', 'freedom alternative free', 'freedom app alternative', 'app blockers', 'screen time', 'digital wellbeing']
+tags: ['freedom alternatives', 'apps like freedom', 'freedom alternative free', 'freedom app alternative', 'freedom vs cold turkey', 'app blockers', 'screen time', 'digital wellbeing']
 heroImage: '/images/blog/freedom-alternatives.jpg'
 heroImageAlt: 'A parking meter swallowing a looping stream of coins beside a sunny picnic blanket laid with three simple tools.'
 faq:
+  - question: 'Is the Freedom app free?'
+    answer: 'Partly. Freedom has a free plan with blocking sessions of up to two hours that sync across your devices. Schedules and Locked Mode, which stops you ending a session early, need the paid plan: around $40 a year at the time of writing, about $9 monthly, with a lifetime plan also sold. You need an account for either plan.'
   - question: 'What is the best free alternative to Freedom?'
-    answer: 'It depends on the job. For a mindful pause before distracting apps on iPhone, Android, Chrome and Firefox, Respite is free. ScreenZen is free and adds a countdown delay on iOS and Android. Apple Screen Time and Google Digital Wellbeing are free and preinstalled, but easy to bypass. For hard desktop blocking, Cold Turkey costs around $40 once.'
-  - question: 'What is the difference between Freedom and Cold Turkey?'
-    answer: 'Freedom blocks across phone, tablet and computer from one synced dashboard, for around $40 a year (a lifetime plan is also sold). Cold Turkey runs only on Windows and Mac, costs around $40 one-time, and its Frozen Turkey mode survives a restart. Pick Freedom for every-device blocking, Cold Turkey if your distractions are on a computer.'
-  - question: 'Is Freedom worth around $40 a year?'
-    answer: 'Only if you need synced blocking across phone, tablet and computer from one dashboard. If your problem is mostly your phone or browser, free tools such as Respite, ScreenZen or LeechBlock, or a one-time Cold Turkey purchase (around the price of one year of Freedom), usually cover it for less over time.'
-  - question: 'Can I block websites without paying for Freedom?'
-    answer: 'Yes. LeechBlock is a free browser extension, Cold Turkey blocks sites on desktop for a one-time purchase of around $40, and Respite''s extension for Chrome and Firefox adds a free pause before the sites you pick. Apple Screen Time and Google Digital Wellbeing also offer free basic limits on phones.'
-  - question: 'What Freedom alternative works on all devices?'
-    answer: 'No free app matches Freedom''s synced blocking everywhere. You can get close by combining tools: Respite on iPhone, Android, Chrome and Firefox, plus Cold Turkey or LeechBlock for desktop. Respite''s optional Plus upgrade adds sync of your settings across devices, though it is a pause tool, not a hard blocker.'
-  - question: 'Is there a Freedom alternative that doesn''t need an account?'
-    answer: 'Yes. Respite works without an account; you only sign in with Google or Apple if you want sync across devices. Cold Turkey also needs no cloud account for basic use. Freedom, Opal and Forest ask you to create an account.'
-  - question: 'Can I replace Freedom with a combination of free tools?'
-    answer: 'Often yes. Respite on iPhone, Android, Chrome and Firefox, plus LeechBlock or Cold Turkey for desktop, covers most devices at minimal cost. You lose the single-dashboard convenience and the ability to start one session across every device, so Freedom can still be worth it if that is what you need.'
-  - question: 'Why do habits come back after I stop blocking apps?'
-    answer: 'Blocking is an external restriction, so when it ends, or when you switch to an unblocked device, the automatic habit is still there. That is why some people find awareness-based approaches more durable. Others genuinely need hard enforcement, and there is nothing wrong with that. Many people combine both.'
+    answer: 'On a computer, LeechBlock: a free extension that blocks sites by schedule or time limit in Firefox, Chrome, Edge and similar browsers. On a phone, Respite for a pause and daily limits on iPhone and Android, or ScreenZen for a wait, limits and a lock mode. All three are free, but they don''t share one session across devices.'
+  - question: 'Which is better, Freedom or Cold Turkey?'
+    answer: 'Freedom if your phone is part of the problem, because one session covers phone and computer. Cold Turkey if the problem is on your computer, because it runs on Windows and Mac, has stricter locks and is a one-time purchase of around $40. After about a year Cold Turkey is the cheaper of the two.'
+  - question: 'Is there an app like Freedom that does not need an account?'
+    answer: 'Yes. Respite works without an account; you sign in with Google or Apple only if you want sync or the game. LeechBlock is a browser extension with no sign-up, and Apple Screen Time and Google Digital Wellbeing are already on your phone. Freedom needs an account because it syncs your sessions.'
+  - question: 'Can I block websites without paying?'
+    answer: 'Yes. LeechBlock blocks sites on a schedule or after a time limit, free. The free version of Cold Turkey blocks websites on Windows and Mac. Respite''s extension for Chrome and Firefox puts a pause before the sites you pick and can set a daily limit. On a phone, Apple Screen Time and Google Digital Wellbeing can limit sites too.'
 ---
 
-Freedom is one of the most recognized app and website blockers out there. Its cross-device blocking and "locked mode" have made it the default for people who want an unbypassable digital barrier. At the time of writing it costs around $40 a year (about $9 monthly, and a lifetime plan is also sold), which is mid-range for the category but adds up every year.
+Freedom does one thing better than anything else here: you press start once and your phone, tablet and computer are all blocked together.
 
-And price aside, Freedom represents just one philosophy -- hard blocking -- in a space that's grown well beyond that. This guide covers the alternatives worth considering, and why the right one depends on how you think about the problem.
+If you need that, pay for it. Most people looking for apps like Freedom don't. They have one problem device, and for one device there is something cheaper, stricter or gentler.
 
-## Two Ways to Think About Screen Time
+## Which apps are like Freedom?
 
-There are really two camps in digital wellbeing tools, and it's worth knowing which one you're in.
+| App | Best for | Runs on | Price at the time of writing |
+|---|---|---|---|
+| **Freedom** | One session on every device | Mac, Windows, iPhone, Android, Chromebook | Free plan; around $40 a year for the rest |
+| **Cold Turkey** | Strict blocking on a computer | Windows, Mac | Free version; Pro around $40 once |
+| **LeechBlock** | Free website blocking | Firefox, Chrome, Edge and similar browsers | Free |
+| **Respite** | A pause and limits on the phone and in the browser | iPhone, Android, Chrome, Firefox | Free; optional Plus |
+| **ScreenZen** | A wait before apps, with a lock mode | iPhone, Android, Mac, Windows | Free, donations |
+| **Opal** | Polished blocking sessions | iPhone, Android, Mac | Free plan with few rules; Pro around $100 a year |
+| **One Sec** | A breathing pause with research behind it | iPhone, Android, Mac, browsers | Free for one app; Pro around $20 a year |
+| **Forest** | A focus timer you enjoy | iPhone, Android, Chrome, Firefox | Free; optional Plus |
 
-Blocking tools like Freedom, Cold Turkey, and Opal restrict access outright. If you can't open Instagram, you won't scroll it. Simple. But a lot of people find their habits snap right back once the blocks come off, because nothing changed internally.
+Coming from Freedom to Respite? The [short switching answer](/compare/#freedom) says what you gain and what you would miss.
 
-Awareness tools like Respite, One Sec, and ScreenZen take a different approach. They create friction -- a pause, a prompt, a moment of reflection -- before you open a distracting app. You can still get through, but that brief interruption breaks the autopilot loop. For many people, this leads to longer-lasting change because the awareness sticks around even when the tool isn't running.
+## Do you even need to leave Freedom?
 
-Some people genuinely need hard enforcement. Others find that a well-timed pause is enough. And plenty of people use both. There's no wrong answer here -- just different tools for different brains.
+Check two things first.
 
-With that in mind, here are the best Freedom alternatives organized by what they do best.
+**Have you tried the free plan?** It allows sessions of up to two hours, and they sync. If you start blocks by hand, that may be all you need. The paid plan is for schedules and for Locked Mode, which stops you from quitting a session.
 
-## Best for Desktop Blocking: Cold Turkey
+**Is price the problem, or the approach?** If your habit comes straight back when the session ends, a cheaper blocker will do the same. Then a pause app is a better experiment than another wall. We go through the evidence in [do app blockers work?](/blog/do-app-blockers-work/)
 
-Platform: Windows, Mac | Price: One-time purchase of around $40 for Pro
+## Freedom vs Cold Turkey: which one is stricter?
 
-Cold Turkey is, frankly, terrifying in the best way. It's the most aggressive blocking tool available anywhere. When you set a block, it is virtually impossible to bypass. Its "Frozen Turkey" mode can lock down your entire computer -- even restarting won't remove an active block.
-
-If what you love about Freedom is the iron-fist desktop blocking, Cold Turkey is the direct upgrade on enforcement, and it costs about what one year of Freedom does: a one-time payment of around $40, versus around $40 every year.
-
-The scheduling is genuinely powerful -- recurring blocks, break periods, category-based grouping. And you don't need a cloud account for basic use.
-
-The catch? It's desktop only. No mobile apps at all, so it can't help with phone habits. And the aggressive approach means a misconfigured block can genuinely interfere with your work. This is a tool that takes you seriously when you say you want to focus -- maybe more seriously than you intended.
-
-Best for: Desktop-focused users whose main distraction is browser-based (Reddit during work, YouTube rabbit holes). If that's your situation, Cold Turkey is probably the single best tool available.
-
-Rating: 4/5 -- The gold standard for desktop blocking at a fair one-time price.
-
-### Freedom vs Cold Turkey at a glance
+Cold Turkey, on a computer. On a phone the question doesn't come up: it has no phone app.
 
 | | Freedom | Cold Turkey |
 |---|---|---|
-| Price | Around $40/year (lifetime plan also sold) | One-time, around $40 |
-| Devices | Phone, tablet and computer, synced | Windows and Mac only |
-| Hardest mode | Locked mode | Frozen Turkey (survives a restart) |
-| Account | Required | Not needed for basic use |
-| Pick it if | You need blocks on every device from one dashboard | Your distractions are on your computer and you want blocks you can't undo |
+| Price | Free plan; around $40 a year for the rest | Free version; Pro around $40 once |
+| Devices | Phone, tablet and computer together | Windows and Mac only |
+| Can you quit early? | Not in Locked Mode (paid) | Not with its locks on (Pro) |
+| Blocks apps as well as sites | Yes | Pro only |
+| Schedules | Paid plan | Pro |
+| Pick it if | You switch to your phone when the laptop is blocked | Your distractions all happen at your desk |
 
----
+Cold Turkey is a good fit for writers, students and anyone with a deadline. Test a short block first. A strict lock with the wrong site on the list can stop you from working.
 
-## Best for Mindful Habit Change: Respite
+## LeechBlock: free website blocking
 
-Platform: iPhone, Android, Chrome, Firefox | Price: Free (optional Plus upgrade)
+**Platform**: Firefox, Chrome, Edge and other Chromium browsers | **Price**: Free
 
-Respite takes the opposite approach to Freedom entirely. Instead of blocking apps, it uses mindful interventions -- full-screen pause moments that appear when you open a distracting app. You see a gentle reminder, reflect for a moment, and then decide whether to continue.
+LeechBlock lets you say "no news from 9 to 12" or "20 minutes of Reddit a day". It has a lockdown button for starting right now, and you can put a password or a random code in front of its settings.
 
-The idea is straightforward: if you build internal awareness, the change persists even when the app isn't running. That's something blocking can never give you.
+It looks plain and takes some reading to set up. It covers the browser only, so apps on your computer stay open.
 
-Here's what makes it worth trying:
-- Automatic usage tracking with daily, weekly, and monthly breakdowns
-- Streaks and achievements to keep you motivated
-- No account needed (sign in only if you want sync across devices)
-- Free core app with no ads; an optional Plus upgrade adds sync and extras
-- Extension for Chrome and Firefox covers desktop browsing too
+## Respite: a pause instead of a wall
 
-The honest limitation is that it's not a hard blocker. On iPhone, [Respite](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293) is built on Apple's Screen Time API and adds an app lock that refreshes at midnight, but if you need something that physically prevents you from opening an app, Freedom or Cold Turkey will do that better. Respite is designed for people who want to stop needing that.
+**Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free (optional Plus upgrade)
 
-It's especially worth trying if you've used Freedom and noticed your habits bouncing back every time the blocks come off.
+We make Respite, so read this section with that in mind.
 
-Rating: 4/5 -- A thoughtful approach that many users find more sustainable than blocking, available on iPhone, Android, Chrome and Firefox. For a head-to-head, see [Respite vs Freedom](/blog/respite-vs-freedom/).
+Respite works at a different moment. Freedom removes the choice for a while. Respite puts a short pause before the app or site opens and leaves the choice with you. You can add a daily limit for the apps where a pause isn't enough, and on Android and in Chrome or Firefox you can block Reels and Shorts and keep the rest.
 
-[Try Respite for free](/download/)
+For fixed hours it can block as well: during a schedule or a focus session there is no "continue" button. One schedule and sessions of up to 25 minutes are free.
 
----
+A schedule can also be locked, so that it can't be switched off or edited while it runs.
 
-## Best for iOS Blocking: Opal
+**Where Freedom is better:** it blocks your phone and your computer in one session, and with Locked Mode that session can't be ended early. A Respite focus session can. Respite also doesn't block desktop apps, only websites in the browser. Syncing your limits across up to five devices is part of the paid Plus.
 
-Platform: iPhone, Android, Mac | Price: Pro around $100/year
+It is worth trying if blocks have worked for you only while they were on. The longer comparison is [Respite vs Freedom](/blog/respite-vs-freedom/).
 
-If you're on iPhone and want something that feels like Freedom, Opal is the closest you'll get. It's a polished blocking experience with a "focus score," session-based deep work tools, and team features for workplace accountability.
+## ScreenZen: free on four platforms
 
-The "Opal Shield" feature provides harder-to-bypass blocking through device management profiles, which genuinely works -- though installing a device management profile is a privacy trade-off you should think about.
+**Platform**: iPhone, Android, Mac, Windows | **Price**: Free (donations)
 
-The real question with Opal is whether it's worth around $100 a year. That's about two and a half times Freedom's price, and it covers iPhone, Android and Mac, but not Windows. The free tier is too limited to be useful. If you're a professional who wants group accountability features, it makes sense. For most people, that price tag is hard to justify for a tool that still shares Freedom's fundamental limitation: blocking alone doesn't change the underlying habits.
+ScreenZen makes you wait before an app opens, and adds daily limits, schedules and a lock mode that makes the rules hard to undo. That makes it the nearest free thing to a blocker on a phone.
 
-Rating: 3.5/5 -- Well-designed but expensive, and philosophically still in the "blocking" camp.
+There is no browser extension that we found, and a plain wait gets easier to sit through with time.
 
----
+## Opal: the polished one
 
-## Best Free Delay-Based Tool: ScreenZen
+**Platform**: iPhone, Android, Mac | **Price**: Free plan; Pro around $100 a year
 
-Platform: iPhone, Android, Mac, Windows | Price: Free
+Opal blocks by schedule, by time or by number of opens, with a design people like to look at. Hard Mode, which can't be cancelled, is in Pro.
 
-ScreenZen's pitch is refreshingly simple: it adds short delays (5-30 seconds) before you can open distracting apps. Nothing gets blocked. You just have to wait -- and that's enough friction to make most impulsive opens feel not worth the effort.
+It costs more than twice as much as Freedom and doesn't cover Windows, so it only makes sense if you are on Apple devices or Android and care how it feels. See [Opal alternatives](/blog/opal-alternatives/).
 
-It's completely free, available on both Android and iOS, dead simple to set up, and it preserves your autonomy. You can always get through; you just have to be intentional about it.
+## One Sec and Forest: when blocking isn't the job
 
-The trade-offs are real, though. Analytics are minimal. There's no gamification or motivation system. And over time, a lot of users find they just start zoning out during the countdown, which defeats the purpose. It's a solid starting point if you want to dip your toes into the "friction" approach, but most people eventually want something with more depth.
+**One Sec** asks you to breathe before an app opens. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) reported 57% fewer openings. Look at it if your problem is reaching for the phone, not staying on it. More in [apps like One Sec](/blog/one-sec-alternatives/).
 
-Rating: 3.5/5 -- Solid and free, but light on features for long-term use.
+**Forest** grows a tree while you leave your phone alone. It is a timer for one work session, not protection for the rest of the day.
 
----
+## How do I replace Freedom for free?
 
-## Best for Impulse Control: One Sec
+Cover each device with the free tool that suits it:
 
-Platform: iOS, Android | Price: Free for one app; Pro around $20/year
+1. **Computer, websites:** LeechBlock for blocking, or Respite's extension for Chrome and Firefox for a pause and a daily limit.
+2. **Computer, apps:** the free version of Cold Turkey doesn't block apps. Pay once for Pro, or quit the app and remove it from the dock.
+3. **Phone:** Respite or ScreenZen. Don't put both on the same app.
+4. **Whole evenings:** a schedule in [Apple Screen Time or Android's Digital Wellbeing](/blog/schedule-app-blocking-iphone-android/).
 
-One Sec does one thing and does it well: it forces a breathing exercise (5-10 seconds) before you can open selected apps. That brief pause breaks the automatic habit loop and gives you a moment to ask yourself if you actually want to be doing this.
+What you lose is the single button. When you block the laptop, nothing tells the phone. If that gap is exactly where your hour goes, Freedom is worth its price.
 
-What gives One Sec credibility is a published study with the Max Planck Institute showing a 57% reduction in social media app opens. That's real, peer-reviewed research -- not a marketing claim.
+## Which one should I pick?
 
-It works on both iOS and Android, and the intention-setting prompts add a nice layer beyond the breathing exercise. The free version covers one app, and Pro is around $20 a year for more, which is fair but still pays for what's essentially a single intervention. There's no comprehensive tracking, no gamification, and it won't help if you need hard enforcement. Think of it as a precision tool for one specific problem: impulsive app opens.
+- **"I go to my phone when my laptop is blocked."** Freedom.
+- **"I work on a computer and I cheat."** Cold Turkey.
+- **"I just want three sites gone in the morning."** LeechBlock.
+- **"I open apps without noticing."** Respite or One Sec.
+- **"I want rules on my phone and no bill."** ScreenZen.
 
-Rating: 4/5 -- Research-backed and effective at its core purpose, though narrow in scope.
-
----
-
-## Best for Gamified Focus: Forest
-
-Platform: iPhone, Android, Chrome, Firefox | Price: Free, with a paid Plus subscription
-
-Forest turns focus time into a game: start a session, and a virtual tree grows while you stay off your phone. Leave the app and the tree dies. Coins you earn fund the planting of actual trees through Trees for the Future, which is a genuinely great touch.
-
-It's free to start, with a paid Plus subscription for extras. And the gamification is motivating -- for a while. The tree-growing mechanic is satisfying, the real-world impact feels meaningful, and the overall design is positive and encouraging.
-
-Just know what it isn't. Forest only covers focus sessions. It doesn't address always-on browsing, compulsive app-checking, or any habit that happens outside a dedicated "I'm going to focus now" window. It's a complement to a more comprehensive tool, not a replacement for one. And like most gamification, the novelty does fade.
-
-Rating: 3.5/5 -- Excellent for focus sessions, but not a full Freedom replacement.
-
----
-
-## Best Built-In Android Option: Google Digital Wellbeing
-
-Platform: Android | Price: Free (built-in)
-
-It's already on your phone. No download, no setup, no cost. Google Digital Wellbeing offers basic app timers, Focus Mode, Bedtime Mode, and usage dashboards right out of the box.
-
-For what it is -- a free, preinstalled baseline -- it's fine. Focus Mode can temporarily pause specific apps on a schedule, and the deep system integration means it just works.
-
-But "fine" is about as far as it goes. The customization is minimal. There are no mindful interventions or awareness features. Limits are trivially easy to bypass with a single tap. And of course, Google collects your usage data. If you're serious about changing your habits, you'll probably outgrow Digital Wellbeing quickly. But as a free starting point that requires zero effort, it has its place.
-
-Rating: 3/5 -- A decent baseline that's too easy to bypass for meaningful habit change.
-
----
-
-## Clearspace -- Physical Exercise to Unlock Apps
-
-Platform: iOS | Price: Freemium
-
-Clearspace takes a wildly different approach to screen time friction: it requires you to do pushups, squats, or other exercises before opening a distracting app. Your phone's camera verifies the movement. The concept is "embodied friction" -- if you want Instagram badly enough to do 10 pushups, go ahead.
-
-It's creative and surprisingly effective. Users who enjoy fitness often find it more engaging than breathing exercises, and the physical effort creates friction that's genuinely hard to dismiss. The downside: it's iOS-only, some features are gated behind a paywall, and doing exercises in public isn't always practical.
-
-Rating: 3.5/5
-
----
-
-## FlowBuddy -- Free, Open-Source One Sec Alternative
-
-Platform: Android | Price: Free (open-source)
-
-FlowBuddy is a free, community-built alternative to One Sec for Android. It adds a breathing exercise before distracting apps open -- same core mechanic, no subscription, no data collection, no account. The code is fully open-source and transparent.
-
-The trade-off is simplicity: no tracking, no gamification, no analytics. It does one thing cleanly and for free. If you want a breathing pause on Android without paying One Sec's subscription or handing over any data, FlowBuddy is the straightforward choice.
-
-Rating: 3/5
-
----
-
-## Refocus -- Time Limits With Mindful Reminders
-
-Platform: iOS, Android | Price: Freemium (generous free tier)
-
-Refocus blends time-limit management with mindful reminders. Set daily limits per app, and when you approach them, Refocus nudges you with a gentle reminder rather than a hard cutoff. You can always keep going -- but the nudge creates a pause that helps you decide consciously.
-
-It works on both iOS and Android, the free tier is genuinely useful, and the approach sits between hard blocking and pure mindfulness. The analytics are basic compared to dedicated trackers, but the combination of structure and awareness makes it a solid middle-ground option.
-
-Rating: 3.5/5
-
----
-
-## Building a Free Multi-Device Setup
-
-Freedom's main draw is the cross-device sync. But you can cover most of the same ground by combining free (or cheap) tools:
-
-- Phone (iPhone or Android): Respite for mindful pauses, or ScreenZen for delays
-- Phone, paid option: One Sec for breathing pauses
-- Desktop browsing: Respite's extension for Chrome and Firefox (free) or LeechBlock (free browser extension)
-- Desktop apps: Cold Turkey (around $40 one-time) for unbypassable blocking
-
-Total cost: $0 to around $40 once, versus around $40 every year for Freedom. The trade-off is no centralized dashboard or cross-device sync, but for most people that's a reasonable compromise.
-
----
-
-## Finding the Right Approach
-
-The best Freedom alternative depends on what you actually need:
-
-- Strong desktop blocking? Cold Turkey (around $40 one-time)
-- Mindful habit-building on iPhone, Android, Chrome or Firefox? Respite (free)
-- Simple friction on any phone? ScreenZen (free)
-- Research-backed impulse control? One Sec (free for one app, Pro around $20/year)
-- iOS blocking? Opal (Pro around $100/year)
-
-If you're not sure whether you need blocking or awareness, try a free awareness tool first. You can always add blocking later -- but a lot of people find they don't need it.
-
-[Take the Phone Habit Quiz](/quiz/)
-
-Next step: if blocking hasn't stuck for you, [download Respite](/download/) and try a pause on your two most-opened apps for a week. For the wider picture on whether blockers help at all, read [do app blockers work?](/blog/do-app-blockers-work/) and our [best app blockers](/blog/best-app-blocker/) roundup.
-
----
+Not sure which kind you are? The [phone habit quiz](/quiz/) takes two minutes.
 
 ## Does Freedom have AI features?
 
-We found no AI feature and no MCP connector for Freedom in November 2026. If you want your own AI in the loop, LockIn MCP is a desktop blocker your AI can control, and Respite lets your AI read your phone and browser usage; see [Respite vs LockIn MCP](/blog/respite-vs-lockin-mcp/).
+We found no AI feature or connector for Freedom when we checked in November 2026. If you want an AI assistant to control a desktop blocker, look at LockIn MCP; if you want one to read your phone usage, Respite Plus lets you connect your own. [Respite vs LockIn MCP](/blog/respite-vs-lockin-mcp/) compares the two.
 
-Respite runs no AI of its own; with Respite Plus you can connect your own Claude, ChatGPT or Cursor over MCP and ask about your real usage, limits and progress. Opt in and it can also make your limits stricter. To our knowledge Respite is the first mobile screen time app with a built-in MCP server (November 2026). See [AI and screen time](/ai/).
+## Next step
 
-## Related Articles
+Name the one device where the time goes, and start there. If it is your phone or your browser, [download Respite](/download/) and put a pause on two apps for a week.
 
-- [Best Opal Alternatives 2026](/blog/opal-alternatives/)
-- [Best One Sec Alternatives 2026](/blog/one-sec-alternatives/)
-- [Best Apple Screen Time Alternatives 2026](/blog/apple-screen-time-alternatives/)
-- [How to Stop Phone Addiction: 15 Expert Strategies](/blog/how-to-stop-phone-addiction/)
+Sources (accessed 23 December 2026): [Freedom plans](https://freedom.to/premium), [Cold Turkey pricing](https://getcoldturkey.com/pricing/), [LeechBlock](https://www.proginosko.com/leechblock/), [ScreenZen](https://www.screenzen.co/), [Opal pricing](https://opalapp.com/pricing), [Forest](https://www.forestapp.cc/). Something out of date? Tell us at support@liveintently.app.
 
----
+## Related articles
 
-*Last updated: November 1, 2026. We regularly review and update this guide to ensure accuracy. Have a suggestion or correction? Email us at support@liveintently.app*
+- [Respite vs Freedom](/blog/respite-vs-freedom/)
+- [Best app blockers](/blog/best-app-blocker/)
+- [Best Chrome extensions for focus](/blog/best-chrome-extensions-focus/)

@@ -1,187 +1,135 @@
 ---
-title: 'Best ScreenZen Alternatives 2026: Apps That Add Friction'
-description: 'Apps like ScreenZen that slow you down before scrolling. Respite, One Sec, FlowBuddy, Opal and Freedom compared, free and paid, Android and iPhone.'
+title: 'Best ScreenZen Alternatives 2026: 7 Apps That Slow You Down'
+description: 'ScreenZen is free, so why switch? Apps like ScreenZen with a browser extension, breathing or stricter blocks, compared by price and platform.'
 pubDate: 2026-02-28
-updatedDate: 2026-11-03
+updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'The best ScreenZen alternatives are Respite (free, a mindful pause plus tracking on iPhone, Android, Chrome and Firefox), One Sec (free for one app, Pro around $20 a year, a breathing pause with published research) and FlowBuddy (free, open-source breathing pause on Android). ScreenZen stays the simplest free countdown; the alternatives add awareness, tracking or a browser extension.'
+answer: 'The best ScreenZen alternative is Respite if you want the same free pause with a browser extension for Chrome and Firefox, streaks and Reels and Shorts blocking. Choose One Sec for breathing exercises with a published study behind them, Nudge for open-source code on Android, or Opal and Freedom for stricter blocking. ScreenZen itself stays a very good free choice, above all on Mac and Windows.'
 keyTakeaways:
-  - 'ScreenZen is free and simple; alternatives add tracking, a mindful prompt or browser coverage.'
-  - 'Respite is free on iPhone, Android, Chrome and Firefox; an optional Plus adds sync across devices.'
-  - 'One Sec has the strongest research (a Max Planck study, 57% fewer opens) but Pro is around $20 a year after the free app.'
-  - 'FlowBuddy is the free, open-source breathing pause, Android only.'
+  - 'ScreenZen is free on iPhone, Android, Mac and Windows. Price is no reason to leave.'
+  - 'The usual reasons: you stopped noticing the wait, or you need your browser covered.'
+  - 'Respite adds an extension for Chrome and Firefox and a pause that changes.'
+  - 'If you tap through every prompt, a stricter blocker helps more than another pause.'
 section: 'App Comparisons'
 tags: ['screenzen alternative', 'screenzen alternatives 2026', 'apps like screenzen', 'screen time', 'mindful pause', 'digital wellbeing']
 heroImage: '/images/blog/screenzen-alternatives.jpg'
 heroImageAlt: 'Four playground slides in a row, each ending in a different brake: sand, a bumpy chute, a puddle and a cushion.'
 faq:
-  - question: 'What is the best free alternative to ScreenZen?'
-    answer: 'Respite is a strong free ScreenZen alternative: a mindful pause before the apps you pick, usage tracking and streaks, on iPhone, Android, Chrome and Firefox, with no ads. Sign-in is optional and only needed for sync. FlowBuddy is a free open-source breathing pause on Android. One Sec has a limited free tier, but most features are paid.'
+  - question: 'Is ScreenZen really free?'
+    answer: 'Yes. ScreenZen says it is completely free on iPhone, Android, Mac and Windows and takes donations. If a free app without a catch is what you were looking for, you already have one, and you should switch only for something it doesn''t do, such as covering websites in your browser.'
   - question: 'What apps are like ScreenZen?'
-    answer: 'Apps like ScreenZen include Respite (mindful pause with tracking, iPhone, Android, Chrome and Firefox), One Sec (paid breathing pause, iOS and Android), FlowBuddy (free open-source breathing pause, Android), Opal (premium blocking with visual pauses, iPhone, Android and Mac) and ClearSpace (visual breathing pause, iOS). All add friction before an app opens.'
-  - question: 'Is ScreenZen free?'
-    answer: 'Yes, ScreenZen''s core features are free on iOS and Android. It adds a simple countdown delay before the apps you choose. If you want tracking, streaks or an extension for Chrome and Firefox on top of the pause, Respite is free too, with an optional paid Plus for sync and extras.'
-  - question: 'Does ScreenZen work on iPhone?'
-    answer: 'Yes, ScreenZen is available on iPhone and Android, and on Mac and Windows, and it is one of the few free pause-based tools on iPhone. Because of iOS limits, the implementation can differ from Android. Respite also runs on iPhone, built on Apple''s Screen Time API, and One Sec and ClearSpace are dedicated iOS-friendly options.'
-  - question: 'Is a countdown delay effective for reducing screen time?'
-    answer: 'For many people yes, at least at first, because any pause between impulse and action interrupts autopilot. The catch is that a plain countdown can become routine and people zone out. Prompts that ask you to breathe or decide tend to keep your attention longer than waiting alone.'
+    answer: 'Respite and One Sec are the closest: both step in when you open an app. Respite is free on iPhone, Android, Chrome and Firefox. One Sec is free for one app. On Android, Nudge and Pause do the same and are open source. Opal, Jomo and Freedom are stricter: they block, and some can''t be cancelled.'
+  - question: 'Does ScreenZen have a browser extension?'
+    answer: 'We found none when we checked in December 2026. ScreenZen has Mac and Windows apps instead. If your time goes to websites at a desk, Respite''s extension for Chrome and Firefox puts a pause or a daily limit on the sites you pick, and LeechBlock is a free site blocker for most browsers.'
+  - question: 'Why did ScreenZen stop working for me?'
+    answer: 'Usually because the wait became routine. Any prompt that looks the same each time stops being noticed after a few weeks. Before you switch, try changing it: a longer wait, fewer apps, or a daily limit. If that doesn''t help, move to a prompt that changes, or to a block that you can''t skip.'
   - question: 'Can I use ScreenZen and Respite together?'
-    answer: 'You could, but two pause apps on the same app creates overlapping interruptions and annoyance. Pick one for at least 30 days. If ScreenZen''s countdown has become routine, switching to a mindful prompt like Respite''s is a better test than stacking both.'
-  - question: 'Which is better: a countdown or a breathing exercise?'
-    answer: 'Both can reduce impulsive opens. Breathing exercises add a calming element and ask for more active attention, while countdowns are simpler and less intrusive. The better approach is the one you will actually keep using beyond the first week, so try each for a short while.'
-  - question: 'Can I switch from ScreenZen to Respite easily?'
-    answer: 'Yes. Install Respite, choose your distraction apps and turn off ScreenZen so they do not both prompt you. There is no data to migrate, since both apps track usage going forward. Give the new setup a few weeks before deciding which approach suits you better.'
+    answer: 'Yes, on different devices or different apps. A common split is ScreenZen on the computer and Respite on the phone and in the browser. Don''t put both on the same app: two waits in a row are irritating, and you learn to tap through both.'
 ---
 
-ScreenZen's appeal is its simplicity: a countdown delay before distracting apps open. No breathing exercises, no motivational quotes, no complicated setup. You pick your apps, set a delay (5-30 seconds), and that's it. The friction alone reduces impulsive opens, and the free price tag on both iOS and Android makes it accessible to everyone.
+ScreenZen is hard to argue with. It is free on four platforms, it makes you wait before an app opens, and it leaves you alone the rest of the time.
 
-But simplicity has trade-offs. A plain countdown is easy to zone out through — users often report the delays feeling routine after a few weeks. There's minimal tracking, no gamification to sustain motivation, and no browser extension that we found. If you've been using ScreenZen and want something with more depth, or if the countdown approach isn't clicking for you, here are the alternatives worth considering.
+So this page won't tell you it is bad. It covers the three reasons people do move on, and which app answers each one.
 
-## Why do friction-based apps work?
+## Which ScreenZen alternative fits your reason?
 
-The science behind ScreenZen and similar tools is solid. Most phone habits run on autopilot — your hand reaches for the phone, muscle memory opens Instagram, and minutes vanish before your conscious brain catches up. Any form of friction between that impulse and the app opening gives your prefrontal cortex a chance to engage.
+| Your reason | Try | Why |
+|---|---|---|
+| "I don't notice the wait any more" | Respite, One Sec | The prompt changes, or asks something of you |
+| "Most of my time goes in the browser" | Respite, LeechBlock | Extensions for the browser |
+| "I wait, then open it anyway" | Opal, Freedom, Jomo | Strict modes you can't cancel, mostly paid |
+| "I want open-source code" | Nudge, Pause | Free on Android, code is public |
 
-One Sec's Max Planck study found a breathing pause cut app opens by 57%, and a delay works on the same principle. The question isn't whether friction works — it's what kind of friction works best for you long-term.
+## How do they compare?
 
-ScreenZen uses temporal friction (waiting). Other apps use cognitive friction (breathing, reflection, or awareness prompts). Both approaches are valid, but they engage different psychological mechanisms.
+| App | What it does when you open an app | Runs on | Price at the time of writing |
+|---|---|---|---|
+| **ScreenZen** | A wait; limits, schedules, lock mode | iPhone, Android, Mac, Windows | Free, donations |
+| **Respite** | A pause that changes; limits, streaks | iPhone, Android, Chrome, Firefox | Free; optional Plus |
+| **One Sec** | Breathing and other exercises | iPhone, Android, Mac, browsers | Free for one app; Pro around $20 a year |
+| **Nudge** | Countdown, breathing, hold to open, or a block | Android | Free, open source |
+| **Pause** | A countdown, then open or cancel | Android | Free, open source |
+| **Jomo** | Blocks; an exercise to unlock | iPhone, Mac | First rule free; around $30 a year |
+| **Opal** | Blocks by schedule, time or opens | iPhone, Android, Mac | Free plan; Pro around $100 a year |
+| **Freedom** | Blocks all your devices together | Mac, Windows, iPhone, Android, Chromebook | Free plan; around $40 a year |
 
-## The Alternatives
-
-### Respite — Full Toolkit, Mindful Approach
+## Respite: the same idea, with your browser included
 
 **Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free (optional Plus upgrade)
 
-Where ScreenZen gives you a countdown, Respite gives you a moment of mindful awareness — a full-screen intervention that asks you to take a breath and consciously decide whether to proceed. The distinction matters: a countdown runs out on its own, but a mindful prompt requires you to actively engage with the question "Do I actually want to do this?"
+This is our app. It starts where ScreenZen does: a short pause before the apps you pick, free for as many as you like.
 
-Beyond the core intervention, Respite includes comprehensive usage tracking (daily, weekly, monthly breakdowns), a gamification system with streaks and achievements that sustains motivation past the first week, and an extension for Chrome and Firefox for desktop habits. Your usage history stays on your device unless you turn on sync; no account is needed (sign in only if you want sync), and there are no ads.
+What is different:
 
-The main limitation is that on iPhone, [Respite](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293) is built on Apple's Screen Time API and works a little differently from the Android app, adding an app lock that refreshes at midnight. For a closer look, see [Respite vs ScreenZen](/blog/respite-vs-screenzen/).
+- **It works on websites.** The extension for Chrome and Firefox pauses the sites you pick and can set a daily limit.
+- **The pause changes.** You get a question one time and your own numbers the next, and on Android and in the browser also a breathing exercise, so it is harder to stop seeing it.
+- **It can block just the feed.** On Android, Chrome and Firefox, Reels and Shorts can be blocked while the rest stays open.
+- **There is something to keep going for.** Streaks and a small game reward days under your limits. It needs a free sign-in and is optional.
 
-Rating: 4/5 — The most complete free alternative. Mindful interventions engage awareness more actively than a countdown.
+**What you would miss:** ScreenZen's Mac and Windows apps, and its lock mode. On the phone, Respite can lock a schedule while it runs, but not your limits. And it doesn't cover desktop apps. On iPhone our pause uses Apple's own Screen Time screen, so it looks plainer: a text that changes, but no breathing animation.
 
-[Try Respite for free](/download/)
+There is a one-screen version of this on the [compare page](/compare/#screenzen), and a longer one in [Respite vs ScreenZen](/blog/respite-vs-screenzen/).
 
----
+## One Sec: when waiting isn't enough to wake you up
 
-### One Sec — Research-Backed Breathing Pause
+**Platform**: iPhone, Android, Mac, browser extension | **Price**: Free for one app; Pro around $20 a year
 
-**Platform**: iOS, Android | **Price**: Free for one app; Pro around $20/year
+One Sec gives you something to do in the pause. You breathe, turn the phone round, look at yourself in the camera or type a line of random text. An action is harder to sleep through than a countdown.
 
-One Sec triggers a breathing exercise before flagged apps open — a study with the Max Planck Institute showed this approach reduced app opens by 57%. The breathing component adds physiological calm to the pause, which a plain countdown can't match.
+It also has something we found for no other app here: a [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) that reported 57% fewer app openings.
 
-The app is focused and polished, especially on iOS where it integrates natively with Shortcuts. The Android version exists but feels secondary. Beyond the one free app, Pro at around $20 a year costs more than ScreenZen's free model for what is still a single-intervention tool with limited tracking.
+The catch is the price of the second app. If you use more than one, compare it with the [free apps like One Sec](/blog/one-sec-alternatives/).
 
-Rating: 4/5 — The strongest research backing in the category. The subscription price is the main barrier.
+## Nudge and Pause: open source on Android
 
----
+**Platform**: Android | **Price**: Free, on F-Droid
 
-### FlowBuddy — Open-Source Breathing Pause (Android)
+**Pause** is close to ScreenZen at its simplest: a countdown, then "open anyway" or "cancel". **Nudge** goes further, with breathing, hold to open, full blocks, time limits and schedules.
 
-**Platform**: Android | **Price**: Free (open-source)
+Both say they have no internet access, so your list of apps can't leave the phone. You need F-Droid to install them.
 
-FlowBuddy is a community-built alternative that triggers a breathing exercise before apps open — essentially One Sec's core mechanic, free and open-source. No tracking, no gamification, no polished onboarding. Just the breathing pause.
+## Opal, Jomo and Freedom: when you skip every prompt
 
-If you want a breathing-based intervention on Android without paying anything or sharing data, FlowBuddy is the most direct option. Development depends on community contributors, so updates aren't on a fixed schedule and the experience is more barebones than commercial alternatives.
+If you have waited out a hundred countdowns and opened the app each time, a hundred and first won't help.
 
-Rating: 3/5 — The closest free analog to One Sec on Android. Minimal features beyond the core pause.
+- **Freedom** if you also need your computer blocked. Its free plan allows sessions of up to two hours. See [apps like Freedom](/blog/freedom-alternatives/).
+- **Opal** if you want the most polished version, with a Hard Mode that can't be cancelled. That mode is in Pro, around $100 a year.
+- **Jomo** if you are on iPhone and want something between the two, at around $30 a year.
 
----
+Before you pay, try ScreenZen's own lock mode. It may be all you were missing.
 
-### Opal — Premium Blocking With Visual Pauses
+## What can I change in ScreenZen first?
 
-**Platform**: iPhone, Android, Mac | **Price**: ~$100/year
+Switching apps feels like progress, and sometimes a setting does the same job:
 
-Opal is a different beast — it's primarily an app blocker, but it includes visual pause screens and focus session modes that overlap with what ScreenZen does. The interface is beautiful, the scheduling is flexible, and the social features (group focus sessions) are unique.
+1. **Cut the list to two apps.** Prompts on ten apps turn into background noise.
+2. **Make the wait longer** for the worst one, and remove it from the harmless ones.
+3. **Add a daily limit**, so that waiting isn't the only thing between you and an hour of scrolling.
+4. **Turn on the lock mode** on a good day, for the bad one.
+5. **Give it two more weeks.** If nothing changes, switch.
 
-The price (Pro around $100/year) puts it in a completely different category from ScreenZen. It also leans more toward blocking than awareness-building. If you want a premium, all-in-one solution and budget isn't a concern, Opal delivers. For most people, it's overkill compared to ScreenZen.
+## How do I move from ScreenZen to Respite?
 
-Rating: 3.5/5 — Polished and feature-rich, but the premium price narrows its audience.
+1. Open ScreenZen and note which apps are on your list, with their limits.
+2. [Install Respite](/download/) and add only the two you open most.
+3. Turn those two off in ScreenZen, so you don't get two prompts.
+4. On your computer, add the extension for Chrome or Firefox and pick the same sites.
+5. After two weeks, look at how often you turned back. Then add the rest, or go back.
 
----
-
-### Freedom — Cross-Device Blocking
-
-**Platform**: iOS, Android, Mac, Windows, Chrome | **Price**: ~$40/year
-
-Freedom blocks distracting apps and websites across all your devices simultaneously. It's a blocker, not a pause tool — fundamentally different from ScreenZen's approach. But if you've tried ScreenZen's delays and found they're not enough, Freedom's hard enforcement is the next step up.
-
-The cross-device coverage is Freedom's main advantage. Block Instagram on your phone and it's also blocked on your laptop. The "Locked Mode" prevents you from disabling blocks once started. The trade-off: blocking doesn't build awareness, and the subscription model means ongoing cost.
-
-Rating: 3.5/5 — Best for people who've outgrown friction-based approaches and need harder enforcement. Different philosophy than ScreenZen.
-
----
-
-### Apple Screen Time / Google Digital Wellbeing — Built-In Options
-
-**Platform**: iOS / Android | **Price**: Free (built-in)
-
-Both platforms include basic time-limit features. Apple Screen Time lets you set daily app limits with a "one more minute" bypass. Google Digital Wellbeing offers app timers that gray out icons when limits are reached.
-
-These are fine as a starting point, but the enforcement is weak (the bypass is too easy), there are no mindful interventions, and the tracking is basic. If ScreenZen's simplicity appeals to you but you want even less setup, built-in tools are worth trying first.
-
-Rating: 3/5 — Decent starting point. Not enough for serious habit change.
-
----
-
-## Comparison Table
-
-| App | Approach | Price | Platform | Tracking | Best For |
-|-----|----------|-------|----------|----------|----------|
-| **ScreenZen** | Countdown delay | Free | iPhone, Android, Mac, Windows | Minimal | Simple friction |
-| **Respite** | Mindful pause | Free (optional Plus) | iPhone, Android, Chrome, Firefox | Comprehensive | Full toolkit, free |
-| **One Sec** | Breathing exercise | Free for one app; Pro ~$20/yr | iOS, Android | Basic | Research-backed pause |
-| **FlowBuddy** | Breathing exercise | Free | Android | None | Open-source simplicity |
-| **Opal** | Blocking + visual pause | ~$100/yr | iPhone, Android, Mac | Good | Premium all-in-one |
-| **Freedom** | Hard blocking | ~$40/yr | All platforms | Moderate | Cross-device enforcement |
-| **Built-in** | Time limits | Free | iOS/Android | Basic | Zero-setup starting point |
-
-## Where does ScreenZen still win?
-
-- **Simplicity**: No other app is as dead-simple to set up and use. Two minutes and you're done.
-- **Cross-platform free**: Free on iPhone, Android, Mac and Windows, which is rare for pause-based tools.
-- **Low friction to start**: The barrier to trying ScreenZen is effectively zero.
-- **Battery efficiency**: The lightweight design means negligible battery impact.
-
-The reasons to explore alternatives come down to: wanting more depth (tracking, gamification, a browser extension), finding the countdown approach too easy to tune out, or wanting a mindful/breathing intervention instead of a plain delay.
-
----
-
-## Which ScreenZen alternative should I pick?
-
-**Wanting more features on Android or iPhone**: Respite is the natural next step. You get mindful interventions, tracking, streaks and Chrome and Firefox coverage, free.
-
-**On iOS, budget of zero**: ScreenZen itself is still a great free option, and Respite is the other free one to try. ClearSpace's free tier is worth checking too.
-
-**On iOS, willing to pay**: One Sec for a research-backed breathing pause. Opal for a premium all-in-one solution.
-
-**Wanting cross-device coverage**: Freedom blocks across all devices. Pair it with a mindful tool for non-blocked periods.
-
-**Wanting open-source**: FlowBuddy on Android is the only fully open-source option in this space.
-
----
+Nothing has to be exported. Both apps count from the day you install them.
 
 ## Does ScreenZen have AI features?
 
-We found no AI feature and no MCP connector for ScreenZen in November 2026. If AI matters to you, see [AI screen time coach apps compared](/blog/ai-screen-time-coach-apps-compared/) for the in-app kind.
+We found none, and no connector, when we checked in November 2026. If you would like an AI in the loop, read [AI screen time coaches compared](/blog/ai-screen-time-coach-apps-compared/), or [how to connect your own AI](/ai/) to Respite.
 
-Respite runs no AI of its own; with Respite Plus you can connect your own Claude, ChatGPT or Cursor over MCP and ask about your real usage, limits and progress. Opt in and it can also make your limits stricter. To our knowledge Respite is the first mobile screen time app with a built-in MCP server (November 2026). See [AI and screen time](/ai/).
+## Next step
 
-## Getting Started
+If ScreenZen still makes you stop, keep it. If you no longer see it, [try Respite](/download/) on your two worst apps and in your browser. Both are free, so the only cost is two weeks of attention.
 
-If ScreenZen's simplicity has been working for you, consider whether you need more. If the delays are becoming routine and you want to go deeper, [download Respite](/download/): same core philosophy (friction before apps), with mindful awareness and tracking layered on top. Want a broader view first? See the [best screen time apps](/blog/best-screen-time-apps-2026/) or the [One Sec alternatives](/blog/one-sec-alternatives/).
+Sources (accessed 23 December 2026): [ScreenZen](https://www.screenzen.co/), [One Sec platforms](https://one-sec.app/platforms/), [Jomo pricing](https://jomo.so/pricing), [Opal pricing](https://opalapp.com/pricing), [Freedom plans](https://freedom.to/premium), [Nudge](https://f-droid.org/packages/dev.astraedus.nudge/) and [Pause](https://f-droid.org/packages/com.dtsykunov.pause/) on F-Droid. Something out of date? Tell us at support@liveintently.app.
 
-[Take the Phone Habit Quiz](/quiz/)
+## Related articles
 
----
-
-## Related Articles
-
-- [Best One Sec Alternatives 2026](/blog/one-sec-alternatives/)
-- [Best Screen Time Apps 2026](/blog/best-screen-time-apps-2026/)
-- [Mindful Tech: Why Interventions Beat Blocking](/blog/mindful-tech-interventions-vs-blocking/)
-- [The Science of Friction](/blog/science-of-friction/)
-- [How to Stop Phone Addiction: 15 Expert Strategies](/blog/how-to-stop-phone-addiction/)
-
----
-
-*Last updated: November 1, 2026. We regularly review and update this guide to ensure accuracy. Have a suggestion or correction? Email us at support@liveintently.app*
+- [Respite vs ScreenZen](/blog/respite-vs-screenzen/)
+- [Best app blockers](/blog/best-app-blocker/)
+- [The science of friction](/blog/science-of-friction/)

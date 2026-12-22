@@ -2,7 +2,7 @@
 title: 'Best Digital Wellbeing Apps 2026: 11 Free and Paid Picks'
 description: 'The 11 best digital wellbeing apps for Android, iPhone, Chrome and Firefox in 2026: what each costs, what it limits and who it suits, in one table.'
 pubDate: "Jan 12 2026"
-updatedDate: 2026-11-17
+updatedDate: 2026-12-23
 heroImage: '/images/blog/best-digital-wellbeing-apps-2026.jpg'
 heroImageAlt: 'Eleven differently shaped apothecary jars on a diagonal shelf; one glows softly with a small acorn inside.'
 author: "Respite Team"
@@ -212,31 +212,23 @@ Fitness-minded users find it genuinely engaging, and the friction is harder to d
 
 ---
 
-## 10. FlowBuddy -- Free, Open-Source Breathing Pauses
+## 10. Nudge: open-source pauses for Android
 
-**Price:** Free (open-source)
-**Platforms:** Android
-**Approach:** Breathing exercise before app opens
+Platform: Android | Price: Free, open source
 
-FlowBuddy is a free, community-built alternative to One Sec for Android. It triggers a breathing exercise before distracting apps open -- same core concept, zero cost, no account, no data collection. The code is fully open-source and transparent.
+Nudge puts a countdown, a breathing exercise or a hold-to-open button before the apps you pick. It can also block apps, set daily limits and schedules, and block Reels and Shorts. It is on F-Droid, has no ads, and says it has no internet access. (This section used to describe FlowBuddy as an open-source Android app. The FlowBuddy we can find is an iPhone app with a paid upgrade.)
 
-The intentional minimalism means no tracking, no gamification, and no polished UI. It does one thing cleanly. If you want a free breathing pause on Android without handing over any data, FlowBuddy delivers exactly that.
-
-**Rating: 3.0/5**
+The trade-off is polish: it has many settings, and you need to be comfortable installing from F-Droid.
 
 ---
 
-## 11. Refocus -- Time Limits With Mindful Reminders
+## 11. Refocus: strict blocking on iPhone
 
-**Price:** Freemium (generous free tier)
-**Platforms:** iOS, Android
-**Approach:** Time-based limits with awareness nudges
+Platform: iPhone | Price: Free to start; Pro around $50 a year at the time of writing
 
-Refocus blends time-limit management with mindful reminders. Set daily limits per app, and when you approach them, Refocus sends a gentle nudge rather than cutting you off. You can keep going -- but the reminder creates a conscious decision point.
+Refocus blocks apps and websites on a schedule, after a time limit or by place. Strict mode makes a block hard to undo: a passcode, an NFC tag, a wait, or a text you have to copy. It suits people who override anything softer.
 
-Cross-platform support and a generous free tier make it accessible. The approach sits between hard blocking and pure mindfulness, offering structure without rigidity. Analytics are basic compared to dedicated trackers like Respite, but it's a solid middle-ground option.
-
-**Rating: 3.5/5**
+We found no Android version from the same developer. For the full comparison, see [Respite vs Refocus](/blog/respite-vs-refocus/).
 
 ---
 

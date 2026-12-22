@@ -1,213 +1,137 @@
 ---
-title: 'Best App Blockers 2026: Hard Blocks vs Mindful Pauses'
-description: 'The best app blockers for Android and iPhone in 2026. Hard blockers like Freedom and Cold Turkey vs mindful pauses like Respite: which works for you?'
+title: 'Best App Blockers 2026: 9 Compared by How Strict They Are'
+description: 'The best app blockers for iPhone, Android and computers in 2026, sorted by how hard they are to get around, with prices and free options for each device.'
 pubDate: 2026-02-28
-updatedDate: 2026-11-17
-author: "Respite Team"
-answer: 'The best app blockers in 2026 are Freedom (blocks across all your devices, subscription), Cold Turkey (unbypassable desktop blocking, around $40 one-time), Opal (polished iPhone blocking) and the free built-ins, Apple Screen Time and Google Digital Wellbeing. If blocking has never stuck for you, a free pause app like Respite (iPhone, Android, Chrome, Firefox) is the gentler alternative.'
+updatedDate: 2026-12-23
+author: 'Respite Team'
+answer: 'The best app blocker is the strictest one you will leave switched on. For every device at once, choose Freedom. For a computer, Cold Turkey. For an iPhone, Opal or Jomo. For Android, Google''s free Digital Wellbeing, or the open-source Nudge. If you always end up switching blockers off, a free pause app such as Respite or ScreenZen is the better first try.'
 keyTakeaways:
-  - 'Strongest cross-device blocker: Freedom; strongest desktop blocker: Cold Turkey (around $40 one-time).'
-  - 'Best iPhone blocker: Opal. Free built-ins (Screen Time, Digital Wellbeing) are easy to bypass.'
-  - 'Blockers enforce; pause apps like Respite and One Sec build awareness and let you choose.'
-  - 'Many people use a hard block for exam or deadline windows and a pause for everyday use.'
+  - 'Strictest on a computer: Cold Turkey. Widest reach: Freedom.'
+  - 'Free and already on your phone: Apple Screen Time and Google Digital Wellbeing.'
+  - 'Free and stricter: ScreenZen has a lock mode; Nudge is open source on Android.'
+  - 'A blocker suits set hours. A pause suits the opens you never planned.'
 section: "App Comparisons"
-tags: ["best app blocker", "app blocker 2026", "block apps phone", "app blocker comparison", "digital wellbeing", "screen time app"]
+tags: ["best app blocker", "best app blockers", "app blocker 2026", "block apps phone", "app blocker comparison", "jomo alternative", "appblock alternative", "digital wellbeing", "screen time app"]
 heroImage: '/images/blog/best-app-blocker.jpg'
 heroImageAlt: 'One arched doorway split diagonally: half a riveted bank-vault door, half a sunlit bead curtain swaying.'
 faq:
-  - question: 'What is the best app blocker in 2026?'
-    answer: 'It depends on the job. Freedom is the best-known cross-device blocker, Cold Turkey is the hardest to bypass on a computer, and Opal is a polished blocker for iPhone. If you want something gentler, Respite adds a free pause before the apps you pick instead of blocking them.'
-  - question: 'Do app blockers actually work?'
-    answer: 'They work while they are switched on, and many people find the habit returns when the block ends or they switch devices. Blocking suits fixed windows like exams or deadlines. For everyday scrolling, many people do better with a pause that keeps the choice in their hands.'
-  - question: 'What is the best free app blocker for Android?'
-    answer: 'Google Digital Wellbeing is built in and offers free app timers and Focus mode, though the timers are easy to override. Respite is a free option that adds a pause before the apps you choose instead of a hard block, and it works without an account.'
+  - question: 'What is the best free app blocker?'
+    answer: 'On iPhone and Android, ScreenZen: it has limits, schedules and a lock mode, and it is free. On Android, Nudge is a free, open-source blocker. The built-in tools, Apple Screen Time and Google Digital Wellbeing, cost nothing and need no download, but you can undo your own limits in seconds unless someone else holds the passcode.'
   - question: 'What is the best app blocker for iPhone?'
-    answer: 'Apple Screen Time is the free built-in choice, and Opal is the best-known paid third-party blocker. For a gentler approach, One Sec and ScreenZen add a pause, and Respite is free on the App Store, built on Apple''s Screen Time API with an app lock that refreshes at midnight.'
-  - question: 'Why do app blockers stop working over time?'
-    answer: 'Blocks suppress a habit without changing it, so the urge is unchanged when the block lifts. Strict blocks can also feel frustrating, so people switch them off or use another device. Real life needs exceptions too, such as a message you must read, which makes rigid blocks hard to keep.'
-  - question: 'Are mindful screen time apps better than blockers?'
-    answer: 'They solve a different problem. A blocker stops you; a pause app makes you notice and choose. One Sec''s Max Planck study found a breathing pause cut app opens by 57%. For hard deadlines a blocker is still the stronger tool, and plenty of people use both.'
+    answer: 'Start with Apple Screen Time, because it is free and already there. If you keep overriding it, Opal and Jomo are the well-known paid blockers with a mode you can''t cancel; Opal Pro is around $100 a year, Jomo around $30. For a pause instead of a block, Respite and ScreenZen are free.'
+  - question: 'Which app blocker can''t be bypassed?'
+    answer: 'None can promise that, because you own the device. The hardest to get around are Cold Turkey with its locks on, Freedom in Locked Mode and Opal in Hard Mode. On a phone, the simplest strict setup is free: ask someone you trust to set the Screen Time passcode or the app timer PIN.'
+  - question: 'Do app blockers actually work?'
+    answer: 'They work while they are on. That makes them good for exams, deadlines and bedtime. Many people find the habit comes back when the block ends, or moves to another device. If that happens to you, change the approach, not the strength: put a pause before the app, or block only the hours that matter.'
+  - question: 'What is a good alternative to AppBlock or Jomo?'
+    answer: 'It depends what bothered you. If it was the price, ScreenZen is free on iPhone and Android, and Nudge is free on Android. If you need your computer covered as well, Freedom does phone and computer together. If the rules felt like too much work, Respite asks less of you: pick the apps, get a pause.'
 ---
 
-If you're looking for an app blocker, you probably want to use your phone less and feel like you need something stronger than willpower. That's a reasonable instinct. But before you install a blocker, it's worth understanding the full landscape — because blocking isn't the only approach, and for many people, it isn't even the best one.
+There are dozens of app blockers, and most lists rank them by features. The question that decides whether one helps you is simpler: **when you want to get around it at 11 pm, how hard is that?**
 
-This guide covers the top app blockers for Android and iPhone, then explores a different category entirely: mindful alternatives that create a pause instead of a wall. Understanding both approaches will help you pick the right tool for how your brain actually works. If you already know you want alternatives to a specific app, see our guides to [Freedom alternatives](/blog/freedom-alternatives/) and [Opal alternatives](/blog/opal-alternatives/).
+Too easy, and it does nothing. Too hard, and you uninstall it. So this list goes from strict to gentle.
 
-## What is the difference between blocking and pausing?
+## Which app blocker is the best?
 
-**Hard blocking** prevents access to apps entirely — either on a schedule, after a time limit, or during focused sessions. The app physically can't open. Some blockers make it deliberately difficult to undo the block.
+| App | How strict | Runs on | Price at the time of writing |
+|---|---|---|---|
+| **Cold Turkey** | Very: locks you can't end early | Windows, Mac | Free version; Pro around $40 once |
+| **Freedom** | Very, in Locked Mode | Mac, Windows, iPhone, Android, Chromebook | Free plan; around $40 a year |
+| **Opal** | Very, in Hard Mode | iPhone, Android, Mac | Free plan; Pro around $100 a year |
+| **Jomo** | High, in Strict Mode | iPhone, Mac | First rule free; around $30 a year |
+| **Nudge** | From gentle to strict, you choose | Android | Free, open source |
+| **ScreenZen** | Medium; higher with lock mode | iPhone, Android, Mac, Windows | Free, donations |
+| **Google Digital Wellbeing** | Low, unless you set a PIN | Android | Free, built in |
+| **Apple Screen Time** | Low, unless someone else has the passcode | iPhone, iPad, Mac | Free, built in |
+| **Respite** | Gentle: a pause and limits; firm during a locked schedule | iPhone, Android, Chrome, Firefox | Free; optional Plus |
 
-**Mindful interventions** create a brief pause before an app opens. You see a prompt — a question, a reminder, a breathing exercise — and then decide whether to proceed. The app isn't blocked; the launch is just slowed down enough to engage your conscious mind.
+## Which blockers are the strictest?
 
-Both approaches reduce screen time. They differ in whether they change the underlying habit.
+### Cold Turkey: for your computer
 
-## Which app blockers are the best?
+Cold Turkey blocks websites for free and apps with the paid version. Pro also has the locks, schedules and passwords, and it is a one-time purchase of around $40. There is no phone app.
 
-### Freedom — Best Cross-Platform Blocker
+Try a 15-minute block before a real one. It does what it says, including to the site you forgot you needed.
 
-**Platforms:** iOS, Android, Mac, Windows, Chrome
-**Price:** Subscription, around $40 a year at the time of writing (a lifetime plan is also sold)
+### Freedom: for everything at once
 
-Freedom blocks apps and websites across all your devices simultaneously. Create "blocksessions" that sync across phone, tablet, and computer so you can't cheat by switching devices.
+One session blocks your phone and your computer together, so you can't move from one to the other. The free plan allows sessions of up to two hours. Schedules and Locked Mode cost around $40 a year.
 
-**Strengths:** True cross-platform sync, website blocking, scheduled sessions, Locked Mode (prevents you from disabling blocks)
-**Weaknesses:** Subscription required, Locked Mode can be frustrating in emergencies, doesn't address underlying habits
+If that is more than you need, see [apps like Freedom](/blog/freedom-alternatives/).
 
-### Cold Turkey — Most Hardcore Blocker
+### Opal and Jomo: for your iPhone
 
-**Platforms:** Windows, Mac (phone support limited)
-**Price:** Free basic; Pro is a one-time purchase of around $40
+**Opal** blocks by schedule, time or number of opens. Hard Mode, in Pro, can't be cancelled; one emergency pass a week opens everything for an hour. It also runs on Android and Mac.
 
-Cold Turkey takes blocking seriously. In its strictest mode, you literally cannot access blocked sites or apps until the timer expires — not even by restarting your computer or uninstalling the app. It's designed for people who know they'll try to cheat.
+**Jomo** costs less and does something clever: to open a blocked app you can be asked to complete a short exercise. Strict Mode locks your rules for seven days or behind a password. It is for iPhone and Mac.
 
-**Strengths:** Nearly impossible to bypass, one-time purchase, scheduling, allowlists
-**Weaknesses:** Desktop-focused, aggressive approach can feel oppressive, no mobile app for direct phone blocking
+Comparing the two on price? Read [Opal alternatives](/blog/opal-alternatives/) too.
 
-### Opal — Best for Polished Focus Sessions
+## What are the best free app blockers?
 
-**Platforms:** iPhone, Android, Mac
-**Price:** Free basic; Opal Pro (around $100/year)
+### Apple Screen Time and Google Digital Wellbeing
 
-Opal provides session-based blocking with a polished interface. Create focus sessions that block distracting apps, with options for gentle reminders or hard blocks.
+You already have one of these.
 
-**Strengths:** Beautiful iOS-native design, group blocking sessions, usage insights, Deep Focus mode
-**Weaknesses:** Premium pricing for full features, subscription model
+On **iPhone**, set a daily allowance or block set hours with a schedule. iOS 27 calls these Time Allowances and Screen Time Schedule; on iOS 26 and earlier they are App Limits and Downtime.
 
-### Apple Screen Time — Best Free iOS Blocker
+On **Android**, an app timer closes the app when the time is up, dims its icon and resets at midnight. Focus mode pauses the apps you pick, now or on a schedule.
 
-**Platforms:** iOS, macOS (built-in)
-**Price:** Free
-
-Apple's built-in Screen Time lets you set time allowances, block set hours with a Screen Time Schedule (App Limits and Downtime on iOS 26 and earlier), and restrict specific apps. It's basic but free and requires no additional installation.
-
-**Strengths:** Free, built-in, parental controls, Focus modes integration
-**Weaknesses:** Easy to bypass (just tap "Ignore Limit"), limited customization, no mindful component
-
-### Google Digital Wellbeing — Best Free Android Blocker
-
-**Platforms:** Android (built-in)
-**Price:** Free
-
-Google's built-in tool offers app timers, Focus mode, and Wind Down. Similar to Apple Screen Time in scope — adequate for basic management but limited in depth.
-
-**Strengths:** Free, pre-installed, Focus mode for temporary pausing, Wind Down for bedtime
-**Weaknesses:** App timers easily overridden, minimal analytics, no intervention beyond graying out icons
-
-## Why do app blockers stop working?
-
-Blocking apps feels like a solution — and for a while, it works. Usage drops. You feel in control. But in practice, **many people abandon or bypass their blocker within a few weeks.** For a fuller look, see [do app blockers work?](/blog/do-app-blockers-work/).
-
-Here's why:
-
-### Psychological Reactance
-
-When you're told you can't have something, you often want it more. Psychologists call this reactance. The more forcefully an app is blocked, the more your mind fixates on it. You start looking for workarounds — using a different device, accessing the website through a browser, or just disabling the blocker entirely.
-
-### It Doesn't Address the Habit
-
-Blocking suppresses behavior without changing it. The underlying habit — the trigger, the craving, the automatic reach for your phone — stays intact. When the block is removed (intentionally or not), the behavior comes back at full strength because nothing in your brain actually changed.
-
-### Friction Fatigue
-
-Blockers that are easy to bypass get bypassed. Blockers that are hard to bypass create frustration. Either way, you eventually resent the tool instead of developing a healthier relationship with your phone.
-
-### Real Life Needs Flexibility
-
-Sometimes you genuinely need to check the app you've blocked. A friend messages about urgent plans on Instagram. A work contact sends something through Twitter DM. When a blocker prevents legitimate access, it trains you to see it as an obstacle rather than a helpful tool.
-
-## What is the pause-based alternative to blocking?
-
-A growing category of apps takes a fundamentally different approach. Instead of blocking apps, they create a brief pause — a moment of awareness before the app opens. You always have the choice to proceed. The intervention isn't a wall; it's a mirror.
-
-### Respite — Best Free Mindful Alternative
-
-**Platforms:** iPhone, Android, Chrome and Firefox
-**Price:** Free (optional Plus upgrade for sync and extras)
-
-Respite shows a full-screen pause before you open tracked apps. The pause gives you a moment to ask whether you really want this. You reflect for a moment and then make a conscious choice.
-
-**Why it works differently:** You never feel restricted. There's no wall to resent, no block to bypass. Instead, you build the internal awareness to make better choices — which eventually makes the tool itself unnecessary. That's the goal: not permanent dependence on an app, but genuine habit change.
-
-**Key features:** Per-app pauses, daily limits, usage tracking and analytics, gamification with streaks, an extension for Chrome and Firefox for websites, no ads, no account needed (sign in only for sync). On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight, so it can enforce a daily limit, but it is not a strict blocker like Freedom or Cold Turkey.
-
-[Download Respite free](/download/)
-
-### One Sec
-
-**Platforms:** iOS, Android
-**Price:** Limited free tier; paid subscription for the full app
-
-One Sec shows a breathing exercise before opening selected apps. The pause creates a natural moment to reconsider. Premium adds tracking and analytics.
-
-**Strengths:** Cross-platform, research-backed breathing intervention
-**Weaknesses:** Best features require subscription
+The weakness is you. Both let you undo your own rule. The fix is free: let a friend or partner set the iPhone passcode, or the timer PIN on Android. The [block guides](/block/) have the steps for each app.
 
 ### ScreenZen
 
-**Platforms:** iPhone, Android, Mac, Windows
-**Price:** Free (donations)
+Free on iPhone, Android, Mac and Windows, with a wait before apps, daily limits, schedules and a lock mode. If you want "strict, but free", look here first.
 
-ScreenZen uses a "take a breath" countdown before app launches. Simple, consistent, with streak tracking built in.
+### Nudge
 
-**Strengths:** Cross-platform, clean interface, streak motivation
-**Weaknesses:** A plain countdown is easy to tune out
+An open-source blocker for Android, from F-Droid. It can delay an app, block it fully, set time limits and schedules, or block only Reels, Shorts and TikTok's For You feed. Its settings take a while to learn.
 
-## Comparison: Blockers vs Mindful Apps
+## What if you always switch the blocker off?
 
-| | Hard Blockers | Mindful Pause Apps |
-|---|---|---|
-| **Approach** | Prevent access | Create awareness |
-| **Short-term effect** | Strong reduction while active | Moderate reduction |
-| **Long-term retention** | Often abandoned | Easier to keep up |
-| **Habit change** | Suppresses behavior | Builds new patterns |
-| **Psychological impact** | Can create reactance | Builds autonomy |
-| **Flexibility** | Rigid — blocked or not | Flexible — always your choice |
-| **End goal** | Permanent dependence on blocker | Self-regulation without the tool |
+Then strictness isn't your problem, and a stronger blocker will only get uninstalled faster.
 
-## How do I choose between a blocker and a pause app?
+Blocking works on time you planned to protect. It does little for the forty small opens you never decided to make. For those, a pause works at the right moment: between your thumb and the app.
 
-### A hard blocker is right if:
+**Respite** is our app, and it is the gentle end of this list on purpose. You pick the apps; a short pause appears before they open; you decide. If an app needs more than that, add a daily limit. On Android and in Chrome or Firefox you can block just Reels and Shorts. It is free, with no ads, and needs no account unless you want sync or the game.
 
-- You need immediate, non-negotiable restriction (e.g., during exams, deadlines)
-- You've identified specific apps you genuinely never need during certain hours
-- You have a clear, time-limited use case (project sprint, study period)
-- You understand you'll likely need to transition to a different approach long-term
+Respite also has real blocks: during a schedule or a focus session there is no "continue" button. One schedule and sessions of up to 25 minutes are free. Turn on "Lock it" and the schedule can't be switched off or edited while it runs. For a block that also holds between schedules, or covers a whole computer, pick from the top of the table.
 
-### A mindful alternative is right if:
+Two more in this group: **One Sec**, which asks you to breathe and has a [published study](https://www.pnas.org/doi/10.1073/pnas.2213114120) that reported 57% fewer openings, and ScreenZen without its lock mode. [Apps like One Sec](/blog/one-sec-alternatives/) compares them all.
 
-- You want to build lasting habits, not just suppress behavior temporarily
-- You value having the choice to proceed when there's a legitimate reason
-- You've tried blockers before and found yourself disabling them
-- You want to understand your habits through tracking and analytics
-- Privacy matters — you want your usage history to stay on your device unless you choose to sync
-- You'd rather start with a free tool than pay a subscription
+## Should I block or pause?
 
-### Consider both if:
+| Your situation | Use |
+|---|---|
+| An exam, a deadline, a fixed number of hours | A strict blocker |
+| Bedtime | A schedule in your phone's built-in tool |
+| Opening the same app all day without thinking | A pause |
+| One app that eats a whole evening | A daily limit |
+| You need the app for messages but not for the feed | Block Reels and Shorts only |
+| You have deleted three blockers already | A pause first |
 
-- You use a hard blocker for specific high-stakes windows (exam prep, deep work) and a mindful app for general daily use
-- You're transitioning away from blocking and want a softer landing
+You can use both. A blocker for study hours and a pause for the rest of the day don't get in each other's way, as long as they aren't on the same app at the same time.
 
-## What about AI screen time apps?
+## How do I set up a blocker so it lasts?
 
-A new group of apps uses AI, and they work differently from the blockers above. Some, such as FOMO, Zensi and Argue, put an AI coach inside the app that talks to you when you open a blocked app (mostly iPhone, around $9 to $10 a month for the ones with listed prices). Respite runs no AI of its own and instead lets your own Claude or ChatGPT read your usage over MCP with Respite Plus, and, if you opt in, make your limits stricter (loosening always waits for your approval). None of the mainstream blockers in this list had an AI feature when we checked in November 2026. The honest side-by-side is in [best AI app blockers and screen time apps](/blog/best-ai-app-blockers-screen-time-apps-2026/), and the overview is at [AI and screen time](/ai/).
+1. **Start with one app.** The one you would be embarrassed to show the numbers for.
+2. **Block hours, not days.** "Not before 10 am" lasts longer than "never".
+3. **Leave messages open.** A blocker that cuts off a friend gets removed that week.
+4. **Move the icon.** Take the app off the first screen on the same day.
+5. **Look again after two weeks.** If you overrode it most days, make it gentler or give someone else the PIN. Don't just add more rules.
 
-## Getting Started
+## Are there AI app blockers?
 
-If you're new to screen time management, start with the mindful approach. It's less disruptive, more sustainable, and gives you data about your actual habits that pure blocking never provides. It is free and takes a few minutes to set up. For a head-to-head, see [Respite vs Freedom](/blog/respite-vs-freedom/) or [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/).
+A few apps put an AI coach in front of a blocked app and make you argue your case, mostly on iPhone and for around $9 to $10 a month. We compare them in [AI app blockers](/blog/best-ai-app-blockers-screen-time-apps-2026/). Respite runs no AI of its own; with Respite Plus you can connect your own. See [AI and screen time](/ai/).
 
-If you've tried mindful approaches and genuinely need hard restriction for specific contexts, Freedom or Opal are solid options. Just go in knowing that the block is a temporary tool, not a permanent solution.
+## Next step
 
-The goal isn't to fight your phone forever. It's to build the awareness that makes the fight unnecessary.
+If you have never tried any of these, start with what is on your phone. If you have, and it didn't stick, [try Respite](/download/) on two apps for two weeks. It costs nothing to find out which kind of person you are.
 
-[Download Respite for iPhone, Android, Chrome & Firefox](/download/)
+Sources (accessed 23 December 2026): [Cold Turkey pricing](https://getcoldturkey.com/pricing/), [Freedom plans](https://freedom.to/premium), [Opal pricing](https://opalapp.com/pricing), [Jomo pricing](https://jomo.so/pricing), [Nudge on F-Droid](https://f-droid.org/packages/dev.astraedus.nudge/), [ScreenZen](https://www.screenzen.co/), [Digital Wellbeing help](https://support.google.com/android/answer/9346420). Something out of date? Tell us at support@liveintently.app.
 
----
+## Related articles
 
-## Related Articles
-
-- [Mindful Tech Interventions vs App Blocking: What Works Better](/blog/mindful-tech-interventions-vs-blocking/)
-- [How to Block Apps on iPhone: Complete Guide](/blog/how-to-block-apps-iphone/)
-- [Best Digital Wellbeing Apps 2026](/blog/best-digital-wellbeing-apps-2026/)
-- [Respite vs Freedom: Free Mindful Pause vs Subscription Blocker](/blog/respite-vs-freedom/)
-- [Respite vs Opal: Free Mindful Pause vs Premium iOS Blocker](/blog/respite-vs-opal/)
-- [How to Reduce Screen Time: 10 Science-Backed Strategies](/blog/how-to-reduce-screen-time/)
+- [Do app blockers work?](/blog/do-app-blockers-work/)
+- [How to block apps on iPhone](/blog/how-to-block-apps-iphone/)
+- [Mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/)

@@ -13,7 +13,7 @@ more precise than this table. Re-check before relying on it after early 2027.
 | Cold Turkey | Free + Pro one-time (Windows, Mac) | "Cold Turkey Blocker Pro is a one-time purchase of around $40" | exact "$39" as a hard fact |
 | Brick | Physical device | "a one-time hardware purchase" | a dollar figure (unverified) |
 | ScreenZen | Free (donations) | "free" | — |
-| Socratic, ActionDash, StayFree, ClearSpace, Refocus, FlowBuddy, LeechBlock, StayFocusd, Unhook | various | keep existing wording only if it is non-numeric or clearly hedged; otherwise "free" / "freemium" / "paid" | invented exact prices |
+| Socratic, ActionDash, StayFree, LeechBlock, StayFocusd, Unhook | various | keep existing wording only if it is non-numeric or clearly hedged; otherwise "free" / "freemium" / "paid" | invented exact prices |
 
 Sources (2026): Freedom: App Store US listing and 2026 reviews (makerstack.co, neurolaunch.com).
 One Sec: help.1se.co (price shown in-app, varies by region) and apppricinglab.com snapshot of May 2026
@@ -68,6 +68,28 @@ page, [S] = from other coverage. "None found" is an absence on that date, never 
 | switcher:apple-screen-time | Daily allowances and schedules, parental controls, on iPhone, iPad and Mac. No pause before an app opens. | [V] (see the menus section) | https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/27/ios/27 |
 | switcher:digital-wellbeing | App timers, Focus mode, Bedtime mode (grayscale). No pause before an app opens. | [V] | https://support.google.com/android/answer/9346420 |
 
+## Smaller pause and blocking apps (checked 2026-12-23)
+
+Used by the alternatives posts. All [V], read on the page named. Say "at the time of writing" next to a price.
+
+| App | Facts used | Source (accessed 2026-12-23) |
+|---|---|---|
+| one sec | iPhone, iPad, Android, a Mac app, and an extension for Chrome, Firefox, Safari and Edge (described as free). More than breathing: mirror, turn the phone, random text, 4-7-8, journaling. The study is PNAS 2023; 57% is how one sec reports it, and the paper itself could not be opened from here. No study found for the other apps in this table (none looked for beyond their own pages). | https://one-sec.app/platforms/ ; https://one-sec.app/ ; https://www.pnas.org/doi/10.1073/pnas.2213114120 |
+| Clearspace | iPhone only. Shows visits left, then breathing or push-ups to earn time. Friend challenges, focus schedules. Free to start; Premium around $45 a year. | https://www.getclearspace.com/ ; https://apps.apple.com/us/app/clearspace-reduce-screen-time/id1572515807 |
+| Jomo | iPhone and Mac. Blocks with 10+ unlock exercises (2 free), Strict Mode (7 days or a password). First rule free; around $30 a year. | https://jomo.so/pricing |
+| **FlowBuddy** | **iPhone only, not Android and not open source** (posts said so until December 2026). Blocks apps, categories and websites with Apple's Screen Time; a breathing exercise opens the app for 5 or 10 minutes. Allowed-hours schedules. Free to start; monthly, yearly (around $10) and lifetime plans. | https://apps.apple.com/us/app/id6479961860 |
+| **Refocus** (Labi) | **iPhone** (mentions a Mac app); no Android version found. A strict blocker, not a reminder app: schedules, limits, places; strict mode asks for a passcode, an NFC tag, a wait or copied text. Hides Reels and Shorts in Safari. Uses Apple's Screen Time. Pro around $50 a year, also monthly and family. Google Play has unrelated apps with Refocus in the name. | https://apps.apple.com/us/app/id1645639057 |
+| Nudge | Android 8+, GPL-3.0, F-Droid. Countdown, breathing, hold to open; blocks, limits, schedules, a strict mode, Reels, Shorts and TikTok For You. No ads; says it has no internet access. | https://f-droid.org/packages/dev.astraedus.nudge/ |
+| Pause | Android 7+, MIT, F-Droid. A countdown, then open anyway or cancel; opens in the last 24 hours. Says it has no network access. | https://f-droid.org/packages/com.dtsykunov.pause/ |
+| Cold Turkey | Windows and macOS. Free: websites and timed blocks. Pro (one-time): apps, schedules, locks, passwords. | https://getcoldturkey.com/pricing/ |
+| LeechBlock NG | Firefox, Chrome, Edge and other Chromium browsers. Free. Time periods, time limits, lockdown, password or random code. | https://www.proginosko.com/leechblock/ |
+| StayFree | Android, iPhone, iPad, Windows, Mac, Chrome. Daily and session limits, schedules, statistics across devices, hides parts of feeds. The download is free; no other price stated. | https://stayfreeapps.com/ |
+| StayFocusd | Chrome, by Sensor Tower. Limits, Nuclear Option, challenge before changing settings, hides Shorts; syncs limits with Android. Price not stated. | https://chromewebstore.google.com/detail/stayfocusd/laankejkbhbdhmipfmgcngdelahlfoji |
+| Unhook | Chrome, Firefox, Edge. Hides YouTube recommendations, Shorts, comments. Donations. | https://chromewebstore.google.com/detail/unhook-remove-youtube-rec/khncfooichmfjbepaaaebmommgaepoid |
+
+Not readable on that date: the Google Play pages of ActionDash and YourHour, and the store pages of BlockSite and News Feed
+Eradicator. Name no price or update date for them.
+
 ## Per-app settings and OS menus (checked 2026-11-12)
 
 Used by the `/block/<app>/` pages (`src/data/blockApps.ts`). Menu labels move between app versions, so the pages name
@@ -77,7 +99,7 @@ disagree. [V] = read on the vendor's own page, [S] = from news or how-to coverag
 
 | Product | Fact used | Confidence | Source (accessed 2026-11-12) |
 |---|---|---|---|
-| Android Digital Wellbeing | App timers (app closes and its icon dims; timers reset at midnight; delete the timer to reopen), Focus mode (pick apps, Turn on now, Set a schedule, Take a break), Bedtime mode (schedule, grayscale and other screen options; it does not block apps), Chrome site timers (Dashboard › Chrome › Set site timer). Pixel menus read "Digital Wellbeing & parental controls"; pages also say "just Digital Wellbeing on some phones". | [V] | https://support.google.com/android/answer/9346420 |
+| Android Digital Wellbeing | App timers (app closes and its icon dims; timers reset at midnight; delete the timer to reopen), an optional four-digit App limits PIN for the timers, Focus mode (pick apps, Turn on now, Set a schedule, Take a break), Bedtime mode (schedule, grayscale and other screen options; it does not block apps), Chrome site timers (Dashboard › Chrome › Set site timer). Pixel menus read "Digital Wellbeing & parental controls"; pages also say "just Digital Wellbeing on some phones". | [V] | https://support.google.com/android/answer/9346420 |
 | iPhone Screen Time (iOS 27) | iOS 27 renamed the controls: **Time Allowances** (daily time per category, via Manage Categories; an allowance also covers an app's own website when the app declares it), **Screen Time Schedule** (time windows with the categories allowed; replaces Downtime), **Always Allowed**, and **Passcode & Management › Lock Screen Time Settings**. Apple's guide describes allowances by category only, so the pages say "the category <app> is in" and give the iOS 26 path (App Limits › Add Limit, one app, Websites, Ignore Limit, Downtime) as the older option. Require Face ID (long press on an icon) is an iOS 18 feature, assumed unchanged. The iOS 27 parental-control changes for children are still not described on the site. | [V] | https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/27/ios/27 ; https://support.apple.com/guide/iphone/set-schedules-and-time-allowances-iphb0c7313c9/27/ios/27 ; https://support.apple.com/guide/iphone/create-change-remove-a-screen-time-passcode-iph272b4c4bd/27/ios/27 ; iOS 26: https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/26/ios/26 |
 | TikTok | Profile › ☰ › Settings and privacy › screen time section: daily screen time (per-day option), screen time breaks, sleep reminders (mutes notifications), weekly updates; Family Pairing for parents. | [S] | https://www.neowin.net/guides/heres-how-to-limit-your-tiktok-screen-time/ ; https://www.internetmatters.org/blog/parental-controls/social-media/tiktok-privacy-and-safety-settings/ |
 | Instagram | Time management (older: Your activity › Time spent): daily limit (a dismissible reminder), sleep mode (mutes notifications), take a break reminders. No setting to remove the Reels tab found. | [S] | https://techradar.com/how-to/how-to-limit-your-instagram-usage-on-ios-and-android ; https://www.gizbot.com/how-to/tips-tricks/instagram-tips-how-to-set-a-daily-time-limit-and-turn-on-sleep-mode-115033.html |

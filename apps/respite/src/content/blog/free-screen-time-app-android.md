@@ -1,215 +1,143 @@
 ---
-title: 'Best Free Screen Time Apps for Android (2026)'
-description: 'The best free screen time apps for Android: Respite, Google Digital Wellbeing, StayFree, FlowBuddy and ActionDash compared on privacy and features.'
+title: 'Best Free Screen Time Apps for Android in 2026'
+description: 'How to limit screen time on Android for free: the built-in timers and how to stop yourself undoing them, then six free apps for when timers are not enough.'
 pubDate: 2026-02-28
-updatedDate: 2026-11-01
+updatedDate: 2026-12-23
 author: "Respite Team"
-answer: 'The best free screen time app for Android is Respite, which puts a short pause before the apps you pick and tracks your usage, with no ads and no account needed (sign in only for sync). Google Digital Wellbeing is the best built-in option for basic timers. StayFree and ActionDash add deeper stats, and FlowBuddy is a minimal open-source breathing pause.'
+answer: 'The best free screen time app for Android depends on what you want. To see and limit your time, use Google''s Digital Wellbeing, which is already on most phones. To stop opening apps without thinking, use Respite or ScreenZen, which put a pause first. For detailed charts across devices, try StayFree. For open-source code, use Nudge. Digital Wellbeing, Respite, ScreenZen and Nudge are free.'
 keyTakeaways:
-  - 'Respite is free on Android with no ads; an optional Plus upgrade adds sync and extras.'
-  - 'Digital Wellbeing is already on most Android phones, but its timers are easy to bypass.'
-  - 'StayFree and ActionDash give the deepest stats; both have paid tiers.'
-  - 'FlowBuddy is the simplest free option: an open-source breathing pause, nothing else.'
+  - 'Android has a free screen time limit built in: Settings, Digital Wellbeing, App timers.'
+  - 'Have a friend set the App limits PIN. Then you can''t delete your own timer.'
+  - 'Timers act after you have scrolled. A pause app acts before you open.'
+  - 'Respite is free on Android with no ads, and works without an account.'
 section: "App Comparisons"
-tags: ["free screen time app android", "best android screen time app", "privacy screen time app", "screen time app no account", "screen time app offline", "digital wellbeing android"]
+tags: ["free screen time app android", "screen time limit android", "screen time app android", "best android screen time app", "stayfree alternative", "screen time app no account", "digital wellbeing android"]
 heroImage: '/images/blog/free-screen-time-app-android.jpg'
 heroImageAlt: 'A little free library box on a post holding small tools, beside a lamppost covered in blank flyers.'
 faq:
+  - question: 'How do I set a screen time limit on Android?'
+    answer: 'Open Settings, then Digital Wellbeing and parental controls, then App timers or the dashboard. Pick an app and set its daily time. When the time is up the app closes and its icon dims until midnight. To stop yourself removing the timer, set the App limits PIN and let someone else choose it. Menu names differ a little between phone makers.'
   - question: 'What is the best free screen time app for Android?'
-    answer: 'Respite is a strong free pick if you want to change habits: it adds a pause before the apps you choose, tracks usage and streaks, and has no ads. You can use it without an account. Google Digital Wellbeing is the best built-in option for basic timers and stats.'
-  - question: 'Is there a screen time app for Android with no account?'
-    answer: 'Yes. Respite works without an account; you only sign in with Google if you want sync across devices. FlowBuddy also needs no account. Google Digital Wellbeing is tied to your Google account, and StayFree treats an account as optional but recommended.'
-  - question: 'Is Google Digital Wellbeing good enough?'
-    answer: 'For basic monitoring, yes. It gives screen time stats, app timers, Wind Down and Focus mode with zero setup. But timers are easy to bypass, analytics are shallow and there is no pause or reflection step. If you want to change habits rather than just see numbers, add a dedicated app like Respite.'
-  - question: 'Are free screen time apps as good as paid ones?'
-    answer: 'Often, yes. What matters is the approach: blocking, time limits or a mindful pause. Respite''s core pause, tracking and streaks are free, with an optional paid Plus for sync and extras. Paid apps like One Sec add research backing, but free options cover the same basic idea.'
-  - question: 'Which free Android screen time app is the most private?'
-    answer: 'Respite keeps your usage history on your device unless you turn on sync, and needs no account. FlowBuddy is open-source with no tracking at all. Digital Wellbeing ties data to your Google account, and ad-supported apps tend to collect more. Always read the privacy policy before installing.'
-  - question: 'Do free screen time apps actually reduce phone use?'
-    answer: 'They can. Apps that track usage show you the pattern, and apps that add a pause give you a moment to choose. One Sec''s Max Planck study found a breathing pause cut app opens by 57%. Pick the approach that fits you, then give it two weeks.'
+    answer: 'For numbers and simple limits, Digital Wellbeing, because it is built in. For changing a habit, Respite: it puts a pause before the apps you choose and adds daily limits, history and streaks, free and without ads. ScreenZen is a good free choice too, with a lock mode if you want to be held to your rules.'
+  - question: 'Is there a screen time app for Android without an account?'
+    answer: 'Yes. Respite works without one; you sign in only for sync or the game. Digital Wellbeing is part of Android and asks for nothing. Nudge and Pause are open-source apps on F-Droid that say they have no internet access at all, so there is nothing to sign in to.'
+  - question: 'Which free Android screen time app is best for privacy?'
+    answer: 'Nudge and Pause go furthest: their code is public, and they say they have no internet access. Respite keeps your usage history on the phone unless you turn on sync. For any other app, read the Data safety section on its Google Play page before you install, because these apps see which apps you open and when.'
+  - question: 'Can I turn off a Digital Wellbeing timer?'
+    answer: 'Yes, and that is its weak spot. Delete the timer and the app opens again before midnight. If you keep doing that, set the App limits PIN and let someone else choose the number, or use an app that asks you to stop and think before the app opens at all.'
 ---
 
-You don't need to pay a subscription to manage your screen time on Android. Several genuinely free apps offer features that match or exceed their paid competitors — and the best ones do it without collecting your data.
+Android can already limit your screen time. It is free, and on most phones it is already there.
 
-This guide covers the top free Android screen time options, from mindful pause apps to built-in tools, with a focus on which ones respect your privacy and which ones actually help change behavior.
+So start there. This page shows how, including the setting that stops you from cheating. Then it covers the free apps worth adding when a timer isn't enough.
 
-## What should you look for in a free screen time app?
+## How do I limit screen time on Android for free?
 
-Before comparing options, here's what separates a good free screen time app from a mediocre one:
+1. Open **Settings › Digital Wellbeing & parental controls**.
+2. Tap **App timers** (on some phones, the dashboard).
+3. Pick the app that costs you the most time and set a daily limit.
+4. Set the **App limits PIN**, so removing the timer takes more than a tap. It works best if someone else picks it.
 
-- **Actually free** — no essential features locked behind a paywall
-- **Privacy-respecting** — ideally no account required and minimal data collection
-- **Effective intervention** — goes beyond just showing you numbers; helps you change behavior
-- **Low friction to use** — set it up once and it works without constant fiddling
+When the time is up, the app closes and its icon dims. It comes back at midnight. In Chrome, single websites can have a timer too.
 
-With those criteria in mind, here are the best options.
+Three more switches in the same place:
 
-## 1. Respite — Best Overall Free Option
+- **Focus mode** pauses the apps you pick, now or on a schedule, and holds back their notifications.
+- **Bedtime mode** turns the screen grey and quiet at night. It doesn't block apps.
+- **The dashboard** shows how often you unlock the phone and which apps pull you in.
 
-**Price:** Free core app, no ads (optional Plus upgrade for sync and extras)
-**Privacy:** No account needed, history stays on your device unless you turn on sync
+For steps for one app, such as TikTok or Instagram, see the [block guides](/block/).
+
+## When is a timer not enough?
+
+A timer works at the end: you have already spent the half hour. If your trouble is the opening, forty times a day, for no reason, you need something that acts at the start.
+
+| What happens to you | What helps |
+|---|---|
+| "I don't know where the time goes" | Charts: Digital Wellbeing, StayFree |
+| "I go over my limit" | A limit you can't remove: PIN, ScreenZen's lock mode |
+| "I open it without deciding to" | A pause: Respite, ScreenZen, One Sec |
+| "I only want Reels and Shorts gone" | Respite, Nudge |
+
+## What are the best free screen time apps for Android?
+
+| App | What it does | Price at the time of writing | Account |
+|---|---|---|---|
+| **Digital Wellbeing** | Timers, Focus mode, charts | Free, built in | None needed |
+| **Respite** | Pause, limits, history, streaks | Free, no ads; optional Plus | Only for sync and the game |
+| **ScreenZen** | Wait, limits, schedules, lock mode | Free, donations | Not stated |
+| **StayFree** | Charts, limits, feed blocking | Download is free; other prices not stated | Not stated |
+| **Nudge** | Delay, blocks, limits, schedules | Free, open source | None |
+| **Pause** | A countdown before apps | Free, open source | None |
+| **One Sec** | Breathing before apps | Free for one app; Pro around $20 a year | Not stated |
+
+### Respite: for the opens you didn't decide on
+
 **Platforms:** Android, iPhone, Chrome and Firefox
 
-Respite takes a mindful approach to screen time. Instead of blocking apps or setting rigid time limits, it creates a brief pause before you open tracked apps. You see a short, gentle pause that gives you a moment to decide consciously whether to proceed.
+We make this one. You choose the apps, and a short pause appears before they open: a question, a breath, or how long you have been there today. Then you go on, or you don't.
 
-### What makes it stand out:
+Around the pause you get daily limits, one schedule, your history by day and week, and a blocker for Reels and Shorts that leaves the rest of the app alone. Streaks and a small game reward the days you stay under your limits.
 
-- **Per-app pauses** — Choose which apps (and, in Chrome and Firefox, which sites) get the pause, and set optional daily limits and timers.
-- **Strong privacy** — No account needed, and your usage history stays on your device unless you turn on sync.
-- **Usage analytics** — Daily, weekly, and monthly breakdowns stored entirely on your device. See how often you proceed vs. turn back.
-- **Gamification** — Streaks and milestones keep you motivated over time.
-- **Chrome and Firefox extension** — Manage distracting websites on desktop too. Same mindful pause.
-- **Widgets** — Home screen widgets for quick stats without opening the app.
+The free version covers as many apps as you want. Plus, which is optional, adds sync across up to five devices, more than one schedule, the month view and longer focus sessions.
 
-The pause, tracking, streaks and browser extension (Chrome and Firefox) are free. An optional Plus upgrade adds sync across devices and extras such as more schedules and longer focus sessions.
+The pause can always be passed. A schedule or a focus session can't: while one runs, there is no "continue" button.
 
-**Best for:** Users who want a full-featured, privacy-first screen time toolkit that changes habits through awareness rather than restriction.
+If you turn on "Lock it", that schedule can't be switched off or edited until it ends.
 
-[Download Respite free](/download/)
+**Not for you if** you want everything locked all day. The lock belongs to a schedule, not to your limits. ScreenZen can lock more.
 
-## 2. Google Digital Wellbeing — Best Built-In Option
+[Get Respite for Android](/download/)
 
-**Price:** Free (pre-installed on most Android phones)
-**Privacy:** Data stays on device, but tied to Google account
-**Platforms:** Android
+### ScreenZen: free, with a lock
 
-Digital Wellbeing comes pre-installed on most Android phones running Android 9+. It provides basic screen time stats, app timers, Wind Down mode (grayscale at bedtime), and Focus mode to temporarily pause distracting apps. For app timers on a specific app, see the [block an app guides](/block/).
+ScreenZen makes you wait before an app opens, with daily limits and schedules. Its lock mode makes the rules hard to undo, which Digital Wellbeing can't do without a second person. It also runs on iPhone, Mac and Windows. The difference between the two is in [Respite vs ScreenZen](/blog/respite-vs-screenzen/).
 
-### What it does well:
+### StayFree: for people who like charts
 
-- **Zero setup** — Already on your phone. Go to Settings > Digital Wellbeing.
-- **App timers** — Set daily limits for specific apps. When the timer expires, the app icon grays out.
-- **Wind Down** — Gradually shifts your screen to grayscale at bedtime.
-- **Focus mode** — Temporarily pause distracting apps during work or study.
+StayFree tracks usage across Android, iPhone, Windows, Mac and Chrome and shows it in one place. It has daily and session limits, schedules, and can hide parts of social apps, such as the feed.
 
-### What it lacks:
+Pick it if a clear picture is what moves you. If you have looked at charts for a month and nothing changed, you know enough; try a pause.
 
-- No mindful interventions or custom prompts
-- Limited analytics beyond basic daily stats
-- App timers are easy to bypass (just tap "use anyway")
-- No browser extension for desktop habits
-- Tied to your Google account
+### Nudge and Pause: open source
 
-**Best for:** Users who want basic monitoring without installing anything new.
+Both are on F-Droid, free, and say they have no internet access. **Pause** is a plain countdown. **Nudge** is a full toolbox: delays, blocks, limits, schedules and Shorts blocking.
 
-## 3. StayFree — Best for Detailed Stats
+You will find older lists that name FlowBuddy as the open-source option for Android, and ours did as well. That was wrong: the FlowBuddy we can find is an iPhone app.
 
-**Price:** Free tier with ads; premium removes ads and adds features
-**Privacy:** Collects some analytics; account optional but recommended
-**Platforms:** Android + Chrome
+### What about ActionDash?
 
-StayFree provides detailed screen time statistics with daily, weekly, and historical usage data. The free tier includes basic usage tracking, app-by-app breakdowns, and overuse alerts.
+It is another statistics app. We couldn't confirm what it costs or how often it is updated now, so check its Google Play page before you rely on it.
 
-### What it does well:
+## What should I check before I install one?
 
-- **Detailed usage reports** — Charts and graphs showing usage patterns over time
-- **Overuse alerts** — Notifications when you exceed set thresholds
-- **Chrome extension** — Track website usage alongside app usage
+These apps can see which apps you open, when, and for how long. Take two minutes:
 
-### What it lacks:
+- **Read "Data safety"** on the Google Play page. Look for usage data that is shared, not only collected.
+- **Ask what the free version leaves out.** One app only, ads, or a trial that ends?
+- **Expect permission screens.** A pause app needs usage access and permission to appear on top of other apps. An app that wants your contacts doesn't need them.
+- **Let it run in the background.** Many phones stop such apps to save battery. If the pause appears only sometimes, that setting is the usual reason.
 
-- Free tier has ads
-- No mindful pause interventions
-- Privacy is moderate — some data collection for analytics
-- Advanced features require premium subscription
+We go further into this in [privacy-first screen time tracking](/blog/privacy-first-screen-time-tracking/).
 
-**Best for:** Data-oriented users who want detailed usage statistics and don't mind ads.
+## Which one should I choose?
 
-## 4. FlowBuddy — Best Minimal Open-Source Option
+- **You have never looked:** open the Digital Wellbeing dashboard tonight. Install nothing yet.
+- **You set timers and delete them:** let a friend set the PIN, or use ScreenZen's lock mode.
+- **You open apps on autopilot:** Respite.
+- **You want proof in charts:** StayFree.
+- **You want to read the code:** Nudge.
 
-**Price:** Completely free, open-source
-**Privacy:** Open-source code, minimal data
-**Platforms:** Android only
+One tool at a time. Give it two weeks, then look at the same number you started with.
 
-FlowBuddy is a minimal, open-source app that does one thing: show a breathing animation before you open tracked apps. No tracking, no analytics, no custom messages — just a simple pause.
+## Next step
 
-### What it does well:
+Set one timer now; it takes a minute. If you find yourself deleting it on Thursday, [download Respite](/download/) and put a pause in front of that same app.
 
-- **Open source** — Code is publicly available for anyone to inspect
-- **Dead simple** — One feature, no configuration required
-- **Lightweight** — Minimal resource usage
+Sources (accessed 23 December 2026): [Digital Wellbeing help](https://support.google.com/android/answer/9346420), [ScreenZen](https://www.screenzen.co/), [StayFree](https://stayfreeapps.com/), [Nudge](https://f-droid.org/packages/dev.astraedus.nudge/) and [Pause](https://f-droid.org/packages/com.dtsykunov.pause/) on F-Droid. Something out of date? Tell us at support@liveintently.app.
 
-### What it lacks:
+## Related articles
 
-- No usage tracking or analytics
-- No custom messages
-- No Chrome extension
-- No gamification
-- Does one thing only — if that one thing isn't enough, there's nothing else to fall back on
-
-**Best for:** Users who want the absolute simplest possible breathing pause with full code transparency.
-
-## 5. ActionDash — Best Digital Wellbeing Extension
-
-**Price:** Free tier; premium for advanced features
-**Privacy:** Moderate — some data collection
-**Platforms:** Android
-
-ActionDash extends the built-in Digital Wellbeing experience with more detailed statistics, usage history beyond 24 hours, and additional tracking metrics.
-
-### What it does well:
-
-- **Extended history** — Usage data beyond Google's 24-hour window
-- **Detailed breakdowns** — Screen unlocks, notification counts, per-app timing
-- **Clean interface** — Well-designed dashboard
-
-### What it lacks:
-
-- No mindful interventions or pause features
-- Some features require premium
-- Primarily a monitoring tool, not a behavior-change tool
-
-**Best for:** Users who like Digital Wellbeing's approach but want deeper statistics.
-
-## Comparison Table
-
-| Feature | Respite | Digital Wellbeing | StayFree | FlowBuddy | ActionDash |
-|---------|----------|-------------------|----------|-----------|------------|
-| **Price** | Free (optional Plus) | Free (built-in) | Freemium | Free | Freemium |
-| **Mindful pauses** | Yes | No | No | Yes — breathing | No |
-| **Usage tracking** | Yes — detailed | Basic | Yes — detailed | No | Yes — detailed |
-| **Privacy** | Stays on device unless you sync | Google-tied | Moderate | Open-source | Moderate |
-| **Account required** | Optional (sync only) | Google account | Optional | No | Optional |
-| **Chrome extension** | Yes (also Firefox) | No | Yes | No | No |
-| **Gamification** | Yes | No | No | No | No |
-| **App blocking** | No — mindful approach | Time limits | Alerts only | No | No |
-
-## Which free screen time app for Android should I choose?
-
-**Want to change habits through awareness?** Choose Respite. The mindful pause approach catches unconscious app opens and turns them into conscious decisions.
-
-**Want basic monitoring without installing anything?** Use Google Digital Wellbeing. It's already on your phone and covers the basics.
-
-**Want detailed usage statistics?** StayFree or ActionDash provide the deepest data, though both have freemium models.
-
-**Want the simplest possible intervention?** FlowBuddy adds a breathing pause and nothing else.
-
-**Want strong privacy?** Respite needs no account and keeps your history on your device unless you sync. FlowBuddy's open-source approach is another good option.
-
-## Why Privacy Matters in Screen Time Apps
-
-It's worth pausing on the privacy question. Screen time apps, by nature, know intimate details about your behavior — which apps you use, how often, when, and for how long. That data is a goldmine for advertisers and data brokers.
-
-Some free screen time apps monetize by collecting and selling this behavioral data. Others show targeted ads based on your usage patterns. The irony of a screen time app that profits from your data should give you pause.
-
-Apps like Respite take a different approach: your usage history stays on your device unless you turn on sync, and no account is needed to use it. You get the insights you need without giving up the information you'd rather keep private.
-
-When choosing a free screen time app, check: Does it require an account? What does its privacy policy actually say? The best free apps are the ones that stay free because they don't need your data to sustain themselves.
-
-## Getting Started
-
-The best screen time app is the one you'll actually use consistently. If you're unsure, start with Respite: it's free and gives you the most tools to work with. Set it up for your two or three most distracting apps, give it a week, and see whether the pauses change your behavior.
-
-[Download Respite for Android, iPhone, Chrome & Firefox](/download/)
-
-Still deciding? Compare the [best screen time apps of 2026](/blog/best-screen-time-apps-2026/) or read about [Google Digital Wellbeing alternatives](/blog/google-digital-wellbeing-alternatives/).
-
----
-
-## Related Articles
-
-- [Respite vs FlowBuddy: Full-Featured Free vs Minimal Open-Source](/blog/respite-vs-flowbuddy/)
-- [Privacy-First Screen Time Tracking](/blog/privacy-first-screen-time-tracking/)
-- [Best Digital Wellbeing Apps 2026](/blog/best-digital-wellbeing-apps-2026/)
-- [Respite vs Google Digital Wellbeing](/blog/respite-vs-google-digital-wellbeing/)
-- [One Sec Alternatives: Best Mindful Pause Apps](/blog/one-sec-alternatives/)
+- [Google Digital Wellbeing alternatives](/blog/google-digital-wellbeing-alternatives/)
+- [Best screen time apps](/blog/best-screen-time-apps-2026/)
+- [How to schedule app blocking](/blog/schedule-app-blocking-iphone-android/)

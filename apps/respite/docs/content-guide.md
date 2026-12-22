@@ -26,11 +26,17 @@ into installs (conversion). Never trade truth for any of them.
   is only needed for sync / Plus on several devices. Say "no account needed" only with that nuance,
   e.g. "no account needed (sign in only if you want sync)". Never say "works fully offline forever" or
   "never collects any data". Say "usage history stays on your device unless you turn on sync".
+- **Schedules and focus sessions are real blocks** on all platforms: while one runs, the screen has no "continue" button.
+  Only the pause can always be passed, so don't write "Respite never blocks" or "you can always continue" about the app
+  as a whole. Each schedule has a free "Lock it" switch, set on a phone: while the schedule runs, it can't be switched off
+  or edited. A focus session can be ended in the app. The browser extension also has a strict mode: no way past a used-up
+  limit, and switching it off takes effect at midnight. The phones have no such switch to show. Free: 1 schedule, sessions
+  up to 25 minutes, day and week history. Plus: more schedules, longer sessions, the month view.
 - No ads.
 - What the pause shows (from the app code): on Android, Chrome and Firefox it rotates built-in content —
   reflection questions, a short guided breathing exercise, your own usage stats, quotes and activity
   suggestions. On iPhone the pause is Apple's Screen Time shield, so keep iPhone wording general
-  ("a short, gentle pause"). There is no journaling and no intention-setting feature.
+  ("a short, gentle pause"). Its text rotates there too. There is no journaling and no intention-setting feature.
 - You **cannot** type your own pause messages or customize prompts per app in the app. Don't promise custom
   messages, custom prompts or per-app prompt text. (A connected AI can add short pause messages; see below.)
 - The game layer is **free** and live on **iPhone, Android and in the extension for Chrome and Firefox** (Journey): acorns, daily quests, streak

@@ -1,129 +1,107 @@
 ---
-title: 'Respite vs Refocus (2026): Pause Every Open or Time Budgets?'
-description: 'Respite vs Refocus compared: a pause before every app open versus daily time budgets with reminders. See price, platforms and which fits your habit.'
+title: 'Respite vs Refocus (2026): A Gentle Pause or a Strict Block?'
+description: 'Respite vs Refocus: a free pause and daily limits on iPhone, Android and browsers, or a strict iPhone blocker with a paid Pro. Prices and trade-offs.'
 pubDate: 2026-02-28
-updatedDate: 2026-11-03
+updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'Pick Refocus if your problem is losing track of time inside apps and you like daily time budgets with gentle reminders on iOS or Android. Pick Respite if your problem is opening apps on autopilot; it adds a free pause before the apps you choose, plus daily limits and streaks, on iPhone, Android, Chrome and Firefox. Respite acts before the scroll, Refocus as the budget runs low.'
+answer: 'Pick Refocus if you use an iPhone and want strict blocking: scheduled or location-based blocks that need a passcode, an NFC tag or a typing challenge to undo. Pick Respite if you open apps on autopilot and want a free pause plus daily limits on iPhone, Android, Chrome and Firefox. Refocus guards its rules. Respite mostly makes you notice, and leaves the rest to you.'
 keyTakeaways:
-  - 'Respite pauses you when you open a chosen app; Refocus nudges you as you approach a daily time budget.'
-  - 'Refocus has a generous free tier with paid extras; Respite is free, with an optional Plus for sync.'
-  - 'Both cover iOS and Android; only Respite also has an extension for Chrome and Firefox.'
-  - 'Pick by diagnosis: too many opens points to a pause, too long per session points to budgets.'
+  - 'Refocus is an iPhone blocker. Respite is a pause app for iPhone, Android, Chrome and Firefox.'
+  - 'Refocus is free to start; Pro is around $50 a year at the time of writing.'
+  - 'Respite is free for every app you add; the optional Plus adds sync and extras.'
+  - 'Set hours to protect? Block. Opening apps without thinking? Pause.'
 section: 'App Comparisons'
 tags: ['respite', 'refocus', 'screen time app', 'app comparison', 'digital wellbeing', 'refocus alternatives']
 heroImage: '/images/blog/respite-vs-refocus.jpg'
 heroImageAlt: 'A turnstile that stops each entry, beside a tall notched candle burning down to its next mark.'
 faq:
   - question: 'Which is better: Respite or Refocus?'
-    answer: 'It depends on your habit. Respite is better if you open apps without thinking, because it pauses you at the moment you open them. Refocus is better if you open apps on purpose but lose track of time, because it works with daily budgets and reminders. Many people have both habits; try the free one first.'
+    answer: 'It depends on what goes wrong. Refocus is better when you have hours to protect and know you would override anything softer. Respite is better when you open apps without deciding to, because it steps in at that moment, and it also covers Android, Chrome and Firefox. Respite costs nothing for that, so it is the cheaper first try.'
   - question: 'Is Refocus free?'
-    answer: 'Refocus has a free tier that covers the basics, with additional features behind a paid plan; check the app store for current details. Respite is free to use, with an optional Respite Plus upgrade that adds sync across devices and extras.'
-  - question: 'Is there a free alternative to Refocus?'
-    answer: 'Yes. Respite is a free alternative on iPhone, Android, Chrome and Firefox. It adds a pause before chosen apps and also supports daily limits and timers. See our [best digital wellbeing apps](/blog/best-digital-wellbeing-apps-2026/) for more choices.'
-  - question: 'How do time budget apps like Refocus work?'
-    answer: 'You set a daily time budget for specific apps. The app tracks your use through the day and sends a reminder as you approach or pass the limit. Nothing happens when you first open the app, so the nudge arrives after you are already scrolling.'
+    answer: 'It is free to download, with in-app purchases. Its App Store page lists Refocus Pro at around $50 a year at the time of writing, with monthly and family plans too; prices vary by country. Respite is free, with an optional Plus for sync, more schedules and longer focus sessions.'
+  - question: 'Is Refocus on Android?'
+    answer: 'We found no Android version from the same developer. Google Play has other apps with "Refocus" in the name, made by different companies, so check who made it before you install. On Android, Respite, ScreenZen and Google''s own Digital Wellbeing are free options.'
   - question: 'Can I use Respite and Refocus together?'
-    answer: 'You can, since one acts at the start and the other near a limit. Running both can feel like over-monitoring, though. Most people find one approach matches their style better, so try each for a week or two before combining them.'
-  - question: 'Do I need an account for Respite?'
-    answer: 'No. Core features work without signing in. Use Google or Apple sign-in only if you want sync across devices. Your usage history stays on your device unless you turn sync on.'
+    answer: 'Yes, if you give them different jobs. For example, let Refocus block everything during study hours, and let Respite pause two apps for the rest of the day. Avoid having both on the same app at the same time, because both use Apple''s Screen Time tools and you will see two screens.'
 ---
 
-Respite and Refocus both help you spend less time on your phone, but they speak up at different moments. Respite adds a pause when you open an app. Refocus keeps a daily time budget and nudges you as it runs low.
+Refocus and Respite both help you spend less time on your phone, and they are nearly opposites. Refocus locks the door and hides the key. Respite taps you on the shoulder.
+
+*Corrected in December 2026: this page used to describe Refocus as a reminder app for iPhone and Android. Its App Store page describes a strict blocker for iPhone, so we rewrote the comparison.*
 
 ## Respite vs Refocus at a glance
 
 | | Respite | Refocus |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome, Firefox | iOS, Android |
-| Price model | Free; optional Plus for sync and extras | Free tier; paid extras |
-| Approach | A short pause before chosen apps and sites, plus limits | Daily time budgets with reminders |
-| Account | Optional; sign in only for sync | Check app listing |
-| Privacy | Usage history stays on your device unless you sync | See its policy |
-| When it speaks up | When you open an app | When you near your limit |
-| Best for | Autopilot opening | Losing track of time |
+| Platforms | iPhone, Android, Chrome, Firefox | iPhone; its page also mentions a Mac app |
+| Approach | A pause before apps, plus daily limits | Blocks, by time, schedule or place |
+| Getting past it | The pause: yes. A schedule: no "continue" button, and you can lock it while it runs. A focus session can be ended in the app | Hard: passcode, NFC tag, waiting, or copying text |
+| Reels and Shorts | Blocked on Android, Chrome and Firefox | Hidden in Safari |
+| Price at the time of writing | Free; optional Plus | Free to start; Pro around $50 a year |
+| Best for | Opening apps on autopilot | Hours you want protected |
 
 ## Which should you pick?
 
-**Choose Respite if** you pick up your phone and tap an app before you have thought about it, you want a browser extension (Chrome or Firefox) too, or you want to pay nothing.
+**Choose Refocus if** you know exactly when you want your phone shut, you have an iPhone, and you would cancel anything that lets you.
 
-**Choose Refocus if** you open apps deliberately but then lose an hour, you prefer budgets over interruptions, and a nudge near a limit would suit you.
+**Choose Respite if** the problem is spread over the whole day, you also use Android or a browser, or you want to pay nothing.
 
-## Is your problem frequency or duration?
+## Is your problem the hour or the habit?
 
-If you pick up your phone dozens of times a day without a reason, a pause targets the root cause. If you open apps on purpose but lose track of time, a budget does. A rough test: check your pickups in your phone's settings. A very high count points to a pause; moderate pickups with long sessions point to budgets.
+Look at last week in your phone's own screen time report.
+
+- **Few opens, long stays:** you go in on purpose and get lost. A block or a daily limit helps.
+- **Many opens, short stays:** your hand moves before you decide. A pause helps.
+- **Both:** pause everywhere, and put a limit on the one app that eats the evening.
 
 ## How does Refocus work?
 
-You set a daily budget per app. Nothing happens when you open the app. As you near your limit, Refocus nudges you. It is less intrusive day to day, and it relies on you acting on the reminder.
+You choose apps and websites and say when they are blocked: now, on a schedule, after a time limit, or at a place such as the library. Strict mode decides what it takes to undo that. You might need a passcode, a tap on an NFC tag you left in another room, a wait, or a paragraph typed out by hand.
+
+That is real friction, and it is Refocus's best idea.
 
 ## How does Respite work?
 
-Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers, so you can use time budgets too. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. No ads.
+You pick the apps (and, in Chrome and Firefox, the websites), and a short pause appears before they open. You can continue past it. You can add a daily limit; on iPhone the app then locks until midnight. And you can block set hours: during a schedule or a focus session there is no "continue" button. It keeps your history and streaks, and shows how often you turned back. There are no ads.
 
-## Is Refocus free? Pricing compared
+## Where does Refocus win?
 
-Refocus has a useful free tier with paid extras. Respite is free, and Respite Plus is optional for sync across devices, more schedules, longer focus sessions and richer insights.
+- **Strictness.** On iPhone, Respite can lock a schedule while it runs, but not the rest. Refocus can guard all its settings, and nothing in Respite is like the NFC tag.
+- **Place.** Blocks can depend on where you are.
+- **Fixed hours.** Study blocks and work hours are what it is made for.
 
-## Where Refocus wins
+## Where does Respite win?
 
-- A time-budget approach is less intrusive than a pause on every open.
-- It is built around the "lost an hour" problem, which a pause does not address directly.
-- A useful free tier on both iOS and Android.
-
-## What about privacy?
-
-Respite needs no account for core features, and your history stays on your device unless you sync. See [privacy-first screen time tracking](/blog/privacy-first-screen-time-tracking/) for what to check in any app.
-
-## What does each look like day to day?
-
-Refocus feels like a budget. You open your apps freely until you near the limit, at which point you get a reminder. It is low friction most of the day, with one notable nudge at the end of the allowance.
-
-Respite feels like a hesitation at the start. Each chosen app opens after a short pause, and over a day you might have a dozen such moments. If you also set a daily limit or timer in Respite, you get the budget feel as well.
-
-## How do I set up Respite?
-
-1. Install Respite on iPhone or Android; add the Chrome or Firefox extension if you also browse.
-2. Choose the apps you open on autopilot.
-3. Turn on the pause and grant the permissions requested. On iPhone this uses Apple's Screen Time API.
-4. Set a daily limit for the apps where duration is the problem; on iPhone the app lock refreshes at midnight.
-5. Review after a week and adjust.
-
-No account is needed unless you want sync.
-
-## Who is each app for?
-
-- **Someone who loses an hour inside a single app:** Refocus's budgets, or Respite's daily limits.
-- **Someone who opens the phone fifty times without a reason:** Respite's pause.
-- **A person who finds pauses annoying:** Refocus is quieter.
-- **Someone who also scrolls on a laptop:** Respite's extension for Chrome and Firefox.
+- **Price.** The pause and the limits are free for as many apps as you like.
+- **Reach.** It covers Android, Chrome and Firefox as well as iPhone.
+- **It bends.** Outside your blocked hours, when you do need Instagram for a message, you go on, and nothing has to be switched off.
 
 ## What are the honest trade-offs?
 
-A budget lets you start every session on autopilot and corrects you late; a pause catches the start but can feel repetitive if you open apps a lot. Because Respite also supports daily limits, you can combine both ideas in one app. A budget-only tool may be simpler if you find any pause intrusive.
+A strict block fails all at once: one bad day, and you delete the app. A pause fails slowly: you get used to it. Knowing which kind of failure is yours tells you more than a feature list. [Do app blockers work?](/blog/do-app-blockers-work/) has the longer answer.
 
-## Switching from Refocus to Respite
+## How do I switch from Refocus to Respite?
 
-Rebuild your budgets as daily limits for the same apps, then add the pause only to the two or three apps where you open without thinking. Do not turn the pause on for everything on day one; you will tire of it quickly. For a wider view of tools, see [best digital wellbeing apps](/blog/best-digital-wellbeing-apps-2026/).
+1. Write down your blocks, and mark the ones you really kept.
+2. Turn those hours into a schedule in Respite. One is free; Plus allows more.
+3. Put the pause on the two apps you open most.
+4. Turn Refocus off for those apps. Cancel Pro in your App Store subscriptions, because deleting the app doesn't stop it.
+5. Look at your history after two weeks.
 
-## How long should I try each?
-
-Give each approach two weeks. For a budget app, note whether the reminders change what you do or you simply dismiss them. For a pause, note how often you close an app after it appears. Because Respite supports both pauses and daily limits, a sensible experiment is to start with the pause alone, then add a limit only if one app keeps eating time. Changing one thing at a time makes it much easier to see what actually helped.
+If you miss the lock, go back. A strict tool that you keep is better than a gentle one that you ignore.
 
 ## Does Refocus have AI features?
 
-We found no AI feature and no MCP connector for Refocus in November 2026; it is rules-based.
-
-Respite runs no AI of its own; with Respite Plus you can connect your own Claude, ChatGPT or Cursor over MCP and ask about your real usage, limits and progress. Opt in and it can also make your limits stricter. To our knowledge Respite is the first mobile screen time app with a built-in MCP server (November 2026). See [AI and screen time](/ai/).
+We found none, and no connector, when we checked in November 2026. Respite runs no AI of its own, but with Respite Plus you can connect your own Claude, ChatGPT or Cursor to it. See [AI and screen time](/ai/).
 
 ## Next step
 
-Both are free to start. [Download Respite](/download/) and try it for two weeks. If you are weighing the pause idea, read [Respite vs One Sec](/blog/respite-vs-one-sec/) or [Respite vs ScreenZen](/blog/respite-vs-screenzen/).
+If you aren't sure, start with the free one that is easy to undo. [Download Respite](/download/), add two apps, and see what two weeks show you.
+
+*Based on Refocus's [App Store page](https://apps.apple.com/us/app/id1645639057), read on 23 December 2026. Features and prices change. Corrections: support@liveintently.app*
 
 ## Related articles
 
-- [How to Reduce Screen Time](/blog/how-to-reduce-screen-time/)
-- [Best One Sec Alternatives 2026](/blog/one-sec-alternatives/)
-- [Best Digital Wellbeing Apps 2026](/blog/best-digital-wellbeing-apps-2026/)
-
-*This comparison is based on publicly available information as of November 2026. Features and pricing may change. Corrections: support@liveintently.app*
+- [Best app blockers](/blog/best-app-blocker/)
+- [Respite vs Opal](/blog/respite-vs-opal/)
+- [How to block apps on iPhone](/blog/how-to-block-apps-iphone/)
