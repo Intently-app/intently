@@ -1,224 +1,145 @@
 ---
-title: 'How to Block Social Media & Other Apps on iPhone (2026)'
-description: 'Yes, you can block social media apps on iPhone. Step-by-step with Screen Time, schedules and Shortcuts, plus free and paid blockers and a gentler option.'
+title: 'How to Block Apps on iPhone (iOS 27 and Older), Free'
+description: 'How to block apps on iPhone step by step: daily limits, set hours and a passcode you can''t undo, with the iOS 27 names and the older ones. No app needed.'
 pubDate: 2026-02-28
-updatedDate: 2026-11-17
+updatedDate: 2026-12-23
 author: "Respite Team"
-answer: 'Yes, you can block social media apps on iPhone without deleting them. Open Settings > Screen Time > Time Allowances (App Limits on iOS 26 and earlier), add the social media category and set a daily time; a Screen Time Schedule (Downtime) blocks apps at set hours and a Screen Time passcode stops you overriding. Opal and Freedom add stricter blocks; a pause app like Respite is gentler.'
+answer: 'To block apps on iPhone, open Settings, then Screen Time, then Time Allowances, and set a daily time for the category the app is in. On iOS 26 and earlier this is called App Limits, and you can pick a single app. To block set hours, use Screen Time Schedule, formerly Downtime. Then lock the settings with a passcode, ideally one that someone else chooses.'
 keyTakeaways:
-  - 'Free and built in: Settings > Screen Time > Time Allowances (App Limits on iOS 26 and earlier).'
-  - 'A Screen Time Schedule (Downtime on older iOS) blocks apps at set hours, such as 10 PM to 7 AM.'
-  - 'Have a friend set your Screen Time passcode, or Ignore Limit will undo it in one tap.'
-  - 'Opal and Freedom are the stricter paid blockers; Respite and One Sec add a pause instead.'
-  - 'Use hard blocks for sleep and exams, and a pause for everyday scrolling.'
+  - 'Daily limit: Settings, Screen Time, Time Allowances (App Limits on iOS 26 and earlier).'
+  - 'Set hours: Screen Time Schedule (Downtime on iOS 26 and earlier).'
+  - 'On iOS 27 an allowance covers a whole category, not one app.'
+  - 'Without a passcode you can undo every limit. Let someone else choose it.'
 section: "Digital Wellbeing"
-tags: ["block apps iphone", "how to block apps on iphone", "restrict apps ios", "screen time iphone", "app blocker iphone", "digital wellbeing"]
+tags: ["block apps iphone", "how to block apps on iphone", "block social media iphone", "restrict apps ios", "screen time iphone", "app blocker iphone", "digital wellbeing"]
 heroImage: '/images/blog/how-to-block-apps-iphone.jpg'
 heroImageAlt: 'A phone-shaped apartment building at dusk with roller shutters down over some windows and the rest glowing.'
 howToSteps:
-  - name: "Open Screen Time Settings"
-    text: "Go to Settings > Screen Time on your iPhone. If Screen Time isn't enabled, tap 'Turn On Screen Time' and follow the setup prompts."
-  - name: "Set Time Allowances"
-    text: "Tap 'Time Allowances' (iOS 26 and earlier: 'App Limits' > 'Add Limit'). Tap 'Manage Categories', add the categories you want to limit and set a daily time. iOS 27 sets allowances by category; older iOS also lets you pick specific apps."
-  - name: "Set a Screen Time Schedule"
-    text: "Tap 'Screen Time Schedule' (iOS 26 and earlier: 'Downtime') and set the hours and the categories allowed in them. On older iOS, enable 'Block at Downtime' for stricter enforcement."
-  - name: "Set a Screen Time Passcode"
-    text: "Go back to Screen Time settings and tap 'Passcode & Management' > 'Lock Screen Time Settings' (on iOS 26 and earlier, just 'Lock Screen Time Settings'). Set a passcode (have a trusted friend set it if you need stronger enforcement). This prevents you from easily overriding limits."
-  - name: "Choose Always Allowed Apps"
-    text: "Tap 'Always Allowed' to select essential apps (Phone, Messages, Maps) that remain accessible during a Screen Time Schedule (Downtime). Remove any apps that don't need to be always available."
-  - name: "Create Focus Modes for Extra Control"
-    text: "Go to Settings > Focus. Create custom Focus modes (Work, Study, Sleep) that hide notifications and restrict app access during specific times or locations."
+  - name: "Open Time Allowances"
+    text: "Go to Settings > Screen Time > Time Allowances. On iOS 26 and earlier, open App Limits. Turn Screen Time on first if it asks."
+  - name: "Set a daily time"
+    text: "Tap Manage Categories, add the category the app is in and set its daily time. On iOS 26 and earlier, tap Add Limit; there you can also pick one app on its own."
+  - name: "Block set hours"
+    text: "Open Screen Time Schedule (Downtime on iOS 26 and earlier), add a time window and choose which categories stay allowed in it."
+  - name: "Check Always Allowed"
+    text: "Open Always Allowed and remove the app you want to block. Keep Phone, Messages and Maps, so that you can leave the block on."
+  - name: "Lock it with a passcode"
+    text: "Go to Passcode & Management > Lock Screen Time Settings and set a passcode. On iOS 26 and earlier, Lock Screen Time Settings is on the main Screen Time page. Let someone else choose the code."
 faq:
-  - question: 'Can you block social media apps on iPhone?'
-    answer: 'Yes. Go to Settings > Screen Time > Time Allowances, tap Manage Categories, add the social media category and set a daily time (on iOS 26 and earlier, App Limits > Add Limit, which also lets you pick single apps). When time is up the apps gray out. Use a Screen Time Schedule (Downtime) to block them at set hours, and set a Screen Time passcode so you can''t just tap Ignore Limit.'
-  - question: 'How do I block apps on my iPhone?'
-    answer: 'Go to Settings > Screen Time > Time Allowances, tap Manage Categories, add the categories to restrict and set a daily time; on iOS 26 and earlier, App Limits > Add Limit also lets you pick single apps. For stronger enforcement, set a passcode under Passcode & Management > Lock Screen Time Settings. A Screen Time Schedule (Downtime on older iOS) blocks non-essential apps during set hours.'
-  - question: 'Can I completely block an app on iPhone without deleting it?'
-    answer: 'Nearly. Set a 1-minute daily allowance for the app''s category (on iOS 26 and earlier, a 1-minute App Limit on the app alone), or use a Screen Time Schedule (Downtime, with Block at Downtime on) and leave the app off your Always Allowed list. Third-party apps like Opal and Freedom offer stricter blocks, and a passcode set by someone else keeps it from being undone.'
-  - question: 'How do I stop myself from bypassing app limits on iPhone?'
-    answer: 'Have a trusted friend or family member set your Screen Time passcode so you can''t override limits in a weak moment. On older iOS, turn on Block at Downtime. For the strictest option use Freedom''s Locked Mode or Opal''s Deep Focus. Or try a pause app that works with your habits instead of against them.'
-  - question: 'What is the best app blocker for iPhone?'
-    answer: 'Apple Screen Time is the best free one and is already on your phone. Opal is a polished paid blocker with Deep Focus, and Freedom blocks across iPhone, Mac and PC. For a gentler approach, Respite, One Sec and ScreenZen add a pause before an app opens instead of blocking it.'
-  - question: 'Is there a free way to block apps on iPhone?'
-    answer: 'Yes. Apple Screen Time is free and offers Time Allowances, Screen Time Schedules (App Limits and Downtime on iOS 26 and earlier), Focus modes and content restrictions. It is not as strict as paid blockers, but it covers the basics with no subscription. Shortcuts automations and free pause apps such as Respite and ScreenZen add friction at no cost.'
+  - question: 'Can I block just one app on iPhone?'
+    answer: 'On iOS 26 and earlier, yes: App Limits, Add Limit, then pick the app inside its category. On iOS 27, Apple''s allowances are set per category, so you can''t give one app its own time. For one app on its own, use an app such as Respite, ScreenZen or Opal, which let you choose apps one by one.'
+  - question: 'How do I block an app without deleting it?'
+    answer: 'Give its category the shortest daily time you can, take the app off the Always Allowed list, and lock Screen Time with a passcode. Your account and messages stay as they are. If you only want it gone at night or at work, use a Screen Time Schedule instead, so that it comes back by itself.'
+  - question: 'How do I stop myself from ignoring the limit?'
+    answer: 'Set a Screen Time passcode that you don''t know. Ask a friend or partner to type it in and keep it. Every way around the limit then goes through a person, which is usually enough. If nobody can help, use a blocker with a mode you can''t cancel, such as Opal''s Hard Mode or Freedom''s Locked Mode.'
+  - question: 'Can I block apps on iPhone for free?'
+    answer: 'Yes. Screen Time is part of iOS and covers daily limits, set hours and a passcode. ScreenZen and Respite are free apps that add a wait or a pause before an app opens, and let you pick apps one by one. Respite can also lock a schedule while it runs.'
+  - question: 'Why does my iPhone still open a blocked app?'
+    answer: 'Check four things. The app may be on the Always Allowed list. The limit may be on a different category than you think. You may have tapped Ignore Limit for today. Or you are opening the website in Safari: iOS 27 can cover an app''s own site, while on older versions you add the site to the limit yourself.'
 ---
 
-Whether you want to limit social media during work hours, keep your kids off certain apps, or just stop reaching for Instagram every five minutes, iPhone has several ways to block or restrict apps. This guide covers everything from built-in options to third-party tools — plus a section on why you might want to consider a different approach entirely.
+You don't need an app for this. iPhone can block apps on its own, for free, and it takes about three minutes.
 
-## Can you block social media apps on iPhone?
+Two things make it confusing. Apple renamed the settings in iOS 27, so most guides point at menus that no longer exist. And the default setup lets you undo your own limit with one tap, so it often looks as if it "doesn't work".
 
-Yes. The quickest way is **Settings > Screen Time > Time Allowances** (on iOS 26 and earlier, **App Limits > Add Limit**), then add the social media category (Instagram, TikTok, X, Facebook and others) and set a daily time. When the time is up, the apps gray out. To keep yourself from tapping past it, set a Screen Time passcode as described below. The sections that follow cover Screen Time Schedule (Downtime), Focus modes and stricter third-party options. For one app at a time (TikTok, Instagram, YouTube, Reddit and more), see the [block an app guides](/block/).
+This guide has both sets of names, and the fix for the second problem.
 
-## How do I block apps with Apple Screen Time?
+## Which setting do I need?
 
-Screen Time is Apple's built-in tool for managing app usage. It's free, requires no downloads, and covers the basics of app blocking.
+| You want to | On iOS 27 | On iOS 26 and earlier |
+|---|---|---|
+| Limit an app per day | Time Allowances (per category) | App Limits (category or one app) |
+| Block set hours | Screen Time Schedule | Downtime |
+| Keep some apps open | Always Allowed | Always Allowed |
+| Stop yourself undoing it | Passcode & Management › Lock Screen Time Settings | Lock Screen Time Settings |
 
-### Setting Up Time Allowances (App Limits)
+All of them are in **Settings › Screen Time**. Not sure which version you have? Look in **Settings › General › About**.
 
-1. Open **Settings > Screen Time**
-2. If not enabled, tap **Turn On Screen Time**
-3. Tap **Time Allowances** (on iOS 26 and earlier, **App Limits > Add Limit**)
-4. Tap **Manage Categories** and add the categories you want (Social Media, Entertainment, Games). iOS 27 sets allowances by category; on older iOS you can tap a category to choose specific apps
-5. Set your daily time allowance (e.g., 30 minutes for social media)
-6. Confirm it (on older iOS, tap **Add**)
+Looking for one app in particular? There are short guides for [TikTok](/block/tiktok/), [Instagram](/block/instagram/), [YouTube](/block/youtube/), [Reddit](/block/reddit/), [X](/block/x/), [Facebook](/block/facebook/), [Snapchat](/block/snapchat/) and [Netflix](/block/netflix/).
 
-When you reach your limit, the app's icon grays out and a "Time Limit" screen appears. You'll see options to ignore the limit for 1 minute, 15 minutes, or the rest of the day.
+## How do I set a daily limit?
 
-### Making Limits Harder to Bypass
+**On iOS 27**
 
-The biggest weakness of Screen Time is how easy it is to tap "Ignore Limit." To make it harder:
+1. Open **Settings › Screen Time › Time Allowances**.
+2. Tap **Manage Categories** and add the category your app is in, for example Social.
+3. Set the daily time.
 
-1. Go to **Screen Time > Passcode & Management > Lock Screen Time Settings** (on iOS 26 and earlier, **Screen Time > Lock Screen Time Settings**)
-2. Set a passcode (ideally different from your device passcode)
-3. **Pro tip:** Have a trusted friend set the passcode so you can't override it in a moment of weakness. They can share it with you if there's a genuine need.
+**On iOS 26 and earlier**
 
-With a passcode set, overriding limits requires entering the code — adding enough friction to catch yourself.
+1. Open **Settings › Screen Time › App Limits**.
+2. Tap **Add Limit** and choose a category, or open it and pick one app.
+3. Set the time and tap **Add**. Turn on **Block at End of Limit** if you see it.
 
-### Setting Up a Screen Time Schedule (Downtime)
+When the time is up, the app is covered by a Time Limit screen until midnight.
 
-A Screen Time Schedule (called Downtime on iOS 26 and earlier) blocks all apps except those you've specifically allowed during scheduled hours.
+**The catch on iOS 27:** the allowance covers the whole category. Twenty minutes for Social means twenty minutes for all of it, including the chat app you didn't want to touch. If that is a problem, add that chat app to Always Allowed, or use an app that works per app.
 
-1. Go to **Screen Time > Screen Time Schedule** (on older iOS, **Screen Time > Downtime**)
-2. Set a time window (e.g., 10 PM to 7 AM for sleep, or 9 AM to 5 PM for work) and the categories allowed in it
-3. On older iOS, toggle **Block at Downtime** for stricter enforcement
-4. Go to **Always Allowed** to select apps that remain accessible (Phone, Messages, Maps, etc.)
+## How do I block apps at night or at work?
 
-On older iOS, during Downtime, non-allowed apps show a time limit screen and require the passcode to access.
+Use hours instead of minutes when you know the time you want to protect.
 
-### Using Focus Modes
+1. Open **Screen Time Schedule** (**Downtime** on iOS 26 and earlier).
+2. Set the window, for example 22:00 to 07:00.
+3. Choose what stays open in that time.
+4. In **Always Allowed**, keep the things you'd panic without: Phone, Messages, Maps, your bank.
 
-Focus modes (Settings > Focus) add another layer of control by filtering notifications and optionally hiding app pages.
+For most people this is the best block on the iPhone. It asks nothing of you at 11 pm, because you decided at noon. More examples are in [how to schedule app blocking](/blog/schedule-app-blocking-iphone-android/).
 
-1. Go to **Settings > Focus**
-2. Create or customize a Focus (Work, Sleep, Personal, etc.)
-3. Under **Apps**, choose which apps can send notifications
-4. Under **Focus Filters**, configure which Home Screen pages are visible
-5. Set automatic activation triggers (time, location, or when opening a specific app)
+## How do I stop myself from getting around it?
 
-Focus modes are powerful because they can activate automatically and customize your entire phone experience — not just blocking apps but removing them from view entirely.
+Without a passcode, the limit screen offers **Ignore Limit**, and you will take the offer. So:
 
-## Can Shortcuts block apps on iPhone?
+1. Go to **Passcode & Management › Lock Screen Time Settings** (**Lock Screen Time Settings** on older iOS).
+2. Hand the phone to someone you trust. They type a code and don't tell you.
+3. Apple may ask for an Apple Account to recover the code. If you add yours, you have left yourself a way out. That is a fair choice, as long as you make it on purpose.
 
-Apple's Shortcuts app lets you create automations that trigger when you open specific apps. While you can't truly block an app this way, you can create friction.
+It feels silly for ten seconds. It is also the strictest free setup on an iPhone.
 
-### Creating an App-Opening Automation
+**The browser is the other way around it.** On iOS 27 an allowance also covers an app's own website, if the app says which one that is. On older versions, add the site under **Websites** when you create the limit.
 
-1. Open **Shortcuts > Automation > New Automation**
-2. Select **App**
-3. Choose the app(s) you want to add friction to
-4. Select **Is Opened**
-5. Set **Run Immediately** to off (so it asks before running)
-6. Add actions like: Show Alert ("Do you really need to check this?"), Wait (add a delay), or Start Timer
+## Can Focus or Shortcuts block apps?
 
-This approach is limited — Shortcuts automations can't reliably close an app or prevent it from opening. But they can add a moment of awareness, which is often enough.
+Not really, but both help.
 
-## Which third-party app blockers work on iPhone?
+**Focus** hides notifications and can hide Home Screen pages while you work. The app still opens if you look for it. You'll find it under **Settings › Focus**.
 
-For stronger blocking than Screen Time provides, several third-party apps offer more control.
+**Shortcuts** can run an action whenever you open an app. Make an automation of the type **App**, choose **Is Opened**, and let it show an alert such as "What for?". It is a home-made pause. It can't close the app, and you can dismiss it.
 
-### Opal
+## When do I need a blocker app?
 
-**Price:** Free basic; paid premium
+Screen Time falls short in three cases:
 
-Opal is the most polished third-party blocker for iPhone. Create Focus Sessions that block selected apps, with options ranging from gentle (a reminder screen) to strict (Deep Focus, which is nearly impossible to bypass).
+| What is missing | Apps that do it | Price at the time of writing |
+|---|---|---|
+| One app at a time, on iOS 27 | Respite, ScreenZen | Free |
+| A block you can't cancel | Opal (Hard Mode), Freedom (Locked Mode) | Paid plans, around $40 to $100 a year |
+| Phone and computer together | Freedom | Free for sessions up to two hours; around $40 a year for the rest |
 
-- **Deep Focus mode** — Cannot be overridden until the session ends
-- **App groups** — Block categories of apps together
-- **Session scheduling** — Automatic blocking at specific times
-- **Usage insights** — See your patterns and progress
+The full list, from strict to gentle, is in [best app blockers](/blog/best-app-blocker/).
 
-### One Sec
+## What if I keep turning the block off?
 
-**Price:** Free basic; paid premium
+That tells you something. A block is good at protecting time you planned. It is bad at the thirty small opens you never decided to make, and you will switch it off to get to the one that matters.
 
-One Sec takes a different approach — instead of blocking, it shows a breathing exercise before opening selected apps. You pause, breathe, and then decide whether to proceed.
+For those, put a pause in front of the app instead. **Respite** is our free app for this. You pick the apps one by one, Apple's Screen Time screen appears before they open, and you decide. You can also give an app a daily limit. Choose "Lock at my limit" for it, and the app is locked until midnight once the time is used; a few more minutes then take a short wait. It needs no account unless you want sync.
 
-- **Breathing intervention** — Brief pause before each app open
-- **Research-backed** — Based on behavioral science findings
-- **No hard blocking** — You always have the choice to proceed
-- **Tracking** — See how often you turn back (premium)
+A pair that works for many people: a schedule for the night, a pause for the day.
 
-### Freedom
+**ScreenZen** and **One Sec** do similar things in their own way. See [apps like One Sec](/blog/one-sec-alternatives/).
 
-**Price:** Paid subscription (see Freedom's site for current pricing)
+## What about my child's iPhone?
 
-Freedom blocks apps and websites across all your Apple devices simultaneously. Its Locked Mode prevents you from disabling blocks until the session ends.
+Use Family Sharing. You set the limits and the passcode from your own phone, under your child's name in Screen Time. Apple changed parts of the parental controls in iOS 27, so follow Apple's own guide for the exact steps, and talk about the rule before you set it. Our [guide for parents](/blog/screen-time-for-parents/) covers that conversation.
 
-- **Cross-platform sync** — Block across iPhone, Mac, and other devices
-- **Locked Mode** — Cannot disable blocks during a session
-- **Scheduled sessions** — Automatic blocking at set times
-- **Website blocking** — Covers Safari and other browsers too
+## Next step
 
-### Clearspace
+Do it now, while the page is open: one category, one time, one passcode. If you find yourself ignoring it by the weekend, [download Respite](/download/) and try a pause on that same app.
 
-**Price:** Freemium
+Sources (accessed 23 December 2026): Apple's iPhone User Guide for iOS 27: [set up Screen Time](https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/27/ios/27), [schedules and time allowances](https://support.apple.com/guide/iphone/set-schedules-and-time-allowances-iphb0c7313c9/27/ios/27), [Screen Time passcode](https://support.apple.com/guide/iphone/create-change-remove-a-screen-time-passcode-iph272b4c4bd/27/ios/27).
 
-Clearspace requires you to complete a physical exercise (pushups, squats) before unlocking blocked apps. Your camera verifies the exercise.
-
-- **Physical friction** — Exercise requirement before app access
-- **Camera verification** — Ensures you actually did the exercise
-- **Creative approach** — Different from other blocking methods
-- **Limitations** — Impractical in public places, meetings, or bed
-
-## Is there a gentler alternative to blocking apps?
-
-Here's something worth considering before committing to a blocking strategy: **many people eventually stop using their app blockers.**
-
-The psychology is straightforward. When you block access to something, your brain wants it more (psychological reactance). You start finding workarounds — disabling the blocker, using the website instead, checking on a different device. The block becomes an adversary rather than an ally.
-
-Mindful pause apps take a different approach. Instead of preventing access, they create a brief moment of awareness before you open an app. You see a prompt — a question about your intention, a reminder of your goals, a breathing exercise — and then choose consciously whether to proceed.
-
-The difference is subtle but significant:
-- **Blocking says:** "You can't have this." → Your brain: "But I want it."
-- **Mindful pause says:** "Do you actually want this right now?" → Your brain: "Hmm, not really."
-
-Many people find a pause easier to keep up than a block, because it builds awareness rather than relying on outside restriction (see our look at [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/)). You're developing the skill of catching yourself — a skill that transfers beyond any single app.
-
-### Respite on iPhone
-
-Respite is a free mindful pause app for iPhone, Android, Chrome and Firefox. On iPhone it is [on the App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), built on Apple's Screen Time API, and it adds an app lock that refreshes at midnight for daily limits. It tracks your usage with history kept on your device, needs no account (sign in only if you want sync), and helps you build awareness rather than dependence on a blocker.
-
-Other pause-based options on iOS are One Sec (paid) and ScreenZen (free). For more, see the [Apple Screen Time alternatives](/blog/apple-screen-time-alternatives/) guide.
-
-## What is the best way to block apps on iPhone?
-
-The most effective approach for most people isn't pure blocking or pure mindfulness — it's a combination:
-
-1. **Use a Screen Time Schedule** (Downtime on older iOS) for sleep hours (hard block when you should be sleeping)
-2. **Use Focus modes** during work or study (reduce distractions during focused time)
-3. **Use a mindful pause app** for general daily use (build awareness throughout the day)
-4. **Reserve hard blocking** for high-stakes periods (exams, deadlines, digital detox weekends)
-
-This gives you the best of both worlds: firm boundaries when they matter most, and habit-building awareness the rest of the time.
-
-## Troubleshooting Common Issues
-
-**"I keep tapping 'Ignore Limit'"** — Have someone else set your Screen Time passcode. Remove yourself from the temptation loop.
-
-**"My Screen Time Schedule (Downtime) blocks apps I need"** — Review your Always Allowed list. Add essential apps there while keeping distracting ones blocked.
-
-**"My kids bypass Screen Time"** — Set a Family Sharing Screen Time passcode they don't know. Consider using Guided Access for younger children.
-
-**"I just switch to Safari when apps are blocked"** — Add website limits under Screen Time > Content & Privacy Restrictions > Web Content. On iOS 27, a time allowance also covers an app's own website when the app declares one. Or use Freedom for cross-platform website blocking.
-
-**"I disable the blocker entirely"** — This is the core limitation of blocking. Consider switching to or supplementing with a mindful pause approach, which works with your psychology rather than against it.
-
-## Getting Started
-
-Start with what's free and built-in. Set up Screen Time allowances for the categories your two or three most distracting apps are in (on older iOS, App Limits can pick the apps themselves). Set a passcode. Give it a week.
-
-If you find yourself constantly bypassing limits, that's useful data — it means blocking alone isn't matching how your brain works. Try adding a mindful pause approach alongside or instead of hard blocking.
-
-The goal isn't a phone you can't use. It's a phone you use on purpose.
-
-Next step: once your limits are set, [download Respite](/download/) to add a pause on the apps you keep reaching for. Comparing blockers? See the [best app blockers of 2026](/blog/best-app-blocker/).
-
----
-
-## Related Articles
-
-- [Best App Blocker 2026: Blockers vs Mindful Alternatives](/blog/best-app-blocker/)
-- [Mindful Tech Interventions vs App Blocking: What Works Better](/blog/mindful-tech-interventions-vs-blocking/)
-- [How to Reduce Screen Time: 10 Science-Backed Strategies](/blog/how-to-reduce-screen-time/)
-- [Screen Time for Parents: The Complete Family Guide](/blog/screen-time-for-parents/)
-- [Respite vs Opal: Free Mindful Pause vs Premium iOS Blocker](/blog/respite-vs-opal/)
+## Related articles
+
+- [Apple Screen Time alternatives](/blog/apple-screen-time-alternatives/)
+- [Focus session apps for iPhone](/blog/focus-session-app-iphone/)
+- [Do app blockers work?](/blog/do-app-blockers-work/)

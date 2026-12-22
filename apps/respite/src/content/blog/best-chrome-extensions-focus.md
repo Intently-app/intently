@@ -1,198 +1,147 @@
 ---
-title: 'Best Chrome Extensions for Focus in 2026'
-description: 'The best Chrome extensions to block distractions: Respite, StayFocusd, LeechBlock, News Feed Eradicator, Unhook and more, compared.'
+title: 'Best Chrome Extensions for Focus in 2026: 7 Free Picks'
+description: 'The best Chrome extensions for focus, by what distracts you: StayFocusd, LeechBlock, Unhook, Respite and more. What each one does and when to skip it.'
 pubDate: 2026-02-28
-updatedDate: 2026-11-01
+updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'The best Chrome extension for focus depends on your approach. Respite adds a free, mindful pause before the sites you pick, StayFocusd and LeechBlock are the best free hard blockers, and News Feed Eradicator and Unhook YouTube remove the addictive feeds while keeping the useful parts of Facebook, X and YouTube. Most people do best combining two.'
+answer: 'The best Chrome extension for focus is StayFocusd if you want a daily limit with a hard stop, and LeechBlock if you want sites blocked at certain hours. For YouTube, Unhook hides recommendations and Shorts and leaves the videos. If you open sites without thinking, Respite puts a pause first. All four are free to add, and one or two are enough.'
 keyTakeaways:
-  - 'Respite''s Chrome extension is a free pause before distracting sites; no scheduling or time limits.'
-  - 'StayFocusd and LeechBlock are the best free blockers: time limits and flexible schedules.'
-  - 'News Feed Eradicator and Unhook YouTube remove feeds and recommendations instead of whole sites.'
-  - 'Freedom blocks across devices but is a paid subscription.'
-  - 'Pair one awareness tool with one or two targeted tools rather than stacking blockers.'
+  - 'Blocking hours: LeechBlock. Daily limit: StayFocusd. Opening on autopilot: Respite.'
+  - 'Unhook keeps YouTube useful by hiding everything that isn''t the video.'
+  - 'Allow the extension in Incognito, or your block has an open back door.'
+  - 'An extension covers the browser only. Your phone needs its own plan.'
 section: 'App Comparisons'
-tags: ['best chrome extensions focus 2026', 'chrome extension block social media', 'chrome extension reduce distractions', 'productivity extensions', 'focus chrome']
+tags: ['best chrome extensions for focus', 'focus extension', 'stay focused chrome extension', 'chrome extension block social media', 'chrome extension reduce distractions', 'productivity extensions']
 heroImage: '/images/blog/best-chrome-extensions-focus.jpg'
 heroImageAlt: 'Four browser windows in a rising row wearing horse blinkers, earmuffs, a sleep mask and a small bell.'
 faq:
-  - question: 'What is the best Chrome extension for blocking distracting websites?'
-    answer: 'It depends on your approach. For a pause that keeps the choice yours, Respite''s Chrome extension is free. For hard blocking, StayFocusd and LeechBlock are the most reliable free options. For targeted feed removal, News Feed Eradicator and Unhook YouTube remove the addictive parts and keep the useful ones.'
-  - question: 'Can Chrome extensions actually help you focus?'
-    answer: 'Yes, when the approach fits you. Extensions that block sites, add a pause or remove addictive feeds all add friction between the impulse and the distraction. Some people need hard enforcement, others do better with gentle awareness, so try one for two weeks before judging.'
-  - question: 'Is there a free Chrome extension to block social media?'
-    answer: 'Several. Respite (mindful pause), StayFocusd (daily time allowance), LeechBlock (schedule-based rules), News Feed Eradicator (removes the feed) and BlockSite''s free tier (simple URL blocking) cost nothing. Respite''s extension works without an account, and works in other Chromium browsers too.'
-  - question: 'What''s the difference between blocking and mindful Chrome extensions?'
-    answer: 'Blocking extensions prevent access to a site during set times or after a time limit. Mindful extensions like Respite show a brief pause before the site loads and let you decide. Blocking gives stronger immediate enforcement, while a pause is less likely to be switched off in frustration.'
-  - question: 'Do Chrome focus extensions slow down your browser?'
-    answer: 'Most focus extensions have a small impact. Lightweight ones such as News Feed Eradicator and Unhook YouTube barely register. Cross-device services like Freedom do more in the background and can be heavier. Check each extension''s permissions, and remove any you no longer use.'
-  - question: 'Can I use multiple Chrome focus extensions together?'
-    answer: 'Yes, but be selective. A good mix is one awareness tool, like Respite, plus one or two targeted ones, like News Feed Eradicator for feeds and Unhook YouTube for recommendations. Running several blockers at once can cause conflicts, so start with one and add others only if needed.'
-  - question: 'Can I block sites in Chrome without an extension?'
-    answer: 'You can edit your hosts file or use router-level blocking, but both are technical, inflexible and easy to forget about. For most people a Chrome extension is the easiest and most configurable option, since you can set schedules, allow breaks and turn it off when you need to. Extensions also work on every site without touching your network settings.'
-  - question: 'Should I block distracting sites or just remove the feeds?'
-    answer: 'If your problem is the infinite scroll and algorithmic feed, surgical tools such as News Feed Eradicator target that without blocking the useful parts of a site. If you have no productive reason to visit a site, blocking it entirely is simpler and more effective. A pause before the site opens sits between the two.'
+  - question: 'What is the "stay focused" Chrome extension?'
+    answer: 'It is called StayFocusd, spelled without the e. You give distracting sites a time limit, and it blocks them when the time is used up. Its Nuclear Option blocks sites for a number of hours and can''t be cancelled. It is made by Sensor Tower and was updated in December 2026.'
+  - question: 'What is the best free extension to block websites in Chrome?'
+    answer: 'LeechBlock, if you want rules: sites you choose, hours you choose, a password in front of the settings. StayFocusd, if you would rather have a daily budget. Both can be added for free. If blocking makes you switch the extension off, try Respite, which pauses a site and lets you decide.'
+  - question: 'How do I stop myself from turning the extension off?'
+    answer: 'Use the lock that comes with it. LeechBlock can ask for a password or a random code before you change its settings. StayFocusd can make you complete a challenge first. Turn on "Allow in Incognito" as well. You can always remove an extension from Chrome, so choose a rule that you agree with on a good day.'
+  - question: 'Do focus extensions work in other browsers?'
+    answer: 'Chrome extensions usually also work in Edge, Brave, Opera and Vivaldi, which use the same base. LeechBlock, Unhook, Respite and Forest have Firefox versions too. In Safari you need something made for Safari; One Sec has an extension for it.'
 ---
 
-Desktop browsing has its own distraction problem, and a good Chrome extension is the cheapest fix. You sit down to work, open Chrome, and somehow end up 20 minutes into a Twitter thread about something you don't care about. Unlike phone habits (where you at least have to pick up a device), desktop distractions are one tab away at all times.
+You opened a new tab to look something up. Eleven minutes later you're watching a man restore an old axe.
 
-Chrome extensions can help — but they take wildly different approaches. Some block sites outright. Some add friction or pauses. Some surgically remove the addictive parts of websites while keeping the useful features. This guide covers the best options in each category. If you came here from StayFocusd, jump to our [StayFocusd alternatives](/blog/stayfocusd-alternatives/).
+A good focus extension steps in at that point. There are hundreds of them, and most do one of four things. Find the thing you need, and the choice gets easy.
 
-## Which Chrome extensions help you focus?
+## Which extension do I need?
 
-### Respite — Mindful Pause Before Distracting Sites
+| What happens | You need | Extension |
+|---|---|---|
+| "I go to the same sites all morning" | Blocked hours | LeechBlock |
+| "Ten minutes turn into an hour" | A daily budget | StayFocusd |
+| "The tab is open before I notice" | A pause | Respite |
+| "I need YouTube, but not all of it" | A cleaner page | Unhook |
+| "I need Facebook for one group" | No feed | News Feed Eradicator |
+| "I can't get started" | A timer | Forest |
+| "I want to know where my time goes" | Statistics | StayFree |
 
-**Price**: Free (optional Plus upgrade for sync) | **Approach**: Mindful intervention
+## The best focus extensions for Chrome
 
-Respite's Chrome extension brings the same mindful pause approach from its iPhone and Android apps to your browser, and it also works in other Chromium browsers and, as an add-on, in Firefox. When you navigate to a flagged site (social media, news, Reddit, whatever you've chosen), a full-screen intervention appears — a brief moment to take a breath and decide whether you actually want to be there.
+### LeechBlock: for fixed hours
 
-You can always proceed. The pause isn't a block — it's an awareness checkpoint. This matters because it means you never feel restricted, which avoids the psychological reactance that makes people bypass hard blockers. The extension follows Respite's philosophy: build internal awareness, not external dependence.
+**Price**: Free | **Also for**: Firefox, Edge, Brave, Opera, Vivaldi
 
-It's lightweight and needs no account (sign in only if you want sync across devices). The main limitation is that it's newer than some competitors and doesn't offer scheduling or time-limit features — it's purely the mindful pause.
+You write the rule: these sites, on weekdays, from 9 to 12, or no more than 20 minutes in every 4 hours. There is a lockdown button for starting at once, and you can put a password or a random code in front of the settings.
 
-**Rating: 4/5** — Best option for building lasting awareness. Free, with usage history kept on your device unless you sync.
+It looks like a tax form, and it is the most exact tool here.
 
-[Add Respite to Chrome](/download/)
+**Skip it if** you don't enjoy settings pages.
 
----
+### StayFocusd: for a daily budget
 
-### StayFocusd — Time-Based Blocking (The Classic)
+**Price**: Free to add | **Also for**: it can sync limits with Android
 
-**Price**: Free | **Approach**: Daily time limits per site
+You set a time limit for distracting sites, say 15 minutes a day. When it's used up, they are blocked. The **Nuclear Option** blocks sites for hours and can't be cancelled.
 
-StayFocusd has been around since 2011, and it's still one of the most popular focus extensions. The concept: you set a daily time allowance for distracting sites (say, 10 minutes combined for social media), and once you've used it up, those sites are blocked for the rest of the day.
+It is old, but it is looked after: it was updated in December 2026, and it can now hide Shorts too. If you searched for the "stay focused extension", this is the one. We compare it with others in [StayFocusd alternatives](/blog/stayfocusd-alternatives/).
 
-The "Nuclear Option" is its signature feature — a one-click block of all distracting sites for a set period, with no way to disable it. For people who need hard enforcement during work hours, it's brutally effective.
+**Skip it if** you find ways around things. A budget is only as good as your respect for it.
 
-The downsides: the interface is dated, the settings can be confusing, and it's easy to game (incognito mode, switching browsers). It also doesn't build any awareness — it just enforces limits. When the limit resets at midnight, old habits are right where you left them.
+### Respite: for the tab you didn't decide on
 
-**Rating: 3.5/5** — Reliable enforcement for those who need it. The Nuclear Option is genuinely useful for deadline crunch.
+**Price**: Free (optional Plus) | **Also for**: iPhone, Android and Firefox
 
----
+This is ours. You choose the sites, and a short pause appears before they load: a question, a breath, or how long you have been there today. Then you go on, or close the tab. If a pause isn't enough for one site, add a daily limit. It can also block Reels and Shorts and leave the rest of the site alone.
 
-### LeechBlock — Schedule-Based Blocking (Most Flexible)
+It works without an account. The same app is on your phone, so both places can follow the same idea.
 
-**Price**: Free | **Approach**: Time-based and schedule-based blocking
+For fixed hours, a schedule or a focus session blocks the site with no "continue" button. One schedule and sessions of up to 25 minutes are free. **Strict mode** removes the way past a used-up limit, and switching it off takes effect only at midnight.
 
-LeechBlock is the power user's blocking extension. You can create complex rules: block Twitter from 9 AM to 5 PM on weekdays, allow Reddit for 15 minutes per hour, block everything during custom focus sessions. The scheduling flexibility is unmatched.
+**Skip it if** you want one big blocklist and nothing else. LeechBlock is simpler for that.
 
-It's free, open-source, and the rule system is genuinely powerful. The interface isn't pretty, but it's functional. You can also set it to block after a daily time limit, similar to StayFocusd.
+### Unhook: for YouTube
 
-Like all blockers, the fundamental limitation is that it doesn't build self-regulation. It's external control. But if you want the most customizable free blocking extension, LeechBlock is it.
+**Price**: Free, donations | **Also for**: Firefox, Edge
 
-**Rating: 3.5/5** — The most flexible blocking rules available. Interface could use a refresh.
+Unhook hides what surrounds the video: the home feed, the sidebar, Shorts, comments, end screens. You choose which. Then YouTube is what you hoped it was: you search, you watch, it stops.
 
----
+Its developer says that it collects no data.
 
-### News Feed Eradicator — Surgical Feed Removal
+**Skip it if** you find videos mostly through recommendations and like it that way. More on this in [how to stop YouTube binges](/blog/stop-youtube-binge/).
 
-**Price**: Free | **Approach**: Removes feeds, keeps everything else
+### News Feed Eradicator: for sites you have to use
 
-This is one of the cleverest approaches in the category. News Feed Eradicator doesn't block Facebook, Twitter, YouTube, or Reddit — it removes their infinite scroll feeds and replaces them with an inspirational quote. You can still access your profile, messages, groups, and specific pages. You just can't mindlessly scroll.
+**Price**: Free, open source | **Also for**: Firefox
 
-This is brilliant because it targets the specific feature that drives compulsive use (the algorithmic feed) while preserving the legitimate value (messaging, groups, specific content). You can still use social media — you just can't lose yourself in it.
+It replaces the feed on social sites with a quote. The rest of the site stays. That suits people who need Facebook for the school group and nothing else.
 
-The limitations: it's a cat-and-mouse game with platform redesigns (sometimes the feed returns after a site update until the extension is updated), and it doesn't cover all platforms equally well. Facebook and Twitter coverage is solid. Other platforms vary.
+Its maker describes it as mostly finished. When a site changes its design, the feed can come back until there is an update, so check the list of supported sites on its store page.
 
-**Rating: 4/5** — The smartest approach for people who need social media but not the feed. Pairs perfectly with a mindful tool like Respite.
+**Skip it if** your trouble is on a site that it doesn't support.
 
----
+### Forest: for getting started
 
-### Unhook YouTube — Remove the Rabbit Hole
+**Price**: Free with ads; optional Plus | **Also for**: iPhone, Android, Firefox
 
-**Price**: Free | **Approach**: Removes recommendations, autoplay, and other addictive features
+Start a session, and a tree grows while you stay with your work. It is a timer with feelings, and its Deep Focus keeps you off other sites. It is for the moment you want to begin. See [apps like Forest](/blog/forest-app-alternatives/).
 
-YouTube is useful. YouTube's recommendation algorithm is a time vortex. Unhook YouTube lets you keep the former while disabling the latter. You can selectively remove: the recommendation sidebar, the home page feed, trending, autoplay, end screen cards, and comments.
+### StayFree: for the numbers
 
-The result is a YouTube where you search for specific videos and watch them — without the algorithm trying to pull you into an endless session. For people who use YouTube for learning, tutorials, or music but lose hours to "recommended" videos, this is transformative.
+**Price**: Free to add | **Also for**: Android, iPhone, Windows, Mac
 
-It's free, lightweight, and highly customizable. You can toggle individual features on and off to find your ideal balance.
+StayFree shows how long you spend on each site and adds your other devices to it. It also has limits and scheduled blocks. Use it for two weeks to find your real problem site, which often isn't the one you suspect.
 
-**Rating: 4/5** — Essential for anyone who uses YouTube but struggles with the rabbit hole. Free and highly configurable.
+## How do I set one up so that it lasts?
 
----
+1. **Choose one site**, not ten. The one you type without looking.
+2. **Add the extension from the Chrome Web Store** and check the maker's name, because names are easy to copy.
+3. **Read what it asks for.** A site blocker has to see the addresses you open. It doesn't need your contacts or your location.
+4. **Allow it in Incognito.** Open `chrome://extensions`, choose Details, and turn on "Allow in Incognito". Otherwise a private window goes around everything.
+5. **Lock the settings**, if the extension can, on a day when you feel sensible.
+6. **Check after two weeks.** If you removed it twice, choose a gentler kind.
 
-### Forest Chrome — Focus Timer With Trees
+## Can I use more than one?
 
-**Price**: Free, with a paid Plus subscription | **Approach**: Gamified focus timer
+Two work well when they do different jobs, such as Unhook for YouTube and a blocker for news in the morning. Two blockers for the same site only make it hard to find out why a page won't load.
 
-Forest's Chrome extension mirrors its mobile app: you plant a virtual tree when you start a focus session, and it dies if you visit a blacklisted site. Real trees get planted through a partnership with Trees for the Future.
+## Can I block sites in Chrome without an extension?
 
-The gamification is genuinely motivating for some people, and the environmental angle adds a sense of purpose. But it's a focus timer, not a general-purpose distraction tool — it only works during active focus sessions you choose to start. Between sessions, there's no protection.
+We found no site blocker in Chrome's own settings. You can log out of a site, delete its shortcut from the new-tab page, and turn off its notifications in Chrome's settings. It sounds like nothing, but having to log in again is a very good pause.
 
-**Rating: 3.5/5** — Fun and motivating for timed focus sessions. Not comprehensive for all-day distraction management.
+To block a site in every browser and in apps as well, you need a program on your computer. **Cold Turkey** (Windows and Mac) and **Freedom** do that; see [apps like Freedom](/blog/freedom-alternatives/).
 
----
+## What about my phone?
 
-### Freedom — Cross-Device Blocking (Premium)
+If you close the tab and pick up the phone, the extension did its job and you didn't get your hour back. Set up the same rule there: the [block guides](/block/) cover the big apps on iPhone and Android, and Freedom blocks phone and computer in the same session.
 
-**Price**: Around $40/year at the time of writing (a lifetime plan is also sold) | **Approach**: Block sites across all devices simultaneously
+## Are there AI focus extensions?
 
-Freedom's Chrome extension is part of its broader cross-device blocking platform. Block a site on Chrome and it's also blocked on your phone, tablet, and other computers. This closes the "I'll just check on my phone" loophole.
+A few ask an AI model to judge whether a page fits the task you typed in, and block it if it doesn't. Before you add one, read its privacy label in the store, because it works by looking at your pages. We compare them in [best AI app blockers](/blog/best-ai-app-blockers-screen-time-apps-2026/).
 
-The "Locked Sessions" feature prevents you from disabling blocks once started. For people who bypass single-device blockers by switching to another device, Freedom is the most comprehensive solution.
+## Next step
 
-The downsides: it's a paid subscription, it routes traffic through Freedom's servers (which some users find concerning for privacy), and — like all blockers — it doesn't build self-regulation skills.
+Pick the row in the first table that sounds like you, and add that one extension. If it was "the tab is open before I notice", [get Respite](/download/) for Chrome or Firefox.
 
-**Rating: 3.5/5** — Best for people who need blocking across multiple devices. The subscription price is justified if you need cross-device enforcement.
+Sources (accessed 23 December 2026): the Chrome Web Store pages of [StayFocusd](https://chromewebstore.google.com/detail/stayfocusd/laankejkbhbdhmipfmgcngdelahlfoji) and [Unhook](https://chromewebstore.google.com/detail/unhook-remove-youtube-rec/khncfooichmfjbepaaaebmommgaepoid), [LeechBlock](https://www.proginosko.com/leechblock/), [News Feed Eradicator](https://github.com/jordwest/news-feed-eradicator), [Forest](https://www.forestapp.cc/), [StayFree](https://stayfreeapps.com/). Something out of date? Tell us at support@liveintently.app.
 
----
+## Related articles
 
-### BlockSite — Simple URL Blocking
-
-**Price**: Free (limited) / Premium available | **Approach**: URL blocklist
-
-BlockSite is the simplest option: add URLs to a blocklist, and they're blocked. No time limits, no schedules, no nuance. Block it or don't.
-
-The free version covers basic blocking with a limited number of sites. The premium version adds scheduling, password protection, and more sites. It's straightforward but lacks the sophistication of LeechBlock's rules or the awareness-building of mindful tools.
-
-**Rating: 3/5** — Good for people who want dead-simple blocking. Nothing more, nothing less.
-
----
-
-## Comparison Table
-
-| Extension | Approach | Price | Best For |
-|-----------|----------|-------|----------|
-| **Respite** | Mindful pause | Free (optional Plus) | Building lasting awareness |
-| **StayFocusd** | Time limits | Free | Daily time allowances |
-| **LeechBlock** | Schedule blocking | Free | Complex custom rules |
-| **News Feed Eradicator** | Feed removal | Free | Keeping social media without the feed |
-| **Unhook YouTube** | Feature removal | Free | YouTube without the rabbit hole |
-| **Forest** | Gamified timer | Free + paid Plus | Timed focus sessions |
-| **Freedom** | Cross-device blocking | ~$40/yr | Multi-device enforcement |
-| **BlockSite** | URL blocklist | Free/Premium | Dead-simple blocking |
-
-## Which Chrome focus extension should I choose?
-
-**For building lasting habits**: Start with Respite. The mindful pause approach builds self-regulation that persists even when you stop using the extension.
-
-**For surgical precision**: News Feed Eradicator + Unhook YouTube is a powerful combination. You keep the useful parts of social media and YouTube while removing the parts designed to trap you.
-
-**For hard enforcement during work**: StayFocusd's Nuclear Option or LeechBlock's scheduled blocking gives you guaranteed distraction-free periods.
-
-**For complete coverage**: Freedom blocks across all devices. Pair it with a mindful tool for the times when you're not in a blocked session.
-
-Most people do best with a combination: one awareness tool (Respite) plus one or two targeted tools (News Feed Eradicator, Unhook YouTube) for the specific platforms that waste the most time.
-
----
-
-## Getting Started
-
-Pick one extension from this list and try it for two weeks. If you're unsure where to start, [download Respite](/download/) and add its Chrome extension: it's free and lightweight, and the mindful pause approach is built to make the habit stick. For phones too, see the [best screen time apps](/blog/best-screen-time-apps-2026/) or the [best app blockers](/blog/best-app-blocker/).
-
-[Take the Phone Habit Quiz](/quiz/)
-
----
-
-## Related Articles
-
-- [Best Screen Time Apps 2026](/blog/best-screen-time-apps-2026/)
-- [StayFocusd Alternatives 2026](/blog/stayfocusd-alternatives/)
-- [Do App Blockers Actually Work?](/blog/do-app-blockers-work/)
-- [The Science of Friction](/blog/science-of-friction/)
-- [Be More Productive Without Deleting Social Media](/blog/productive-without-deleting-social/)
-
----
-
-*Last updated: November 1, 2026. We regularly review and update this guide to ensure accuracy. Have a suggestion or correction? Email us at support@liveintently.app*
+- [StayFocusd alternatives](/blog/stayfocusd-alternatives/)
+- [Digital wellbeing at work](/blog/digital-wellbeing-at-work/)
+- [How to reduce screen time](/blog/how-to-reduce-screen-time/)

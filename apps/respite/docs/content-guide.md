@@ -29,7 +29,9 @@ into installs (conversion). Never trade truth for any of them.
 - **Schedules and focus sessions are real blocks** on all platforms: while one runs, the screen has no "continue" button.
   Only the pause can always be passed, so don't write "Respite never blocks" or "you can always continue" about the app
   as a whole. Each schedule has a free "Lock it" switch, set on a phone: while the schedule runs, it can't be switched off
-  or edited. A focus session can be ended in the app. The browser extension also has a strict mode: no way past a used-up
+  or edited. A focus session can be ended in the app. A daily limit locks an app only if the person
+  chose "Lock at my limit" for it (the default is a pause on every open; "Pause at my limit" and "Just remind me" don't
+  lock). It then locks until midnight, but a few more minutes can be taken after a wait. Never call a limit unbreakable. The browser extension also has a strict mode: no way past a used-up
   limit, and switching it off takes effect at midnight. The phones have no such switch to show. Free: 1 schedule, sessions
   up to 25 minutes, day and week history. Plus: more schedules, longer sessions, the month view.
 - No ads.

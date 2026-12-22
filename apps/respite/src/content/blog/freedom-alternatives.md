@@ -113,7 +113,7 @@ It costs more than twice as much as Freedom and doesn't cover Windows, so it onl
 
 **One Sec** asks you to breathe before an app opens. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) reported 57% fewer openings. Look at it if your problem is reaching for the phone, not staying on it. More in [apps like One Sec](/blog/one-sec-alternatives/).
 
-**Forest** grows a tree while you leave your phone alone. It is a timer for one work session, not protection for the rest of the day.
+**Forest** grows a tree while you leave your phone alone. It is mainly a timer for one work session; its Time Guard can also block an app at set hours, one for free.
 
 ## How do I replace Freedom for free?
 

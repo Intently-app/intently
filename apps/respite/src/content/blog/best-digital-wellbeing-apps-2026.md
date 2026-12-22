@@ -1,279 +1,150 @@
 ---
-title: 'Best Digital Wellbeing Apps 2026: 11 Free and Paid Picks'
-description: 'The 11 best digital wellbeing apps for Android, iPhone, Chrome and Firefox in 2026: what each costs, what it limits and who it suits, in one table.'
+title: 'Best Digital Wellbeing Apps 2026, by What You Need'
+description: 'The best digital wellbeing apps for iPhone, Android and browsers in 2026, sorted by the problem they solve, with what is free and who should skip each one.'
 pubDate: "Jan 12 2026"
 updatedDate: 2026-12-23
+author: "Respite Team"
+answer: 'The best digital wellbeing apps in 2026 are Respite for opening apps on autopilot, ScreenZen for free limits with a lock, Freedom for blocking a phone and computer together, StayFree for statistics and Forest for focused work. Start with the free tool already on your phone, Apple Screen Time or Google Digital Wellbeing, and add one app only for what it lacks.'
+keyTakeaways:
+  - 'Choose by problem: autopilot, overtime, no overview, or no focus.'
+  - 'Apple Screen Time and Google Digital Wellbeing are free and worth setting up first.'
+  - 'Respite and ScreenZen are free on iPhone and Android.'
+  - 'One app you keep beats three you installed on Sunday.'
+section: "App Comparisons"
+tags: ["digital wellbeing apps", "best digital wellbeing apps", "digital wellbeing", "digital wellbeing extension", "screen time apps", "mindful tech", "productivity"]
 heroImage: '/images/blog/best-digital-wellbeing-apps-2026.jpg'
 heroImageAlt: 'Eleven differently shaped apothecary jars on a diagonal shelf; one glows softly with a small acorn inside.'
-author: "Respite Team"
-answer: 'The best digital wellbeing apps in 2026 are Respite (free, a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), Google Digital Wellbeing (built into Android), Apple Screen Time (built into iPhone), Freedom and Opal for hard blocking, One Sec for a breathing pause and Forest for focus sessions. The right one depends on whether you want awareness or enforcement.'
-keyTakeaways:
-  - 'Best free pick: Respite (iPhone, Android, Chrome, Firefox), with an optional Plus for sync.'
-  - 'Best built-in: Google Digital Wellbeing on Android, Apple Screen Time on iPhone.'
-  - 'Best for hard blocking: Freedom (all devices) or Opal (iPhone, Android, Mac).'
-  - 'Best breathing pause: One Sec; best focus timer: Forest.'
-  - 'Built-in tools are easy to bypass, so most people outgrow them.'
-tags: ["digital wellbeing", "screen time apps", "app reviews", "mindful tech", "productivity", "mindful phone app free"]
 faq:
-  - question: 'What is the best digital wellbeing app?'
-    answer: 'It depends on what you need. Respite is a strong free choice if you want a mindful pause before distracting apps on iPhone, Android, Chrome and Firefox. Freedom or Opal suit people who want hard blocking, One Sec is a paid breathing pause, and the built-in Digital Wellbeing and Screen Time are fine for basic stats.'
   - question: 'What is a digital wellbeing app?'
-    answer: 'A digital wellbeing app helps you use your phone more intentionally. Some track screen time, some set limits or block apps, and some, like Respite and One Sec, add a short pause before you open a distracting app so you choose on purpose.'
-  - question: 'Is Google Digital Wellbeing good enough?'
-    answer: 'For a first look at your habits, yes. It shows daily screen time, app timers, bedtime mode and Focus mode for free. But timers are easy to override and it offers nothing to help you change behavior, so many people move to a dedicated app after a few weeks.'
+    answer: 'It is an app that helps you use your phone or computer the way you meant to. Some show you how long you spend, some set limits or block apps, some start a focus timer, and some put a short pause before an app opens so that you decide on purpose. Google''s built-in Android tool is called Digital Wellbeing, which is where the name comes from for many people.'
   - question: 'What is the best free digital wellbeing app?'
-    answer: 'Respite, ScreenZen and the built-in tools (Google Digital Wellbeing, Apple Screen Time) are free. Respite adds a pause, tracking and streaks on iPhone, Android, Chrome and Firefox, with no ads and an optional Plus upgrade for sync. ScreenZen is a simple free countdown delay.'
-  - question: 'Are digital wellbeing apps safe for privacy?'
-    answer: 'It varies a lot. Screen time apps see which apps you use and when, so check whether an account is required and where data goes. Respite works without an account and keeps usage history on your device unless you turn on sync; Freedom and Opal require accounts.'
+    answer: 'Respite if you open apps without thinking: a pause, daily limits and streaks on iPhone, Android, Chrome and Firefox, without ads. ScreenZen if you want limits with a lock mode on iPhone, Android, Mac and Windows. For simple timers, the tools built into your phone are free and good enough.'
+  - question: 'Is there a digital wellbeing extension for the browser?'
+    answer: 'Yes. Respite has one for Chrome and Firefox, with a pause and daily limits for the sites you pick. LeechBlock is a free site blocker for Firefox, Chrome and Edge. StayFree and StayFocusd track and limit sites in Chrome, and Forest''s extension runs focus sessions in Chrome and Firefox.'
   - question: 'Do digital wellbeing apps actually work?'
-    answer: 'They can, if the approach matches your habit. Blocking works while it is on, time limits help if you honor them, and a pause before opening an app can interrupt autopilot: One Sec''s Max Planck study found a 57% drop in opens. Consistency matters more than the specific app.'
+    answer: 'They can, when the app fits the problem. A study of One Sec in PNAS reported 57% fewer openings with a pause before the app. That is one study of one app, so test for yourself. Whatever you choose, compare your phone''s own weekly report before and after two weeks.'
+  - question: 'Which digital wellbeing apps are good for teenagers?'
+    answer: 'Start with the phone''s own family tools, Family Sharing on iPhone or Google Family Link on Android, because the limits are set together with a parent. With older teenagers, let them choose the app and set it up together. Forest and Respite both reward good days, which helps.'
 ---
 
-The digital wellbeing space has gotten crowded, and honestly, most of the apps in it blur together. So we looked at eleven that are actually worth talking about -- each with a genuinely different philosophy on how to help you use your phone less (or at least more intentionally).
+Most lists of digital wellbeing apps rank ten apps from best to worst. That isn't how it works. An app that is perfect for someone who loses evenings to YouTube is useless for someone who checks Instagram sixty times a day.
 
-Here's what we found, and where each one is strongest. If you're new to the idea, our primer on [what digital wellbeing is](/blog/what-is-digital-wellbeing/) explains the basics.
+So find your problem first. It is one of four.
 
-## What makes a good digital wellbeing app?
+## Which problem do you have?
 
-Before jumping into individual apps, it's worth thinking about what separates a useful tool from one you'll uninstall in a week. A few things matter more than the rest:
+| What happens | You need | Start with |
+|---|---|---|
+| "I'm in the app before I decided to open it" | A pause | Respite, One Sec |
+| "I meant ten minutes, and it was an hour" | A limit | Built-in tools, ScreenZen |
+| "I don't know where the time goes" | An overview | Built-in report, StayFree |
+| "I can't work for half an hour without checking" | A focus session or a block | Forest, Freedom |
 
-- **Accurate, low-impact tracking** -- if the app itself drains your battery, that's a problem
-- Interventions that lead to real behavior change, not just guilt
-- A setup process you won't abandon halfway through
-- Respect for your data (this varies wildly across the category)
-- An approach that holds up over months, not just a motivated first weekend
+Not sure? Open your phone's report for last week. Many short visits mean the first row. A few long ones mean the second.
 
-Some apps nail all of these. Most nail one or two. Let's get into it.
+New to the idea? Read [what digital wellbeing means](/blog/what-is-digital-wellbeing/) first.
 
-## 1. Respite -- Best for Privacy-First Mindful Interventions
+## The best digital wellbeing apps, compared
 
-**Price:** Free, with an optional Plus upgrade for sync and extras
-**Platforms:** iPhone, Android, Chrome, Firefox
-**Approach:** Mindful interventions without blocking
+| App | Kind | Runs on | Price at the time of writing |
+|---|---|---|---|
+| **Apple Screen Time** | Limits, schedules, report | iPhone, iPad, Mac | Free, built in |
+| **Google Digital Wellbeing** | Timers, Focus, Bedtime, report | Android | Free, built in |
+| **Respite** | Pause, limits, streaks | iPhone, Android, Chrome, Firefox | Free; optional Plus |
+| **ScreenZen** | Wait, limits, lock | iPhone, Android, Mac, Windows | Free, donations |
+| **One Sec** | Breathing before apps | iPhone, Android, Mac, browsers | Free for one app; Pro around $20 a year |
+| **StayFree** | Statistics, limits | Android, iPhone, Mac, Windows, Chrome | Download is free; other prices not stated |
+| **Forest** | Focus timer | iPhone, Android, Chrome, Firefox | Free; optional Plus |
+| **Freedom** | Blocking everywhere | Mac, Windows, iPhone, Android, Chromebook | Free plan; around $40 a year |
+| **Opal** | Polished blocking | iPhone, Android, Mac | Free plan; Pro around $100 a year |
 
-### The Philosophy
+## Start here: the tool you already have
 
-Respite doesn't block anything. That's the whole point. Instead, when you open a tracked app, a full-screen prompt appears -- something like "Take a breath. Do you still want to open this?" It's a small moment of friction that interrupts the autopilot loop most of us are stuck in.
+**Apple Screen Time** and **Google Digital Wellbeing** show where your time goes and can limit it, for free.
 
-What's refreshing is the assumption baked into this design: you're a capable adult who can make your own choices. You just need a nudge to make those choices consciously rather than reflexively.
+Both have the same weakness. You set the rule, so you can remove it. The remedy is also the same: let someone else choose the passcode on iPhone, or the App limits PIN on Android. Our guides show how: [blocking apps on iPhone](/blog/how-to-block-apps-iphone/) and [making Digital Wellbeing stricter](/blog/google-digital-wellbeing-alternatives/).
 
-### Why It's Worth a Closer Look
+**Skip the rest of this page if** a daily limit is all you need and you respect it.
 
-The privacy design is what really sets Respite apart. Your usage history is stored on your device unless you turn on sync, and no account is needed (sign in with Google or Apple only if you want sync). In a category where most apps want you to create an account and hand over your usage data, this is a meaningful differentiator.
+## For autopilot: Respite and One Sec
 
-Beyond privacy, you choose which apps get the pause and can add optional daily limits and timers. The analytics are solid too, with clean charts showing usage trends and patterns over time.
+**Respite** is the app we make. You pick the apps, and in Chrome or Firefox the sites, and a short pause appears before they open. Then it is your choice. Around that you get daily limits, history, streaks and, on Android and in the browser, a block for Reels and Shorts only.
 
-On the downside, there's no web dashboard and no parental controls, and it isn't a hard blocker. Cross-device sync is part of the optional Plus upgrade rather than the free app.
+It is free without ads, and you need an account only for sync and the game. The optional Plus adds sync across up to five devices, more schedules and longer focus sessions.
 
-**Rating: 4.8/5**
+For fixed hours there are schedules and focus sessions, which have no "continue" button. One schedule and sessions of up to 25 minutes are free.
 
-[Download Respite](/download/)
+A schedule can be locked while it runs.
 
----
+**Skip it if** you want to block whole programs on a computer. In the browser it covers websites only.
 
-## 2. Freedom -- Best for Cross-Platform Blocking
+**One Sec** has a study behind it, [published in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120), which reported 57% fewer app openings. Before an app opens you breathe, turn the phone round or type a line of text. It covers one app for free.
 
-**Price:** Subscription, around $40 a year at the time of writing (a lifetime plan is also sold)
-**Platforms:** Windows, Mac, iOS, Android, Chrome
-**Approach:** Scheduled blocking across all devices
+**Skip it if** you need five apps covered and don't want a subscription. There are [free apps like One Sec](/blog/one-sec-alternatives/).
 
-Freedom is the heavy-hitter for people who want distractions gone -- not reduced, not paused, but gone. Schedule a focus session and the blocked sites and apps become inaccessible on every device simultaneously. Phone, laptop, browser. No loopholes.
+## For limits that hold: ScreenZen
 
-The scheduling feature is genuinely useful. You can set recurring blocks (say, social media off from 9-5 on weekdays), and the "locked mode" prevents you from disabling blocks once they're active. Pre-made blocklists for common categories save setup time.
+**ScreenZen** is free on four platforms and has daily limits, schedules, a wait before apps, and a lock mode that makes the rules hard to change.
 
-The trade-offs are real, though. It's one of the pricier options in this list. It requires a cloud account, which means your data isn't staying local. And the biggest philosophical issue: blocking doesn't teach you anything about why you reach for your phone in the first place. It works while the blocks are on, but when they're off, you're back to square one.
+**Skip it if** you mainly want to block websites in your browser. We found no extension for it.
 
-That said, if you're dealing with genuinely compulsive internet use and need hard boundaries, Freedom delivers on its promise.
+## For an overview: StayFree
 
-**Rating: 4.2/5**
+**StayFree** adds up your phone, your computer and Chrome in one set of charts. It can also limit apps per day or per session.
 
----
+**Skip it if** you already know the number. After a month of charts, another chart won't change anything.
 
-## 3. Forest -- Best for Gamified Focus
+## For focus: Forest and Freedom
 
-**Price:** Free, with a paid Plus subscription
-**Platforms:** iOS, Android, Chrome
-**Approach:** Gamification and virtual trees
+**Forest** grows a tree while you leave your phone alone, and kills it if you leave. You can plant with friends. The core is free; the free version shows some ads outside sessions.
 
-### Quick Take
+It can also block an app at set hours, one for free.
 
-You plant a virtual tree when you want to focus. Leave the app to check something distracting, and the tree dies. Stay focused, and it grows. Over time, you build a forest that represents your accumulated focus sessions.
+**Skip it if** you want to be asked each time you open an app. Forest has no pause like that that we could find. See [apps like Forest](/blog/forest-app-alternatives/).
 
-It sounds a bit silly, and it kind of is -- but it works for a lot of people, especially students. There's something about watching a tree wilt that creates just enough emotional stakes to keep you on task.
+**Freedom** blocks your phone and computer in the same session, so you can't escape from one to the other. The free plan has sessions of up to two hours. Schedules and Locked Mode are paid.
 
-### The Details
+**Skip it if** your distractions are on one device only. Something cheaper will do.
 
-The real-world tie-in is a nice touch: you can spend virtual coins to plant actual trees through a partnership with Trees for the Future. Social features let you plant trees with friends and compare forests, adding an accountability layer.
+## For people who like nice tools: Opal
 
-Where Forest falls short is depth. It doesn't track your overall phone usage or provide analytics. It's a focus timer with a charming skin, not a comprehensive wellbeing tool. And the gamification novelty does wear off for some people after a few weeks.
+**Opal** blocks by schedule, time or number of opens, and it is the best-looking app here. Hard Mode can't be cancelled, apart from one emergency pass a week, and it is in Pro, at around $100 a year.
 
-But for a free app, it's hard to argue with the value.
+**Skip it if** you only want limits. [Cheaper Opal alternatives](/blog/opal-alternatives/) do those.
 
-**Rating: 4.5/5**
+## What about privacy?
 
----
+These apps see which apps you open, and when. Before you install one, check:
 
-## 4. Digital Wellbeing (Google) -- Best Free Built-In Option
+- Does it work without an account?
+- What does its store page say it *shares*?
+- Can you delete your data from inside the app?
 
-**Price:** Free (pre-installed on Android)
-**Platforms:** Android only
-**Approach:** Usage tracking with optional app timers
+With Respite, your usage history stays on your device unless you turn on sync, and no account is needed for the core. More questions to ask are in [privacy-first screen time tracking](/blog/privacy-first-screen-time-tracking/).
 
-This one's already on your Android phone. No download, no setup. Open it in Settings, and you'll see your daily screen time, most-used apps, and notification counts.
+## Do I need more than one?
 
-You can set app timers (the icon grays out when you hit your limit) and enable a focus mode that pauses specific apps temporarily. The bedtime mode -- which turns the screen grayscale and activates Do Not Disturb -- is actually one of its better features for building sleep habits.
+Usually two at most: the built-in tool for nights, and one app for your main problem. More than that and you spend your evenings adjusting wellbeing apps, which is not the idea.
 
-Here's the honest assessment: it's bare-bones. The app timers are trivially easy to override (one tap on "ignore limit"), there's nothing psychology-informed about the approach, and your data is going to Google. For someone just starting to pay attention to their screen time, it's a decent first step. For anyone looking for something that will genuinely shift their habits, you'll outgrow it fast.
+Don't put two pauses or two limits on the same app. You won't know which one is speaking.
 
-**Rating: 3.8/5**
+## How do I know that it works?
 
----
+1. Before you start, write down last week's daily average from your phone's own report.
+2. Use one app, on two or three problem apps, for two weeks.
+3. Compare. Look at the number of opens as well as the minutes.
+4. Ask one question the report can't answer: did you do something with the time that you liked?
 
-## 5. Screen Time (Apple) -- Best for iPhone Families
+If nothing moved, change the kind of tool, not the brand. Our [time calculator](/screen-time-calculator/) shows what a smaller number would give you over a year.
 
-**Price:** Free (pre-installed on iOS)
-**Platforms:** iOS, macOS
-**Approach:** Usage tracking with app limits
+## Next step
 
-Apple's built-in option is a step up from Google's, particularly when it comes to family features. Parents can view kids' usage remotely, set limits, approve app downloads, and control who kids communicate with during downtime. If you're managing a household of iPhones and iPads, it's genuinely useful.
+Set one limit in your phone's own settings today. If you open the app anyway without noticing, [download Respite](/download/) and add a pause.
 
-For individual adult use, it's less compelling. The tracking is detailed enough (breakdowns by app, category, and time period across all Apple devices on your Apple ID), and scheduling (Screen Time Schedule, called Downtime on iOS 26 and earlier) works fine. But like Google's tool, the limits are easy to bypass, and there's nothing here that helps you understand or change the behavioral patterns driving your screen time.
+Sources (accessed 23 December 2026): [Digital Wellbeing help](https://support.google.com/android/answer/9346420), [ScreenZen](https://www.screenzen.co/), [One Sec platforms](https://one-sec.app/platforms/), [StayFree](https://stayfreeapps.com/), [Forest](https://www.forestapp.cc/), [Freedom plans](https://freedom.to/premium), [Opal pricing](https://opalapp.com/pricing). Something out of date? Tell us at support@liveintently.app.
 
-Worth using if you're already in the Apple ecosystem and want basic visibility. Not enough on its own if you're serious about changing habits.
+## Related articles
 
-**Rating: 4.0/5**
-
----
-
-## 6. Opal -- Best for Aesthetics-Minded Focus
-
-**Price:** Free basic; Opal Pro around $100/year
-**Platforms:** iPhone, Android, Mac
-**Approach:** App blocking during scheduled focus sessions
-
-Opal is, without question, the most beautiful app on this list. The interface is minimalist and calming in a way that feels intentional rather than trendy. If design matters to you (and for a tool you're supposed to interact with daily, it probably should), Opal stands out.
-
-Functionally, it's a focus-blocking app with smart scheduling -- it learns your patterns and suggests focus times. The "focus score" gives you a daily rating of how well you stayed on task, and the gemstone reward system adds light gamification without feeling juvenile.
-
-The catch is the price. At around $100 a year for Pro, it's one of the most expensive options here, and the free tier is quite limited. And like Freedom, the underlying approach is blocking rather than building awareness, which limits its long-term impact for some people.
-
-If you're doing knowledge work and you don't mind paying for premium software, Opal is a polished choice. For everyone else, it's a tough sell at that price point.
-
-**Rating: 4.3/5**
-
----
-
-## 7. One Sec -- Best for Breaking the Autopilot Loop
-
-**Price:** Limited free tier; paid subscription for the full app
-**Platforms:** iOS, Android
-
-One Sec does exactly one thing: it makes you take a breathing pause before opening chosen apps. Tap Instagram, and instead of the feed, you get a 5-second breathing exercise with a progress bar.
-
-That's it. That's the whole app.
-
-And honestly? For what it targets -- the unconscious, reflexive app-opening that accounts for a huge chunk of most people's screen time -- it's surprisingly effective. You can customize the breathing duration per app, and the tracking shows you how often you backed out after the pause versus continued to the app.
-
-It's not a comprehensive solution. There's no detailed analytics, no scheduling, no broader wellbeing features. If mindless opening is your main problem, One Sec is a sharp, affordable tool for that specific issue. If your relationship with your phone is more complicated, you'll need something more.
-
-No account or cloud connection required, which is a plus for privacy.
-
-**Rating: 4.1/5**
-
----
-
-## 8. StayFree -- Best Budget Option
-
-**Price:** Free with ads, with a paid premium tier
-**Platforms:** Android
-**Approach:** Usage tracking and app limits
-
-StayFree is the best option for Android users who want more than Google's built-in tools but aren't ready to pay for a premium subscription app. The free tier, while ad-supported, is genuinely functional -- you get detailed usage stats, daily/weekly/monthly breakdowns, app time limits, and even the ability to export PDF reports.
-
-The paid premium tier removes ads and unlocks a few extras, making it a low-cost paid option in the category. The interface isn't going to win any design awards, and customer support is limited, but for the price, it's hard to complain.
-
-If budget is a real constraint and you're on Android, start here.
-
-**Rating: 3.9/5**
-
----
-
-## 9. Clearspace -- Physical Exercise as Phone Friction
-
-**Price:** Freemium
-**Platforms:** iOS
-**Approach:** Embodied friction through physical exercise
-
-Clearspace asks you to do pushups, squats, or other exercises -- verified by your camera -- before opening distracting apps. It's a creative "embodied friction" concept: if you want to scroll TikTok badly enough to do 10 pushups, fair enough. Most of the time, the physical effort breaks the impulse entirely.
-
-Fitness-minded users find it genuinely engaging, and the friction is harder to dismiss than a timer or breathing exercise. The limitations are worth noting: it's iOS-only, some features sit behind a paywall, and it's impractical in many public settings. But as a creative alternative to the standard pause-and-breathe approach, it's worth trying.
-
-**Rating: 3.5/5**
-
----
-
-## 10. Nudge: open-source pauses for Android
-
-Platform: Android | Price: Free, open source
-
-Nudge puts a countdown, a breathing exercise or a hold-to-open button before the apps you pick. It can also block apps, set daily limits and schedules, and block Reels and Shorts. It is on F-Droid, has no ads, and says it has no internet access. (This section used to describe FlowBuddy as an open-source Android app. The FlowBuddy we can find is an iPhone app with a paid upgrade.)
-
-The trade-off is polish: it has many settings, and you need to be comfortable installing from F-Droid.
-
----
-
-## 11. Refocus: strict blocking on iPhone
-
-Platform: iPhone | Price: Free to start; Pro around $50 a year at the time of writing
-
-Refocus blocks apps and websites on a schedule, after a time limit or by place. Strict mode makes a block hard to undo: a passcode, an NFC tag, a wait, or a text you have to copy. It suits people who override anything softer.
-
-We found no Android version from the same developer. For the full comparison, see [Respite vs Refocus](/blog/respite-vs-refocus/).
-
----
-
-## Comparison Table
-
-| App | Best For | Price | Privacy | Approach |
-|-----|----------|-------|---------|----------|
-| **Respite** | Mindful interventions | Free (optional Plus) | Excellent | Awareness |
-| **Freedom** | Cross-platform blocking | ~$40/year | Fair | Blocking |
-| **Forest** | Gamified focus | Free + paid Plus | Good | Gamification |
-| **Digital Wellbeing** | Basic free option (Android) | Free | Poor | Tracking |
-| **Screen Time** | iPhone families | Free | Poor | Tracking + Limits |
-| **Opal** | Beautiful focus sessions | Pro ~$100/year | Good | Blocking |
-| **One Sec** | Breaking impulse habits | Free tier, then paid | Excellent | Breathing |
-| **StayFree** | Budget Android users | Free + paid premium | Fair | Tracking + Limits |
-
-## Which digital wellbeing app should you pick?
-
-It depends on what's driving your screen time problem -- and what kind of solution fits your personality.
-
-If privacy matters to you and you'd rather build awareness than have apps blocked, **Respite** is the strongest option. It treats you like an adult, keeps your data on your device unless you sync, and its intervention approach tends to stick. [Download Respite](/download/) to try it out, or see how it stacks up in our [best screen time apps roundup](/blog/best-screen-time-apps-2026/).
-
-If you need hard boundaries because willpower alone isn't cutting it, **Freedom** gives you the most robust cross-platform blocking available. It's a yearly subscription, but it's thorough.
-
-If you're a student or someone who responds well to game-like motivation, **Forest** is fun, affordable, and has the real-tree-planting angle going for it.
-
-If you're just getting started and want to spend nothing, use what's already on your phone -- **Screen Time** on iOS or **Digital Wellbeing** on Android. They're limited, but they'll give you a baseline understanding of your habits. On Android, our [free screen time apps guide](/blog/free-screen-time-app-android/) goes deeper; on iPhone, see the [Apple Screen Time alternatives](/blog/apple-screen-time-alternatives/).
-
-The honest truth is that no app will fix your screen time on its own. But the right tool, used consistently, can make the difference between scrolling on autopilot and actually choosing how you spend your time.
-
----
-
-Not sure where to start? Take our free [Phone Addiction Quiz](/quiz/) for a personalized recommendation on which approach fits you best.
-
----
-
-**Related Articles:**
-- [How to Reduce Screen Time: 10 Science-Backed Strategies](/blog/how-to-reduce-screen-time/)
-- [Phone Addiction Help Without Deleting Apps](/blog/phone-addiction-help/)
-- [Reduce Instagram Usage Without Deleting](/blog/reduce-instagram-usage/)
-- [Stop Twitter Doomscrolling](/blog/stop-twitter-doomscrolling/)
-- [Privacy-First Screen Time Tracking: Why It Matters](/blog/privacy-first-screen-time-tracking/)
-- [Understanding Digital Wellbeing](/blog/what-is-digital-wellbeing/)
-- [Best Screen Time Apps for Students](/blog/screen-time-apps-for-students/)
-
----
-
-*Last updated: November 1, 2026. We regularly review and update this guide to ensure accuracy. Have a suggestion or correction? Email us at support@liveintently.app*
+- [Best screen time apps](/blog/best-screen-time-apps-2026/)
+- [Best app blockers](/blog/best-app-blocker/)
+- [Digital wellbeing at work](/blog/digital-wellbeing-at-work/)
