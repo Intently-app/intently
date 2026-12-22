@@ -13,8 +13,8 @@ own policies: [iPhone](/privacy/), [Android](/privacy/android/) and
 ## The short version
 
 - The site shows no ads and doesn't sell data.
-- We measure visits and clicks with Google Analytics. Nothing you type or answer on the site is
-  sent to it.
+- We measure visits and clicks with Google Analytics. Nothing you type, and no quiz,
+  calculator or app score answer, is sent to it.
 - In the EEA, the UK and Switzerland, Google Analytics sets no cookies.
 - The contact form and the account deletion page send only what you type into them.
 
@@ -31,6 +31,7 @@ address, which Google doesn't store). It also counts a few actions on the site:
 - a finished quiz, calculator or app score, with only a broad result band (for example "mild",
   or "2 to 4 hours a day"), never your answers, ages, hours or chosen apps;
 - the first choice on the "time back" card: how much less time a day (for example "1 hour");
+- the app you pick under "What do you use now?" on the comparison page (for example "Opal");
 - a contact message sent, without anything you wrote in it.
 
 - **In the EEA, the UK and Switzerland** it runs in Google's Consent Mode with analytics storage
