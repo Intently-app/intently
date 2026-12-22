@@ -73,7 +73,7 @@ Rating: 4/5 — The most full-featured free option in this space.
 
 ScreenZen strips the concept down to its simplest form: a countdown timer (5-30 seconds) before you can open an app. No breathing exercises, no motivational prompts. Just a delay that makes you wait.
 
-This simplicity is both its strength and its weakness. Setup takes about two minutes, it barely uses any battery, and it's free on both platforms. But a plain countdown is easier to zone out through than a breathing exercise or mindful prompt. Users often report that the delays start to feel routine after a few weeks, which can erode effectiveness. There's also minimal tracking — you won't get much insight into how your habits are actually changing.
+This simplicity is both its strength and its weakness. Setup takes about two minutes, it barely uses any battery, and it's free on every platform it runs on. But a plain countdown is easier to zone out through than a breathing exercise or mindful prompt. Users often report that the delays start to feel routine after a few weeks, which can erode effectiveness. There's also minimal tracking — you won't get much insight into how your habits are actually changing.
 
 Still, for anyone who wants basic pause friction without paying for One Sec, it's one of the simplest free options available.
 

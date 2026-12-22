@@ -4,7 +4,7 @@ description: 'Looking for an Opal alternative? Respite, One Sec, ScreenZen and m
 pubDate: 2026-02-01
 updatedDate: 2026-11-17
 author: 'Respite Team'
-answer: 'The best Opal alternatives are Respite (free, a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), ScreenZen (free countdown delays on iOS and Android), One Sec (free for one app, Pro around $20 a year, a breathing pause) and Cold Turkey (around $40 one-time desktop blocking). Opal Pro costs around $100 a year and is iPhone-only, so most of these are cheaper or free.'
+answer: 'The best Opal alternatives are Respite (free, a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), ScreenZen (free countdown delays on iOS and Android), One Sec (free for one app, Pro around $20 a year, a breathing pause) and Cold Turkey (around $40 one-time desktop blocking). Opal Pro costs around $100 a year, so most of these are cheaper or free.'
 keyTakeaways:
   - 'Opal Pro is around $100/year, on iPhone, Android and Mac; Respite and ScreenZen are free alternatives.'
   - 'Respite runs on iPhone, Android, Chrome and Firefox; sign-in is optional and only needed for sync.'
@@ -204,7 +204,7 @@ Opal's strengths are real: a polished iPhone experience, a focus score, session-
 
 Here's how to narrow it down quickly:
 
-On a budget? Respite, ScreenZen, and Apple Screen Time are all free. Forest is a couple of bucks.
+On a budget? Respite, ScreenZen, and Apple Screen Time are all free. Forest is free, with a paid Plus.
 
 Want to build awareness, not just block things? Respite (mindful pauses), One Sec (breathing exercises), and ScreenZen (delays) all take a friction-based approach rather than hard blocking.
 

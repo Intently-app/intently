@@ -82,7 +82,7 @@ The app triggers a brief breathing exercise when you tap a flagged app. It's ele
 
 ScreenZen strips the concept to its bare essentials: a countdown timer (5-30 seconds) before apps open. No breathing exercises, no motivational prompts. Just a delay that makes you wait.
 
-Setup takes two minutes, battery impact is minimal, and it works on both platforms. The simplicity is both strength and weakness — a plain countdown is easier to zone out through than a mindful prompt, and users often report the delays feeling routine after a few weeks. Tracking is minimal.
+Setup takes two minutes, battery impact is minimal, and it works on phones and computers. The simplicity is both strength and weakness — a plain countdown is easier to zone out through than a mindful prompt, and users often report the delays feeling routine after a few weeks. Tracking is minimal.
 
 **Rating: 3.5/5** — The best free pause option on iOS. May need to be paired with other tools for long-term results.
 

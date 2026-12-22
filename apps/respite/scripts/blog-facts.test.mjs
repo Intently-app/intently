@@ -34,7 +34,7 @@ function section(app) {
 }
 
 test('Opal, ScreenZen and Forest are not described as phone-only', () => {
-	assert.deepEqual(hits(/ScreenZen (is|:) mobile only|Opal is (iPhone|iOS)-only|\*\*Opal\*\*[^\n]*\| (iOS|iPhone) \||\*\*ScreenZen\*\*[^\n]*\| iOS, Android \|/i), []);
+	assert.deepEqual(hits(/ScreenZen (is|:) mobile only|Opal[^.;]{0,80}(iPhone|iOS|Apple)[- ]only(?! users)|\*\*Opal\*\*[^\n]*\| (iOS|iPhone) \||\*\*ScreenZen\*\*[^\n]*\| iOS, Android \|/i), []);
 	const phoneOnly = /\b(iOS|iPhone|Apple|mobile)[- ]only(?! users)|No Android|Platforms?(:\*\*|\*\*:|:) (iOS|iPhone)(, Android)?( \||$)|\| iOS, Android(, Chrome)?$/i;
 	for (const app of ['Opal', 'ScreenZen', 'Forest']) {
 		const found = section(app);
