@@ -16,7 +16,7 @@ heroImage: '/images/blog/screenzen-alternatives.jpg'
 heroImageAlt: 'Four playground slides in a row, each ending in a different brake: sand, a bumpy chute, a puddle and a cushion.'
 faq:
   - question: 'Is ScreenZen really free?'
-    answer: 'Yes. ScreenZen says it is completely free on iPhone, Android, Mac and Windows and takes donations. It also sells a separate physical product. If a free app without a catch is what you were looking for, you already have one, and you should switch only for something it doesn''t do, such as covering websites in your browser.'
+    answer: 'Yes. ScreenZen says it is completely free on iPhone, Android, Mac and Windows and takes donations. If a free app without a catch is what you were looking for, you already have one, and you should switch only for something it doesn''t do, such as covering websites in your browser.'
   - question: 'What apps are like ScreenZen?'
     answer: 'Respite and One Sec are the closest: both step in when you open an app. Respite is free on iPhone, Android, Chrome and Firefox. One Sec is free for one app. On Android, Nudge and Pause do the same and are open source. Opal, Jomo and Freedom are stricter: they block, and some can''t be cancelled.'
   - question: 'Does ScreenZen have a browser extension?'
@@ -37,7 +37,7 @@ So this page won't tell you it is bad. It covers the three reasons people do mov
 |---|---|---|
 | "I don't notice the wait any more" | Respite, One Sec | The prompt changes, or asks something of you |
 | "Most of my time goes in the browser" | Respite, LeechBlock | Extensions for the browser |
-| "I wait, then open it anyway" | Opal, Freedom, Jomo | Blocks you can't skip |
+| "I wait, then open it anyway" | Opal, Freedom, Jomo | Strict modes you can't cancel, mostly paid |
 | "I want open-source code" | Nudge, Pause | Free on Android, code is public |
 
 ## How do they compare?
@@ -62,11 +62,11 @@ This is our app. It starts where ScreenZen does: a short pause before the apps y
 What is different:
 
 - **It works on websites.** The extension for Chrome and Firefox pauses the sites you pick and can set a daily limit.
-- **The pause changes.** On Android and in the browser you get a question one time, a breathing exercise or your own numbers the next, so it is harder to stop seeing it.
+- **The pause changes.** You get a question one time and your own numbers the next, and on Android and in the browser also a breathing exercise, so it is harder to stop seeing it.
 - **It can block just the feed.** On Android, Chrome and Firefox, Reels and Shorts can be blocked while the rest stays open.
 - **There is something to keep going for.** Streaks and a small game reward days under your limits. It needs a free sign-in and is optional.
 
-**What you would miss:** ScreenZen's Mac and Windows apps, and its lock mode. Respite doesn't cover desktop apps. On iPhone our pause is Apple's own Screen Time screen, so it doesn't change the way it does on Android.
+**What you would miss:** ScreenZen's Mac and Windows apps, and its lock mode. In Respite a schedule has no "continue" button, but you can edit the schedule. It doesn't cover desktop apps. On iPhone our pause uses Apple's own Screen Time screen, so it looks plainer: a text that changes, but no breathing animation.
 
 There is a one-screen version of this on the [compare page](/compare/#screenzen), and a longer one in [Respite vs ScreenZen](/blog/respite-vs-screenzen/).
 
@@ -76,7 +76,7 @@ There is a one-screen version of this on the [compare page](/compare/#screenzen)
 
 One Sec gives you something to do in the pause. You breathe, turn the phone round, look at yourself in the camera or type a line of random text. An action is harder to sleep through than a countdown.
 
-It also has what no other app here has: a [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) that reported 57% fewer app openings.
+It also has something we found for no other app here: a [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) that reported 57% fewer app openings.
 
 The catch is the price of the second app. If you use more than one, compare it with the [free apps like One Sec](/blog/one-sec-alternatives/).
 

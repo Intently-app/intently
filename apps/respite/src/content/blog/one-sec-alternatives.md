@@ -1,6 +1,6 @@
 ---
 title: 'Apps Like One Sec: 7 Alternatives, Most of Them Free (2026)'
-description: 'One Sec is free for one app only. These apps like One Sec pause as many apps as you want: what each one costs, what it adds and what you would miss.'
+description: 'One Sec is free for one app only. Here are the apps like One Sec that cover more apps for free, what each one adds, and what you would miss.'
 pubDate: 2026-02-01
 updatedDate: 2026-12-23
 author: 'Respite Team'
@@ -9,7 +9,7 @@ keyTakeaways:
   - 'One Sec is free for one app. If one app is your whole problem, you may not need to switch.'
   - 'Respite and ScreenZen are free for every app you add, on iPhone and Android.'
   - 'Nudge and Pause are free, open-source pause apps for Android.'
-  - 'One Sec keeps two real advantages: a published study and the widest choice of exercises.'
+  - 'One Sec keeps two real advantages: a published study and a choice of exercises.'
   - 'Use one pause app per phone. Two prompts in a row teach you to tap through both.'
 section: 'App Comparisons'
 tags: ['one sec alternatives', 'apps like one sec', 'one sec alternative android', 'one sec alternative free', 'screen time', 'mindful pause', 'digital wellbeing', 'free one sec alternative android']
@@ -19,7 +19,7 @@ faq:
   - question: 'Is there an app like One Sec but free?'
     answer: 'Yes. Respite and ScreenZen both put a pause before the apps you choose and are free for as many apps as you add. Respite works on iPhone, Android, Chrome and Firefox, ScreenZen on iPhone, Android, Mac and Windows. On Android there are also two free, open-source pause apps on F-Droid: Nudge and Pause. One Sec itself is free as long as you use it with one app.'
   - question: 'How much does One Sec cost?'
-    answer: 'One Sec is free for one app of your choice. One Sec Pro, which covers more apps, is around $20 a year at the time of writing, with monthly, family and lifetime options too. Prices are set in the stores and vary by country, so check the price inside the app before you subscribe. The One Sec browser extension is described as free.'
+    answer: 'One Sec is free for one app of your choice. One Sec Pro, which covers more apps, is around $20 a year at the time of writing. Prices are set in the stores and vary by country, so check the price inside the app before you subscribe. The One Sec browser extension is described as free.'
   - question: 'What is the best One Sec alternative for Android?'
     answer: 'Respite if you want a pause plus daily limits, usage history and streaks in one free app. ScreenZen if you want a pause with limits and a stricter lock mode. Nudge or Pause if open-source code matters most to you. One Sec is on Android as well, so there is no need to leave it just because you changed phones.'
   - question: 'Does pausing before an app opens really work?'
@@ -101,8 +101,8 @@ Neither asks for internet access, according to their F-Droid pages. You give up 
 Stay if one of these is you:
 
 - **One app is the whole problem.** The free version covers it.
-- **You want evidence.** One Sec is the only app here with a published study. It reported [57% fewer app openings](https://www.pnas.org/doi/10.1073/pnas.2213114120).
-- **You get bored of one exercise.** It offers breathing, a mirror, turning the phone, typing random text, journaling and more. No free app here has that range.
+- **You want evidence.** We found a published study for One Sec and for none of the others here. It reported [57% fewer app openings](https://www.pnas.org/doi/10.1073/pnas.2213114120).
+- **You get bored of one exercise.** It offers breathing, a mirror, turning the phone, typing random text, journaling and more.
 - **You browse in Safari.** Its extension covers Safari as well as Chrome, Firefox and Edge.
 
 Around $20 a year is a fair price for that. The free apps win when you want several apps covered and don't need the extras.
@@ -111,7 +111,7 @@ Around $20 a year is a fair price for that. The free apps win when you want seve
 
 1. **Pick two apps, not ten.** Take the ones you open without deciding to.
 2. **Set up the new pause** for those two.
-3. **Turn One Sec off for the same apps.** If you set it up with iPhone Shortcuts automations, delete those too, or both prompts will appear.
+3. **Turn One Sec off for the same apps.** If you made automations for it in Apple's Shortcuts app, delete those too, or both prompts will appear.
 4. **Wait two weeks** before you judge. In the first days any new screen gets your attention.
 5. **Check the count.** If you still open the app as often, change something: move it off the home screen, or add a daily limit.
 

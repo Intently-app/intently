@@ -4,7 +4,7 @@ description: 'Respite vs Refocus: a free pause and daily limits on iPhone, Andro
 pubDate: 2026-02-28
 updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'Pick Refocus if you use an iPhone and want strict blocking: scheduled or location-based blocks that need a passcode, an NFC tag or a typing challenge to undo. Pick Respite if you open apps on autopilot and want a free pause plus daily limits on iPhone, Android, Chrome and Firefox. Refocus stops you. Respite makes you notice, and leaves the choice to you.'
+answer: 'Pick Refocus if you use an iPhone and want strict blocking: scheduled or location-based blocks that need a passcode, an NFC tag or a typing challenge to undo. Pick Respite if you open apps on autopilot and want a free pause plus daily limits on iPhone, Android, Chrome and Firefox. Refocus guards its rules. Respite mostly makes you notice, and leaves the rest to you.'
 keyTakeaways:
   - 'Refocus is an iPhone blocker. Respite is a pause app for iPhone, Android, Chrome and Firefox.'
   - 'Refocus is free to start; Pro is around $50 a year at the time of writing.'
@@ -16,7 +16,7 @@ heroImage: '/images/blog/respite-vs-refocus.jpg'
 heroImageAlt: 'A turnstile that stops each entry, beside a tall notched candle burning down to its next mark.'
 faq:
   - question: 'Which is better: Respite or Refocus?'
-    answer: 'It depends on what goes wrong. Refocus is better when you have hours to protect and know you would override a soft reminder. Respite is better when you open apps without deciding to, because it steps in at that moment, and it also covers Android, Chrome and Firefox. Respite costs nothing for that, so it is the cheaper first try.'
+    answer: 'It depends on what goes wrong. Refocus is better when you have hours to protect and know you would override anything softer. Respite is better when you open apps without deciding to, because it steps in at that moment, and it also covers Android, Chrome and Firefox. Respite costs nothing for that, so it is the cheaper first try.'
   - question: 'Is Refocus free?'
     answer: 'It is free to download, with in-app purchases. Its App Store page lists Refocus Pro at around $50 a year at the time of writing, with monthly and family plans too; prices vary by country. Respite is free, with an optional Plus for sync, more schedules and longer focus sessions.'
   - question: 'Is Refocus on Android?'
@@ -35,7 +35,7 @@ Refocus and Respite both help you spend less time on your phone, and they are ne
 |---|---|---|
 | Platforms | iPhone, Android, Chrome, Firefox | iPhone; its page also mentions a Mac app |
 | Approach | A pause before apps, plus daily limits | Blocks, by time, schedule or place |
-| How hard to undo | Easy: you can continue | Hard: passcode, NFC tag, waiting, or copying text |
+| Getting past it | The pause: yes. A schedule or focus session: no "continue" button, but you can edit your rules | Hard: passcode, NFC tag, waiting, or copying text |
 | Reels and Shorts | Blocked on Android, Chrome and Firefox | Hidden in Safari |
 | Price at the time of writing | Free; optional Plus | Free to start; Pro around $50 a year |
 | Best for | Opening apps on autopilot | Hours you want protected |
@@ -62,11 +62,11 @@ That is real friction, and it is Refocus's best idea.
 
 ## How does Respite work?
 
-You pick the apps (and, in Chrome and Firefox, the websites), and a short pause appears before they open. You can always continue. You can add a daily limit; on iPhone the app then locks until midnight. It keeps your history and streaks, and shows how often you turned back. There are no ads.
+You pick the apps (and, in Chrome and Firefox, the websites), and a short pause appears before they open. You can continue past it. You can add a daily limit; on iPhone the app then locks until midnight. And you can block set hours: during a schedule or a focus session there is no "continue" button. It keeps your history and streaks, and shows how often you turned back. There are no ads.
 
 ## Where does Refocus win?
 
-- **Strictness.** Respite has nothing like the NFC tag.
+- **Strictness.** Respite blocks during a schedule too, but you can go into the settings and change it. Refocus guards the settings, and nothing in Respite is like the NFC tag.
 - **Place.** Blocks can depend on where you are.
 - **Fixed hours.** Study blocks and work hours are what it is made for.
 
@@ -74,7 +74,7 @@ You pick the apps (and, in Chrome and Firefox, the websites), and a short pause 
 
 - **Price.** The pause and the limits are free for as many apps as you like.
 - **Reach.** It covers Android, Chrome and Firefox as well as iPhone.
-- **It bends.** When you do need Instagram for a message, you go on, and nothing has to be switched off.
+- **It bends.** Outside your blocked hours, when you do need Instagram for a message, you go on, and nothing has to be switched off.
 
 ## What are the honest trade-offs?
 

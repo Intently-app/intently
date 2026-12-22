@@ -1,5 +1,5 @@
 ---
-title: 'Apps Like Freedom: 8 Free and Cheaper Alternatives (2026)'
+title: 'Apps Like Freedom: 7 Alternatives, Most of Them Free (2026)'
 description: 'Apps like Freedom for your phone and computer: Cold Turkey, LeechBlock, Respite, ScreenZen and Opal compared by price, devices and how strict they are.'
 pubDate: 2026-02-01
 updatedDate: 2026-12-23
@@ -9,7 +9,7 @@ keyTakeaways:
   - 'Freedom has a free plan: sessions up to two hours, synced across your devices.'
   - 'Computer only? Cold Turkey is around $40 once. LeechBlock is a free browser extension.'
   - 'Phone only? Respite and ScreenZen are free and work on iPhone and Android.'
-  - 'Nothing free matches one session that blocks every device at the same moment.'
+  - 'To block every device for longer than two hours, or on a schedule, Freedom''s paid plan is the one.'
 section: 'App Comparisons'
 tags: ['freedom alternatives', 'apps like freedom', 'freedom alternative free', 'freedom app alternative', 'freedom vs cold turkey', 'app blockers', 'screen time', 'digital wellbeing']
 heroImage: '/images/blog/freedom-alternatives.jpg'
@@ -85,7 +85,9 @@ We make Respite, so read this section with that in mind.
 
 Respite works at a different moment. Freedom removes the choice for a while. Respite puts a short pause before the app or site opens and leaves the choice with you. You can add a daily limit for the apps where a pause isn't enough, and on Android and in Chrome or Firefox you can block Reels and Shorts and keep the rest.
 
-**Where Freedom is better:** Respite is not a strict blocker. If you know you will press "continue" every time, choose Freedom or Cold Turkey. Respite also doesn't block desktop apps, only websites in the browser. Syncing your limits across up to five devices is part of the paid Plus.
+For fixed hours it can block as well: during a schedule or a focus session there is no "continue" button. One schedule and sessions of up to 25 minutes are free.
+
+**Where Freedom is better:** it can lock you out of changing your mind. In Respite you can edit your own rules, so if that is what you do, choose Freedom or Cold Turkey. Respite also doesn't block desktop apps, only websites in the browser. Syncing your limits across up to five devices is part of the paid Plus.
 
 It is worth trying if blocks have worked for you only while they were on. The longer comparison is [Respite vs Freedom](/blog/respite-vs-freedom/).
 

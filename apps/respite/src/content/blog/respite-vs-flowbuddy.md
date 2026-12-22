@@ -57,19 +57,19 @@ The timed unlock is the clever part: a pause at the start and an end you didn't 
 
 You pick the apps (and, in Chrome and Firefox, the websites). Before one opens, a short pause appears. On Android and in the browser it can be a question, a breathing exercise or your own numbers. On iPhone it is Apple's Screen Time screen, so it looks plainer.
 
-You can always go on. For apps where that isn't enough, you set a daily limit. On iPhone the app locks when the limit is used up and opens again at midnight.
+You can go on past the pause. For apps where that isn't enough, you set a daily limit, or block set hours with a schedule. On iPhone the app locks when the limit is used up and opens again at midnight.
 
 ## Where does FlowBuddy win?
 
 - **It is harder to skip.** You have to breathe before anything opens.
 - **Sessions end by themselves** after five or ten minutes.
-- **It does one job.** There is less to set up.
+- **It stays small.** Block, breathe, go in.
 
 ## Where does Respite win?
 
 - **More devices.** iPhone, Android, Chrome and Firefox.
-- **More for free.** No limit on how many apps get the pause.
-- **More to see.** Your history, streaks, and how often you turned back.
+- **Free for every app you add.** Plus is for sync and extras.
+- **Limits and streaks** around the pause, and a count of how often you turned back.
 
 ## What about privacy?
 

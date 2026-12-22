@@ -47,7 +47,21 @@ test('the extension has sign-in and the game, not "later"', () => {
 	assert.deepEqual(hits(/extension[^.]{0,120}(comes? later|later (extension )?update|not out yet|does not have them yet|will join|upcoming)/i), []);
 });
 
-test('FlowBuddy and Refocus are iPhone apps, not free Android ones', () => {
-	const old = (t) => /corrected|used to describe|that was wrong|we could not find|we found no|it is not\.|\bnone\b|for Android\?/i.test(t);
-	assert.deepEqual(hits(/FlowBuddy[^.|]{0,80}(open[- ]source|Android)|Refocus[^.|]{0,60}(iOS and Android|iOS, Android|on Android\b(?!\?))|(iOS|iPhone), Android \| Price: Freemium/i, old), []);
+/** Every line that is about the app: its own sections in any post, all of its comparison page, and lines that name it. */
+function about(app) {
+	const own = section(app);
+	const page = lines.filter((l) => l.at.includes(`respite-vs-${app.toLowerCase()}.md`));
+	return [...new Set([...own, ...page, ...lines.filter((l) => l.text.includes(app))])];
+}
+const HONEST = /corrected|used to describe|that was wrong|could not find|found (no|none|nothing)|unrelated|made by different/i;
+const wrong = (app, re) => about(app).filter((l) => re.test(l.text) && !HONEST.test(l.text) && !/^\s*- question:/.test(l.text)).map((l) => l.at);
+
+test('FlowBuddy is an iPhone app: not on Android, not open source', () => {
+	assert.ok(about('FlowBuddy').length > 40, 'there are lines to check');
+	assert.deepEqual(wrong('FlowBuddy', /\| FlowBuddy \|[^\n]*Android|FlowBuddy[^.|]{0,60}(\b(on|for|only on) Android|open[- ]source|community)|Platforms?:?\**:? *Android\b|open code/i), []);
+});
+
+test('Refocus is a strict iPhone blocker: not on Android, not a reminder app', () => {
+	assert.ok(about('Refocus').length > 40, 'there are lines to check');
+	assert.deepEqual(wrong('Refocus', /Refocus[^.|]{0,80}(remind|nudge|\bon (your )?Android)|(iOS|iPhone),? (and|or|,)? ?Android \||Platforms?:?\**:? *(iOS|iPhone), Android(?!, Chrome)|time budgets?\b|mindful reminder/i), []);
 });

@@ -4,10 +4,10 @@ description: 'How to limit screen time on Android for free: the built-in timers 
 pubDate: 2026-02-28
 updatedDate: 2026-12-23
 author: "Respite Team"
-answer: 'The best free screen time app for Android depends on what you want. To see and limit your time, use Google''s Digital Wellbeing, which is already on most phones. To stop opening apps without thinking, use Respite or ScreenZen, which put a pause first. For detailed charts across devices, use StayFree. For open-source code, use Nudge. All five are free to start.'
+answer: 'The best free screen time app for Android depends on what you want. To see and limit your time, use Google''s Digital Wellbeing, which is already on most phones. To stop opening apps without thinking, use Respite or ScreenZen, which put a pause first. For detailed charts across devices, try StayFree. For open-source code, use Nudge. Digital Wellbeing, Respite, ScreenZen and Nudge are free.'
 keyTakeaways:
   - 'Android has a free screen time limit built in: Settings, Digital Wellbeing, App timers.'
-  - 'Set the App limits PIN, or have a friend set it, so you can''t undo your own timer.'
+  - 'Have a friend set the App limits PIN. Then you can''t delete your own timer.'
   - 'Timers act after you have scrolled. A pause app acts before you open.'
   - 'Respite is free on Android with no ads, and works without an account.'
 section: "App Comparisons"
@@ -16,7 +16,7 @@ heroImage: '/images/blog/free-screen-time-app-android.jpg'
 heroImageAlt: 'A little free library box on a post holding small tools, beside a lamppost covered in blank flyers.'
 faq:
   - question: 'How do I set a screen time limit on Android?'
-    answer: 'Open Settings, then Digital Wellbeing and parental controls, then App timers or the dashboard. Pick an app and set its daily time. When the time is up the app closes and its icon dims until midnight. To stop yourself removing the timer, set the App limits PIN. Menu names differ a little between phone makers.'
+    answer: 'Open Settings, then Digital Wellbeing and parental controls, then App timers or the dashboard. Pick an app and set its daily time. When the time is up the app closes and its icon dims until midnight. To stop yourself removing the timer, set the App limits PIN and let someone else choose it. Menu names differ a little between phone makers.'
   - question: 'What is the best free screen time app for Android?'
     answer: 'For numbers and simple limits, Digital Wellbeing, because it is built in. For changing a habit, Respite: it puts a pause before the apps you choose and adds daily limits, history and streaks, free and without ads. ScreenZen is a good free choice too, with a lock mode if you want to be held to your rules.'
   - question: 'Is there a screen time app for Android without an account?'
@@ -27,7 +27,7 @@ faq:
     answer: 'Yes, and that is its weak spot. Delete the timer and the app opens again before midnight. If you keep doing that, set the App limits PIN and let someone else choose the number, or use an app that asks you to stop and think before the app opens at all.'
 ---
 
-Android can already limit your screen time. It is free, it is on your phone now, and most people have never opened it.
+Android can already limit your screen time. It is free, and on most phones it is already there.
 
 So start there. This page shows how, including the setting that stops you from cheating. Then it covers the free apps worth adding when a timer isn't enough.
 
@@ -36,7 +36,7 @@ So start there. This page shows how, including the setting that stops you from c
 1. Open **Settings › Digital Wellbeing & parental controls**.
 2. Tap **App timers** (on some phones, the dashboard).
 3. Pick the app that costs you the most time and set a daily limit.
-4. Set the **App limits PIN**, so removing the timer takes more than a tap.
+4. Set the **App limits PIN**, so removing the timer takes more than a tap. It works best if someone else picks it.
 
 When the time is up, the app closes and its icon dims. It comes back at midnight. In Chrome, single websites can have a timer too.
 
@@ -66,7 +66,7 @@ A timer works at the end: you have already spent the half hour. If your trouble 
 | **Digital Wellbeing** | Timers, Focus mode, charts | Free, built in | None needed |
 | **Respite** | Pause, limits, history, streaks | Free, no ads; optional Plus | Only for sync and the game |
 | **ScreenZen** | Wait, limits, schedules, lock mode | Free, donations | Not stated |
-| **StayFree** | Charts, limits, feed blocking | Free to download | Not stated |
+| **StayFree** | Charts, limits, feed blocking | Download is free; other prices not stated | Not stated |
 | **Nudge** | Delay, blocks, limits, schedules | Free, open source | None |
 | **Pause** | A countdown before apps | Free, open source | None |
 | **One Sec** | Breathing before apps | Free for one app; Pro around $20 a year | Not stated |
@@ -77,11 +77,13 @@ A timer works at the end: you have already spent the half hour. If your trouble 
 
 We make this one. You choose the apps, and a short pause appears before they open: a question, a breath, or how long you have been there today. Then you go on, or you don't.
 
-Around the pause you get daily limits, schedules, your history by day, week and month, and a blocker for Reels and Shorts that leaves the rest of the app alone. Streaks and a small game reward the days you stay under your limits.
+Around the pause you get daily limits, one schedule, your history by day and week, and a blocker for Reels and Shorts that leaves the rest of the app alone. Streaks and a small game reward the days you stay under your limits.
 
-The free version covers as many apps as you want. Plus, which is optional, adds sync across up to five devices, more than one schedule and longer focus sessions.
+The free version covers as many apps as you want. Plus, which is optional, adds sync across up to five devices, more than one schedule, the month view and longer focus sessions.
 
-**Not for you if** you want a wall that can't be opened. You can always choose to continue past the pause.
+The pause can always be passed. A schedule or a focus session can't: while one runs, there is no "continue" button.
+
+**Not for you if** you want rules that you can't change. You set them, so you can also edit them. For a lock on the settings themselves, look at ScreenZen.
 
 [Get Respite for Android](/download/)
 
@@ -103,7 +105,7 @@ You will find older lists that name FlowBuddy as the open-source option for Andr
 
 ### What about ActionDash?
 
-It is a long-running statistics app that shows more history than Digital Wellbeing. We couldn't confirm its current price or how often it is updated, so check its Google Play page first. It tells you about your use; it doesn't step in.
+It is the statistics app that many older lists recommend. We couldn't confirm what it costs or how often it is updated now, so check its Google Play page before you rely on it.
 
 ## What should I check before I install one?
 
@@ -119,7 +121,7 @@ We go further into this in [privacy-first screen time tracking](/blog/privacy-fi
 ## Which one should I choose?
 
 - **You have never looked:** open the Digital Wellbeing dashboard tonight. Install nothing yet.
-- **You set timers and delete them:** use the PIN, or ScreenZen's lock mode.
+- **You set timers and delete them:** let a friend set the PIN, or use ScreenZen's lock mode.
 - **You open apps on autopilot:** Respite.
 - **You want proof in charts:** StayFree.
 - **You want to read the code:** Nudge.
