@@ -2,7 +2,7 @@
 	"version": 1,
 	"rules": {
 		"file-size-500": {
-			"count": 14,
+			"count": 13,
 			"files": [
 				"src/components/Header.astro",
 				"src/components/home/HeroPhone.astro",
@@ -14,7 +14,6 @@
 				"src/pages/compare.astro",
 				"src/pages/delete-account.astro",
 				"src/pages/index.astro",
-				"src/pages/screen-time-calculator.astro",
 				"src/scripts/phone-journey.ts",
 				"src/styles/block.css",
 				"src/styles/info-pages.css"
@@ -22,7 +21,7 @@
 			"message": "No source file over 500 lines, and no file already over it may be added to the list. Split it: move markup into src/components/, logic into src/lib/, data into src/data/."
 		},
 		"astro-check": {
-			"count": 37,
+			"count": 36,
 			"files": [
 				"astro.config.mjs",
 				"src/components/Header.astro",
@@ -31,13 +30,12 @@
 				"src/layouts/BlogPost.astro",
 				"src/pages/blog/index.astro",
 				"src/pages/delete-account.astro",
-				"src/pages/delete-account/confirm.astro",
-				"src/pages/screen-time-calculator.astro"
+				"src/pages/delete-account/confirm.astro"
 			],
 			"message": "Fix the type error, do not add one: run `pnpm --filter @intently/respite-site exec astro check` and type the value properly (no `any`, no @ts-ignore or @ts-expect-error)."
 		},
 		"unused-code": {
-			"count": 44,
+			"count": 43,
 			"files": [
 				"content-pipeline/lib/gsc.mjs",
 				"content-pipeline/lib/plan.mjs",

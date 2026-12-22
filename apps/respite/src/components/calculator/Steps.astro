@@ -1,0 +1,130 @@
+---
+/** The calculator's three questions. src/scripts/screen-time-calculator.ts drives them by id. */
+import AppIcon from '../ui/AppIcon.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<!-- Step 1: Daily Screen Time -->
+<div id="step-1" class="calc-step">
+	<div class="m-tool-step">Step 1 of 3</div>
+	<h2 class="m-tool-q">How many hours do you spend on your phone each day?</h2>
+	<p class="step-hint">Non-work personal screen time (social media, videos, browsing, games)</p>
+
+	<div class="slider-container">
+		<div class="slider-value-display">
+			<span id="hours-display" class="slider-big-number">4</span>
+			<span class="slider-unit">hours/day</span>
+		</div>
+		<div id="weekly-display" class="slider-weekly">28 hours/week</div>
+		<input
+			type="range"
+			id="hours-slider"
+			min="1"
+			max="14"
+			value="4"
+			step="0.5"
+			class="glass-slider"
+			aria-label="Daily screen time in hours"
+		/>
+		<div class="slider-labels">
+			<span>1h</span>
+			<span>7h</span>
+			<span>14h</span>
+		</div>
+	</div>
+
+	<button id="step1-next" class="m-btn">Continue</button>
+</div>
+
+<!-- Step 2: Age -->
+<div id="step-2" class="calc-step" style="display:none;">
+	<div class="m-tool-step">Step 2 of 3</div>
+	<h2 class="m-tool-q">Tell us about yourself</h2>
+
+	<div class="age-inputs">
+		<div class="age-field">
+			<label for="current-age">Your current age</label>
+			<div class="number-input-wrap">
+				<button class="num-btn" data-target="current-age" data-dir="-1" aria-label="Decrease age">-</button>
+				<input type="number" id="current-age" value="28" min="10" max="90" aria-label="Current age" />
+				<button class="num-btn" data-target="current-age" data-dir="1" aria-label="Increase age">+</button>
+			</div>
+		</div>
+		<div class="age-field">
+			<label for="first-phone-age">Age you got your first smartphone</label>
+			<div class="number-input-wrap">
+				<button class="num-btn" data-target="first-phone-age" data-dir="-1" aria-label="Decrease age">-</button>
+				<input type="number" id="first-phone-age" value="14" min="5" max="60" aria-label="Age of first smartphone" />
+				<button class="num-btn" data-target="first-phone-age" data-dir="1" aria-label="Increase age">+</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="step-nav">
+		<button id="step2-back" class="m-btn is-soft">Back</button>
+		<button id="step2-next" class="m-btn">Continue</button>
+	</div>
+</div>
+
+<!-- Step 3: App Selection -->
+<div id="step-3" class="calc-step" style="display:none;">
+	<div class="m-tool-step">Step 3 of 3</div>
+	<h2 class="m-tool-q">Which apps eat most of your time?</h2>
+	<p class="step-hint">Select 1-5 apps</p>
+
+	<div class="app-grid" role="group" aria-label="Select your most-used apps">
+		<button class="app-card" data-app="instagram" aria-pressed="false">
+			<AppIcon app="instagram" size={40} />
+			<span class="app-name">Instagram</span>
+		</button>
+		<button class="app-card" data-app="tiktok" aria-pressed="false">
+			<AppIcon app="tiktok" size={40} />
+			<span class="app-name">TikTok</span>
+		</button>
+		<button class="app-card" data-app="youtube" aria-pressed="false">
+			<AppIcon app="youtube" size={40} />
+			<span class="app-name">YouTube</span>
+		</button>
+		<button class="app-card" data-app="x" aria-pressed="false">
+			<AppIcon app="x" size={40} />
+			<span class="app-name">X / Twitter</span>
+		</button>
+		<button class="app-card" data-app="reddit" aria-pressed="false">
+			<AppIcon app="reddit" size={40} />
+			<span class="app-name">Reddit</span>
+		</button>
+		<button class="app-card" data-app="facebook" aria-pressed="false">
+			<AppIcon app="facebook" size={40} />
+			<span class="app-name">Facebook</span>
+		</button>
+		<button class="app-card" data-app="snapchat" aria-pressed="false">
+			<AppIcon app="snapchat" size={40} />
+			<span class="app-name">Snapchat</span>
+		</button>
+		<button class="app-card" data-app="whatsapp" aria-pressed="false">
+			<AppIcon app="whatsapp" size={40} />
+			<span class="app-name">WhatsApp</span>
+		</button>
+		<button class="app-card" data-app="netflix" aria-pressed="false">
+			<AppIcon app="netflix" size={40} />
+			<span class="app-name">Netflix</span>
+		</button>
+		<button class="app-card" data-app="spotify" aria-pressed="false">
+			<AppIcon app="spotify" size={40} />
+			<span class="app-name">Spotify</span>
+		</button>
+		<button class="app-card" data-app="games" aria-pressed="false">
+			<span class="m-tile app-generic" aria-hidden="true"><Icon name="Gamepad2" size={20} /></span>
+			<span class="app-name">Games</span>
+		</button>
+		<button class="app-card" data-app="other" aria-pressed="false">
+			<span class="m-tile app-generic" aria-hidden="true"><Icon name="Smartphone" size={20} /></span>
+			<span class="app-name">Other</span>
+		</button>
+	</div>
+
+	<div class="step-nav">
+		<button id="step3-back" class="m-btn is-soft">Back</button>
+		<button id="step3-calculate" class="m-btn" disabled>See My Results</button>
+	</div>
+</div>

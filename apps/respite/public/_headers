@@ -5,6 +5,10 @@
 /screen-time-calculator/r/*
   X-Robots-Tag: noindex, follow
 
+# Shared time-back cards: the same.
+/screen-time-calculator/back/*
+  X-Robots-Tag: noindex, follow
+
 # Their social previews, rendered at build time (scripts/render-report-cards.mjs).
 /images/report-card/*
   Cache-Control: public, max-age=604800

@@ -1,0 +1,62 @@
+---
+/**
+ * /screen-time-calculator/back/2027/60m/: a shared time-back card. Static, one page per year and step, with its own
+ * preview (scripts/render-report-cards.mjs). Like the /r/ results: noindex (also in public/_headers), canonical
+ * /screen-time-calculator/, not in the sitemap.
+ */
+import BaseHead from '../../../../components/BaseHead.astro';
+import Header from '../../../../components/Header.astro';
+import Footer from '../../../../components/Footer.astro';
+import '../../../../styles/info-pages.css';
+import '../../../../styles/calculator.css';
+import '../../../../styles/time-back.css';
+import { ART } from '../../../../lib/report-card-art';
+import { BACK_YEARS, backCardSvg, backOgPath, backPath, backSentence, CUTS, cutLabel, timeBack, type Cut } from '../../../../lib/time-back';
+
+export function getStaticPaths() {
+	return BACK_YEARS.flatMap((year) => CUTS.map((cut) => ({ params: { year: String(year), cut: `${cut}m` }, props: { year, cut } })));
+}
+
+const { year, cut } = Astro.props as { year: number; cut: Cut };
+const { days } = timeBack(cut, year);
+const card = (theme: 'light' | 'dark') => backCardSvg(cut, year, { format: 'post', theme, art: ART, idPrefix: `b${theme[0]}-` });
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`${days} days back in ${year} | Respite`}
+			description={`${cutLabel(cut)} less phone a day adds up to ${days} days over ${year}. Pick your own number and get a card to share. Free, nothing is stored.`}
+			image={backOgPath(cut, year)}
+			imageAlt={backSentence(cut, year)}
+			noindex
+			follow
+			canonical="/screen-time-calculator/"
+			shareUrl={backPath(cut, year)}
+		/>
+	</head>
+	<body class="m-page">
+		<Header />
+
+		<main class="m">
+			<section class="m-tool-hero" aria-labelledby="b-title">
+				<h1 id="b-title">{days} days back in {year}</h1>
+				<p class="m-dek">Someone shared their plan. What would yours give back?</p>
+			</section>
+
+			<section class="tb-shared" aria-label="Time-back card">
+				<figure class="m-reportcard" role="img" aria-label={backSentence(cut, year)}>
+					<div class="is-light" set:html={card('light')} />
+					<div class="is-dark" set:html={card('dark')} />
+				</figure>
+				<div class="m-actions calc-cta" data-placement="result">
+					<a href="/screen-time-calculator/#time-back" class="m-btn" data-cta="calculator">Make yours</a>
+					<a href="/download/" class="m-btn is-soft" data-cta="download">Get Respite free</a>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,121 @@
+/* The time-back card (components/calculator/TimeBack.astro) and its share pages, on top of calculator.css. */
+.tb {
+	display: grid;
+	gap: 2rem;
+	align-items: center;
+	scroll-margin-top: 6rem;
+}
+
+@media (min-width: 860px) {
+	.tb {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2.5rem;
+	}
+}
+
+.tb-pick,
+.tb-card,
+.tb-shared {
+	display: grid;
+	gap: 1.5rem;
+	justify-items: center;
+	text-align: center;
+}
+
+.tb-cuts {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 0.6rem;
+	width: min(100%, 26rem);
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.tb-cuts legend {
+	width: 100%;
+	margin-bottom: 1rem;
+	padding: 0;
+	color: var(--m-ink-soft);
+}
+
+.tb-cut {
+	position: relative;
+	grid-column: span 3;
+}
+
+.tb-cut:last-of-type {
+	grid-column: 1 / -1;
+}
+
+.tb-cut input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.tb-cut span {
+	display: grid;
+	place-items: center;
+	min-height: 52px;
+	padding: 0.5rem;
+	border: 2px solid transparent;
+	border-radius: 18px;
+	background: var(--m-ground);
+	font-family: var(--font-heading);
+	font-weight: 800;
+	transition: border-color 0.15s ease;
+}
+
+.tb-cut:hover span {
+	border-color: var(--m-line);
+}
+
+.tb-cut input:checked + span {
+	border-color: var(--m-accent);
+	background: var(--m-paper);
+}
+
+.tb-cut input:focus-visible + span {
+	outline: 3px solid var(--m-accent);
+	outline-offset: 2px;
+}
+
+.tb-go {
+	display: grid;
+	gap: 0.9rem;
+	justify-items: center;
+}
+
+.tb-go p {
+	margin: 0;
+	color: var(--m-ink-soft);
+}
+
+.tb-card .m-reportcard {
+	width: min(100%, 22rem);
+}
+
+.calc-year {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 44px;
+	color: var(--m-accent);
+	font-family: var(--font-heading);
+	font-weight: 800;
+	text-decoration: none;
+}
+
+.calc-year:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+.tb h2 {
+	text-wrap: balance;
+}

@@ -1,6 +1,8 @@
 // Build time: the social previews of the calculator's result pages, one 1200×630 PNG per daily-hours
 // step (27: 1 h to 14 h in 0.5 h steps), at dist/client/images/report-card/og-<4-5h>.png.
 //
+// Also one per step of the time-back card (src/lib/time-back.ts), at …/back-2027-60m.png.
+//
 // The previews show only the hours ("See what it adds up to"). A result page is static, one per step;
 // the ages are in its query, which only the browser reads, so the years figures are drawn there, on
 // the page itself (src/lib/report-card.ts). They are never approximated for a preview.
@@ -15,6 +17,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { initWasm, Resvg } from "@resvg/resvg-wasm";
 import { cardSvg, DEFAULTS, HOUR_STEPS, ogImagePath } from "../src/lib/report-card.ts";
+import { BACK_YEARS, backCardSvg, backOgPath, CUTS } from "../src/lib/time-back.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (p) => readFileSync(join(root, p));
@@ -27,12 +30,16 @@ export async function renderReportCards(outDir) {
 	const art = { fox: read("src/assets/card/biscuit-read-chart.svg").toString(), logo: read("src/assets/card/respite-mark.svg").toString() };
 	const fontBuffers = ["public/fonts/card/nunito-700.ttf", "public/fonts/card/nunito-800.ttf"].map((p) => new Uint8Array(read(p)));
 	const files = [];
-	for (const h of HOUR_STEPS) {
-		const svg = cardSvg({ ...DEFAULTS, h }, { format: "og", theme: "light", art, hoursOnly: true });
+	const og = { format: "og", theme: "light", art };
+	const cards = [
+		...HOUR_STEPS.map((h) => [ogImagePath(h), cardSvg({ ...DEFAULTS, h }, { ...og, hoursOnly: true })]),
+		...BACK_YEARS.flatMap((year) => CUTS.map((cut) => [backOgPath(cut, year), backCardSvg(cut, year, og)])),
+	];
+	for (const [path, svg] of cards) {
 		const resvg = new Resvg(svg, { font: { fontBuffers, loadSystemFonts: false, defaultFontFamily: "Nunito" } });
 		const png = resvg.render().asPng();
 		resvg.free();
-		const file = join(outDir, ogImagePath(h));
+		const file = join(outDir, path);
 		mkdirSync(dirname(file), { recursive: true });
 		writeFileSync(file, png);
 		files.push(file);

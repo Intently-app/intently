@@ -48,7 +48,7 @@ export default defineConfig({
 			changefreq: 'weekly',
 			priority: 0.7,
 			// Noindex pages (account deletion, shared calculator results) and the 404 page don't belong in the sitemap.
-			filter: (page) => !/\/(delete-account|404|screen-time-calculator\/r)(\/|$)/.test(new URL(page).pathname),
+			filter: (page) => !/\/(delete-account|404|screen-time-calculator\/(r|back))(\/|$)/.test(new URL(page).pathname),
 			serialize(item) {
 				const slug = item.url.match(/\/blog\/([^/]+)\/$/)?.[1];
 				if (slug && postDates[slug]) item.lastmod = new Date(postDates[slug]).toISOString();

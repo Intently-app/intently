@@ -1,0 +1,13 @@
+---
+/** The share buttons under a result card. src/scripts/card-share.ts wires them, inside the nearest [data-share-root]. */
+import Icon from '../ui/Icon.astro';
+---
+
+<div class="share-section" data-placement="result">
+	<button type="button" class="m-btn share-main" data-share-native hidden><Icon name="Share2" size={20} />Share my card</button>
+	<div class="share-row">
+		<button type="button" class="m-btn is-soft share-btn" data-share-download><Icon name="Download" size={22} />Save image</button>
+		<button type="button" class="m-btn is-soft share-btn" data-share-copy><Icon name="Link" size={22} /><span>Copy link</span></button>
+		<button type="button" class="m-btn is-soft share-btn" aria-label="Share on X / Twitter" data-share-x><span class="share-x" aria-hidden="true">𝕏</span>Post</button>
+	</div>
+</div>

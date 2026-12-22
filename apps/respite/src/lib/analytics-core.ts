@@ -144,7 +144,7 @@ export function shareParams(method: ShareMethod, contentType: 'article' | 'tool'
 	return { method, content_type: contentType, item_id: pg.slug };
 }
 
-export type Tool = 'quiz' | 'calculator' | 'addiction_score';
+export type Tool = 'quiz' | 'calculator' | 'addiction_score' | 'time_back';
 
 /** share for a tool's result, named by the tool (as in tool_complete), not by the page. */
 export function toolShareParams(method: ShareMethod, tool: Tool) {
