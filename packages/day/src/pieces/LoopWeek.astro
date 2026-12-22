@@ -46,7 +46,8 @@ const TASKS = [
 		gap: 3px;
 		height: clamp(118px, 19svh, 220px);
 		font-size: 0.75rem;
-		background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 7 - 1px), color-mix(in srgb, var(--app) 12%, transparent) calc(100% / 7 - 1px) calc(100% / 7));
+		/* One line at the end of each day. (A tile per day: Firefox widens a repeating gradient's 1px line.) */
+		background: linear-gradient(270deg, color-mix(in srgb, var(--app) 12%, transparent) 1px, transparent 1px) 0 0 / calc(100% / 7) 100%;
 	}
 
 	.day { grid-row: 1; text-align: center; color: var(--paper-ink2); font-weight: 600; }
