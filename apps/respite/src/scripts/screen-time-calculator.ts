@@ -157,7 +157,7 @@ function renderResult(lifetimeHours: number, lifetimeYears: string) {
 	document.getElementById('breakdown-pills')!.innerHTML = selectedApps
 		.map((app, i) => {
 			const hrs = Math.round((lifetimeHours * share(app)) / 100).toLocaleString();
-			return `<div class="breakdown-pill" style="animation-delay:${i * 0.15}s"><span class="bp-dot" style="background:${appColors[app]}"></span><span class="bp-name">${appLabels[app]}</span><span class="bp-stat">${hrs} hrs (${Math.round(share(app))}%)</span></div>`;
+			return `<div class="breakdown-pill" style="animation-delay:${i * 0.15}s"><span class="bp-dot" style="background:${appColors[app]}"></span> <span class="bp-name">${appLabels[app]}</span> <span class="bp-stat">${hrs} hrs (${Math.round(share(app))}%)</span></div>`;
 		})
 		.join('');
 

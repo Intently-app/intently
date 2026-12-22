@@ -36,5 +36,7 @@ test("the drawing: both sizes and themes say the days, the cut and the year", ()
 				const svg = backCardSvg(cut, 2027, { format, theme, art });
 				for (const s of [`>${timeBack(cut, 2027).days}<`, `${cutLabel(cut)} less a day`, "2027"]) assert.ok(svg.includes(s), `${s} in ${format} ${theme}`);
 				assert.doesNotMatch(svg, /NaN|undefined/);
+				// The build draws with the card fonts only: a character they lack becomes an empty box.
+				for (const [, s] of svg.matchAll(/<text[^>]*>([^<]*)</g)) assert.match(s, /^[\x20-\x7e]+$/, s);
 			}
 });

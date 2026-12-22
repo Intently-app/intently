@@ -4,16 +4,17 @@
 // (scripts/render-report-cards.mjs). Nothing is drawn on the Worker. Tested by scripts/time-back.test.mjs.
 import { esc, FONT, PALETTE, place, shadow, SITE, SIZES, type CardOptions } from './report-card.ts';
 
-/** The year the page offers. For a new year: change it here and add it to BACK_YEARS, so old links keep working. */
-export const BACK_YEAR = 2027;
+/** Years with share pages. For a new year, add it at the end: the page offers the last one, and old links keep working. */
 export const BACK_YEARS = [2027];
+export const BACK_YEAR = BACK_YEARS[BACK_YEARS.length - 1];
 
 /** Minutes less per day (one share page and one preview each). */
 export const CUTS = [15, 30, 60, 90, 120] as const;
 export type Cut = (typeof CUTS)[number];
 export const DEFAULT_CUT: Cut = 60;
 
-const CUT_LABEL: Record<Cut, string> = { 15: '15 minutes', 30: '30 minutes', 60: '1 hour', 90: '1½ hours', 120: '2 hours' };
+// Plain letters and digits only: the card fonts (public/fonts/card/) have no ½.
+const CUT_LABEL: Record<Cut, string> = { 15: '15 minutes', 30: '30 minutes', 60: '1 hour', 90: '90 minutes', 120: '2 hours' };
 export const cutLabel = (cut: Cut) => CUT_LABEL[cut];
 
 export const isCut = (n: number): n is Cut => (CUTS as readonly number[]).includes(n);
