@@ -33,7 +33,7 @@ faq:
   - question: 'How do I stop myself from ignoring the limit?'
     answer: 'Set a Screen Time passcode that you don''t know. Ask a friend or partner to type it in and keep it. Every way around the limit then goes through a person, which is usually enough. If nobody can help, use a blocker with a mode you can''t cancel, such as Opal''s Hard Mode or Freedom''s Locked Mode.'
   - question: 'Can I block apps on iPhone for free?'
-    answer: 'Yes. Screen Time is part of iOS and covers daily limits, set hours and a passcode. ScreenZen and Respite are free apps that add a wait or a pause before an app opens, and let you pick apps one by one. You need a paid app only for strict modes that can''t be cancelled, or to block a computer at the same time.'
+    answer: 'Yes. Screen Time is part of iOS and covers daily limits, set hours and a passcode. ScreenZen and Respite are free apps that add a wait or a pause before an app opens, and let you pick apps one by one. Respite can also lock a schedule while it runs. You need a paid app mainly for longer blocks across your phone and computer.'
   - question: 'Why does my iPhone still open a blocked app?'
     answer: 'Check four things. The app may be on the Always Allowed list. The limit may be on a different category than you think. You may have tapped Ignore Limit for today. Or you are opening the website in Safari: iOS 27 can cover an app''s own site, while on older versions you add the site to the limit yourself.'
 ---

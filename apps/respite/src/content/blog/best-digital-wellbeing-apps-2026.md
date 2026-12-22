@@ -74,7 +74,9 @@ It is free without ads, and you need an account only for sync and the game. The 
 
 For fixed hours there are schedules and focus sessions, which have no "continue" button. One schedule and sessions of up to 25 minutes are free.
 
-**Skip it if** you want rules that you can't change yourself. You can edit yours at any time.
+A schedule can be locked while it runs.
+
+**Skip it if** you want to block whole programs on a computer. In the browser it covers websites only.
 
 **One Sec** has the best evidence of any app here: a [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) that reported 57% fewer app openings. Before an app opens you breathe, turn the phone round or type a line of text. It covers one app for free.
 

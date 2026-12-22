@@ -78,7 +78,9 @@ That suits you if you open apps without meaning to. For the app you can't trust 
 
 For set hours, use a schedule or a focus session: while one runs, there is no "continue" button. One schedule and sessions of up to 25 minutes are free.
 
-**What you would miss:** Opal's Hard Mode. The pause can be passed, and you can edit your own schedule. And there is no Mac app, only the browser extension.
+A schedule can also be locked, so that it can't be switched off or edited while it runs.
+
+**What you would miss:** Hard Mode for a session you start on the spot. A Respite focus session can be ended early. And there is no Mac app, only the browser extension.
 
 The [short version of this switch](/compare/#opal) fits on one screen, and [Respite vs Opal](/blog/respite-vs-opal/) goes deeper.
 

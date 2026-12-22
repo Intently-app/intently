@@ -73,7 +73,7 @@ This one is ours. A Digital Wellbeing timer speaks once, at the end. Respite spe
 
 On Android it also has daily limits, a schedule, a blocker for Reels and Shorts, and streaks. It is free without ads, and it works without an account. Your usage history stays on the phone unless you turn on sync.
 
-**What you would miss:** Bedtime mode. Respite doesn't turn your screen gray, so leave Google's on. And like Google's timers, our pause can be passed. A schedule or a focus session can't, although you can edit it.
+**What you would miss:** Bedtime mode. Respite doesn't turn your screen gray, so leave Google's on. And like Google's timers, our pause can be passed. A schedule can't, and you can lock it so that it can't be edited while it runs.
 
 The [one-screen comparison](/compare/#digital-wellbeing) and the longer [Respite vs Google Digital Wellbeing](/blog/respite-vs-google-digital-wellbeing/) have the details.
 
