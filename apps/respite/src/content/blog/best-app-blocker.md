@@ -43,7 +43,7 @@ Too easy, and it does nothing. Too hard, and you uninstall it. So this list goes
 | **ScreenZen** | Medium; higher with lock mode | iPhone, Android, Mac, Windows | Free, donations |
 | **Google Digital Wellbeing** | Low, unless you set a PIN | Android | Free, built in |
 | **Apple Screen Time** | Low, unless someone else has the passcode | iPhone, iPad, Mac | Free, built in |
-| **Respite** | Gentle: a pause and limits; firm during a schedule | iPhone, Android, Chrome, Firefox | Free; optional Plus |
+| **Respite** | Gentle: a pause and limits; firm during a locked schedule | iPhone, Android, Chrome, Firefox | Free; optional Plus |
 
 ## Which blockers are the strictest?
 
@@ -95,7 +95,7 @@ Blocking works on time you planned to protect. It does little for the forty smal
 
 **Respite** is our app, and it is the gentle end of this list on purpose. You pick the apps; a short pause appears before they open; you decide. If an app needs more than that, add a daily limit. On Android and in Chrome or Firefox you can block just Reels and Shorts. It is free, with no ads, and needs no account unless you want sync or the game.
 
-Respite also has real blocks: during a schedule or a focus session there is no "continue" button. One schedule and sessions of up to 25 minutes are free. But you make the rules, so you can also edit them. If you know that you will, pick from the top of the table.
+Respite also has real blocks: during a schedule or a focus session there is no "continue" button. One schedule and sessions of up to 25 minutes are free. Turn on "Lock it" and the schedule can't be switched off or edited while it runs. For a block that also holds between schedules, or covers a whole computer, pick from the top of the table.
 
 Two more in this group: **One Sec**, which asks you to breathe and has a [published study](https://www.pnas.org/doi/10.1073/pnas.2213114120) that reported 57% fewer openings, and ScreenZen without its lock mode. [Apps like One Sec](/blog/one-sec-alternatives/) compares them all.
 

@@ -87,7 +87,9 @@ Respite works at a different moment. Freedom removes the choice for a while. Res
 
 For fixed hours it can block as well: during a schedule or a focus session there is no "continue" button. One schedule and sessions of up to 25 minutes are free.
 
-**Where Freedom is better:** it can lock you out of changing your mind. In Respite you can edit your own rules, so if that is what you do, choose Freedom or Cold Turkey. Respite also doesn't block desktop apps, only websites in the browser. Syncing your limits across up to five devices is part of the paid Plus.
+A schedule can also be locked, so that it can't be switched off or edited while it runs.
+
+**Where Freedom is better:** it blocks your phone and your computer in one session, and with Locked Mode that session can't be ended early. A Respite focus session can. Respite also doesn't block desktop apps, only websites in the browser. Syncing your limits across up to five devices is part of the paid Plus.
 
 It is worth trying if blocks have worked for you only while they were on. The longer comparison is [Respite vs Freedom](/blog/respite-vs-freedom/).
 

@@ -83,7 +83,9 @@ The free version covers as many apps as you want. Plus, which is optional, adds 
 
 The pause can always be passed. A schedule or a focus session can't: while one runs, there is no "continue" button.
 
-**Not for you if** you want rules that you can't change. You set them, so you can also edit them. For a lock on the settings themselves, look at ScreenZen.
+If you turn on "Lock it", that schedule can't be switched off or edited until it ends.
+
+**Not for you if** you want everything locked all day. The lock belongs to a schedule, not to your limits. ScreenZen can lock more.
 
 [Get Respite for Android](/download/)
 
@@ -105,7 +107,7 @@ You will find older lists that name FlowBuddy as the open-source option for Andr
 
 ### What about ActionDash?
 
-It is the statistics app that many older lists recommend. We couldn't confirm what it costs or how often it is updated now, so check its Google Play page before you rely on it.
+It is another statistics app. We couldn't confirm what it costs or how often it is updated now, so check its Google Play page before you rely on it.
 
 ## What should I check before I install one?
 

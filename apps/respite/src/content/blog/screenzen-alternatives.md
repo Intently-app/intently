@@ -66,7 +66,7 @@ What is different:
 - **It can block just the feed.** On Android, Chrome and Firefox, Reels and Shorts can be blocked while the rest stays open.
 - **There is something to keep going for.** Streaks and a small game reward days under your limits. It needs a free sign-in and is optional.
 
-**What you would miss:** ScreenZen's Mac and Windows apps, and its lock mode. In Respite a schedule has no "continue" button, but you can edit the schedule. It doesn't cover desktop apps. On iPhone our pause uses Apple's own Screen Time screen, so it looks plainer: a text that changes, but no breathing animation.
+**What you would miss:** ScreenZen's Mac and Windows apps, and its lock mode. On the phone, Respite can lock a schedule while it runs, but not your limits. And it doesn't cover desktop apps. On iPhone our pause uses Apple's own Screen Time screen, so it looks plainer: a text that changes, but no breathing animation.
 
 There is a one-screen version of this on the [compare page](/compare/#screenzen), and a longer one in [Respite vs ScreenZen](/blog/respite-vs-screenzen/).
 
