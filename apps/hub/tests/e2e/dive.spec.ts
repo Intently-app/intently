@@ -1,10 +1,10 @@
 /**
  * The dive into an app's site (src/scripts/world/dive-ui.ts, packages/world): a plain click on an app
- * link flies into the scene and hands over with #intently=…; the browser keeps everything else.
+ * link (on the home page they are in the footer) flies into the scene and hands over with #intently=…; the browser keeps everything else.
  * The app's site is stubbed here; the hub runs on 127.0.0.1, where the dive is on (flags.ts).
  */
 import { test, expect, type Page } from '@playwright/test';
-import { scrollToScene, skipSplash, waitForWorld, world } from './helpers.ts';
+import { keepLive, scrollToScene, skipSplash, waitForWorld, world } from './helpers.ts';
 
 const RESPITE = 'https://respite.liveintently.app';
 
@@ -25,6 +25,7 @@ async function stubApps(page: Page, delay = 0, prerender = false) {
 
 async function atAttention(page: Page, delay = 0, slowmo = 10, prerender = false) {
 	await skipSplash(page);
+	await keepLive(page);
 	// Software rendering draws a few frames a second: slow the flight down to watch it.
 	await page.addInitScript((k) => { (window as unknown as { __intentlyDiveSlowmo: number }).__intentlyDiveSlowmo = k; }, slowmo);
 	await stubApps(page, delay, prerender);
@@ -32,7 +33,7 @@ async function atAttention(page: Page, delay = 0, slowmo = 10, prerender = false
 	expect(await waitForWorld(page)).toBe(true);
 	await scrollToScene(page, 2);
 	await page.waitForTimeout(600);
-	return page.locator('[data-moment="attention"] a[href^="https://respite"]');
+	return page.locator('footer a[href^="https://respite"]');
 }
 
 type Dive = { dive: { zeta: number; fill: number } | null };
@@ -60,21 +61,23 @@ test('pointing at an app link starts loading its page (Chromium prerenders it)',
 	expect(JSON.parse((await rules.textContent())!)).toEqual({ prerender: [{ urls: [`${RESPITE}/#intently=v1.respite.attention.full`], eagerness: 'immediate' }] });
 });
 
-test('going back flies out of the colour and lands on the hour it left', async ({ page }) => {
+test('going back flies out of the colour and lands where it left, on the link it left by', async ({ page }) => {
 	const link = await atAttention(page);
+	await link.scrollIntoViewIfNeeded();
+	const y = await page.evaluate(() => scrollY);
 	await link.click();
 	await page.waitForURL(/respite\.liveintently\.app/);
 	await page.goBack();
 	expect(await waitForWorld(page)).toBe(true);
-	await expect.poll(async () => (await world(page))?.u ?? -1).toBeGreaterThan(1.6);
-	expect((await world(page))!.u).toBeLessThan(2.4);
+	await expect.poll(async () => Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(60);
 	await expect(page.locator('html')).not.toHaveClass(/diving|returning/, { timeout: 20_000 });
-	await expect(page.locator('[data-moment="attention"] a[href^="https://respite"]')).toBeFocused();
+	await expect(page.locator('footer a[href^="https://respite"]')).toBeFocused();
 	expect(await page.evaluate(() => history.state?.dive ?? null)).toBeNull();
 });
 
 test('a link back from the app lands on its hour', async ({ page }) => {
 	await skipSplash(page);
+	await keepLive(page);
 	await page.goto('/#from=hisab.wealth');
 	expect(await waitForWorld(page)).toBe(true);
 	await expect.poll(async () => (await world(page))?.u ?? -1).toBeGreaterThan(3.6);
@@ -106,21 +109,23 @@ test('modified clicks are the browser\'s', async ({ page, context }) => {
 test('with reduced motion an app link is a plain link', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await skipSplash(page);
+	await keepLive(page);
 	await stubApps(page);
 	await page.goto('/');
-	await page.locator('[data-moment="attention"] a[href^="https://respite"]').click();
+	await page.locator('footer a[href^="https://respite"]').click();
 	await page.waitForURL(/respite\.liveintently\.app/);
 	expect(page.url()).toBe(`${RESPITE}/`);
 });
 
 test('with the dive switched off, app links are plain links', async ({ page }) => {
 	await skipSplash(page);
+	await keepLive(page);
 	await stubApps(page);
 	await page.goto('/?dive=0');
 	expect(await waitForWorld(page)).toBe(true);
 	await scrollToScene(page, 1);
 	await page.waitForTimeout(400);
-	await page.locator('[data-moment="time"] a[href^="https://loop"]').click();
+	await page.locator('footer a[href^="https://loop"]').click();
 	await page.waitForURL(/loop\.liveintently\.app/);
 	expect(page.url()).toBe('https://loop.liveintently.app/');
 });

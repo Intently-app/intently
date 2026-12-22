@@ -79,6 +79,8 @@ const style = after ? `--after:${after}` : undefined;
 	/* While the live world is deciding, only the first landscape is fetched. */
 	:global(html.world-pending) .postcard:not(:first-child) .land { display: none; }
 
+	:global(html.world-pending) .postcard:first-child .land { bottom: auto; height: 100svh; }
+
 	.words {
 		position: relative;
 		z-index: 2;

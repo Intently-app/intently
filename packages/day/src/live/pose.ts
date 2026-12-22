@@ -35,7 +35,7 @@ const AIMS: Partial<Record<ChapterId, { wide?: [Partial<Aim>, Partial<Aim>]; tal
 	// The pond is the picture: it lies to the figure's right, just below its feet.
 	wealth: { wide: [{ zeta: 0.34, x: 0.09, y: 806 }, { zeta: 0.5, x: 0.03, y: 850 }], tall: [{ zeta: 0.3, x: 0.04, y: 850 }, {}] },
 	// Two figures, and a path of lights from them to the sun on the right.
-	relationships: { wide: [{ zeta: 0.47, x: 0.05 }, {}], tall: [{ zeta: 0.38, x: -0.02, y: 925 }, { zeta: 0.4, x: 0.2, y: 985 }] },
+	relationships: { wide: [{ zeta: 0.47, x: 0.05 }, {}], tall: [{ zeta: 0.38, x: -0.02, y: 925 }, { zeta: 0.57, x: 0.3, y: 985 }] },
 	// The reflection needs water under it.
 	self: { wide: [{ y: 830 }, { y: 860 }], tall: [{ y: 850 }, {}] },
 };

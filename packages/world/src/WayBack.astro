@@ -1,51 +1,66 @@
 ---
 /**
- * On an app site's home page, for a visitor who came from liveintently.app: a small way back to the
- * hour they left, at the foot of the first screen. It scrolls away with that screen, and nobody who
- * came from anywhere else ever sees it (the footer's link is there for everyone).
+ * On an app site's home page, for a visitor who came from liveintently.app: a slim strip above the
+ * page, back to the hour they left. It takes its own room, so it never covers the site's own buttons,
+ * and scrolls away. Nobody who came from anywhere else sees it (the footer's link is for everyone).
  */
 import { STUDIO, type App } from '@intently/registry';
 import { APP_CHAPTER } from './handoff.ts';
+import { wayBackScript } from './reverse.ts';
 
 interface Props {
 	app: App;
+	/** The site's header floats over the page: a small pill just under it, instead of a strip. */
+	floating?: boolean;
 }
 
-const { app } = Astro.props;
+const { app, floating = false } = Astro.props;
 ---
 
-<a class="intently-back" data-intently-back href={`${STUDIO.url}/${APP_CHAPTER[app.id]}/`} hidden>
+<a class:list={['intently-back', { floating }]} data-intently-back href={`${STUDIO.url}/${APP_CHAPTER[app.id]}/`} hidden>
 	<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
 	Back to the Intently day
 </a>
 
-<script>
-	import { cameFromHub } from './reverse.ts';
-
-	const back = document.querySelector<HTMLElement>('[data-intently-back]');
-	if (back && cameFromHub()) back.hidden = false;
-</script>
+<script is:inline set:html={wayBackScript} />
 
 <style>
 	.intently-back:not([hidden]) {
-		position: absolute;
-		top: calc(100svh - 60px);
-		left: max(16px, env(safe-area-inset-left));
-		z-index: 40;
-		display: inline-flex;
+		position: relative;
+		z-index: 1;
+		display: flex;
 		align-items: center;
+		justify-content: center;
 		gap: 6px;
 		min-height: 44px;
-		padding: 0 18px 0 12px;
-		border-radius: 999px;
-		background: rgb(18 22 48 / 0.88);
+		padding: 0 18px;
+		background: #12162f;
 		color: #ffffff;
 		font-size: 0.94rem;
 		font-weight: 600;
 		text-decoration: none;
 	}
 
-	.intently-back:hover { background: rgb(18 22 48); }
+	.intently-back.floating:not([hidden]) {
+		position: absolute;
+		top: 90px;
+		left: 50%;
+		translate: -50% 0;
+		z-index: 40;
+		border-radius: 999px;
+		background: transparent;
+		color: inherit;
+		white-space: nowrap;
+	}
 
-	.intently-back:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 6px rgb(18 22 48); }
+	.intently-back.floating:focus-visible { outline-color: currentColor; }
+
+	@media (min-width: 768px) { .intently-back.floating:not([hidden]) { top: 112px; } }
+
+	/* In one column the page's title sits right under the header: make room for one more line. */
+	@media (max-width: 919px) { :global(.intently-back.floating:not([hidden]) ~ main) { margin-top: 30px; } }
+
+	.intently-back:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 0.2em; }
+
+	.intently-back:focus-visible { outline: 3px solid #ffffff; outline-offset: -5px; }
 </style>

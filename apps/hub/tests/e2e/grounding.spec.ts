@@ -5,7 +5,7 @@
  */
 import { test, expect, type Page } from '@playwright/test';
 import { SCENES } from '@intently/day/world/scenes';
-import { skipSplash, scrollToScene, waitForWorld, world } from './helpers.ts';
+import { keepLive, scrollToScene, skipSplash, waitForWorld, world } from './helpers.ts';
 
 test.use({ reducedMotion: 'no-preference' });
 
@@ -50,6 +50,7 @@ async function frames(page: Page, n: number) {
 
 test.beforeEach(async ({ page }) => {
 	await skipSplash(page);
+	await keepLive(page);
 });
 
 test('the walker stands on the ground at every hour', async ({ page }) => {

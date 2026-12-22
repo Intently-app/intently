@@ -4,8 +4,8 @@
  * hour's page paints it before anything else (layouts/Base.astro, inline). The live scene there starts
  * from the same camera and the same clock (@intently/day/live/pose), then takes over from the picture.
  *
- * Going back works the same way round: the home page's history entry remembers the hour, and the
- * camera steps back out of it.
+ * Going back works the same way round: the home page's history entry remembers the hour (history.state
+ * .step), its first paint is that same frame, and the camera steps back out of it.
  */
 import type { ChapterId } from '@intently/world/handoff';
 
@@ -22,6 +22,8 @@ export interface Into {
 	frame: string;
 	/** When it was taken: an old one is ignored. */
 	at: number;
+	/** The way in has shown it; it is kept for the way back. */
+	used?: boolean;
 }
 
 /** The canvas as a small JPEG. Call it straight after drawing, in the same task: the buffer isn't kept. */

@@ -38,7 +38,7 @@ test('the apex no longer claims the Android app links', async ({ request }) => {
 });
 
 test('store-listing paths still go to the apps', async ({ request }) => {
-	for (const [path, to] of [['/privacy', /respite\.liveintently\.app\/privacy\/android$/], ['/terms', /respite\.liveintently\.app\/terms\/android$/], ['/privacy-chrome', /respite\.liveintently\.app\/privacy\/chrome$/], ['/delete-account', /respite\.liveintently\.app\/delete-account$/], ['/privacy-loop', /loop.*\/privacy$/]] as const) {
+	for (const [path, to] of [['/privacy', /respite\.liveintently\.app\/privacy\/android\/$/], ['/terms', /respite\.liveintently\.app\/terms\/android\/$/], ['/privacy-chrome', /respite\.liveintently\.app\/privacy\/chrome\/$/], ['/delete-account', /respite\.liveintently\.app\/delete-account\/$/], ['/privacy-loop', /loop.*\/privacy\/$/]] as const) {
 		const res = await request.get(path, { maxRedirects: 0 });
 		expect(res.status(), path).toBe(301);
 		expect(res.headers()['location']).toMatch(to);

@@ -1,7 +1,7 @@
 /** Page to page within the hub: the chosen hour grows into its chapter (src/scripts/transitions.ts). */
 import { test, expect } from '@playwright/test';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { skipSplash } from './helpers.ts';
+import { keepLive, skipSplash } from './helpers.ts';
 
 const PAGES = ['/', ...CHAPTERS.map((c) => c.path), '/about/'];
 
@@ -25,6 +25,7 @@ test('the hour carries over from one chapter to the next, and the name is let go
 	test.skip(info.project.name !== 'desktop-chrome', 'view transitions: Chromium');
 	test.setTimeout(150_000);
 	await skipSplash(page);
+	await keepLive(page);
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await page.addInitScript(() => {
 		addEventListener('pagereveal', (e) => {
@@ -32,20 +33,20 @@ test('the hour carries over from one chapter to the next, and the name is let go
 			const w = window as unknown as { __revealed: string | null };
 			w.__revealed = vt ? 'pending' : null;
 			// Read once the page's own handler (in the head, after this one) has named it.
-			void vt?.ready.then(() => { w.__revealed = document.querySelector<HTMLElement>('main[data-chapter] .hero')?.style.viewTransitionName ?? ''; }, () => { w.__revealed = 'skipped'; });
+			void vt?.ready.then(() => { w.__revealed = document.querySelector<HTMLElement>('main[data-chapter] .view')?.style.viewTransitionName ?? ''; }, () => { w.__revealed = 'skipped'; });
 		});
 	});
 	let named: string | null = null;
 	for (let i = 0; i < 3 && !named; i++) {
 		await page.goto('/time/');
-		await page.locator('nav.day a.next').click();
+		await page.locator('nav.onward a.next').click();
 		await page.waitForURL(/\/attention\/$/);
 		await page.waitForTimeout(1500);
 		const r = await page.evaluate(() => (window as unknown as { __revealed: string | null }).__revealed);
 		if (r && r !== 'skipped' && r !== 'pending') named = r;
 	}
 	expect(named).toBe('chapter-hour');
-	await expect.poll(() => page.locator('main .hero').evaluate((el) => (el as HTMLElement).style.viewTransitionName)).toBe('');
+	await expect.poll(() => page.locator('main .view').evaluate((el) => (el as HTMLElement).style.viewTransitionName)).toBe('');
 });
 
 test('with reduced motion there is no page transition', async ({ page }, info) => {
@@ -56,7 +57,7 @@ test('with reduced motion there is no page transition', async ({ page }, info) =
 		(window as unknown as { __vt: boolean }).__vt = !!(e as Event & { viewTransition: unknown }).viewTransition;
 	}));
 	await page.goto('/time/');
-	await page.locator('nav.day a.next').click();
+	await page.locator('nav.onward a.next').click();
 	await page.waitForURL(/\/attention\/$/);
 	expect(await page.evaluate(() => (window as unknown as { __vt: boolean }).__vt)).toBe(false);
 });

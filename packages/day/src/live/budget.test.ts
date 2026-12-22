@@ -49,3 +49,23 @@ test('after the window it never decides, however slow (scrolling back up much la
 	run(b, 16, 10);
 	assert.equal(run(b, 90, 500, 60_000), 'settled');
 });
+
+test('a device with no graphics to speak of is let off within seconds', () => {
+	for (const dt of [90, 150, 240]) {
+		const b = new FrameBudget();
+		let t = 0;
+		let d = '';
+		while (!b.settled) d = b.frame(dt, true, (t += dt));
+		assert.equal(d, 'static', `${dt} ms a frame`);
+		assert.ok(t < 11_000, `${dt} ms a frame: decided after ${t} ms`);
+	}
+	const b = new FrameBudget();
+	assert.equal(run(b, 400, 5), 'static');
+});
+
+test('a hitch or two is not the device', () => {
+	const b = new FrameBudget();
+	let t = 0;
+	for (let i = 0; i < 90; i++) assert.notEqual(b.frame(i % 20 < 3 ? 400 : 16, true, (t += 16)), 'static');
+	assert.ok(b.settled);
+});

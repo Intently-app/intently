@@ -12,7 +12,7 @@ import type { Rgb } from '../lib/color.ts';
 import { buildAtlas, type Sprite } from './atlas.ts';
 import { Renderer, type DiveDraw } from './renderer.ts';
 import { frameAt, type Frame } from './timeline.ts';
-import { FrameBudget } from './budget.ts';
+import { pageBudget } from './budget.ts';
 import { project, REST, unproject, type Eye } from './depth.ts';
 import { canRun, markInner, pointCloud } from './setup.ts';
 
@@ -115,7 +115,7 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 	const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
 	io.observe(host);
 
-	const budget = new FrameBudget();
+	const budget = pageBudget();
 	const t0 = performance.now();
 	const clock0 = o.time ?? 0;
 	let last = t0;

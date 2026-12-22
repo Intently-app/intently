@@ -82,6 +82,8 @@ const status = statusLabel(app);
 		.stores .button { min-height: 46px; padding: 10px 20px; }
 		.stores .button:nth-child(n + 2) { min-height: 40px; padding: 6px 13px; font-size: 0.88rem; }
 		.more { font-size: 0.94rem; }
+		/* One under the other: the figure stands to the right of these. */
+		.more:has(.voice) { flex-direction: column; gap: 0; }
 		/* The stores above have already said which devices. */
 		.stores:has([data-store]) + .more .platforms { display: none; }
 	}

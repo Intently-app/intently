@@ -51,8 +51,12 @@ function hexRgb(hex: string): [number, number, number] {
 	return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
 }
 
-/** Mist in `color` that keeps the dive's speed and parts from the middle (run with the arrival in progress). */
-export function startMist(color: string): void {
+/**
+ * Mist in `color` that keeps the dive's speed and parts from the middle (run with the arrival in progress).
+ * `under`: a scene of the page's own that is still starting. The colour holds until it is there, so the
+ * mist parts onto it and two scenes are never set up at once; if it is late, the veil parts in CSS.
+ */
+export function startMist(color: string, under: Promise<unknown> = Promise.resolve()): void {
 	const a = currentArrival();
 	if (!a) return;
 	const canvas = document.createElement('canvas');
@@ -108,7 +112,7 @@ export function startMist(color: string): void {
 
 	const world: ArrivalWorld = {
 		// Without WebGL2 the world never gets ready, and the veil parts in CSS.
-		ready: draw ? Promise.resolve() : new Promise(() => {}),
+		ready: draw ? under : new Promise(() => {}),
 		frame(progress, logZoom) {
 			if (!canvas.isConnected) document.documentElement.appendChild(canvas);
 			// The mist holds for a moment (still the dive's colour), then parts.

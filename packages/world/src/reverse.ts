@@ -49,16 +49,12 @@ export function readReturn(state: HistoryState, navigationType: string, restored
 	return r ? { app: r.app, ch: r.ch } : null;
 }
 
-/** Whether this visit to an app site came from the hub: by the dive, or by a plain link where the dive doesn't run. */
-export function cameFromHub(): boolean {
-	if (window.__intentlyArrival) return true;
-	try {
-		const from = new URL(document.referrer).origin;
-		return from === browserOrigin('hub') || from === 'https://liveintently.app';
-	} catch {
-		return false;
-	}
-}
+/**
+ * Shows WayBack.astro's strip (the element just before the script) to whoever came from the hub: by the
+ * dive, or by a plain link where the dive doesn't run. Inline, so the page never moves once it's drawn.
+ */
+export const wayBackScript = `(function(){var a=document.currentScript.previousElementSibling,r='';try{r=new URL(document.referrer).hostname}catch(e){}
+if(window.__intentlyArrival||r==='liveintently.app')a.hidden=false;})();`;
 
 /** On an app site: links to the hub's home, or to the app's own hour there, carry #from=<app>.<chapter> when clicked. */
 export function markHubLinks(root: ParentNode, appId: string, ch: ChapterId): void {

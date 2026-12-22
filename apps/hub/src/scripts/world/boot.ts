@@ -11,7 +11,7 @@ import { buildAtlas } from '@intently/day/live/atlas';
 import { Renderer } from '@intently/day/live/renderer';
 import { canRun, markInner, pointCloud } from '@intently/day/live/setup';
 import { frameAt } from '@intently/day/live/timeline';
-import { FrameBudget } from '@intently/day/live/budget';
+import { pageBudget, patient } from '@intently/day/live/budget';
 import { DiveDirector, previewDive } from './dive-ui.ts';
 import type { ChapterId, Tier } from '@intently/world/handoff';
 import { parseReturn } from '@intently/world/handoff';
@@ -19,7 +19,7 @@ import { parseReturn } from '@intently/world/handoff';
 /** Without the live world, a link back from an app (#from=) still lands on its hour. */
 function landOnReturn(): void {
 	const r = parseReturn(location.hash);
-	document.documentElement.classList.remove('returning');
+	document.documentElement.classList.remove('returning', 'diving');
 	if (!r) return;
 	history.replaceState(history.state, '', location.pathname + location.search);
 	document.querySelector(`[data-scene="${r.ch}"]`)?.scrollIntoView({ block: 'center' });
@@ -146,10 +146,10 @@ async function run(): Promise<void> {
 	director.attach();
 	const back = director.returning();
 	if (back) director.back(back);
-	else root.classList.remove('returning');
+	else if (!director.stepOut()) root.classList.remove('returning', 'diving');
 	let velocity = 0;
 	let current = '';
-	const budget = new FrameBudget();
+	const budget = pageBudget();
 	let lastDrawn = 0;
 	let drewLastTick = false;
 	let still = 0;
@@ -285,7 +285,7 @@ async function run(): Promise<void> {
 		lastDrawn = now;
 		drewLastTick = true;
 		if (decision === 'lower') {
-			slowFrames = true;
+			slowFrames = !patient();
 			dprCap = Math.max(0.6, dprCap * 0.75);
 			measure();
 		} else if (decision === 'static') teardown('too slow');

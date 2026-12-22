@@ -41,6 +41,7 @@ export function watchTransitions(): void {
 		if (!e.viewTransition || !e.activation) return;
 		// Stepping inside from the home page has a flight of its own (scripts/world/into.ts).
 		if (steppingInside()) {
+			e.viewTransition.ready.catch(() => {});
 			e.viewTransition.skipTransition();
 			return;
 		}

@@ -58,8 +58,8 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 			// come before deferred scripts run.
 			addEventListener('pagereveal', function (e) {
 				if (!e.viewTransition) return;
-				// Stepped inside from the home page: that page's last frame is already here (below).
-				if (document.documentElement.classList.contains('into')) { e.viewTransition.skipTransition(); return; }
+				// Stepped inside from the home page, or back out: the other page's last frame is already here (below).
+				if (/\b(into|returning)\b/.test(document.documentElement.className)) { e.viewTransition.ready.catch(function () {}); e.viewTransition.skipTransition(); return; }
 				var C = /^\/(time|attention|health|wealth|relationships|self|faith)\/$/;
 				var here = C.exec(location.pathname);
 				var from = window.navigation && navigation.activation && navigation.activation.from;
@@ -73,13 +73,23 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 		</script>
 		<script is:inline>
 			// Stepping from the home page into an hour (src/scripts/world/into.ts): the last frame of its
-			// flight comes along, and is this page's first paint, until the same scene is alive here.
+			// flight comes along, and is this page's first paint, until the same scene is alive here. It is
+			// used once on the way in, and once more on the way back out (Back, without the bfcache).
 			try {
 				var raw = sessionStorage.getItem('intently:into');
 				if (raw) {
-					sessionStorage.removeItem('intently:into');
 					var into = JSON.parse(raw), root = document.documentElement;
-					if (location.pathname === '/' + into.ch + '/' && Date.now() - into.at < 8000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(into.frame)) {
+					var good = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(into.frame), st = history.state;
+					var back = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
+					if (location.pathname === '/' && back && good && st && st.step && st.step.ch === into.ch) {
+						// Back out of the hour: the same frame again, and the camera steps back from it.
+						// ("diving" keeps the words back until it has.)
+						root.classList.add('returning', 'diving');
+						root.style.setProperty('--returning', 'url(' + into.frame + ') center bottom / 100% 100%');
+						setTimeout(function () { root.classList.remove('returning'); if (!root.classList.contains('stepping')) root.classList.remove('diving'); }, 1600);
+					} else if (location.pathname === '/' + into.ch + '/' && !into.used && Date.now() - into.at < 8000 && good) {
+						into.used = true;
+						sessionStorage.setItem('intently:into', JSON.stringify(into));
 						window.__intentlyInto = { ch: into.ch, time: +into.time || 0 };
 						root.classList.add('into');
 						root.style.setProperty('--into', 'url(' + into.frame + ')');

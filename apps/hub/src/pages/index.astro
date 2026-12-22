@@ -52,9 +52,11 @@ const groundAbove = [SKY.night, ...CHAPTERS.map((c) => SKY[c.sky])].map((s) => s
 
 	html.world-live .site-footer { background: var(--soil); }
 
-	html.world-live .postcard { min-height: 175svh; }
+	/* The same heights while the world is still loading, so the page never grows under the visitor and
+	   the browser can put them back exactly where they were. */
+	html:is(.world-live, .world-pending) .postcard { min-height: 175svh; }
 
-	html.world-live .postcard .words {
+	html:is(.world-live, .world-pending) .postcard .words {
 		position: sticky;
 		top: 0;
 		padding-bottom: 8svh;

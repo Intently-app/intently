@@ -38,6 +38,7 @@ const chapterOfApp = (id: string): ChapterId | undefined => CHAPTERS.find((c) =>
 interface Step {
 	dir: 'in' | 'out';
 	ch: ChapterId;
+	/** 0 until its first frame is drawn: a page still warming up doesn't eat into the flight. */
 	t0: number;
 	/** The day position the visitor was at: the flight brings the hour to the middle as it goes in. */
 	fromU: number;
@@ -103,6 +104,7 @@ export class DiveDirector {
 
 	/** How far inside the hour a step has got: 0 outside, 1 in. */
 	private inside(s: Step): number {
+		if (!s.t0) return s.dir === 'in' ? 0 : 1;
 		const t = Math.min(1, Math.max(0, (clock() - s.t0) / (s.dir === 'in' ? INTO_MS : OUT_MS)));
 		return s.dir === 'in' ? t : 1 - t;
 	}
@@ -167,6 +169,7 @@ export class DiveDirector {
 		if (!s || s.dir !== 'in' || !s.arrived || s.left) return;
 		s.left = true;
 		leaveFrame({ ch: s.ch, time, frame: snapshot(canvas), at: Date.now() });
+		history.replaceState({ ...(history.state ?? {}), step: { ch: s.ch, y: scrollY } }, '');
 		location.assign(s.url);
 		// If the page never comes (offline), step back out.
 		setTimeout(() => {
@@ -174,11 +177,30 @@ export class DiveDirector {
 		}, 6000);
 	}
 
+	/** Loaded again by Back from an hour: its frame is still on screen (Base.astro), so step back out of it. */
+	stepOut(): boolean {
+		const { step, ...rest } = (history.state ?? {}) as { step?: { ch: ChapterId; y: number } };
+		if (!step) return false;
+		history.replaceState(rest, '');
+		if (!document.documentElement.classList.contains('returning') || !this.tier()) return false;
+		this.hooks.restore(step.y);
+		const link = document.querySelector<HTMLAnchorElement>(`a[data-step-inside="${step.ch}"]`) ?? undefined;
+		this.step = { dir: 'out', ch: step.ch, t0: 0, fromU: this.hooks.u(), url: '', link, arrived: false, left: false };
+		document.documentElement.classList.add('stepping');
+		this.hooks.begin();
+		return true;
+	}
+
 	private drawStep(s: Step, frame: Frame): DiveDraw | null {
+		s.t0 ||= clock();
 		const k = this.inside(s);
 		if (s.dir === 'in' && k >= 1) s.arrived = true;
 		if (s.dir === 'out' && k <= 0) {
 			this.step = null;
+			if (history.state?.step) {
+				const { step: _, ...rest } = history.state;
+				history.replaceState(rest, '');
+			}
 			document.documentElement.classList.remove('stepping');
 			this.hooks.end();
 			s.link?.focus({ preventScroll: true });
@@ -193,11 +215,6 @@ export class DiveDirector {
 		return t === 'instant' ? null : t;
 	}
 
-	private chapterOf(a: HTMLAnchorElement, appId: string): ChapterId | undefined {
-		const m = a.closest<HTMLElement>('[data-moment]')?.dataset.moment as ChapterId | undefined;
-		return m ?? chapterOfApp(appId);
-	}
-
 	private urlFor(appId: string, ch: ChapterId, tier: Tier): string {
 		return `${browserOrigin(appId)}/${encodeHandoff({ app: appId, ch, tier })}`;
 	}
@@ -206,7 +223,7 @@ export class DiveDirector {
 		const fake = { button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, defaultPrevented: false };
 		const appId = diveTarget(fake, a);
 		const tier = appId && this.tier();
-		const ch = appId && this.chapterOf(a, appId);
+		const ch = appId && chapterOfApp(appId);
 		if (!appId || !tier || !ch || tier === 'bridge') return;
 		speculate(this.urlFor(appId, ch, tier));
 	}
@@ -216,15 +233,14 @@ export class DiveDirector {
 		if (!a || this.active) return;
 		const appId = diveTarget(e, a);
 		const tier = appId && this.tier();
-		const ch = appId && this.chapterOf(a, appId);
+		const ch = appId && chapterOfApp(appId);
 		if (!appId || !tier || !ch) return;
 		e.preventDefault();
 		const idx = sceneIndex(ch);
 		const here = Math.abs(this.hooks.u() - idx) < 0.45;
-		const where = a.closest<HTMLElement>('[data-moment]') ? `[data-moment="${ch}"]` : '.family-wrap';
 		this.flight = {
 			kind: 'dive', app: appId, ch, tier, t0: clock(), u: here ? null : idx, plan: null,
-			url: this.urlFor(appId, ch, tier), link: a, focus: `${where} a[href^="https://${appOf(appId).host}"]`,
+			url: this.urlFor(appId, ch, tier), link: a, focus: `footer a[href^="https://${appOf(appId).host}"]`,
 		};
 		this.live.textContent = `Opening ${appOf(appId).name}…`;
 		this.hooks.begin();

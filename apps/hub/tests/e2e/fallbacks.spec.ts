@@ -71,11 +71,14 @@ test.describe('without JavaScript', () => {
 		await expectNoHorizontalScroll(page);
 	});
 
-	test('chapter pages show their worked examples', async ({ page }) => {
+	test('hour pages show the worked example, the app and the thought', async ({ page }) => {
 		for (const c of CHAPTERS) {
 			await page.goto(c.path);
-			await expect(page.getByRole('heading', { level: 1, name: c.title })).toBeVisible();
-			await expect(page.locator('.feel figcaption').first()).toHaveText(c.feel.example);
+			await expect(page.getByRole('heading', { level: 1, name: c.deeper })).toBeVisible();
+			await expect(page.locator('.act-do .no-js-only')).toHaveText(c.feel.example);
+			await expect(page.locator(`[data-piece="${c.apps[0].id}"]`)).toBeVisible();
+			await expect(page.getByRole('heading', { level: 2, name: c.inside.title })).toBeVisible();
+			await expect(page.getByRole('heading', { level: 2, name: c.title })).toBeVisible();
 			for (const el of await page.locator('.needs-js').all()) await expect(el).toBeHidden();
 		}
 	});
