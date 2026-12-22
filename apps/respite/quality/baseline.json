@@ -24,7 +24,6 @@
 			"files": [
 				"astro.config.mjs",
 				"src/components/Header.astro",
-				"src/layouts/BlogPost.astro",
 				"src/pages/blog/index.astro",
 				"src/pages/delete-account.astro",
 				"src/pages/delete-account/confirm.astro"

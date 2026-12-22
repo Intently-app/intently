@@ -135,6 +135,10 @@ export function ctaClickParams(cta: string, src: Utm, pg: Page, where: string) {
 /** switcher_pick: the app picked on /compare/ (its id in src/data/switcher.ts, with underscores: one_sec), nothing about the visitor. */
 export const switcherPickParams = (app: string) => ({ app: clean(app) });
 
+/** pause_demo: "Feel the pause" in a blog post was played, and how the reader ended it. */
+export type PauseStep = 'start' | 'walk_away' | 'continue';
+export const pauseDemoParams = (step: PauseStep) => ({ step });
+
 /**
  * How something was shared. native_share: the system share sheet (articles, the app score).
  * The calculator's report card: native_image (the sheet, with the card picture), native_link (the
