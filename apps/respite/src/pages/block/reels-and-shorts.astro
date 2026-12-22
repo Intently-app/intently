@@ -11,7 +11,7 @@
  *   Shorts, TikTok, Facebook Reels, Snapchat Spotlight; in the apps and in mobile browsers, from the tab, feed, DM,
  *   profile, notification or link; a daily number of reels, 0 blocks the first; Stories are not matched. Needs the
  *   optional accessibility permission ("Nothing you read is stored or sent"). Free.
- * - Chrome extension (intently-extension docs/store-listing.md): a daily limit on YouTube Shorts, Instagram Reels,
+ * - Chrome and Firefox extension (intently-extension docs/store-listing.md; one codebase): a daily limit on YouTube Shorts, Instagram Reels,
  *   Facebook Reels and TikTok videos, counted one by one, or blocked altogether.
  * - iPhone: Respite uses Apple's Screen Time API, which limits whole apps; it cannot pause Reels alone.
  * - The apps' own settings: docs/competitor-facts.md, "Per-app settings".
@@ -37,8 +37,8 @@ const SITE = 'https://respite.liveintently.app';
 const PAGE_URL = `${SITE}/block/reels-and-shorts/`;
 const { stores } = registry('respite');
 
-const title = 'Block Reels and Shorts, Keep the App (Android and Chrome)';
-const description = "No app lets you turn off its short videos. Respite pauses Reels, Shorts and TikTok on Android and in Chrome, and leaves messages and stories open.";
+const title = 'Block Reels and Shorts, Keep the App (Android, Chrome, Firefox)';
+const description = "No app lets you turn off its short videos. Respite pauses Reels, Shorts and TikTok on Android and in Chrome and Firefox, and leaves messages and stories open.";
 
 const FEEDS = ['instagram', 'youtube', 'tiktok', 'facebook', 'snapchat'];
 
@@ -82,9 +82,9 @@ const related = [
 
 const faqs = [
 	{ question: 'Can I block Instagram Reels but keep Instagram?', answer: "Yes, on Android. Instagram has no setting to remove Reels, and the phone's own limits cover the whole app. Respite's Reels and Shorts blocker pauses only the short-video screens, including reels opened from a DM or a link, and leaves your messages and stories open." },
-	{ question: 'Can I block YouTube Shorts on iPhone?', answer: "Not with Respite. On iPhone, Respite uses Apple's Screen Time API, which limits whole apps, so it can cap YouTube but not Shorts alone. YouTube's own Shorts feed limit is a reminder you can dismiss. On a computer, the Respite Chrome extension counts Shorts one by one or blocks them." },
-	{ question: 'Which apps does it work with?', answer: 'On Android: Instagram Reels, YouTube Shorts, TikTok, Facebook Reels and Snapchat Spotlight, in the apps and in mobile browsers. In Chrome: YouTube Shorts, Instagram Reels, Facebook Reels and TikTok.' },
-	{ question: 'Is it free?', answer: 'Yes. The Reels and Shorts blocker is free on Android, and so is the Chrome extension, with no ads. Respite Plus adds sync across devices and unlimited schedules; you do not need it for this.' },
+	{ question: 'Can I block YouTube Shorts on iPhone?', answer: "Not with Respite. On iPhone, Respite uses Apple's Screen Time API, which limits whole apps, so it can cap YouTube but not Shorts alone. YouTube's own Shorts feed limit is a reminder you can dismiss. On a computer, the Respite extension for Chrome and Firefox counts Shorts one by one or blocks them." },
+	{ question: 'Which apps does it work with?', answer: 'On Android: Instagram Reels, YouTube Shorts, TikTok, Facebook Reels and Snapchat Spotlight, in the apps and in mobile browsers. In Chrome and Firefox: YouTube Shorts, Instagram Reels, Facebook Reels and TikTok.' },
+	{ question: 'Is it free?', answer: 'Yes. The Reels and Shorts blocker is free on Android, and so is the extension for Chrome and Firefox, with no ads. Respite Plus adds sync across devices and unlimited schedules; you do not need it for this.' },
 	{ question: 'Does Respite read my messages?', answer: "No. Android's accessibility permission lets Respite notice when a short-video screen is open. Nothing you read is stored or sent. The blocker is off until you turn it on, and you can turn it off anytime." },
 ];
 ---
@@ -130,7 +130,7 @@ const faqs = [
 				<p>
 					None of the big apps has a switch to turn off its short videos, and Screen Time and Digital Wellbeing can only limit a whole app. On
 					Android, Respite pauses Instagram Reels, YouTube Shorts, TikTok, Facebook Reels and Snapchat Spotlight, in the apps and in mobile
-					browsers, and leaves messages and stories open. Its Chrome extension limits Shorts and Reels on the web. Both are free.
+					browsers, and leaves messages and stories open. Its extension for Chrome and Firefox limits Shorts and Reels on the web. Both are free.
 				</p>
 			</section>
 
@@ -203,13 +203,14 @@ const faqs = [
 				<div class="rs-stores">
 					<StoreButton store="playstore" href={stores.play!} />
 					<StoreButton store="chromestore" href={stores.chrome!} />
+					<StoreButton store="firefoxstore" href={stores.firefox!} />
 				</div>
 				<p class="m-caption bk-center">Free, with no ads. On iPhone, Respite limits the whole app instead, because Apple's Screen Time API works on whole apps.</p>
 				<div class="bk-web">
 					<AppIcon app="googlechrome" size={48} />
 					<div>
 						<p class="bk-web-title">YouTube, Instagram, Facebook and TikTok on a computer</p>
-						<p class="bk-web-text">The Respite Chrome extension counts Shorts and Reels one by one, or blocks them. Works in other Chromium browsers too.</p>
+						<p class="bk-web-text">The Respite extension for Chrome and Firefox counts Shorts and Reels one by one, or blocks them. The Chrome one works in other Chromium browsers too.</p>
 					</div>
 				</div>
 			</section>
@@ -271,7 +272,7 @@ const faqs = [
 			<section class="m-end" aria-labelledby="end-title" data-placement="final_cta">
 				<Biscuit mood="wave" size={120} label="Biscuit waving" />
 				<h2 id="end-title">Keep the app, lose the scroll</h2>
-				<p>Free on Android and Chrome. No ads, no account needed.</p>
+				<p>Free on Android, Chrome and Firefox. No ads, no account needed.</p>
 				<div class="m-actions">
 					<a href="/download/" class="m-btn" data-cta="download">Download Respite</a>
 				</div>

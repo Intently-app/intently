@@ -17,7 +17,7 @@ faq:
   - question: 'What is a privacy-first screen time app?'
     answer: 'It is an app that tracks your phone use while keeping the data on your device by default. It works without an account, asks only for the permissions it needs, and treats sync or backups as an opt-in. Its privacy policy should say plainly what, if anything, leaves your phone.'
   - question: 'Is there a screen time app that does not need an account?'
-    answer: 'Yes. Respite works without an account for its core features on iPhone, Android and Chrome. You only sign in with Google or Apple if you want sync across devices or Respite Plus. Your usage history stays on your device unless you turn sync on.'
+    answer: 'Yes. Respite works without an account for its core features on iPhone, Android, Chrome and Firefox. You only sign in with Google or Apple if you want sync across devices or Respite Plus. Your usage history stays on your device unless you turn sync on.'
   - question: 'Is Screen Time or Digital Wellbeing private enough?'
     answer: 'The built-in tools are a reasonable start, and how they handle data depends on your device and account settings. Review the sharing and analytics options in your phone''s settings and the vendor''s privacy policy, then decide if that matches your comfort level.'
   - question: 'Why does screen time data matter for privacy?'
@@ -61,7 +61,7 @@ Practices vary widely. Some apps require a cloud account before you can use them
 
 ## How does Respite handle privacy?
 
-Respite needs no account for its core features on iPhone, Android and Chrome. Your usage history stays on your device unless you turn on sync by signing in with Google or Apple. There are no ads. Respite's privacy policy sets out what it collects; read it, as we would suggest you do with any app.
+Respite needs no account for its core features on iPhone, Android, Chrome and Firefox. Your usage history stays on your device unless you turn on sync by signing in with Google or Apple. There are no ads. Respite's privacy policy sets out what it collects; read it, as we would suggest you do with any app.
 
 If you want to compare more options, see our guides to [free screen time apps for Android](/blog/free-screen-time-app-android/) and the [best digital wellbeing apps](/blog/best-digital-wellbeing-apps-2026/).
 

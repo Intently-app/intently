@@ -59,7 +59,7 @@ export interface BlockApp {
 	/** App-specific ways a limit leaks. */
 	watch: string[];
 	respite: { line: string; shots: [Shot, Shot]; chips: string[] };
-	/** The web version, covered by the Respite Chrome extension. */
+	/** The web version, covered by the Respite extension for Chrome and Firefox. */
 	web?: { site: string; line: string };
 	related: { href: string; label: string; line: string }[];
 	faq: { question: string; answer: string }[];
@@ -136,7 +136,7 @@ export const BLOCK_APPS: BlockApp[] = [
 			],
 			chips: ['Pause before TikTok', 'Daily limit', '1 schedule free'],
 		},
-		web: { site: 'tiktok.com', line: 'On a laptop, the Respite Chrome extension puts the same pause before tiktok.com.' },
+		web: { site: 'tiktok.com', line: 'On a laptop, the Respite extension for Chrome and Firefox puts the same pause before tiktok.com.' },
 		related: [
 			{ href: '/blog/stop-tiktok-scrolling/', label: 'Stop scrolling TikTok without deleting it', line: 'The habit side: cues, rules and what to do instead.' },
 			{ href: '/blog/apps-that-make-you-pause-before-opening-instagram-tiktok/', label: 'Apps that pause you before TikTok', line: 'One Sec, ScreenZen and Respite compared.' },
@@ -185,7 +185,7 @@ export const BLOCK_APPS: BlockApp[] = [
 			],
 			chips: ['Pause before Instagram', 'Daily limit', 'Reels block on Android'],
 		},
-		web: { site: 'instagram.com', line: 'On a laptop, the Respite Chrome extension pauses instagram.com and gives it a daily limit.' },
+		web: { site: 'instagram.com', line: 'On a laptop, the Respite extension for Chrome and Firefox pauses instagram.com and gives it a daily limit.' },
 		related: [
 			{ href: '/blog/reduce-instagram-usage/', label: 'Reduce Instagram usage without deleting it', line: 'The habit side: feed, notifications, ending a session.' },
 			{ href: '/blog/instagram-reels-addiction/', label: 'Instagram Reels addiction', line: 'Why Reels is so sticky, and how to get Instagram back.' },
@@ -229,12 +229,12 @@ export const BLOCK_APPS: BlockApp[] = [
 		respite: {
 			line: 'A pause before YouTube and youtube.com, a daily limit, and on Android, optional Shorts blocking that leaves long videos alone.',
 			shots: [
-				{ slug: 'pause-chrome', title: 'A pause before youtube.com', line: 'The Chrome extension pauses the site, too.' },
+				{ slug: 'pause-chrome', title: 'A pause before youtube.com', line: 'The extension for Chrome and Firefox pauses the site, too.' },
 				{ slug: 'limits-android', title: 'A daily limit', line: 'Minutes left today, per app.' },
 			],
 			chips: ['Pause before YouTube', 'Daily limit', 'Shorts block on Android'],
 		},
-		web: { site: 'youtube.com', line: 'On a laptop, the Respite Chrome extension pauses youtube.com and gives it a daily limit.' },
+		web: { site: 'youtube.com', line: 'On a laptop, the Respite extension for Chrome and Firefox pauses youtube.com and gives it a daily limit.' },
 		related: [
 			{ href: '/blog/stop-youtube-binge/', label: 'How to stop YouTube binge watching', line: 'Autoplay, watch lists and stopping on purpose.' },
 			{ href: '/blog/youtube-shorts-addiction/', label: 'YouTube Shorts addiction', line: 'Why Shorts loops, and how to keep the rest of YouTube.' },
@@ -275,14 +275,14 @@ export const BLOCK_APPS: BlockApp[] = [
 			'Other Reddit apps count as different apps. Limit each one by name.',
 		],
 		respite: {
-			line: 'Pick Reddit and it gets a short pause every time it opens, and a daily limit. The Chrome extension covers reddit.com.',
+			line: 'Pick Reddit and it gets a short pause every time it opens, and a daily limit. The extension for Chrome and Firefox covers reddit.com.',
 			shots: [
 				{ slug: 'step-pick', title: 'Pick Reddit', line: 'Add the apps you want a pause before.' },
-				{ slug: 'limits-chrome', title: 'Limits for sites, too', line: 'In Chrome, each site keeps its own limit.' },
+				{ slug: 'limits-chrome', title: 'Limits for sites, too', line: 'In Chrome and Firefox, each site keeps its own limit.' },
 			],
-			chips: ['Pause before Reddit', 'Daily limit', 'reddit.com in Chrome'],
+			chips: ['Pause before Reddit', 'Daily limit', 'reddit.com in Chrome and Firefox'],
 		},
-		web: { site: 'reddit.com', line: 'On a laptop, the Respite Chrome extension pauses reddit.com and gives it a daily limit.' },
+		web: { site: 'reddit.com', line: 'On a laptop, the Respite extension for Chrome and Firefox pauses reddit.com and gives it a daily limit.' },
 		related: [
 			{ href: '/blog/stop-reddit-scrolling/', label: 'How to stop Reddit scrolling', line: 'Keep the communities, lose the rabbit holes.' },
 			{ href: '/blog/best-chrome-extensions-focus/', label: 'Best Chrome extensions for focus', line: 'Website blockers and pause tools for the laptop.' },
@@ -331,7 +331,7 @@ export const BLOCK_APPS: BlockApp[] = [
 			],
 			chips: ['Pause before X', 'Daily limit', '1 schedule free'],
 		},
-		web: { site: 'x.com', line: 'On a laptop, the Respite Chrome extension pauses x.com and gives it a daily limit.' },
+		web: { site: 'x.com', line: 'On a laptop, the Respite extension for Chrome and Firefox pauses x.com and gives it a daily limit.' },
 		related: [
 			{ href: '/blog/stop-twitter-doomscrolling/', label: 'Stop Twitter/X doomscrolling', line: 'Seven strategies that keep the good parts.' },
 			{ href: '/blog/how-to-stop-doomscrolling/', label: 'How to stop doomscrolling', line: 'Why bad news is so hard to put down.' },
@@ -341,7 +341,7 @@ export const BLOCK_APPS: BlockApp[] = [
 			{ question: "How do I block Twitter on iPhone?", answer: "Go to Settings › Screen Time › Time Allowances, tap Manage Categories, add the category X is in and set a daily time; on iOS 26 or earlier, App Limits › Add Limit lets you pick X alone. Lock it under Passcode & Management › Lock Screen Time Settings. Look for X, not Twitter: the app was renamed." },
 			{ question: 'How do I block X on Android?', answer: 'Open Settings › Digital Wellbeing & parental controls, tap the Dashboard, choose X and set an App timer. When it runs out, X pauses until midnight. For set hours, add X to Focus mode with a schedule. Menu names vary a little between phone makers.' },
 			{ question: 'How do I stop X from autoplaying videos?', answer: "In X, open Settings and privacy, find the data usage settings under accessibility and display, and set video autoplay to never. Videos then wait for a tap. It doesn't limit time, but it takes some pull out of the feed." },
-			{ question: 'Can I block x.com on my computer?', answer: "Yes. Respite's Chrome extension puts a pause before x.com and can give it a daily limit; it also works in other Chromium browsers. On a Mac, Screen Time's website limits cover Safari. Website blockers such as Cold Turkey or Freedom are stricter options." },
+			{ question: 'Can I block x.com on my computer?', answer: "Yes. Respite's extension for Chrome and Firefox puts a pause before x.com and can give it a daily limit; the Chrome one also works in other Chromium browsers. On a Mac, Screen Time's website limits cover Safari. Website blockers such as Cold Turkey or Freedom are stricter options." },
 		],
 	},
 	{
@@ -379,7 +379,7 @@ export const BLOCK_APPS: BlockApp[] = [
 			],
 			chips: ['Pause before Facebook', 'Daily limit', '1 schedule free'],
 		},
-		web: { site: 'facebook.com', line: 'On a laptop, the Respite Chrome extension pauses facebook.com and gives it a daily limit.' },
+		web: { site: 'facebook.com', line: 'On a laptop, the Respite extension for Chrome and Firefox pauses facebook.com and gives it a daily limit.' },
 		related: [
 			{ href: '/blog/social-media-addiction-signs/', label: 'Signs of social media addiction', line: 'When it is more than a habit.' },
 			{ href: '/blog/how-to-block-apps-iphone/', label: 'Block social media apps on iPhone', line: 'Every iPhone option, including Focus and Shortcuts.' },
@@ -389,7 +389,7 @@ export const BLOCK_APPS: BlockApp[] = [
 			{ question: 'Does Facebook have a time limit?', answer: "Facebook has a daily time reminder, under Settings & privacy and Your time on Facebook. When you reach your time it sends a notification, and nothing closes. Quiet mode mutes most notifications, on a schedule if you like. For a limit that closes the app, use Screen Time or Digital Wellbeing." },
 			{ question: 'Will blocking Facebook block Messenger?', answer: "No. On both iPhone and Android, Facebook and Messenger are separate apps with separate limits. That's useful if you want to keep messages and lose the feed: limit Facebook and leave Messenger alone. To block both, add both to the same limit." },
 			{ question: 'How do I block Facebook on Android?', answer: 'Open Settings › Digital Wellbeing & parental controls, tap the Dashboard, choose Facebook and set an App timer. When it runs out, Facebook pauses until midnight. For set hours, add it to Focus mode with a schedule. Menu names vary a little between phone makers.' },
-			{ question: 'How do I block facebook.com on a computer?', answer: "Respite's Chrome extension puts a pause before facebook.com and can give it a daily limit; it also works in other Chromium browsers. On a Mac, Screen Time's website limits cover Safari. Stricter website blockers such as Cold Turkey or Freedom lock sites for a set time." },
+			{ question: 'How do I block facebook.com on a computer?', answer: "Respite's extension for Chrome and Firefox puts a pause before facebook.com and can give it a daily limit; the Chrome one also works in other Chromium browsers. On a Mac, Screen Time's website limits cover Safari. Stricter website blockers such as Cold Turkey or Freedom lock sites for a set time." },
 		],
 	},
 	{

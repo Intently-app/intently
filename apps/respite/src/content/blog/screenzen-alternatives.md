@@ -4,10 +4,10 @@ description: 'Apps like ScreenZen that slow you down before scrolling. Respite, 
 pubDate: 2026-02-28
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'The best ScreenZen alternatives are Respite (free, a mindful pause plus tracking on iPhone, Android and Chrome), One Sec (free for one app, Pro around $20 a year, a breathing pause with published research) and FlowBuddy (free, open-source breathing pause on Android). ScreenZen stays the simplest free countdown; the alternatives add awareness, tracking or desktop coverage.'
+answer: 'The best ScreenZen alternatives are Respite (free, a mindful pause plus tracking on iPhone, Android, Chrome and Firefox), One Sec (free for one app, Pro around $20 a year, a breathing pause with published research) and FlowBuddy (free, open-source breathing pause on Android). ScreenZen stays the simplest free countdown; the alternatives add awareness, tracking or desktop coverage.'
 keyTakeaways:
   - 'ScreenZen is free and simple; alternatives add tracking, a mindful prompt or browser coverage.'
-  - 'Respite is free on iPhone, Android and Chrome; an optional Plus adds sync across devices.'
+  - 'Respite is free on iPhone, Android, Chrome and Firefox; an optional Plus adds sync across devices.'
   - 'One Sec has the strongest research (a Max Planck study, 57% fewer opens) but Pro is around $20 a year after the free app.'
   - 'FlowBuddy is the free, open-source breathing pause, Android only.'
 section: 'App Comparisons'
@@ -16,11 +16,11 @@ heroImage: '/images/blog/screenzen-alternatives.jpg'
 heroImageAlt: 'Four playground slides in a row, each ending in a different brake: sand, a bumpy chute, a puddle and a cushion.'
 faq:
   - question: 'What is the best free alternative to ScreenZen?'
-    answer: 'Respite is a strong free ScreenZen alternative: a mindful pause before the apps you pick, usage tracking and streaks, on iPhone, Android and Chrome, with no ads. Sign-in is optional and only needed for sync. FlowBuddy is a free open-source breathing pause on Android. One Sec has a limited free tier, but most features are paid.'
+    answer: 'Respite is a strong free ScreenZen alternative: a mindful pause before the apps you pick, usage tracking and streaks, on iPhone, Android, Chrome and Firefox, with no ads. Sign-in is optional and only needed for sync. FlowBuddy is a free open-source breathing pause on Android. One Sec has a limited free tier, but most features are paid.'
   - question: 'What apps are like ScreenZen?'
-    answer: 'Apps like ScreenZen include Respite (mindful pause with tracking, iPhone, Android and Chrome), One Sec (paid breathing pause, iOS and Android), FlowBuddy (free open-source breathing pause, Android), Opal (premium blocking with visual pauses, iOS) and ClearSpace (visual breathing pause, iOS). All add friction before an app opens.'
+    answer: 'Apps like ScreenZen include Respite (mindful pause with tracking, iPhone, Android, Chrome and Firefox), One Sec (paid breathing pause, iOS and Android), FlowBuddy (free open-source breathing pause, Android), Opal (premium blocking with visual pauses, iOS) and ClearSpace (visual breathing pause, iOS). All add friction before an app opens.'
   - question: 'Is ScreenZen free?'
-    answer: 'Yes, ScreenZen''s core features are free on iOS and Android. It adds a simple countdown delay before the apps you choose. If you want tracking, streaks or a Chrome extension on top of the pause, Respite is free too, with an optional paid Plus for sync and extras.'
+    answer: 'Yes, ScreenZen''s core features are free on iOS and Android. It adds a simple countdown delay before the apps you choose. If you want tracking, streaks or an extension for Chrome and Firefox on top of the pause, Respite is free too, with an optional paid Plus for sync and extras.'
   - question: 'Does ScreenZen work on iPhone?'
     answer: 'Yes, ScreenZen is available on iOS and Android, and it is one of the few free pause-based tools on iPhone. Because of iOS limits, the implementation can differ from Android. Respite also runs on iPhone, built on Apple''s Screen Time API, and One Sec and ClearSpace are dedicated iOS-friendly options.'
   - question: 'Is a countdown delay effective for reducing screen time?'
@@ -49,11 +49,11 @@ ScreenZen uses temporal friction (waiting). Other apps use cognitive friction (b
 
 ### Respite — Full Toolkit, Mindful Approach
 
-**Platform**: iPhone, Android, Chrome | **Price**: Free (optional Plus upgrade)
+**Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free (optional Plus upgrade)
 
 Where ScreenZen gives you a countdown, Respite gives you a moment of mindful awareness — a full-screen intervention that asks you to take a breath and consciously decide whether to proceed. The distinction matters: a countdown runs out on its own, but a mindful prompt requires you to actively engage with the question "Do I actually want to do this?"
 
-Beyond the core intervention, Respite includes comprehensive usage tracking (daily, weekly, monthly breakdowns), a gamification system with streaks and achievements that sustains motivation past the first week, and a Chrome extension for desktop habits. Your usage history stays on your device unless you turn on sync; no account is needed (sign in only if you want sync), and there are no ads.
+Beyond the core intervention, Respite includes comprehensive usage tracking (daily, weekly, monthly breakdowns), a gamification system with streaks and achievements that sustains motivation past the first week, and an extension for Chrome and Firefox for desktop habits. Your usage history stays on your device unless you turn on sync; no account is needed (sign in only if you want sync), and there are no ads.
 
 The main limitation is that on iPhone, [Respite](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293) is built on Apple's Screen Time API and works a little differently from the Android app, adding an app lock that refreshes at midnight. For a closer look, see [Respite vs ScreenZen](/blog/respite-vs-screenzen/).
 
@@ -128,7 +128,7 @@ Rating: 3/5 — Decent starting point. Not enough for serious habit change.
 | App | Approach | Price | Platform | Tracking | Best For |
 |-----|----------|-------|----------|----------|----------|
 | **ScreenZen** | Countdown delay | Free | iOS, Android | Minimal | Simple friction |
-| **Respite** | Mindful pause | Free (optional Plus) | iPhone, Android, Chrome | Comprehensive | Full toolkit, free |
+| **Respite** | Mindful pause | Free (optional Plus) | iPhone, Android, Chrome, Firefox | Comprehensive | Full toolkit, free |
 | **One Sec** | Breathing exercise | Free for one app; Pro ~$20/yr | iOS, Android | Basic | Research-backed pause |
 | **FlowBuddy** | Breathing exercise | Free | Android | None | Open-source simplicity |
 | **Opal** | Blocking + visual pause | ~$100/yr | iOS | Good | Premium iOS solution |
@@ -148,7 +148,7 @@ The reasons to explore alternatives come down to: wanting more depth (tracking, 
 
 ## Which ScreenZen alternative should I pick?
 
-**Wanting more features on Android or iPhone**: Respite is the natural next step. You get mindful interventions, tracking, streaks and Chrome coverage, free.
+**Wanting more features on Android or iPhone**: Respite is the natural next step. You get mindful interventions, tracking, streaks and Chrome and Firefox coverage, free.
 
 **On iOS, budget of zero**: ScreenZen itself is still a great free option, and Respite is the other free one to try. ClearSpace's free tier is worth checking too.
 

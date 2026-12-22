@@ -88,7 +88,7 @@ Limits are a backstop. They work best alongside a pause, because you can tap thr
 
 ## Can a pause before YouTube help?
 
-Yes, because most binges begin with an automatic tap, not a decision. [Respite](/download/) puts a short, gentle pause before YouTube opens. You can always continue, but that moment of awareness turns a habit into a deliberate choice. It's the difference between drifting into a three-hour session and deciding to watch for 20 minutes. Respite is free on iPhone, Android and Chrome (including YouTube in your browser), and you don't need an account unless you want sync. For why a few seconds of friction works, see [the science of friction](/blog/science-of-friction/).
+Yes, because most binges begin with an automatic tap, not a decision. [Respite](/download/) puts a short, gentle pause before YouTube opens. You can always continue, but that moment of awareness turns a habit into a deliberate choice. It's the difference between drifting into a three-hour session and deciding to watch for 20 minutes. Respite is free on iPhone, Android, Chrome and Firefox (including YouTube in your browser), and you don't need an account unless you want sync. For why a few seconds of friction works, see [the science of friction](/blog/science-of-friction/).
 
 ## What should I watch from instead of the homepage?
 
@@ -124,7 +124,7 @@ For the exact settings, see [how to block YouTube on iPhone and Android](/block/
 
 Respite supports intentional YouTube habits:
 
-- A short pause before YouTube opens, on iPhone, Android and Chrome
+- A short pause before YouTube opens, on iPhone, Android, Chrome and Firefox
 - Usage tracking and streaks to see your patterns
 - Daily limits and timers
 - No ads, and free (an optional Plus adds sync across devices)

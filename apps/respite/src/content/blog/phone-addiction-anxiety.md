@@ -122,7 +122,7 @@ Two buffer zones have the biggest impact on anxiety:
 
 ### 4. Use Mindful Interventions
 
-Add your anxiety-driving apps to [Respite](/download/), which is free on iPhone, Android and Chrome. When you reach for Instagram or Twitter in an anxious moment, the brief pause creates space to ask: "Am I checking this to feel better, or am I going to feel worse?"
+Add your anxiety-driving apps to [Respite](/download/), which is free on iPhone, Android, Chrome and Firefox. When you reach for Instagram or Twitter in an anxious moment, the brief pause creates space to ask: "Am I checking this to feel better, or am I going to feel worse?"
 
 That moment of awareness is often enough to break the cycle. You don't need to be blocked — you just need to be conscious of what you're doing and why.
 

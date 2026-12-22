@@ -99,7 +99,7 @@ This might sound like a waste of time, but it's the most important part. Many pe
 
 Now that you have real data, you can make targeted changes instead of guessing. The goal this week isn't dramatic -- it's about introducing friction and boundaries where they'll matter most.
 
-**Day 8:** Add a [pause](/blog/mindful-tech-interventions-vs-blocking/) before your top 3 problem apps. Respite does this on iPhone, Android and Chrome: a short, gentle pause so you open the app on purpose. It can help because so much phone use is automatic, not deliberate.
+**Day 8:** Add a [pause](/blog/mindful-tech-interventions-vs-blocking/) before your top 3 problem apps. Respite does this on iPhone, Android, Chrome and Firefox: a short, gentle pause so you open the app on purpose. It can help because so much phone use is automatic, not deliberate.
 
 **Day 9:** Do a notification purge. Go through every app and turn off anything that isn't truly important. Keep calls, messages from people who matter, and calendar reminders. Kill everything else. You'll be amazed at how much quieter your day gets.
 
@@ -176,7 +176,7 @@ That sense of choosing -- that's what this whole thing is about.
 
 ## Next step
 
-Ready to start? [Download Respite](/download/) (free on iPhone, Android and Chrome) and begin Day 1. If your phone use feels out of control or is affecting your mood, sleep or work, please also talk to a doctor or therapist; this challenge is general guidance, not treatment.
+Ready to start? [Download Respite](/download/) (free on iPhone, Android, Chrome and Firefox) and begin Day 1. If your phone use feels out of control or is affecting your mood, sleep or work, please also talk to a doctor or therapist; this challenge is general guidance, not treatment.
 
 ---
 

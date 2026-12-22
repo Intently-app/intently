@@ -28,7 +28,7 @@ faq:
   - question: 'Do blocking apps actually build better phone habits?'
     answer: 'Blocking helps while it is active, especially for focused work. Habits often return once the block ends, which is why many newer apps pair or replace blocking with a pause that builds awareness. For work sprints, blocking is still a fair choice.'
   - question: 'Do I need to pay for a better Screen Time alternative?'
-    answer: 'Not necessarily. Respite is free on iPhone, Android and Chrome, with an optional Plus upgrade for sync and extras, and ScreenZen is also free. Paid options such as One Sec, Opal and Freedom offer specific capabilities, like research-backed pauses or strict blocking, but plenty of people get results without spending anything. Try a free tool for a few weeks first.'
+    answer: 'Not necessarily. Respite is free on iPhone, Android, Chrome and Firefox, with an optional Plus upgrade for sync and extras, and ScreenZen is also free. Paid options such as One Sec, Opal and Freedom offer specific capabilities, like research-backed pauses or strict blocking, but plenty of people get results without spending anything. Try a free tool for a few weeks first.'
   - question: 'Can I use these apps alongside Apple Screen Time?'
     answer: 'Yes, and many people do. Keep Screen Time for basic limits and scheduling (Time Allowances and Screen Time Schedule on iOS 27, App Limits and Downtime on iOS 26 and earlier), then add a third-party app for the awareness layer, such as a pause before the apps you open on autopilot. Commit to one primary tool for a few weeks rather than switching constantly, so you can tell whether it is working.'
 ---
@@ -92,7 +92,7 @@ With that in mind, here are the alternatives worth considering.
 
 | App | Approach | Price | Platform |
 |---|---|---|---|
-| **Respite** | Mindful pause, tracking | Free (optional Plus) | iPhone, Android, Chrome |
+| **Respite** | Mindful pause, tracking | Free (optional Plus) | iPhone, Android, Chrome, Firefox |
 | **ScreenZen** | Countdown delay | Free | iOS, Android |
 | **One Sec** | Breathing pause | Paid | iOS, Android |
 | **ClearSpace** | Pause and limits | Freemium | iOS |
@@ -131,7 +131,7 @@ Respite takes a different angle from the apps above. Instead of just a breathing
 
 That privacy-first model is a genuine differentiator. Most apps in this space want your usage data. Respite keeps it on your device unless you turn on sync.
 
-Good news for iPhone users: [Respite on the App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293) is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. The same pause also runs on Android and in Chrome if you use those. For a direct comparison, see [Respite vs One Sec](/blog/respite-vs-one-sec/).
+Good news for iPhone users: [Respite on the App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293) is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. The same pause also runs on Android and in Chrome and Firefox if you use those. For a direct comparison, see [Respite vs One Sec](/blog/respite-vs-one-sec/).
 
 Rating: 4/5
 
@@ -197,7 +197,7 @@ If you need unbreakable focus blocks for work or studying, Opal or Freedom can d
 
 If you want to understand your habits before committing to restrictions, ScreenZen gives you awareness without getting in the way.
 
-If you want something free and comprehensive, Respite combines mindful interventions with tracking and streaks at no cost -- on iPhone, Android and Chrome.
+If you want something free and comprehensive, Respite combines mindful interventions with tracking and streaks at no cost -- on iPhone, Android, Chrome and Firefox.
 
 If you use a mix of Apple, Windows, and Android devices, Freedom is the only option that covers all of them.
 
@@ -225,7 +225,7 @@ The best Screen Time alternative depends on what isn't working for you right now
 - Keep tapping "Ignore Limit"? Try One Sec or ClearSpace for mindful pauses.
 - Need focus sessions for work? Try Opal or Freedom for hard blocking.
 - Want free awareness on iPhone? Try ScreenZen for lightweight nudges.
-- Want a free, all-in-one tool? Try Respite on iPhone, Android or Chrome (see the [download page](/download/)).
+- Want a free, all-in-one tool? Try Respite on iPhone, Android, Chrome or Firefox (see the [download page](/download/)).
 
 Whatever you choose, the goal is the same: building a relationship with your phone that you actually feel good about. For a wider look, compare the [best screen time apps of 2026](/blog/best-screen-time-apps-2026/).
 

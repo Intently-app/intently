@@ -48,20 +48,20 @@ With those criteria in mind, here are the best options.
 
 **Price:** Free core app, no ads (optional Plus upgrade for sync and extras)
 **Privacy:** No account needed, history stays on your device unless you turn on sync
-**Platforms:** Android, iPhone and Chrome
+**Platforms:** Android, iPhone, Chrome and Firefox
 
 Respite takes a mindful approach to screen time. Instead of blocking apps or setting rigid time limits, it creates a brief pause before you open tracked apps. You see a short, gentle pause that gives you a moment to decide consciously whether to proceed.
 
 ### What makes it stand out:
 
-- **Per-app pauses** — Choose which apps (and, on Chrome, which sites) get the pause, and set optional daily limits and timers.
+- **Per-app pauses** — Choose which apps (and, in Chrome and Firefox, which sites) get the pause, and set optional daily limits and timers.
 - **Strong privacy** — No account needed, and your usage history stays on your device unless you turn on sync.
 - **Usage analytics** — Daily, weekly, and monthly breakdowns stored entirely on your device. See how often you proceed vs. turn back.
 - **Gamification** — Streaks and milestones keep you motivated over time.
-- **Chrome extension** — Manage distracting websites on desktop too. Same mindful pause.
+- **Chrome and Firefox extension** — Manage distracting websites on desktop too. Same mindful pause.
 - **Widgets** — Home screen widgets for quick stats without opening the app.
 
-The pause, tracking, streaks and Chrome extension are free. An optional Plus upgrade adds sync across devices and extras such as more schedules and longer focus sessions.
+The pause, tracking, streaks and browser extension (Chrome and Firefox) are free. An optional Plus upgrade adds sync across devices and extras such as more schedules and longer focus sessions.
 
 **Best for:** Users who want a full-featured, privacy-first screen time toolkit that changes habits through awareness rather than restriction.
 
@@ -170,7 +170,7 @@ ActionDash extends the built-in Digital Wellbeing experience with more detailed 
 | **Usage tracking** | Yes — detailed | Basic | Yes — detailed | No | Yes — detailed |
 | **Privacy** | Stays on device unless you sync | Google-tied | Moderate | Open-source | Moderate |
 | **Account required** | Optional (sync only) | Google account | Optional | No | Optional |
-| **Chrome extension** | Yes | No | Yes | No | No |
+| **Chrome extension** | Yes (also Firefox) | No | Yes | No | No |
 | **Gamification** | Yes | No | No | No | No |
 | **App blocking** | No — mindful approach | Time limits | Alerts only | No | No |
 
@@ -200,7 +200,7 @@ When choosing a free screen time app, check: Does it require an account? What do
 
 The best screen time app is the one you'll actually use consistently. If you're unsure, start with Respite: it's free and gives you the most tools to work with. Set it up for your two or three most distracting apps, give it a week, and see whether the pauses change your behavior.
 
-[Download Respite for Android, iPhone & Chrome](/download/)
+[Download Respite for Android, iPhone, Chrome & Firefox](/download/)
 
 Still deciding? Compare the [best screen time apps of 2026](/blog/best-screen-time-apps-2026/) or read about [Google Digital Wellbeing alternatives](/blog/google-digital-wellbeing-alternatives/).
 

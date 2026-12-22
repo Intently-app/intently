@@ -65,7 +65,7 @@ Outside of those hours, social media is fine. You don't need to be "on" all day 
 
 Most social media breaks during work aren't deliberate. You're stuck on a problem, your attention drifts, and before you've consciously decided anything, you're three minutes into your Twitter feed.
 
-[Respite](/download/) puts a short, gentle pause before social apps open, and the Chrome extension does the same for social sites on your computer. You can always continue. But that moment of awareness is often enough to ask "is now the right time, or can this wait until my next break?" It catches the automatic reach -- the one you weren't even planning to make. For why it works, see [the science of friction](/blog/science-of-friction/).
+[Respite](/download/) puts a short, gentle pause before social apps open, and the extension for Chrome and Firefox does the same for social sites on your computer. You can always continue. But that moment of awareness is often enough to ask "is now the right time, or can this wait until my next break?" It catches the automatic reach -- the one you weren't even planning to make. For why it works, see [the science of friction](/blog/science-of-friction/).
 
 ## Should I schedule social media or sprinkle it through the day?
 
@@ -160,7 +160,7 @@ Respite helps keep social media in its place during work:
 - A mindful pause before each social media open
 - Daily limits and timers
 - Usage tracking and streaks to spot patterns
-- Free on iPhone, Android and Chrome, with no account needed (sign in only for sync)
+- Free on iPhone, Android, Chrome and Firefox, with no account needed (sign in only for sync)
 
 If you work at a desk all day, [digital wellbeing at work](/blog/digital-wellbeing-at-work/) has more on tools for the office, and [how to stop phone addiction](/blog/how-to-stop-phone-addiction/) covers the wider habit.
 

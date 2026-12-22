@@ -1,5 +1,6 @@
-// Respite is on iPhone, Android and Chrome (docs/content-guide.md, "Product facts"). These checks catch posts
-// that describe Respite with an older platform list, such as "Android, Chrome" or "iOS isn't here yet".
+// Respite is on iPhone, Android, Chrome and Firefox (docs/content-guide.md, "Product facts"). These checks catch posts
+// that describe Respite with an older platform list, such as "Android, Chrome", "iPhone, Android, Chrome" or
+// "iOS isn't here yet".
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -9,7 +10,7 @@ const posts = readdirSync(dir)
 	.filter((f) => f.endsWith(".md"))
 	.map((f) => ({ file: f, lines: readFileSync(new URL(f, dir), "utf8").split("\n") }));
 
-const hasAll = (s) => /iphone|\bios\b/i.test(s) && /android/i.test(s) && /chrome/i.test(s);
+const hasAll = (s) => /iphone|\bios\b/i.test(s) && /android/i.test(s) && /chrome/i.test(s) && /firefox/i.test(s);
 const cells = (row) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
 
 /** Platform text that describes Respite: lines under a Respite heading, and table cells in Respite's row or column. */
@@ -44,7 +45,7 @@ export function respitePlatforms(lines) {
 	return found;
 }
 
-test("every Respite platform list names iPhone, Android and Chrome", () => {
+test("every Respite platform list names iPhone, Android, Chrome and Firefox", () => {
 	const bad = [];
 	for (const { file, lines } of posts) {
 		for (const { at, text } of respitePlatforms(lines)) if (!hasAll(text)) bad.push(`${file}:${at}: ${text.trim()}`);
@@ -71,4 +72,8 @@ test("the checks catch the old wording", () => {
 	assert.equal(hasAll(respitePlatforms(table)[0].text), false);
 	const row = ["| App | Price | Platforms |", "|---|---|---|", "| **Respite** | Free | Android, Chrome |"];
 	assert.equal(hasAll(respitePlatforms(row)[0].text), false);
+	const noFirefox = ["| | Respite | One Sec |", "|---|---|---|", "| Platforms | iPhone, Android, Chrome | iPhone, Android |"];
+	assert.equal(hasAll(respitePlatforms(noFirefox)[0].text), false);
+	const now = ["| | Respite | One Sec |", "|---|---|---|", "| Platforms | iPhone, Android, Chrome, Firefox | iPhone, Android |"];
+	assert.equal(hasAll(respitePlatforms(now)[0].text), true);
 });

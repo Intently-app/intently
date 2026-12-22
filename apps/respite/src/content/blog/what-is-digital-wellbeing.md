@@ -27,7 +27,7 @@ faq:
   - question: 'What are the signs of poor digital wellbeing?'
     answer: 'Common signs include losing track of time while scrolling, reaching for your phone out of reflex, sleeping worse after late-night screen use, struggling to focus on non-screen tasks, and feeling drained rather than refreshed after using your phone. One sign is not a problem on its own. If several are persistent and affect your life, consider talking to a professional.'
   - question: 'What is a mindful intervention?'
-    answer: 'A mindful intervention is a short pause that appears before you open a distracting app, giving you a moment to decide whether you really want to. Respite does this on iPhone, Android and Chrome, and you can always continue. One Sec''s study with the Max Planck Institute reported 57% fewer opens of targeted apps with a breathing pause, though results vary by person.'
+    answer: 'A mindful intervention is a short pause that appears before you open a distracting app, giving you a moment to decide whether you really want to. Respite does this on iPhone, Android, Chrome and Firefox, and you can always continue. One Sec''s study with the Max Planck Institute reported 57% fewer opens of targeted apps with a breathing pause, though results vary by person.'
 ---
 
 **Digital wellbeing is the practice of building a healthy, intentional relationship with technology** -- one where your devices support your mental health, productivity, and relationships rather than undermining them. It means staying aware of how much time you spend on screens, understanding how apps affect your mood and focus, and setting boundaries so technology works for you instead of the other way around.
@@ -197,7 +197,7 @@ Don't overhaul everything at once. Pick one thing this week -- maybe tracking yo
 
 Small changes, consistently applied, add up faster than you'd expect.
 
-Ready to start? [Download Respite](/download/) -- it is free on iPhone, Android and Chrome, and you only need an account if you want sync.
+Ready to start? [Download Respite](/download/) -- it is free on iPhone, Android, Chrome and Firefox, and you only need an account if you want sync.
 
 ---
 

@@ -113,7 +113,7 @@ Revenge bedtime procrastination is a habit, not a diagnosis. But if you can't sl
 
 ## Next step
 
-Tonight, choose the charging spot outside your bedroom and put the phone there before you brush your teeth. Make that your last tap of the day. If you want a pause on the apps that keep you up when the phone has to stay close, [download Respite](/download/); it is free on iPhone, Android and Chrome.
+Tonight, choose the charging spot outside your bedroom and put the phone there before you brush your teeth. Make that your last tap of the day. If you want a pause on the apps that keep you up when the phone has to stay close, [download Respite](/download/); it is free on iPhone, Android, Chrome and Firefox.
 
 ---
 

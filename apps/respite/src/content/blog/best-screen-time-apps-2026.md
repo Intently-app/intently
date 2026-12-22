@@ -1,12 +1,12 @@
 ---
 title: 'Best Screen Time Apps 2026: 9 Free and Paid Apps Compared'
-description: 'The 9 best apps to limit screen time on Android, iPhone and Chrome in 2026, from gentle pauses to hard blockers and free built-ins, with prices.'
+description: 'The 9 best apps to limit screen time on Android, iPhone, Chrome and Firefox in 2026, from gentle pauses to hard blockers and free built-ins, with prices.'
 pubDate: 2026-02-28
 updatedDate: 2026-11-17
 author: 'Respite Team'
-answer: 'The best screen time app in 2026 depends on your approach. Respite is the top free pick for a mindful pause before distracting apps on iPhone, Android and Chrome. One Sec is the research-backed paid pause, Freedom and Cold Turkey are the strongest blockers, and Apple Screen Time and Google Digital Wellbeing are the free built-in baselines.'
+answer: 'The best screen time app in 2026 depends on your approach. Respite is the top free pick for a mindful pause before distracting apps on iPhone, Android, Chrome and Firefox. One Sec is the research-backed paid pause, Freedom and Cold Turkey are the strongest blockers, and Apple Screen Time and Google Digital Wellbeing are the free built-in baselines.'
 keyTakeaways:
-  - 'Best free pick: Respite on iPhone, Android and Chrome (optional Plus adds sync).'
+  - 'Best free pick: Respite on iPhone, Android, Chrome and Firefox (optional Plus adds sync).'
   - 'Best research-backed pause: One Sec, with a Max Planck study showing 57% fewer app opens.'
   - 'Best blockers: Freedom (all devices), Cold Turkey (desktop, around $40 once), Opal (iPhone).'
   - 'Built-in Screen Time and Digital Wellbeing are free but easy to bypass.'
@@ -17,9 +17,9 @@ heroImage: '/images/blog/best-screen-time-apps-2026.jpg'
 heroImageAlt: 'Five objects on rising museum steps from soft to hard: a feather, a cushion, a gate, a padlock and an anvil.'
 faq:
   - question: 'What is the best screen time app in 2026?'
-    answer: 'It depends on your approach. For a mindful pause without hard blocking, Respite is the top free option on iPhone, Android and Chrome. For hard blocking, Freedom and Cold Turkey are the most reliable paid options. Apple Screen Time and Google Digital Wellbeing are decent built-in starting points.'
+    answer: 'It depends on your approach. For a mindful pause without hard blocking, Respite is the top free option on iPhone, Android, Chrome and Firefox. For hard blocking, Freedom and Cold Turkey are the most reliable paid options. Apple Screen Time and Google Digital Wellbeing are decent built-in starting points.'
   - question: 'What is the best free screen time app?'
-    answer: 'Respite is a leading free option: a pause before the apps you pick, usage tracking, streaks and a Chrome extension, with no ads. An optional Plus upgrade adds sync and extras. ScreenZen is another strong free choice on iOS and Android with a simple countdown delay.'
+    answer: 'Respite is a leading free option: a pause before the apps you pick, usage tracking, streaks and an extension for Chrome and Firefox, with no ads. An optional Plus upgrade adds sync and extras. ScreenZen is another strong free choice on iOS and Android with a simple countdown delay.'
   - question: 'What is the best screen time app for Android?'
     answer: 'Respite is a strong pick for Android if you want to change habits: it adds a pause before apps and tracks your usage, free, with no account needed. Google Digital Wellbeing is the built-in option for basic timers, and StayFree or ActionDash give deeper stats.'
   - question: 'Do screen time apps actually work?'
@@ -50,11 +50,11 @@ Before comparing specific apps, it helps to know what actually matters:
 
 ## 1. Respite — Best Overall (Mindful Interventions)
 
-**Platform**: iPhone, Android, Chrome | **Price**: Free (optional Plus upgrade) | **Approach**: Mindful pause + tracking
+**Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free (optional Plus upgrade) | **Approach**: Mindful pause + tracking
 
 Respite creates a full-screen moment of awareness before you open distracting apps. Instead of blocking you, it asks: "Take a breath. Do you still want to open this?" You always have the choice to proceed — but that brief pause is often enough to break the autopilot.
 
-What sets Respite apart from other pause-based tools is the full package around the core intervention. You get comprehensive usage tracking (daily, weekly, monthly breakdowns), a gamification layer with streaks and achievements that keeps you motivated past the first week, and a Chrome extension that brings the same mindful approach to desktop browsing.
+What sets Respite apart from other pause-based tools is the full package around the core intervention. You get comprehensive usage tracking (daily, weekly, monthly breakdowns), a gamification layer with streaks and achievements that keeps you motivated past the first week, and an extension for Chrome and Firefox that brings the same mindful approach to desktop browsing.
 
 Your usage history stays on your device unless you turn on sync. No ads, and no account needed (sign in with Google or Apple only if you want sync). On iPhone, [Respite](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293) is built on Apple's Screen Time API and adds an app lock that refreshes at midnight.
 
@@ -164,7 +164,7 @@ The main issue: the "one more minute" bypass completely undermines the time limi
 
 | App | Best For | Price | Privacy | Platform | Approach |
 |-----|----------|-------|---------|----------|----------|
-| **Respite** | Overall mindful approach | Free (optional Plus) | On-device history, optional sync | iPhone, Android, Chrome | Mindful pause + tracking |
+| **Respite** | Overall mindful approach | Free (optional Plus) | On-device history, optional sync | iPhone, Android, Chrome, Firefox | Mindful pause + tracking |
 | **One Sec** | Research-backed pause | Free for one app; Pro ~$20/yr | Good | iOS, Android | Breathing exercise |
 | **ScreenZen** | Free iOS pause | Free | Good | iOS, Android | Countdown delay |
 | **Opal** | Premium iOS blocking | Pro ~$100/yr | Cloud-based | iOS | App blocking + sessions |
@@ -178,11 +178,11 @@ The main issue: the "one more minute" bypass completely undermines the time limi
 
 ## Which screen time app is right for me?
 
-**If you want to build lasting awareness**: Start with a mindful intervention tool. Respite (iPhone, Android and Chrome) or One Sec (iOS) create that moment of conscious choice that builds self-regulation over time. This is the approach to try first if blocking has never stuck for you.
+**If you want to build lasting awareness**: Start with a mindful intervention tool. Respite (iPhone, Android, Chrome and Firefox) or One Sec (iOS) create that moment of conscious choice that builds self-regulation over time. This is the approach to try first if blocking has never stuck for you.
 
 **If you need hard enforcement for work hours**: Freedom or Cold Turkey will block distractions when you need zero temptation. Best paired with a mindful tool for the rest of your day.
 
-**If you want something simple and free**: Respite covers the most ground at zero cost on iPhone, Android and Chrome. ScreenZen is another free starting point.
+**If you want something simple and free**: Respite covers the most ground at zero cost on iPhone, Android, Chrome and Firefox. ScreenZen is another free starting point.
 
 **If you're setting up controls for family**: Apple Screen Time and Google Digital Wellbeing provide parental control features that third-party apps can't match. Consider supplementing with a mindful tool for teens who are old enough to benefit from awareness-building rather than pure restriction.
 
@@ -196,7 +196,7 @@ A new group of apps uses AI, and they work differently from the blockers above. 
 
 ## Getting Started
 
-The fastest way to find what works is to just try one. [Download Respite](/download/) (free on iPhone, Android and Chrome) and use it for two weeks. Many people notice a shift in their phone habits within the first few days — not because anything is blocked, but because the pause makes you realize how often you're reaching for your phone on autopilot.
+The fastest way to find what works is to just try one. [Download Respite](/download/) (free on iPhone, Android, Chrome and Firefox) and use it for two weeks. Many people notice a shift in their phone habits within the first few days — not because anything is blocked, but because the pause makes you realize how often you're reaching for your phone on autopilot.
 
 [Take the Phone Habit Quiz](/quiz/)
 

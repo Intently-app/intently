@@ -35,7 +35,8 @@ pull request and the owner reviews it.
 - Body: 1,000–1,500 words. No `# ` H1. Open with 2–4 sentences about the reader's situation (don't repeat the
   answer). `##` headings phrased as the reader's questions or tasks. Short paragraphs, lists, a table where it
   helps. Warm, direct, a little wry; never preachy or clinical.
-- **Facts:** product claims only from `content-guide.md`; competitor facts only from `competitor-facts.md`, with
+- **Facts:** product claims only from `content-guide.md` (Respite's platforms are iPhone, Android, Chrome and
+  Firefox: name Firefox wherever Chrome is named for Respite, e.g. "the extension for Chrome and Firefox"); competitor facts only from `competitor-facts.md`, with
   "at the time of writing" on prices. **Never invent statistics, studies, survey numbers, quotes, user counts or
   experts.** If a claim needs a number you do not have from those files or from a post that already states it,
   write it without the number. Health topics: no diagnosis or medical claims; point to professionals where it fits.

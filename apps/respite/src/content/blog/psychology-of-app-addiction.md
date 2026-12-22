@@ -313,7 +313,7 @@ App addiction can feel insurmountable because so much of it happens below consci
 
 Pick one strategy from this article and try it this week. Maybe it's turning off notifications, adding a pause with Respite, or keeping your phone out of your bedroom. Small, concrete changes add up.
 
-Ready to try? [Download Respite](/download/) (free on iPhone, Android and Chrome) and put a short pause before the apps you open on autopilot. If your use is seriously affecting your life, please also talk to a doctor or therapist; this article is not medical advice.
+Ready to try? [Download Respite](/download/) (free on iPhone, Android, Chrome and Firefox) and put a short pause before the apps you open on autopilot. If your use is seriously affecting your life, please also talk to a doctor or therapist; this article is not medical advice.
 
 ---
 

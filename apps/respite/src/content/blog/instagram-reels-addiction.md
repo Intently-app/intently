@@ -97,7 +97,7 @@ This sounds simple, but it's the most important step. If someone asked you "why 
 
 Reels almost never makes the list.
 
-That gap between why you have Instagram and what you actually do on it is where the problem lives. Once you name it, you'll start catching yourself mid-drift. A tool like [Respite](/download/) can help here -- it puts a short, gentle pause before Instagram opens, giving you a moment to check in on your intention before the feed takes over. It's free on iPhone, Android and Chrome.
+That gap between why you have Instagram and what you actually do on it is where the problem lives. Once you name it, you'll start catching yourself mid-drift. A tool like [Respite](/download/) can help here -- it puts a short, gentle pause before Instagram opens, giving you a moment to check in on your intention before the feed takes over. It's free on iPhone, Android, Chrome and Firefox.
 
 ### Train the algorithm (it's more trainable than you think)
 

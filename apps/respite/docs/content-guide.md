@@ -6,9 +6,15 @@ into installs (conversion). Never trade truth for any of them.
 
 ## Product facts (the only claims you may make about Respite)
 
-- Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open
-  them on purpose. It also tracks usage, keeps streaks, and has daily limits and timers.
-- Platforms: **iPhone, Android and Chrome** (the Chrome extension also works in other Chromium browsers).
+- Respite puts a short, gentle pause before the apps (and in Chrome and Firefox, the websites) you pick, so you
+  open them on purpose. It also tracks usage, keeps streaks, and has daily limits and timers.
+- Platforms: **iPhone, Android, Chrome and Firefox** (the Chrome extension also works in other Chromium browsers;
+  the Firefox add-on is the same extension, for desktop Firefox). **Firefox is listed with Chrome everywhere**: in
+  platform lists ("iPhone, Android, Chrome and Firefox"), tables and schema, and wherever the browser extension is
+  meant ("the extension for Chrome and Firefox", "in Chrome or Firefox"). Website pauses, limits, Reels and Shorts
+  blocking, sync and insights work the same in both; Safari on iPhone is a separate, Reels-only build, not this.
+  A post about Chrome itself ("best Chrome extensions") stays about Chrome and adds one line that Respite is on
+  Firefox too.
   The iPhone app is built on Apple's Screen Time API; it adds an app lock that refreshes at midnight.
 - Price: **free**. An optional **Respite Plus** upgrade adds sync across up to 5 devices, unlimited schedules,
   focus sessions longer than 25 minutes, richer insights, and on iPhone a Live Activity and Control Center
@@ -21,7 +27,7 @@ into installs (conversion). Never trade truth for any of them.
   e.g. "no account needed (sign in only if you want sync)". Never say "works fully offline forever" or
   "never collects any data". Say "usage history stays on your device unless you turn on sync".
 - No ads.
-- What the pause shows (from the app code): on Android and Chrome it rotates built-in content —
+- What the pause shows (from the app code): on Android, Chrome and Firefox it rotates built-in content —
   reflection questions, a short guided breathing exercise, your own usage stats, quotes and activity
   suggestions. On iPhone the pause is Apple's Screen Time shield, so keep iPhone wording general
   ("a short, gentle pause"). There is no journaling and no intention-setting feature.
@@ -46,9 +52,10 @@ into installs (conversion). Never trade truth for any of them.
   community MCP servers read Mac Screen Time, RescueTime and ActivityWatch. Re-check the registries monthly.
 - **Entity name and description (use verbatim wherever the product is described, incl. schema and llms.txt):**
   "Respite: Screen Time Control" by Intently (short name Respite). "Respite: Screen Time Control is a free screen time
-  app for Android, iPhone and Chrome by Intently. It puts a short pause before the apps and sites you pick, with
+  app for Android, iPhone, Chrome and Firefox by Intently. It puts a short pause before the apps and sites you pick, with
   limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT,
-  Cursor) over MCP." Firefox is not mentioned on the site yet; add it everywhere at once when the listing is public.
+  Cursor) over MCP." Firefox was added everywhere at once on 2026-12-11, once the Firefox Add-ons listing was
+  public; keep it next to Chrome in new copy.
 - iPhone app names: "by default app names stay on your iPhone; if you match an app for cross-device sync, its name
   is saved to your account". Do not write "app names never leave your iPhone".
 - Former names: Intently, Pawse. Don't use them in new copy, except "formerly Intently" when a post

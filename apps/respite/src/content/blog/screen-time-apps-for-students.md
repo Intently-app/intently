@@ -4,9 +4,9 @@ description: 'The best screen time apps for students in 2026: Respite, Forest, S
 pubDate: 2026-02-01
 updatedDate: 2026-11-01
 author: "Respite Team"
-answer: 'The best screen time apps for students are Respite (free, a short pause before distracting apps on iPhone, Android and Chrome), Forest (a gamified study timer, free with a paid Plus subscription), ScreenZen (free countdown delays) and, for exam week, Freedom or Cold Turkey for hard blocks. Use a pause app all day and a timer or blocker for study sessions.'
+answer: 'The best screen time apps for students are Respite (free, a short pause before distracting apps on iPhone, Android, Chrome and Firefox), Forest (a gamified study timer, free with a paid Plus subscription), ScreenZen (free countdown delays) and, for exam week, Freedom or Cold Turkey for hard blocks. Use a pause app all day and a timer or blocker for study sessions.'
 keyTakeaways:
-  - 'Respite is free and runs all day in the background, with a Chrome extension for laptop browsing.'
+  - 'Respite is free and runs all day in the background, with a Chrome and Firefox extension for laptop browsing.'
   - 'Forest covers timed study blocks; it does nothing between sessions.'
   - 'Freedom and Cold Turkey are for short, high-stakes windows like finals, not everyday use.'
   - 'Phone in another room beats any app: change your environment first.'
@@ -17,7 +17,7 @@ heroImage: '/images/blog/screen-time-apps-for-students.jpg'
 heroImageAlt: 'An open pencil case holding a padlock, a sprouting pencil and a tiny bench, with a phone on a distant shelf.'
 faq:
   - question: 'What is the best free screen time app for students?'
-    answer: 'Respite is a strong free pick for students: it adds a short pause before the apps you choose, tracks usage automatically and has a Chrome extension for laptops. No account is needed (sign in only for sync), and there are no ads. ScreenZen is another free option with countdown delays.'
+    answer: 'Respite is a strong free pick for students: it adds a short pause before the apps you choose, tracks usage automatically and has an extension for Chrome and Firefox on laptops. No account is needed (sign in only for sync), and there are no ads. ScreenZen is another free option with countdown delays.'
   - question: 'How can I stop using my phone while studying?'
     answer: 'Combine a few things: keep the phone in another room, study in timed blocks (25-50 minutes), and add a pause app like Respite to catch autopilot opens. Use a hard blocker only for short, high-stakes windows, since strict blocks can backfire and feel like a fight.'
   - question: 'Do screen time apps actually help students focus?'
@@ -50,11 +50,11 @@ And if you have ADHD (diagnosed or not), this stuff hits even harder. ADHD brain
 
 ### 1. Respite -- Free All-Day Awareness
 
-Free (optional Plus for sync) | iPhone, Android, Chrome
+Free (optional Plus for sync) | iPhone, Android, Chrome, Firefox
 
 Respite takes a different approach from most screen time tools. Instead of locking you out of apps, it creates a brief mindful pause every time you open a distracting one. You'll see a prompt like: "You wanted to study right now. Do you still want to open Instagram?" You can always tap through and open the app -- but that three-second pause is surprisingly effective at breaking the autopilot loop.
 
-What makes it stand out for students is that it runs all day in the background with zero effort on your part. You don't need to remember to start a session or set a timer. It just catches you in the moment. It's also free with no ads, no account needed (sign in only if you want sync), and your usage history stays on your device unless you turn sync on. The Chrome extension covers laptop browsing, which is clutch for those late-night Wikipedia rabbit holes.
+What makes it stand out for students is that it runs all day in the background with zero effort on your part. You don't need to remember to start a session or set a timer. It just catches you in the moment. It's also free with no ads, no account needed (sign in only if you want sync), and your usage history stays on your device unless you turn sync on. The extension for Chrome and Firefox covers laptop browsing, which is clutch for those late-night Wikipedia rabbit holes.
 
 On iPhone, [Respite](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293) is built on Apple's Screen Time API. See [Respite vs Forest](/blog/respite-vs-forest/) for how the two compare.
 
@@ -98,7 +98,7 @@ It's extreme, and it's desktop-only, so it won't help with your phone. But for e
 
 | App | Price | How It Works | Platforms | Best Scenario |
 |-----|-------|-------------|-----------|---------------|
-| Respite | Free (optional Plus) | Shows a mindful pause before you open distracting apps | iPhone, Android, Chrome | Reducing impulsive phone use throughout the day |
+| Respite | Free (optional Plus) | Shows a mindful pause before you open distracting apps | iPhone, Android, Chrome, Firefox | Reducing impulsive phone use throughout the day |
 | Forest | Free + paid Plus | Gamified focus timer -- your tree dies if you leave | iOS, Android, Chrome | Dedicated 25-50 min study blocks |
 | ScreenZen | Free | Countdown pause before apps | iOS, Android | A simple free countdown |
 | Freedom | ~$40/yr | Blocks apps and sites across devices; can't be overridden | All major platforms | Exam prep, scheduled blocks |

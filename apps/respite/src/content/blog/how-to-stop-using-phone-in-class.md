@@ -21,7 +21,7 @@ faq:
   - question: 'Why can''t I stop using my phone in class?'
     answer: 'Because the phone is right there, the lesson asks for effort, and a feed asks for none. Every buzz is a small invitation, and checking quickly turns into a habit you do without noticing. It is not a character flaw. Changing where the phone sits and how many steps it takes to open a social app does more than trying harder to resist.'
   - question: 'What apps help students stop using their phone in class?'
-    answer: 'Look for an app that slows down the apps you lose time to, rather than locking the whole phone. Respite, for example, is free on iPhone, Android and Chrome and puts a short pause before the apps you pick, with one schedule on the free plan for school hours. Apple Screen Time and Android Digital Wellbeing also offer app limits and focus modes.'
+    answer: 'Look for an app that slows down the apps you lose time to, rather than locking the whole phone. Respite, for example, is free on iPhone, Android, Chrome and Firefox and puts a short pause before the apps you pick, with one schedule on the free plan for school hours. Apple Screen Time and Android Digital Wellbeing also offer app limits and focus modes.'
   - question: 'Is it okay to use my phone for notes in class?'
     answer: 'It can be, if your school allows it. The risk is that the note app sits one swipe away from everything else. Keep the notes app on your home screen and move social and video apps to a folder on the last page. If you take notes on a laptop, a pause before distracting websites in the browser covers the same gap.'
 howToSteps:
@@ -86,7 +86,7 @@ Once the phone is off the desk, make the apps in the third group a little less c
 - **Use a focus mode.** iPhone Focus can silence apps on a school-day schedule, and Android's Focus mode can pause the apps you pick on a schedule.
 - **Put a pause before the big three.** A short, gentle pause before your social apps turns the reflex tap into a choice. Most of the time you'll notice you're in class and close it.
 
-This is where an app helps. [Respite](/download/) puts a short pause before the apps you pick, on iPhone, Android and Chrome, and you can still open the app if you really need to. It's free, and the free plan includes one schedule: set it to your school hours and it closes the apps you choose during that window. Unlike a pause, a schedule doesn't lift if you snooze it, which is the point. If you want separate schedules for school days, homework and bedtime, Respite Plus adds unlimited schedules. Our guide to [scheduling app blocking on iPhone and Android](/blog/schedule-app-blocking-iphone-android/) walks through the setup.
+This is where an app helps. [Respite](/download/) puts a short pause before the apps you pick, on iPhone, Android, Chrome and Firefox, and you can still open the app if you really need to. It's free, and the free plan includes one schedule: set it to your school hours and it closes the apps you choose during that window. Unlike a pause, a schedule doesn't lift if you snooze it, which is the point. If you want separate schedules for school days, homework and bedtime, Respite Plus adds unlimited schedules. Our guide to [scheduling app blocking on iPhone and Android](/blog/schedule-app-blocking-iphone-android/) walks through the setup.
 
 A good split: a schedule on the one or two apps that cost you the most, and a pause on everything else in the third group.
 
@@ -114,7 +114,7 @@ Here's a hypothetical example. Maya keeps her phone face-down on the desk and ch
 
 Taking notes on a device is fine where your school allows it, but your notes sit one swipe away from everything else.
 
-On a phone, keep the notes app on the home screen and the third-group apps in that last-page folder, with notifications off. On a laptop, open only the tabs the class needs, and keep social sites closed. Respite's Chrome extension can put the same pause before the websites you pick, so a quick look at a social site during a lecture becomes a choice too. For a wider look at study tools, see [screen time apps for students](/blog/screen-time-apps-for-students/).
+On a phone, keep the notes app on the home screen and the third-group apps in that last-page folder, with notifications off. On a laptop, open only the tabs the class needs, and keep social sites closed. Respite's extension for Chrome and Firefox can put the same pause before the websites you pick, so a quick look at a social site during a lecture becomes a choice too. For a wider look at study tools, see [screen time apps for students](/blog/screen-time-apps-for-students/).
 
 ## When is it more than a habit?
 
@@ -122,7 +122,7 @@ Sometimes the pull to check is about more than the phone. If focus is hard for y
 
 ## Next step
 
-Tonight, sort your apps into the three groups and move the third group off your home screen. Tomorrow, put the phone in your bag before the first lesson. If you want a pause or a school-hours schedule on the apps that still pull you in, [download Respite](/download/); it's free on iPhone, Android and Chrome.
+Tonight, sort your apps into the three groups and move the third group off your home screen. Tomorrow, put the phone in your bag before the first lesson. If you want a pause or a school-hours schedule on the apps that still pull you in, [download Respite](/download/); it's free on iPhone, Android, Chrome and Firefox.
 
 ---
 

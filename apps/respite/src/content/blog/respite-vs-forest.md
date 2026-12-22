@@ -4,7 +4,7 @@ description: 'Respite vs Forest compared: a gamified focus timer versus a pause 
 pubDate: 2026-02-01
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Pick Forest if you want a gamified focus timer for study or work sessions, where a virtual tree grows while you stay off your phone. Pick Respite if your problem is the impulsive reach for Instagram or TikTok all day; it adds a free pause before the apps you choose, on iPhone, Android and Chrome. They solve different problems, and many people use both.'
+answer: 'Pick Forest if you want a gamified focus timer for study or work sessions, where a virtual tree grows while you stay off your phone. Pick Respite if your problem is the impulsive reach for Instagram or TikTok all day; it adds a free pause before the apps you choose, on iPhone, Android, Chrome and Firefox. They solve different problems, and many people use both.'
 keyTakeaways:
   - 'Forest is a session-based focus timer; Respite works automatically whenever you open a chosen app.'
   - 'Forest is free, with a paid Plus subscription; Respite is free, with an optional Plus for sync.'
@@ -20,7 +20,7 @@ faq:
   - question: 'Is Forest free?'
     answer: 'Forest is free to use, with a paid Plus subscription for extras, though plans vary by platform and over time. Respite is free to use, with an optional Respite Plus upgrade that adds sync across devices and extras.'
   - question: 'Is there a free alternative to Forest?'
-    answer: 'If you want a free way to use your phone less, Respite adds a pause before the apps you pick and includes focus timers, on iPhone, Android and Chrome. For free apps closer to Forest''s tree-growing idea, see our [Forest alternatives guide](/blog/forest-app-alternatives/).'
+    answer: 'If you want a free way to use your phone less, Respite adds a pause before the apps you pick and includes focus timers, on iPhone, Android, Chrome and Firefox. For free apps closer to Forest''s tree-growing idea, see our [Forest alternatives guide](/blog/forest-app-alternatives/).'
   - question: 'Does Forest plant real trees?'
     answer: 'Yes. Forest runs a partnership with Trees for the Future, so coins earned from focus sessions can go toward planting real trees. It is one of the app''s most distinctive features and a genuine reason to choose it.'
   - question: 'Can Forest reduce screen time?'
@@ -35,7 +35,7 @@ Forest and Respite are easy to confuse because both help you use your phone more
 
 | | Respite | Forest |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome | iOS, Android, Chrome |
+| Platforms | iPhone, Android, Chrome, Firefox | iOS, Android, Chrome |
 | Price model | Free; optional Plus for sync and extras | Free, with a paid Plus subscription |
 | Approach | Automatic pause before chosen apps and sites | Manual focus sessions with a growing virtual tree |
 | Account | Optional; sign in only for sync | Account used for features such as coins and friends |
@@ -58,7 +58,7 @@ Forest only works when you start a session, though. Between sessions it is not w
 
 ## How does Respite work?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. No ads, and a light game layer with a mascot called Biscuit.
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. No ads, and a light game layer with a mascot called Biscuit.
 
 ## Is Forest free?
 
@@ -88,7 +88,7 @@ A Respite day has no start button. You go about your business, and whenever you 
 
 ## How do I set up Respite?
 
-1. Install Respite on iPhone or Android; add the Chrome extension for websites.
+1. Install Respite on iPhone or Android; add the Chrome or Firefox extension for websites.
 2. Choose the apps you open reflexively between tasks.
 3. Turn on the pause and grant the permissions the app asks for. On iPhone it uses Apple's Screen Time API.
 4. Add a daily limit or timer for the worst offender. On iPhone the app lock refreshes at midnight.

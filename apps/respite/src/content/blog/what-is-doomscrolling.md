@@ -23,7 +23,7 @@ faq:
   - question: 'Is doomscrolling bad for your mental health?'
     answer: 'It can be. Research during the pandemic linked heavy exposure to distressing news with higher anxiety and stress, and scrolling at night can cut into sleep. Doomscrolling rarely makes you better informed, mostly just more tense. If it leaves you persistently anxious or low, talk to a doctor or therapist.'
   - question: 'How do I stop doomscrolling?'
-    answer: 'Check the news at set times, perhaps two or three short visits a day, and turn off news alerts. Add a pause before the apps you scroll, curate your feeds, and swap the specific time slot you doomscroll in (often bed) for something concrete like a book. Respite can add the pause on iPhone, Android and Chrome.'
+    answer: 'Check the news at set times, perhaps two or three short visits a day, and turn off news alerts. Add a pause before the apps you scroll, curate your feeds, and swap the specific time slot you doomscroll in (often bed) for something concrete like a book. Respite can add the pause on iPhone, Android, Chrome and Firefox.'
   - question: 'When did the term doomscrolling start?'
     answer: 'The word was in occasional use on social media around 2018 and became widespread in 2020, when pandemic news kept people glued to their feeds. The behaviour is older than the word: people have long gotten stuck in rolling coverage of bad news.'
   - question: 'Is doomscrolling the same as phone addiction?'
@@ -90,7 +90,7 @@ Choose 2-3 specific times per day to check news (morning, lunch, evening). Set a
 
 ### 2. Use a Mindful Intervention
 
-Add your news and social media apps to [Respite](/download/), which is free on iPhone, Android and Chrome. The brief pause before opening creates a moment where you can ask: "Am I checking this intentionally, or am I falling into the scroll?" That awareness alone often breaks the cycle.
+Add your news and social media apps to [Respite](/download/), which is free on iPhone, Android, Chrome and Firefox. The brief pause before opening creates a moment where you can ask: "Am I checking this intentionally, or am I falling into the scroll?" That awareness alone often breaks the cycle.
 
 ### 3. Curate Ruthlessly
 

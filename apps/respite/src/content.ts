@@ -1,7 +1,7 @@
-// Copy for Respite's site. Respite runs on iPhone, Android and Chrome, and the three are not the
+// Copy for Respite's site. Respite runs on iPhone, Android, Chrome and Firefox, and the apps are not the
 // same product: keep every claim to what that platform's app does. iPhone features come from the
 // iOS app (Apple's Screen Time); Reels and Shorts blocking, widgets and the accessibility service
-// are Android-only; the Chrome extension tracks and pauses websites.
+// are Android-only; the browser extension (Chrome and Firefox, one codebase) tracks and pauses websites.
 
 export interface Feature {
 	title: string;
@@ -44,7 +44,7 @@ export interface SiteContent {
 
 export const content: SiteContent = {
 	headline: 'A short pause before the apps that eat your day.',
-	subhead: 'Respite puts a gentle check-in in front of the apps you pick, so opening them becomes a choice instead of a reflex. Set daily limits you can keep and watch your streaks grow, on iPhone, Android and Chrome.',
+	subhead: 'Respite puts a gentle check-in in front of the apps you pick, so opening them becomes a choice instead of a reflex. Set daily limits you can keep and watch your streaks grow, on iPhone, Android, Chrome and Firefox.',
 	features: [
 		{ title: 'A pause when you open an app', body: 'A short, friendly check-in covers a tracked app. Leave, or continue after a moment.' },
 		{ title: 'Limits you can keep', body: 'Set a daily limit for each app you track and see your day at a glance.' },
@@ -82,8 +82,8 @@ export const content: SiteContent = {
 		},
 		{
 			id: 'chrome',
-			name: 'Chrome',
-			title: 'Chrome extension',
+			name: 'Chrome and Firefox',
+			title: 'Browser extension for Chrome and Firefox',
 			summary: 'The same pause for the websites that pull you in on a laptop.',
 			features: ['Website time tracking', 'Focus mode', 'Usage insights', 'Quick settings'],
 			privacy: '/privacy/chrome/',

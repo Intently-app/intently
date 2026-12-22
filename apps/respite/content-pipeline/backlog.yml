@@ -73,7 +73,7 @@ items:
     target_query: time blindness phone
     intent: informational
     status: idea
-    notes: Usage stats shown in the pause (Android, Chrome) are a real cue; keep iPhone wording general.
+    notes: Usage stats shown in the pause (Android, Chrome, Firefox) are a real cue; keep iPhone wording general.
 
   # per-app
   - topic: 'How to Hide YouTube Recommendations and Shorts'
@@ -157,7 +157,7 @@ items:
     target_query: block youtube on chrome
     intent: how-to
     status: idea
-    notes: The Chrome extension pauses websites; also works in other Chromium browsers.
+    notes: The extension for Chrome and Firefox pauses websites; the Chrome one also works in other Chromium browsers.
   - topic: 'Too Many Tabs? How Browser Tabs Wreck Focus'
     cluster: chrome-desktop
     target_query: too many tabs open focus

@@ -4,7 +4,7 @@
  *
  * A staggered (masonry) set of cards, each at its natural height: a drawn preview of the real UI
  * or one of the site's own illustrations (decorative), a title, one line, and chips for the
- * features in that area. A device switcher (?on=ios|android|chrome)
+ * features in that area. A device switcher (?on=ios|android|chrome, the last for Chrome and Firefox)
  * hides the chips a device doesn't have, and any card left empty. Platform facts come from
  * src/content.ts, the privacy policies and the feature posts on the blog.
  */
@@ -23,7 +23,7 @@ import { ctaForHref } from '../lib/analytics-core';
 
 type P = 'ios' | 'android' | 'chrome';
 const ALL: P[] = ['ios', 'android', 'chrome'];
-const NAMES: Record<P, string> = { ios: 'iPhone', android: 'Android', chrome: 'Chrome' };
+const NAMES: Record<P, string> = { ios: 'iPhone', android: 'Android', chrome: 'Chrome and Firefox' };
 
 interface Chip {
 	label: string;
@@ -131,13 +131,13 @@ const total = cards.reduce((n, c) => n + c.chips.length, 0);
 
 // Visible below (Questions) and in FAQPage schema. The first answer is the entity description from docs/content-guide.md.
 const featureFAQs = [
-	{ question: 'What is Respite?', answer: 'Respite: Screen Time Control is a free screen time app for Android, iPhone and Chrome by Intently. It puts a short pause before the apps and sites you pick, with limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT, Cursor) over MCP.' },
-	{ question: 'Is Respite free?', answer: 'Yes. Respite is free on iPhone, Android and Chrome, with no ads. The pause, usage tracking, daily limits, 1 schedule, focus sessions up to 25 minutes and streaks all work without paying. Respite Plus adds sync on up to 5 devices, unlimited schedules, focus up to 90 minutes, richer insights and bring your own AI: at the time of writing $4.99 a month, $29.99 a year or $59.99 once.' },
+	{ question: 'What is Respite?', answer: 'Respite: Screen Time Control is a free screen time app for Android, iPhone, Chrome and Firefox by Intently. It puts a short pause before the apps and sites you pick, with limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT, Cursor) over MCP.' },
+	{ question: 'Is Respite free?', answer: 'Yes. Respite is free on iPhone, Android, Chrome and Firefox, with no ads. The pause, usage tracking, daily limits, 1 schedule, focus sessions up to 25 minutes and streaks all work without paying. Respite Plus adds sync on up to 5 devices, unlimited schedules, focus up to 90 minutes, richer insights and bring your own AI: at the time of writing $4.99 a month, $29.99 a year or $59.99 once.' },
 	{ question: 'Does Respite need an account?', answer: "No. You can use Respite's core features without signing in. An account (Google or Apple sign-in) is only needed if you want to sync across devices with Respite Plus. Without one, your usage history stays on your device." },
-	{ question: 'Does Respite work on iPhone?', answer: "Yes. Respite is available for iPhone, Android and Chrome. The iPhone app is built on Apple's Screen Time, so the pause appears as Apple's Screen Time shield before the apps you pick. It also offers daily limits and an app lock that covers an app once today's time is used, refreshing at midnight." },
+	{ question: 'Does Respite work on iPhone?', answer: "Yes. Respite is available for iPhone, Android, Chrome and Firefox. The iPhone app is built on Apple's Screen Time, so the pause appears as Apple's Screen Time shield before the apps you pick. It also offers daily limits and an app lock that covers an app once today's time is used, refreshing at midnight." },
 	{ question: 'How is Respite different from app blockers?', answer: 'Blockers shut an app down. Respite puts a short, gentle pause in front of the apps you pick, so you open them on purpose rather than by reflex. You can leave or continue after a moment. It also tracks your usage, keeps streaks and lets you set daily limits, so you see the pattern as well as interrupt it.' },
 	{ question: 'Does Respite collect my data?', answer: "Your usage history stays on your device unless you turn on sync. Respite shows no ads and never sells your data. On iPhone, Apple's Screen Time keeps the apps you pick private, even from Respite. Each version's privacy policy lists exactly what it collects, including any anonymous analytics or crash reports." },
-	{ question: 'Can I use Respite on multiple devices?', answer: 'Yes. Respite runs on iPhone, Android and Chrome, and each device works on its own with its own history and settings. To sync, sign in with Google or Apple: a free account syncs one device, and Respite Plus syncs up to 5 devices, so your limits and history follow you between phone and computer.' },
+	{ question: 'Can I use Respite on multiple devices?', answer: 'Yes. Respite runs on iPhone, Android, Chrome and Firefox, and each device works on its own with its own history and settings. To sync, sign in with Google or Apple: a free account syncs one device, and Respite Plus syncs up to 5 devices, so your limits and history follow you between phone and computer.' },
 	{ question: 'Can I connect ChatGPT or Claude to Respite?', answer: 'Yes, with Respite Plus. Respite has a built-in MCP server, so you can add it as a connector in Claude, ChatGPT or Cursor and ask about your real usage. If you allow it, your AI can also make your limits stricter; anything looser waits for your approval in the app. Respite runs no AI of its own.' },
 ];
 ---
@@ -145,7 +145,7 @@ const featureFAQs = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title="How Respite Works | Mindful Screen Time Features" description="Every Respite feature on iPhone, Android and Chrome: the pause, limits, schedules, focus, insights, streaks, sync and bring your own AI, and what's free." />
+		<BaseHead title="How Respite Works | Mindful Screen Time Features" description="Every Respite feature on iPhone, Android, Chrome and Firefox: the pause, limits, schedules, focus, insights, streaks, sync and bring your own AI, and what's free." />
 		<BreadcrumbSchema
 			items={[
 				{ name: 'Home', url: 'https://respite.liveintently.app' },
@@ -201,7 +201,7 @@ const featureFAQs = [
 					</div>
 					<div class="ft-copy">
 						<h2 id="cta-title">Try it on one app first</h2>
-						<p>Free on iPhone, Android and Chrome. No ads, no account needed.</p>
+						<p>Free on iPhone, Android, Chrome and Firefox. No ads, no account needed.</p>
 						<a href="/download/" class="m-btn" data-cta="download">Download Respite</a>
 					</div>
 				</section>
@@ -234,7 +234,7 @@ const featureFAQs = [
 
 		<script>
 			// Device switcher: hides the chips a device doesn't have, kept in ?on= so a link can point at it.
-			const NAMES: Record<string, string> = { ios: 'iPhone', android: 'Android', chrome: 'Chrome' };
+			const NAMES: Record<string, string> = { ios: 'iPhone', android: 'Android', chrome: 'Chrome and Firefox' };
 			const buttons = [...document.querySelectorAll<HTMLButtonElement>('.ft-seg button')];
 			const chips = [...document.querySelectorAll<HTMLElement>('.ft-chips li')];
 			const cards = [...document.querySelectorAll<HTMLElement>('.ft-card:not(.ft-cta)')];

@@ -13,7 +13,7 @@ const SITE = 'https://respite.liveintently.app/';
 
 const RESPITE_APP_ID = `${SITE}#software`;
 const RESPITE_DESCRIPTION =
-	'Respite: Screen Time Control is a free screen time app for Android, iPhone and Chrome by Intently. It puts a short pause before the apps and sites you pick, with limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT, Cursor) over MCP.';
+	'Respite: Screen Time Control is a free screen time app for Android, iPhone, Chrome and Firefox by Intently. It puts a short pause before the apps and sites you pick, with limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT, Cursor) over MCP.';
 
 const schema = {
 	'@context': 'https://schema.org',
@@ -26,9 +26,9 @@ const schema = {
 	image: `${SITE}logo.png`,
 	applicationCategory: 'HealthApplication',
 	applicationSubCategory: 'Screen time and digital wellbeing',
-	operatingSystem: 'iOS 17.4 or later, Android 8.0 or later, Chrome (and other Chromium browsers)',
+	operatingSystem: 'iOS 17.4 or later, Android 8.0 or later, Chrome (and other Chromium browsers), Firefox',
 	isAccessibleForFree: true,
-	sameAs: [r.stores.appStore, r.stores.play, r.stores.chrome],
+	sameAs: [r.stores.appStore, r.stores.play, r.stores.chrome, r.stores.firefox],
 	author: { '@type': 'Organization', '@id': 'https://liveintently.app/#organization', name: 'Intently', url: 'https://liveintently.app' },
 	publisher: { '@id': 'https://liveintently.app/#organization' },
 	offers: [
@@ -43,7 +43,7 @@ const schema = {
 		'Schedules (1 free, unlimited with Plus) and focus sessions (up to 25 minutes free, 90 with Plus)',
 		'Usage insights by day, week and month',
 		'Streaks, plus a free game layer on iPhone and Android: acorns, quests and leagues',
-		'Blocks Reels and Shorts on Android and Chrome',
+		'Blocks Reels and Shorts on Android, Chrome and Firefox',
 		'No ads; account optional (sign in only for sync); usage history stays on your device unless you turn on sync',
 		'Bring your own AI (Respite Plus): connect Claude, ChatGPT or Cursor over MCP to ask about your usage and make your limits stricter; anything looser needs your approval in the app',
 	],

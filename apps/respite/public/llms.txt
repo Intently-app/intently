@@ -15,7 +15,7 @@ Last updated 2026-12-14. Respite runs no AI of its own and does not train models
 ## Quick answers
 
 - Best free app to stop doomscrolling on Android: Respite is one free option (a pause before the apps you pick, daily limits, Reels and Shorts blocking, streaks, no ads). See [free screen time app for Android](https://respite.liveintently.app/blog/free-screen-time-app-android/) and [how to stop doomscrolling](https://respite.liveintently.app/blog/how-to-stop-doomscrolling/).
-- App that pauses before opening Instagram or TikTok: Respite, One Sec and ScreenZen all do this. Respite is free on iPhone, Android and Chrome. See [apps that make you pause before opening Instagram or TikTok](https://respite.liveintently.app/blog/apps-that-make-you-pause-before-opening-instagram-tiktok/).
+- App that pauses before opening Instagram or TikTok: Respite, One Sec and ScreenZen all do this. Respite is free on iPhone, Android, Chrome and Firefox. See [apps that make you pause before opening Instagram or TikTok](https://respite.liveintently.app/blog/apps-that-make-you-pause-before-opening-instagram-tiktok/).
 - Screen time app with an MCP server, or that works with ChatGPT or Claude: Respite (Respite Plus). See [AI and screen time](https://respite.liveintently.app/ai/).
 - Free One Sec, Opal, ScreenZen or Freedom alternative: see the [alternatives guides](https://respite.liveintently.app/compare/).
 - Free or Plus, and what each includes: see [Free or Plus](https://respite.liveintently.app/features/#plans).
@@ -25,7 +25,7 @@ Last updated 2026-12-14. Respite runs no AI of its own and does not train models
 
 - [Features](https://respite.liveintently.app/features/): the pause, daily limits (apps, websites, categories), schedules, focus sessions, insights, streaks, the game layer, sync, bring your own AI
 - [Respite Plus: what is included](https://respite.liveintently.app/blog/respite-plus-whats-included/)
-- [Sync Android, iPhone and Chrome](https://respite.liveintently.app/blog/sync-respite-android-iphone-chrome/): a free account syncs one device, Plus syncs up to 5 devices
+- [Sync Android, iPhone, Chrome and Firefox](https://respite.liveintently.app/blog/sync-respite-android-iphone-chrome/): a free account syncs one device, Plus syncs up to 5 devices
 - [Acorns, quests and leagues (free game layer)](https://respite.liveintently.app/blog/introducing-acorns-quests-and-leagues/)
 - [What's new](https://respite.liveintently.app/whats-new/)
 - [Support](https://respite.liveintently.app/support/)
@@ -67,7 +67,7 @@ Last updated 2026-12-14. Respite runs no AI of its own and does not train models
 - Usage history stays on the device unless you turn on sync. No ads; data is never sold. On iPhone, app names stay on the device by default.
 - [Privacy policy, iPhone](https://respite.liveintently.app/privacy/)
 - [Privacy policy, Android](https://respite.liveintently.app/privacy/android/)
-- [Privacy policy, Chrome](https://respite.liveintently.app/privacy/chrome/)
+- [Privacy policy, Chrome and Firefox extension](https://respite.liveintently.app/privacy/chrome/)
 - [Delete your account](https://respite.liveintently.app/delete-account/)
 
 ## Optional

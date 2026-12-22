@@ -48,7 +48,7 @@ Respite takes a fundamentally different approach from StayFocusd. Instead of blo
 
 This matters because StayFocusd's blocking doesn't change the underlying habit. When your daily limit resets at midnight, old patterns are right where you left them. Respite builds awareness that persists because each pause is a practice rep for conscious decision-making.
 
-There's no time limit, no scheduling, no Nuclear Option. It's purely about creating a moment of choice at the decision point. No account is needed (sign in only if you want sync), and it also works in other Chromium browsers. For people who want to build lasting self-regulation rather than outsource willpower to a blocker, this is the right tool.
+There's no time limit, no scheduling, no Nuclear Option. It's purely about creating a moment of choice at the decision point. No account is needed (sign in only if you want sync), and it also works in other Chromium browsers and, as an add-on, in Firefox. For people who want to build lasting self-regulation rather than outsource willpower to a blocker, this is the right tool.
 
 Rating: 4/5 — Best for building lasting habits. Free and lightweight, with history kept on your device unless you sync. Different philosophy than StayFocusd.
 

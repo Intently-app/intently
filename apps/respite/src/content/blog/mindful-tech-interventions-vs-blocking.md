@@ -26,7 +26,7 @@ faq:
   - question: 'Do I need an app to practise mindful phone use?'
     answer: 'No. You can use the STOP technique, intention setting, urge surfing and environment tweaks on their own. An app like Respite adds a consistent, automatic pause, which is easier than relying on memory. Many people start with an app and later do it themselves.'
   - question: 'Is there a free app that pauses me before opening apps?'
-    answer: 'Yes. Respite is free on iPhone, Android and Chrome and adds a short pause before the apps you choose, with no account needed unless you want sync. ScreenZen is another free option. See our [One Sec alternatives](/blog/one-sec-alternatives/).'
+    answer: 'Yes. Respite is free on iPhone, Android, Chrome and Firefox and adds a short pause before the apps you choose, with no account needed unless you want sync. ScreenZen is another free option. See our [One Sec alternatives](/blog/one-sec-alternatives/).'
 ---
 
 Mindful technology means using your devices on purpose rather than on autopilot. In practice it comes down to one idea: build a pause between the urge and the tap, so you can ask "do I actually want this?". Apps can do that for you in two very different ways: they can ask, or they can stop you.
@@ -70,7 +70,7 @@ The best-known evidence is One Sec's study with the Max Planck Institute, which 
 
 ## How does Respite do this?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. It is free on iPhone, Android and Chrome; no account is needed unless you want sync. Compare it with the alternatives in [Respite vs One Sec](/blog/respite-vs-one-sec/).
+Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. It is free on iPhone, Android, Chrome and Firefox; no account is needed unless you want sync. Compare it with the alternatives in [Respite vs One Sec](/blog/respite-vs-one-sec/).
 
 ## When does blocking still make sense?
 
@@ -97,7 +97,7 @@ Yes, and many people should. Use pauses as the default for most apps, then layer
 If you want to try a pause rather than a block, this is a simple plan.
 
 1. **Choose two or three apps.** Pick the ones you open without thinking, not the ones you use on purpose.
-2. **Install a pause app.** Respite is free on iPhone, Android and Chrome; no account is needed unless you want sync.
+2. **Install a pause app.** Respite is free on iPhone, Android, Chrome and Firefox; no account is needed unless you want sync.
 3. **Turn on the pause for those apps** and grant the permissions it asks for. On iPhone Respite uses Apple's Screen Time API.
 4. **Add a daily limit if one app keeps winning.** On iPhone the app lock refreshes at midnight.
 5. **Wait two weeks before judging.** Early on you will tap through often. That is normal.

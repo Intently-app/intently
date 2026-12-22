@@ -44,7 +44,7 @@ Chrome extensions can help — but they take wildly different approaches. Some b
 
 **Price**: Free (optional Plus upgrade for sync) | **Approach**: Mindful intervention
 
-Respite's Chrome extension brings the same mindful pause approach from its iPhone and Android apps to your browser, and it also works in other Chromium browsers. When you navigate to a flagged site (social media, news, Reddit, whatever you've chosen), a full-screen intervention appears — a brief moment to take a breath and decide whether you actually want to be there.
+Respite's Chrome extension brings the same mindful pause approach from its iPhone and Android apps to your browser, and it also works in other Chromium browsers and, as an add-on, in Firefox. When you navigate to a flagged site (social media, news, Reddit, whatever you've chosen), a full-screen intervention appears — a brief moment to take a breath and decide whether you actually want to be there.
 
 You can always proceed. The pause isn't a block — it's an awareness checkpoint. This matters because it means you never feel restricted, which avoids the psychological reactance that makes people bypass hard blockers. The extension follows Respite's philosophy: build internal awareness, not external dependence.
 

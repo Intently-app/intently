@@ -4,11 +4,11 @@ description: 'Respite vs ScreenZen compared: two free apps that pause you before
 pubDate: 2026-02-01
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Pick ScreenZen if you want a simple, free countdown delay before apps open on iOS or Android with almost no setup. Pick Respite if you also want usage tracking, daily limits, streaks and the same pause on Chrome, on iPhone, Android and the web. Both are free to use and both leave the final decision to you.'
+answer: 'Pick ScreenZen if you want a simple, free countdown delay before apps open on iOS or Android with almost no setup. Pick Respite if you also want usage tracking, daily limits, streaks and the same pause on Chrome and Firefox, on iPhone, Android and the web. Both are free to use and both leave the final decision to you.'
 keyTakeaways:
   - 'Both apps put a short pause before distracting apps instead of blocking them.'
   - 'Both are free to use; each has an optional paid upgrade for extras.'
-  - 'Respite adds a Chrome extension for websites; ScreenZen is mobile only.'
+  - 'Respite adds an extension for Chrome and Firefox for websites; ScreenZen is mobile only.'
   - 'ScreenZen is the lighter choice if you only want a timed delay.'
 section: 'App Comparisons'
 tags: ['respite', 'screenzen', 'screenzen review', 'free screen time app comparison', 'digital wellbeing', 'mindful screen time']
@@ -16,15 +16,15 @@ heroImage: '/images/blog/respite-vs-screenzen.jpg'
 heroImageAlt: 'Two traffic lights both glowing amber; the right one has an extra small lamp shaped like a browser window.'
 faq:
   - question: 'Which is better: Respite or ScreenZen?'
-    answer: 'Both are good free pause-based apps. ScreenZen is better if you want a simple countdown delay and minimal setup. Respite is better if you want usage tracking, limits, streaks and a Chrome extension alongside the pause. Neither requires a subscription to get started, so the easiest test is to try each for a week.'
+    answer: 'Both are good free pause-based apps. ScreenZen is better if you want a simple countdown delay and minimal setup. Respite is better if you want usage tracking, limits, streaks and an extension for Chrome and Firefox alongside the pause. Neither requires a subscription to get started, so the easiest test is to try each for a week.'
   - question: 'Is ScreenZen free?'
     answer: 'ScreenZen''s core pause features are free, and it has been described as having an optional paid tier for extras; check the app store listing for current details. Respite is also free to use, with an optional Respite Plus upgrade that adds sync across devices and more.'
   - question: 'Is there a free alternative to ScreenZen?'
-    answer: 'Yes. Respite is a free alternative that adds a pause before the apps you pick on iPhone, Android and Chrome, and it includes tracking and streaks. Our [ScreenZen alternatives guide](/blog/screenzen-alternatives/) lists other options too.'
+    answer: 'Yes. Respite is a free alternative that adds a pause before the apps you pick on iPhone, Android, Chrome and Firefox, and it includes tracking and streaks. Our [ScreenZen alternatives guide](/blog/screenzen-alternatives/) lists other options too.'
   - question: 'Do pause apps work better than hard blockers?'
     answer: 'Many people find a pause easier to live with than a lock, because it keeps the choice with them and gives less reason to hunt for workarounds. Blocking is firmer and suits short, defined stretches. See [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/) for the trade-offs.'
   - question: 'Can I use Respite or ScreenZen on iPhone?'
-    answer: 'Yes, both. ScreenZen is on iOS and Android. Respite is on iPhone through the [App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), on Android, and as a Chrome extension. The iPhone app is built on Apple''s Screen Time API.'
+    answer: 'Yes, both. ScreenZen is on iOS and Android. Respite is on iPhone through the [App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), on Android, and as an extension for Chrome and Firefox. The iPhone app is built on Apple''s Screen Time API.'
   - question: 'Which is more private: Respite or ScreenZen?'
     answer: 'Respite needs no account for core features, and your usage history stays on your device unless you turn on sync by signing in. ScreenZen is also light on data, but check its privacy policy for what it collects. Both are friendlier than most screen time tools.'
 ---
@@ -35,13 +35,13 @@ If hard blockers have not worked for you, Respite and ScreenZen are two free app
 
 | | Respite | ScreenZen |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome | iOS, Android |
+| Platforms | iPhone, Android, Chrome, Firefox | iOS, Android |
 | Price model | Free; optional Plus for sync and extras | Free core; optional paid extras |
 | Approach | A short, gentle pause before chosen apps and sites | A countdown delay before chosen apps |
 | Account | Optional; sign in only for sync | Check app listing |
 | Privacy | Usage history stays on your device unless you sync | Light on data; see its policy |
 | Tracking | Usage history, limits, timers, streaks | Basic stats and streaks |
-| Best for | Pause plus tracking, and websites on Chrome | The simplest possible delay |
+| Best for | Pause plus tracking, and websites on Chrome and Firefox | The simplest possible delay |
 
 ## Which should you pick?
 
@@ -57,7 +57,7 @@ The downside some users mention is that a plain countdown can fade into backgrou
 
 ## How does Respite work?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue. It tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. There is a light game layer with a mascot called Biscuit, and no ads.
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue. It tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. There is a light game layer with a mascot called Biscuit, and no ads.
 
 ## Is ScreenZen free? Pricing compared
 
@@ -85,7 +85,7 @@ Respite gives you the pause plus a place to look: a usage history, streaks, dail
 
 ## How do I set up Respite?
 
-1. Install Respite on iPhone or Android, and the Chrome extension for websites.
+1. Install Respite on iPhone or Android, and the Chrome or Firefox extension for websites.
 2. Pick the apps you open on autopilot; start with three or four.
 3. Turn on the pause and grant the permissions the app requests. On iPhone this uses Apple's Screen Time API.
 4. Optionally set a daily limit; the iPhone app lock refreshes at midnight.
@@ -97,7 +97,7 @@ You do not need an account; sign in only if you want sync across devices.
 
 - **A first-timer who wants the smallest possible experiment:** ScreenZen's countdown takes minutes to set up.
 - **Someone who wants to see change over time:** Respite's history and streaks give feedback.
-- **A person who spends evenings on a laptop:** Respite's Chrome extension covers websites; ScreenZen is mobile only.
+- **A person who spends evenings on a laptop:** Respite's extension for Chrome and Firefox covers websites; ScreenZen is mobile only.
 - **A household with an old phone and a new one:** either app works, but Respite's optional sync helps across devices if you sign in.
 
 ## What are the honest trade-offs?

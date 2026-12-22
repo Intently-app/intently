@@ -4,11 +4,11 @@ description: 'Respite vs Opal compared: a free mindful pause versus a paid app b
 pubDate: 2026-01-16
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Pick Opal if you are on iPhone, want strong scheduled blocking for a deadline or exam period, and are happy to pay around $100 a year. Pick Respite if you want a free, gentler pause before the apps you choose, with usage tracking and streaks, on iPhone, Android and Chrome. Respite nudges you; Opal locks apps.'
+answer: 'Pick Opal if you are on iPhone, want strong scheduled blocking for a deadline or exam period, and are happy to pay around $100 a year. Pick Respite if you want a free, gentler pause before the apps you choose, with usage tracking and streaks, on iPhone, Android, Chrome and Firefox. Respite nudges you; Opal locks apps.'
 keyTakeaways:
   - 'Opal blocks apps on a schedule; Respite adds a short pause and lets you decide.'
   - 'Opal Pro costs around $100 a year for full features; Respite is free, with an optional Plus for sync.'
-  - 'Respite covers iPhone, Android and Chrome; Opal is built around iPhone.'
+  - 'Respite covers iPhone, Android, Chrome and Firefox; Opal is built around iPhone.'
   - 'Opal is deeper on focus sessions and scheduled blocking; Respite is lighter and needs no account.'
 section: 'App Comparisons'
 tags: ['respite', 'opal', 'screen time app', 'app comparison', 'digital wellbeing', 'productivity']
@@ -16,11 +16,11 @@ heroImage: '/images/blog/respite-vs-opal.jpg'
 heroImageAlt: 'A castle drawbridge raised by a handless clock tower beside a row of stepping stones across a sunlit stream.'
 faq:
   - question: 'Which is better: Respite or Opal?'
-    answer: 'Neither is better for everyone. Opal is better if you want firm scheduled blocking and focus sessions on iPhone and accept a paid subscription. Respite is better if you want a free, gentler pause before the apps you pick, usage tracking and streaks, and coverage across iPhone, Android and Chrome. Many people prefer a pause; some need a lock.'
+    answer: 'Neither is better for everyone. Opal is better if you want firm scheduled blocking and focus sessions on iPhone and accept a paid subscription. Respite is better if you want a free, gentler pause before the apps you pick, usage tracking and streaks, and coverage across iPhone, Android, Chrome and Firefox. Many people prefer a pause; some need a lock.'
   - question: 'Is Opal free?'
     answer: 'Opal has a limited free plan, but most of its useful features sit behind a paid subscription that has cost around $100 a year at the time of writing (also sold monthly or as a lifetime plan). Respite is free to use, with an optional Respite Plus upgrade that adds sync across devices and extras.'
   - question: 'Is there a free alternative to Opal?'
-    answer: 'Yes. Respite is a free alternative that puts a pause before apps rather than blocking them, on iPhone, Android and Chrome. ScreenZen is another free option. Our [Opal alternatives guide](/blog/opal-alternatives/) compares them, including options that block harder.'
+    answer: 'Yes. Respite is a free alternative that puts a pause before apps rather than blocking them, on iPhone, Android, Chrome and Firefox. ScreenZen is another free option. Our [Opal alternatives guide](/blog/opal-alternatives/) compares them, including options that block harder.'
   - question: 'Is Opal worth the money?'
     answer: 'It can be, if you are on iPhone and need firm blocking and focus sessions for a specific goal such as exams or a deadline. If you mainly want to scroll less in daily life, a free pause app such as Respite may be enough, so try it before you pay.'
   - question: 'Do I need an account for Respite or Opal?'
@@ -35,7 +35,7 @@ Respite and Opal both want you to use your phone less, but they take opposite ro
 
 | | Respite | Opal |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome | iPhone |
+| Platforms | iPhone, Android, Chrome, Firefox | iPhone |
 | Price model | Free; optional Plus for sync and extras | Limited free plan; paid subscription (around $100 a year at the time of writing) |
 | Approach | A short pause before chosen apps and sites | Scheduled blocking and focus sessions |
 | Account | Optional; sign in only for sync | Account created during setup |
@@ -45,7 +45,7 @@ Respite and Opal both want you to use your phone less, but they take opposite ro
 
 ## Which should you pick?
 
-**Choose Respite if** you want to try something free, you respond better to awareness than restriction, you use Android or Chrome as well as iPhone, or you have tried blocking before and found yourself hunting for workarounds.
+**Choose Respite if** you want to try something free, you respond better to awareness than restriction, you use Android, Chrome or Firefox as well as iPhone, or you have tried blocking before and found yourself hunting for workarounds.
 
 **Choose Opal if** you need hard limits for a specific stretch, you are on iPhone, you like a polished focus-session tool, and you are happy to pay for it.
 
@@ -55,7 +55,7 @@ Opal is built around focus sessions. You set up blocklists and time windows, and
 
 ## How does Respite work?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. A small game layer (acorns, streak freezes, a mascot called Biscuit) keeps it friendly. No ads.
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight. A small game layer (acorns, streak freezes, a mascot called Biscuit) keeps it friendly. No ads.
 
 ## Is Opal free? Pricing compared
 
@@ -88,7 +88,7 @@ With Respite, nothing is scheduled by default. You go about your day, and when y
 
 ## How do I set up Respite?
 
-1. Install Respite on iPhone or Android, and add the Chrome extension for websites.
+1. Install Respite on iPhone or Android, and add the Chrome or Firefox extension for websites.
 2. Choose the handful of apps you reach for without thinking.
 3. Turn on the pause for them and grant the permissions requested. On iPhone this relies on Apple's Screen Time API.
 4. Optionally set daily limits. The iPhone app lock refreshes at midnight.

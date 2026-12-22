@@ -1,6 +1,6 @@
 ---
 title: 'One Respite Account Across Your Phone and Browser'
-description: 'Respite now syncs your limits, streaks and history across Android, iPhone and Chrome with one free sign-in. What syncs, what is free, and what Plus adds.'
+description: 'Respite now syncs limits, streaks and history across Android, iPhone, Chrome and Firefox with one free sign-in. What syncs, what is free, what Plus adds.'
 pubDate: 2026-11-03
 author: 'Respite Team'
 answer: 'Respite now works as one account across Android, iPhone and your browser. Sign in with Google or Apple and your limits, settings and usage history follow you, and limits can count your time on all devices together. A free account syncs one device; Respite Plus syncs all of them. The browser extension now includes sign-in.'
@@ -54,7 +54,7 @@ Apple's Screen Time keeps your apps private, so Respite on iPhone never learns t
 
 ## How do I get started?
 
-Follow [how to sync Respite between Android, iPhone and Chrome](/blog/sync-respite-android-iphone-chrome/), a step-by-step guide. In short: update the apps, sign in with the same account everywhere, add your devices and match your apps.
+Follow [how to sync Respite between Android, iPhone, Chrome and Firefox](/blog/sync-respite-android-iphone-chrome/), a step-by-step guide. In short: update the apps, sign in with the same account everywhere, add your devices and match your apps.
 
 ## Next step
 
@@ -62,6 +62,6 @@ Follow [how to sync Respite between Android, iPhone and Chrome](/blog/sync-respi
 
 ## Related articles
 
-- [How to sync Respite between Android, iPhone and Chrome](/blog/sync-respite-android-iphone-chrome/)
+- [How to sync Respite between Android, iPhone, Chrome and Firefox](/blog/sync-respite-android-iphone-chrome/)
 - [Respite Plus: everything that is included](/blog/respite-plus-whats-included/)
 - [Best Chrome extensions for focus in 2026](/blog/best-chrome-extensions-focus/)

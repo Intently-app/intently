@@ -15,7 +15,7 @@ heroImage: '/images/blog/best-ai-app-blockers-screen-time-apps-2026.jpg'
 heroImageAlt: 'Five large chess pieces with small glowing sparks on a tilted board; a little pawn trails a cable ending in a plug.'
 faq:
   - question: 'What is the best AI app blocker in 2026?'
-    answer: 'There is no single winner because the apps use AI in different ways. If you want a coach that questions you when you open an app, FOMO, Zensi or Argue on iPhone fit. If you want your own Claude or ChatGPT to analyse real usage across Android, iPhone and Chrome, Respite fits. For desktop blocking driven by your AI, look at LockIn MCP.'
+    answer: 'There is no single winner because the apps use AI in different ways. If you want a coach that questions you when you open an app, FOMO, Zensi or Argue on iPhone fit. If you want your own Claude or ChatGPT to analyse real usage across Android, iPhone, Chrome and Firefox, Respite fits. For desktop blocking driven by your AI, look at LockIn MCP.'
   - question: 'Is there an AI app blocker for Android?'
     answer: 'Fewer than for iPhone. The AI coach apps we found, such as FOMO, Zensi, Argue and No Scroll AI, are iPhone-only. Some Android-focused apps advertise AI reports or insights, and Respite works on Android with your own AI over MCP. Check each store listing for current platform support, since this category changes fast.'
   - question: 'Which screen time apps connect to ChatGPT or Claude?'
@@ -46,7 +46,7 @@ faq:
 
 | App | AI type | Platforms | Price (at the time of writing) | AI connectors (MCP) |
 |---|---|---|---|---|
-| Respite | Bring your own AI; runs none itself | Android, iPhone, Chrome | Free; Plus $4.99 a month | Yes; reads, and can make limits stricter if you opt in |
+| Respite | Bring your own AI; runs none itself | Android, iPhone, Chrome, Firefox | Free; Plus $4.99 a month | Yes; reads, and can make limits stricter if you opt in |
 | FOMO | In-app coach | iPhone | Free with a daily message cap; Pro $8.99 a month or $59.99 a year | None found |
 | Zensi | In-app coach | iOS | Pro $9.99 a month, $79.99 a year or $4.99 a week | None found |
 | Argue | In-app coach | iOS | Not confirmed | None found |
@@ -78,7 +78,7 @@ faq:
 
 ## What does bring-your-own-AI on a phone look like?
 
-[Respite](/ai/) is, to our knowledge, the first mobile screen time app with a built-in MCP server (November 2026). It runs no AI of its own. With Respite Plus you connect Claude, ChatGPT or Cursor, and the assistant can read your usage, insights, limits, interruptions and progress across Android, iPhone and Chrome, then explain and plan. It reads by default; if you opt in, it can also make limits stricter (tightening applies at once, loosening needs your approval in the app, and every change is logged with undo). See [the hub](/ai/), or set it up with [Claude](/blog/connect-claude-to-screen-time/) or [ChatGPT](/blog/connect-chatgpt-to-phone-usage/).
+[Respite](/ai/) is, to our knowledge, the first mobile screen time app with a built-in MCP server (November 2026). It runs no AI of its own. With Respite Plus you connect Claude, ChatGPT or Cursor, and the assistant can read your usage, insights, limits, interruptions and progress across Android, iPhone, Chrome and Firefox, then explain and plan. It reads by default; if you opt in, it can also make limits stricter (tightening applies at once, loosening needs your approval in the app, and every change is logged with undo). See [the hub](/ai/), or set it up with [Claude](/blog/connect-claude-to-screen-time/) or [ChatGPT](/blog/connect-chatgpt-to-phone-usage/).
 
 **Where Respite is weaker:** it cannot intervene by conversation when you open an app, its AI can only read or make limits stricter, and you need a separate AI account for the AI part. If you want an AI to talk you out of an app at the moment you tap it, an in-app coach does that and Respite does not.
 

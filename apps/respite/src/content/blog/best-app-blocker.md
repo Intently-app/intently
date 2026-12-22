@@ -4,7 +4,7 @@ description: 'The best app blockers for Android and iPhone in 2026. Hard blocker
 pubDate: 2026-02-28
 updatedDate: 2026-11-17
 author: "Respite Team"
-answer: 'The best app blockers in 2026 are Freedom (blocks across all your devices, subscription), Cold Turkey (unbypassable desktop blocking, around $40 one-time), Opal (polished iPhone blocking) and the free built-ins, Apple Screen Time and Google Digital Wellbeing. If blocking has never stuck for you, a free pause app like Respite (iPhone, Android, Chrome) is the gentler alternative.'
+answer: 'The best app blockers in 2026 are Freedom (blocks across all your devices, subscription), Cold Turkey (unbypassable desktop blocking, around $40 one-time), Opal (polished iPhone blocking) and the free built-ins, Apple Screen Time and Google Digital Wellbeing. If blocking has never stuck for you, a free pause app like Respite (iPhone, Android, Chrome, Firefox) is the gentler alternative.'
 keyTakeaways:
   - 'Strongest cross-device blocker: Freedom; strongest desktop blocker: Cold Turkey (around $40 one-time).'
   - 'Best iPhone blocker: Opal. Free built-ins (Screen Time, Digital Wellbeing) are easy to bypass.'
@@ -121,14 +121,14 @@ A growing category of apps takes a fundamentally different approach. Instead of 
 
 ### Respite — Best Free Mindful Alternative
 
-**Platforms:** iPhone, Android and Chrome
+**Platforms:** iPhone, Android, Chrome and Firefox
 **Price:** Free (optional Plus upgrade for sync and extras)
 
 Respite shows a full-screen pause before you open tracked apps. The pause gives you a moment to ask whether you really want this. You reflect for a moment and then make a conscious choice.
 
 **Why it works differently:** You never feel restricted. There's no wall to resent, no block to bypass. Instead, you build the internal awareness to make better choices — which eventually makes the tool itself unnecessary. That's the goal: not permanent dependence on an app, but genuine habit change.
 
-**Key features:** Per-app pauses, daily limits, usage tracking and analytics, gamification with streaks, Chrome extension for websites, no ads, no account needed (sign in only for sync). On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight, so it can enforce a daily limit, but it is not a strict blocker like Freedom or Cold Turkey.
+**Key features:** Per-app pauses, daily limits, usage tracking and analytics, gamification with streaks, an extension for Chrome and Firefox for websites, no ads, no account needed (sign in only for sync). On iPhone it is built on Apple's Screen Time API and adds an app lock that refreshes at midnight, so it can enforce a daily limit, but it is not a strict blocker like Freedom or Cold Turkey.
 
 [Download Respite free](/download/)
 
@@ -199,7 +199,7 @@ If you've tried mindful approaches and genuinely need hard restriction for speci
 
 The goal isn't to fight your phone forever. It's to build the awareness that makes the fight unnecessary.
 
-[Download Respite for iPhone, Android & Chrome](/download/)
+[Download Respite for iPhone, Android, Chrome & Firefox](/download/)
 
 ---
 

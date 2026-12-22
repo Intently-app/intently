@@ -84,7 +84,7 @@ Whatever the app, do the same four things:
 - **Read the App Store privacy label** and the Play Data safety section. They are the developer's own declaration, and anything that contradicts the marketing deserves a question. For example, as of November 2026 the App Store listing of one AI coach app describes on-device handling while its privacy label lists data linked to the user's identity. That may well be explainable; the point is to read both.
 - **Ask where the AI runs.** In-app AI coaches send what you tell them, and often your usage, to the maker's AI provider. With bring your own AI, the provider is the one you already chose.
 - **Look for scoped, revocable access.** OAuth with named permissions beats an API key pasted into a field.
-- **Find the disconnect and deletion routes first.** Our policies are at [iPhone](/privacy/), [Android](/privacy/android/) and [Chrome](/privacy/chrome/), and for the general approach see [privacy-first screen time tracking](/blog/privacy-first-screen-time-tracking/).
+- **Find the disconnect and deletion routes first.** Our policies are at [iPhone](/privacy/), [Android](/privacy/android/) and [Chrome and Firefox](/privacy/chrome/), and for the general approach see [privacy-first screen time tracking](/blog/privacy-first-screen-time-tracking/).
 
 ## How do I disconnect?
 

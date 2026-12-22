@@ -19,7 +19,7 @@ faq:
   - question: 'What is a good alternative to Zensi?'
     answer: 'It depends what you like about Zensi. For another in-app AI coach, look at FOMO or Argue on iPhone. For a calmer pause without AI, one sec or Respite. If you would rather have your own Claude or ChatGPT analyse your usage, Respite with Respite Plus connects them over MCP. Check platform support and the privacy label for each.'
   - question: 'What is a good alternative to FOMO?'
-    answer: 'For another AI coach, Zensi or Argue are similar on iPhone. For an Android-compatible option, Respite works on Android, iPhone and Chrome and pairs with your own AI instead of building one in. If you want a pause with no AI at all, one sec and ScreenZen are common choices. Compare the free tiers before paying.'
+    answer: 'For another AI coach, Zensi or Argue are similar on iPhone. For an Android-compatible option, Respite works on Android, iPhone, Chrome and Firefox and pairs with your own AI instead of building one in. If you want a pause with no AI at all, one sec and ScreenZen are common choices. Compare the free tiers before paying.'
   - question: 'Do AI screen time coaches actually work?'
     answer: 'We found no independent studies of these apps. The reasoning behind them is sound: a short, personal prompt at the moment of temptation is friction, and friction changes behaviour. But the apps are new, claims are the makers'' own, and an AI that grants access can be talked round. Try a free tier and judge by your own numbers after a week.'
   - question: 'Is Respite an AI coach?'
@@ -52,7 +52,7 @@ The appeal is real: a conversation is a more personal kind of friction than a co
 | Argue | An AI persona questions you before unlock and shows remaining allowance | iOS | Not confirmed |
 | No Scroll AI | Voice agent; you ask for access and it grants 15-minute sessions | iOS | Not confirmed |
 | Monk AI | Chat coach with craving-resistance streaks | iPhone | Not confirmed |
-| Respite | Runs no AI; your own Claude, ChatGPT or Cursor reads your usage over MCP (Respite Plus) | Android, iPhone, Chrome | Free; Plus $4.99 a month |
+| Respite | Runs no AI; your own Claude, ChatGPT or Cursor reads your usage over MCP (Respite Plus) | Android, iPhone, Chrome, Firefox | Free; Plus $4.99 a month |
 
 ## What do the coaches do well?
 
@@ -79,7 +79,7 @@ If those are what you want, a coach is the right tool and Respite is not a subst
 
 Respite's approach is the opposite way round. Rather than shipping a coach, it exposes your data over MCP so the assistant you already use can read it. To our knowledge Respite is the first mobile screen time app with a built-in MCP server (November 2026). With Respite Plus, you connect [Claude](/blog/connect-claude-to-screen-time/), [ChatGPT](/blog/connect-chatgpt-to-phone-usage/) or Cursor, and ask things like "which limit do I break most?" or "when I get paused at a limit, do I walk away?". [The hub](/ai/) has the full list of what it can read.
 
-What that buys you: no second AI to pay for, no second company holding the conversation (your data goes to the provider you already chose), and coverage of Android, iPhone and Chrome. What it costs you: the AI does not speak up when you open an app, it needs you to ask, and it only makes limits stricter, if you opt in. Anything looser needs your approval in the Respite app, and every change is logged with undo.
+What that buys you: no second AI to pay for, no second company holding the conversation (your data goes to the provider you already chose), and coverage of Android, iPhone, Chrome and Firefox. What it costs you: the AI does not speak up when you open an app, it needs you to ask, and it only makes limits stricter, if you opt in. Anything looser needs your approval in the Respite app, and every change is logged with undo.
 
 ## Which should you pick?
 

@@ -25,7 +25,7 @@ faq:
   - question: 'Why is friction better than blocking apps?'
     answer: 'Blocking removes the choice, which can trigger psychological reactance, the urge to do what has been restricted. Friction keeps you in charge, so there is less to push against. Blocking still has its place for short, high-stakes windows. See [do app blockers work?](/blog/do-app-blockers-work/).'
   - question: 'Is there an app that adds friction before social media?'
-    answer: 'Yes. Respite is a free app that puts a short pause before the apps you choose on iPhone, Android and Chrome, and you can always continue. One Sec and ScreenZen work similarly. Compare them in our [One Sec alternatives](/blog/one-sec-alternatives/).'
+    answer: 'Yes. Respite is a free app that puts a short pause before the apps you choose on iPhone, Android, Chrome and Firefox, and you can always continue. One Sec and ScreenZen work similarly. Compare them in our [One Sec alternatives](/blog/one-sec-alternatives/).'
   - question: 'Does friction work for habits other than phone use?'
     answer: 'Yes. Putting fruit on the counter and snacks out of sight, laying out workout clothes, or setting up automatic savings all use the same principle: make the behaviour you want the easier path and the one you want less of slightly harder.'
 ---
@@ -71,7 +71,7 @@ We cannot cite a precise optimum, and it varies by person. As a rule of thumb: l
 
 ## How does Respite use friction?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue, which keeps the choice yours. It is free on iPhone, Android and Chrome, with an optional Plus for sync. Compare it with its closest rivals in [Respite vs One Sec](/blog/respite-vs-one-sec/), and read why we favour pauses in [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/).
+Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue, which keeps the choice yours. It is free on iPhone, Android, Chrome and Firefox, with an optional Plus for sync. Compare it with its closest rivals in [Respite vs One Sec](/blog/respite-vs-one-sec/), and read why we favour pauses in [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/).
 
 ## What other habits can friction help?
 
@@ -92,7 +92,7 @@ You can use the idea with or without an app. Start with the cheapest changes.
 2. **Log out of the worst offender** so you must sign in each time.
 3. **Turn off notifications** for anything that is not a person.
 4. **Charge the phone outside the bedroom.** Distance is friction.
-5. **Add a pause.** An app like Respite puts a short, gentle pause before the apps you choose, on iPhone, Android and Chrome. You can always continue.
+5. **Add a pause.** An app like Respite puts a short, gentle pause before the apps you choose, on iPhone, Android, Chrome and Firefox. You can always continue.
 6. **Set a daily limit** for the one app that still wins.
 
 Do one or two of these, not all of them at once. Adding six at once is a good way to resent all of them.
@@ -103,7 +103,7 @@ Sam scrolls for an hour before sleeping. He moves his charger to the hallway (ph
 
 ## A hypothetical example: the work-hours reflex
 
-Lena opens a news site every time a task stalls. She adds the site to the Chrome extension's pause and keeps her phone's feeds on the pause as well. When the pause appears she asks herself what she is avoiding. Sometimes the answer is a stuck email; once she names it, she writes the first line and continues. The friction did not stop her; it gave her a moment to notice.
+Lena opens a news site every time a task stalls. She adds the site to the browser extension's pause and keeps her phone's feeds on the pause as well. When the pause appears she asks herself what she is avoiding. Sometimes the answer is a stuck email; once she names it, she writes the first line and continues. The friction did not stop her; it gave her a moment to notice.
 
 ## What is the limit of friction?
 

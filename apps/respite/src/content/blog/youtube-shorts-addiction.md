@@ -111,7 +111,7 @@ If you've got an answer -- "the new video from [creator]" or "a tutorial on cond
 
 If you don't have an answer, that's your signal. The absence of intent is exactly when Shorts takes over. An aimless YouTube open almost always ends up in the Shorts feed, because the homepage is designed to catch wandering attention.
 
-[Respite](/download/) can help here. It puts a short, gentle pause before YouTube opens on your phone, and on desktop the Chrome extension can do the same for youtube.com. That moment of friction catches autopilot opens before the homepage loads. It's free on iPhone, Android and Chrome.
+[Respite](/download/) can help here. It puts a short, gentle pause before YouTube opens on your phone, and on desktop the extension for Chrome and Firefox can do the same for youtube.com. That moment of friction catches autopilot opens before the homepage loads. It's free on iPhone, Android, Chrome and Firefox.
 
 If you also need a number, set a limit in Settings > Screen Time > Time Allowances (iPhone; App Limits on iOS 26 and earlier) or an app timer in Digital Wellbeing (Android). YouTube has also been adding its own Shorts time controls to the mobile app; look under its time management settings to see whether your version has them.
 

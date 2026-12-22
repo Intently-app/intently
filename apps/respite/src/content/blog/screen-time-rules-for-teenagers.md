@@ -25,7 +25,7 @@ faq:
   - question: 'What should I do if my teen breaks the screen time rules?'
     answer: 'Treat the first slip as information, not defiance. Ask whether the rule was unclear or too strict, reset it (phone back in the kitchen tonight) rather than confiscating it for a week, and bring repeat problems to the next review. Long or harsh punishments mostly teach teens to hide their phone use. Keep to the shared rules yourself, too.'
   - question: 'Is Respite a parental control app?'
-    answer: 'No. Respite is a self-control app, not a parental control or monitoring app, and it does not manage another person''s phone. A teen installs it on their own phone and picks the apps that get a short, gentle pause, a daily limit or a schedule. It is free on iPhone, Android and Chrome, and no account is needed (sign in only if you want sync).'
+    answer: 'No. Respite is a self-control app, not a parental control or monitoring app, and it does not manage another person''s phone. A teen installs it on their own phone and picks the apps that get a short, gentle pause, a daily limit or a schedule. It is free on iPhone, Android, Chrome and Firefox, and no account is needed (sign in only if you want sync).'
 howToSteps:
   - name: 'Start with their complaints'
     text: 'Ask your teen what annoys them about their own phone use before you share your concerns.'
@@ -106,7 +106,7 @@ Covert monitoring is a different thing. Reading messages or tracking every tap b
 
 Respite is not a parental control or monitoring app. It doesn't manage anyone else's phone. It's a self-control tool: your teen installs it on their own phone, picks the apps and sets the limits.
 
-That makes it a natural fit for rule 4. Respite puts a short, gentle pause before the apps your teen picks, so a reflex tap becomes a choice, with daily limits, timers and streaks if they want them. The free plan includes one schedule, enough for a homework window or a school-night cutoff. No account is needed (sign in only if you want sync), and usage history stays on the device unless sync is turned on, which matters to a teen wary of being watched. It's free on iPhone, Android and Chrome: your teen can [download Respite](/download/).
+That makes it a natural fit for rule 4. Respite puts a short, gentle pause before the apps your teen picks, so a reflex tap becomes a choice, with daily limits, timers and streaks if they want them. The free plan includes one schedule, enough for a homework window or a school-night cutoff. No account is needed (sign in only if you want sync), and usage history stays on the device unless sync is turned on, which matters to a teen wary of being watched. It's free on iPhone, Android, Chrome and Firefox: your teen can [download Respite](/download/).
 
 A pause your teen chose reminds them of their own goal; a block someone else installed is just something to get around.
 

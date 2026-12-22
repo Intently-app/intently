@@ -68,7 +68,7 @@ It's the same basic psychology behind slot machines: unpredictable rewards deliv
 
 The most effective change you can make is adding friction before TikTok opens. Most sessions start without any conscious decision -- your thumb navigates there on autopilot.
 
-[Respite](/download/) puts a short, gentle pause before TikTok opens. You can always continue. But that brief moment brings the decision-making part of your brain in before the habit takes over. Many people find they close the app more often than they expect -- not because they were forced to, but because they realized they didn't actually want to scroll. Respite is free on iPhone, Android and Chrome, with no account needed (sign in only for sync). The research behind why a few seconds matter is in [the science of friction](/blog/science-of-friction/).
+[Respite](/download/) puts a short, gentle pause before TikTok opens. You can always continue. But that brief moment brings the decision-making part of your brain in before the habit takes over. Many people find they close the app more often than they expect -- not because they were forced to, but because they realized they didn't actually want to scroll. Respite is free on iPhone, Android, Chrome and Firefox, with no account needed (sign in only for sync). The research behind why a few seconds matter is in [the science of friction](/blog/science-of-friction/).
 
 ## How do I make TikTok harder to open?
 
@@ -132,7 +132,7 @@ Respite is built for exactly this kind of habit change:
 - A short, gentle pause before TikTok opens
 - Automatic usage tracking and streaks so you can see patterns
 - Daily limits and timers
-- Free on iPhone, Android and Chrome; an optional Plus adds sync across devices
+- Free on iPhone, Android, Chrome and Firefox; an optional Plus adds sync across devices
 
 Not sure how much TikTok is costing you? Take the [Phone Addiction Quiz](/quiz/).
 
