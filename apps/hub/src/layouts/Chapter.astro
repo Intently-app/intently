@@ -263,6 +263,12 @@ const words = figureSide(c.id) === 1 ? 'left' : 'right';
 	:global(html.staged) [data-at="act"] .app,
 	:global(html.staged) [data-at="app"] .act { pointer-events: none; }
 
+	/* On the way into the app's own site (scripts/world/bridge.ts) the words step aside, and only the
+	   scene and the app's colour are left. */
+	:global(html.leaving) :is(.app, .shade) { opacity: 0; transition: opacity 260ms ease-out; }
+
+	:global(html.leaving .site-header) { opacity: 0; transition: opacity 260ms ease-out; }
+
 	/* Until the stage has been placed once, the app waits out of sight. */
 	:global(html.staged) .app :is(.thing, .app-words) { opacity: 0; will-change: transform, opacity; }
 

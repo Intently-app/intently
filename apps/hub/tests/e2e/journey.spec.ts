@@ -106,6 +106,47 @@ test.describe('the stage', () => {
 		await expect.poll(() => beat(page, 'act')).toBe(true);
 	});
 
+	test('the scene comes back when the app\'s site is left again, or never came', async ({ page }) => {
+		test.setTimeout(120_000);
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		// "No content" leaves the visitor on this page, as Stop does. (A prerender would go past this route.)
+		await page.route('https://loop.liveintently.app/**', (r) => r.fulfill({ status: 204 }));
+		await page.addInitScript(() => {
+			const supports = HTMLScriptElement.supports.bind(HTMLScriptElement);
+			HTMLScriptElement.supports = (type: string) => type !== 'speculationrules' && supports(type);
+		});
+		await page.goto('/time/');
+		expect(await hourLive(page)).toBe(true);
+		await toApp(page);
+		const fill = () => page.evaluate(() => (window as unknown as { __intentlyHero: { fill: number } }).__intentlyHero.fill);
+		const door = page.locator('.doors a').first();
+		const html = page.locator('html');
+
+		// Back, with the page kept as it was left (the bfcache; automated browsers don't have one).
+		await door.click();
+		await expect.poll(fill, { timeout: 20_000 }).toBeGreaterThan(0.95);
+		await expect(html).toHaveClass(/leaving/);
+		await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+		await expect.poll(fill, { timeout: 20_000 }).toBe(0);
+		await expect(html).not.toHaveClass(/leaving/);
+		await expect(page.locator('.beat.app')).toHaveCSS('opacity', '1');
+
+		// The door still works; and if the site doesn't come, the scene does after a few seconds.
+		await door.click();
+		await expect.poll(fill, { timeout: 20_000 }).toBeGreaterThan(0.95);
+		await expect.poll(fill, { timeout: 30_000 }).toBe(0);
+		await expect(html).not.toHaveClass(/leaving/);
+	});
+
+	test('without its artwork the hour is still all there', async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.addInitScript(() => { HTMLImageElement.prototype.decode = () => Promise.reject(new Error('no artwork')); });
+		await page.goto('/time/');
+		await expect(page.locator('html')).toHaveClass(/stage-off/);
+		await expect(page.locator('html')).not.toHaveClass(/staged/);
+		await expect(page.locator('.beat.app .app-words')).toHaveCSS('opacity', '1');
+	});
+
 	test('a window too short for one screen gets the parts one after the other', async ({ page }) => {
 		test.setTimeout(90_000);
 		await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -166,6 +207,24 @@ test.describe('stepping inside from the home page', () => {
 		await expect(page.locator('html')).not.toHaveClass(/stepping/, { timeout: 60_000 });
 		expect(new URL(page.url()).pathname).toBe('/');
 		await expect(door).toBeFocused();
+	});
+
+	const loseTheWorld = () => document.querySelector('canvas.world')!.dispatchEvent(new Event('webglcontextlost', { cancelable: true }));
+
+	test('when the world has stopped, the door is a plain link', async ({ page }) => {
+		const door = await atHour(page, 'attention');
+		await page.evaluate(loseTheWorld);
+		await expect(page.locator('html')).not.toHaveClass(/world-live/);
+		await door.click();
+		await expect(page).toHaveURL(/\/attention\/$/, { timeout: 30_000 });
+	});
+
+	test('when the world stops in mid-flight, the visitor still arrives', async ({ page }) => {
+		const door = await atHour(page, 'attention', 60);
+		await door.click();
+		await expect(page.locator('html')).toHaveClass(/stepping/);
+		await page.evaluate(loseTheWorld);
+		await expect(page).toHaveURL(/\/attention\/$/, { timeout: 30_000 });
 	});
 
 	test('a modified click is the browser\'s', async ({ page, context }) => {

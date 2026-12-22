@@ -69,18 +69,22 @@ export interface HeroState {
 	frames: number;
 	live: boolean;
 	zeta: number;
+	/** How much of the screen the app's colour has taken (0 … 1). */
+	fill: number;
 	feet: [number, number];
 }
 
 export interface Hero {
 	/** Fly on into the source while `color` blooms out of it; resolves when the colour covers the screen. */
 	flyInto(color: Rgb, ms: number, dive: (from: Eye, focus: [number, number], t: number) => DiveDraw): Promise<void>;
+	/** Take the flight back: the visitor is here again (Back, or the next page never came). */
+	land(): void;
 	stop(why: string): void;
 }
 
 export async function startHero(o: HeroOptions): Promise<Hero | null> {
 	const { id, host, feel = {} } = o;
-	const state: HeroState = { frames: 0, live: false, zeta: 0, feet: [0, 0] };
+	const state: HeroState = { frames: 0, live: false, zeta: 0, fill: 0, feet: [0, 0] };
 	(window as Window & { __intentlyHero?: HeroState }).__intentlyHero = state;
 	if (!canRun()) {
 		o.onStop?.('still');
@@ -88,7 +92,15 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 	}
 
 	const index = SCENES.findIndex((s) => s.id === id);
-	const [{ canvas: atlas, sprites }, cloud] = await Promise.all([buildAtlas(markInner), pointCloud(markInner)]);
+	const art = await Promise.all([buildAtlas(markInner), pointCloud(markInner)]).catch((e: unknown) => {
+		console.warn('[world] the scene stays still:', e);
+		return null;
+	});
+	if (!art) {
+		o.onStop?.('no artwork');
+		return null;
+	}
+	const [{ canvas: atlas, sprites }, cloud] = art;
 	const canvas = document.createElement('canvas');
 	canvas.className = 'hero-world';
 	canvas.setAttribute('aria-hidden', 'true');
@@ -205,6 +217,7 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 		renderer.render(frame, time, dive);
 		state.frames++;
 		state.zeta = dive.eye.zeta;
+		state.fill = dive.fill;
 		const px = ([x, y]: [number, number]): [number, number] => {
 			const [sx, sy] = project(dive.eye, 1, x, y);
 			return [box.width / 2 + sx * scale, sy * scale];
@@ -233,6 +246,9 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 			if (!running) return done();
 			flight = { t0: performance.now(), ms, from: eye, focus: null, draw, done };
 		}),
+		land: () => {
+			flight = null;
+		},
 		stop,
 	};
 }

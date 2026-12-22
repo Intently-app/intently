@@ -192,6 +192,7 @@ async function run(): Promise<void> {
 
 	const teardown = (why: string) => {
 		running = false;
+		director.abandon();
 		lenis.destroy();
 		ro.disconnect();
 		canvas.remove();

@@ -83,6 +83,8 @@ export class DiveDirector {
 	private step: Step | null = null;
 	private live: HTMLElement;
 	private dwell = 0;
+	/** The world has stopped: every link is the browser's from here on. */
+	private off = false;
 
 	constructor(private hooks: DiveHooks) {
 		this.live = document.createElement('p');
@@ -209,8 +211,21 @@ export class DiveDirector {
 		return { eye: poseInto(frame, s.ch, k), fill: 0, color: [0, 0, 0], focus: [0, 0] };
 	}
 
+	/** The world has stopped for good (too slow, or the context was lost). A trip under way ends the plain way. */
+	abandon(): void {
+		this.off = true;
+		const s = this.step;
+		const f = this.flight;
+		const url = s?.dir === 'in' && !s.left ? s.url : f?.kind === 'dive' && !f.navigated ? f.url : undefined;
+		this.step = this.flight = null;
+		document.documentElement.classList.remove('stepping');
+		this.done();
+		if (url) location.assign(url);
+	}
+
 	/** The tier for a dive now, or null when the browser should simply navigate. */
 	private tier(): Tier | null {
+		if (this.off) return null;
 		const t = detectTier(this.hooks.slow());
 		return t === 'instant' ? null : t;
 	}
