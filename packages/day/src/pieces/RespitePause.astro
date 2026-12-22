@@ -1,0 +1,69 @@
+---
+/**
+ * Respite's pause, in the app's own words: a breath, one honest question, and a choice that stays
+ * yours (respite.ts). The same words as the demo on respite.liveintently.app.
+ */
+import './pieces.css';
+---
+
+<figure class="piece respite" data-piece="respite" style="--app:#2F6079">
+	<div class="ask">
+		<span class="lung" aria-hidden="true"></span>
+		<div>
+			<p class="kick">Take a breath</p>
+			<p class="q">What were you hoping to find when you opened this?</p>
+		</div>
+	</div>
+	<div class="piece-js answers" role="group" aria-label="What next?">
+		<button type="button" class="main" data-answer="away">I'll do something else</button>
+		<button type="button" data-answer="on">Continue to Facebook</button>
+	</div>
+	<p data-say aria-live="polite">You can always continue. It is your choice.</p>
+	<figcaption>A small piece of Respite. On iPhone the pause is Apple's own screen, so it looks different.</figcaption>
+</figure>
+
+<script>
+	import { mountRespite } from './respite.ts';
+	document.querySelectorAll<HTMLElement>('[data-piece="respite"]').forEach(mountRespite);
+</script>
+
+<style>
+	.respite {
+		--paper: #f3f6f7;
+		--paper-ink: #16303d;
+		--paper-ink2: #4a6370;
+		background: linear-gradient(180deg, #e3edf2, #f7f5ef);
+	}
+
+	.ask { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+
+	.lung {
+		width: clamp(56px, 11svh, 96px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(circle, #ffffff 0 18%, #b9d3df 55%, #8fb6c8);
+		box-shadow: 0 0 0 10px rgb(47 96 121 / 0.1);
+		animation: lung 8s ease-in-out infinite;
+	}
+
+	@keyframes lung {
+		0%, 100% { transform: scale(0.78); }
+		50% { transform: scale(1); }
+	}
+
+	.kick { font-weight: 650; color: var(--paper-ink2); }
+
+	.q {
+		font-size: clamp(1.15rem, 2.4svh, 1.45rem);
+		font-weight: 620;
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+
+	.answers { display: grid; gap: 7px; }
+
+	.answers button { min-height: 42px; }
+
+	.answers .main { background: var(--app); border-color: var(--app); color: #ffffff; }
+</style>

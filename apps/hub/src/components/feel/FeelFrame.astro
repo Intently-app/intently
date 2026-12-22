@@ -1,23 +1,11 @@
 ---
 /**
- * The frame around a "feel it" moment. Without JavaScript (and until the interactive loads) it shows
- * a worked example with its caption; interactives add their controls in the "controls" slot, which
- * only appears when scripts run.
+ * The frame around the still picture of an hour's numbers, for visitors without the live scene (no
+ * JavaScript, reduced motion, an old device). Where scripts run, its values follow the visitor's own.
  */
-interface Props {
-	caption: string;
-	/** Faith and Self pages: a darker, quieter frame. */
-	tone?: 'light' | 'dark';
-}
-
-const { caption, tone = 'light' } = Astro.props;
 ---
 
-<figure class:list={['feel-frame', tone]}>
-	<div class="controls needs-js"><slot name="controls" /></div>
-	<div class="stage"><slot /></div>
-	<figcaption>{caption}</figcaption>
-</figure>
+<figure class="feel-frame"><slot /></figure>
 
 <style>
 	.feel-frame {
@@ -26,17 +14,5 @@ const { caption, tone = 'light' } = Astro.props;
 		border-radius: 36px;
 		background: color-mix(in srgb, var(--soil) 93%, var(--soil-ink) 7%);
 		border: 1px solid var(--line);
-	}
-
-	.feel-frame.dark {
-		background: color-mix(in srgb, var(--soil) 70%, #000000 30%);
-	}
-
-	.controls:empty { display: none; }
-
-	figcaption {
-		margin-top: 24px;
-		color: var(--text-2);
-		max-width: var(--measure);
 	}
 </style>

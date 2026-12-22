@@ -1,0 +1,86 @@
+---
+/**
+ * Loop, in one week: work is already there; tap a thing you mean to do and it finds a gap that fits.
+ * On the hub it grows out of the light that is this week, and says which one it is (loop.ts).
+ */
+import './pieces.css';
+
+/** Rows are two hours each, from seven in the morning. Work and dinner are the rules the visitor set. */
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const BUSY = [...[1, 2, 3, 4, 5].map((d) => ({ day: d, row: 2, span: 4, name: 'Work' })), { day: 6, row: 4, span: 2, name: 'Lunch' }, { day: 7, row: 6, span: 2, name: 'Family' }];
+const TASKS = [
+	{ id: 'call', name: 'Call home', long: '20 min', day: 4, row: 6, when: 'Thu, 6:30 pm' },
+	{ id: 'walk', name: 'Long walk', long: '1 hour', day: 6, row: 1, when: 'Sat, 8:00 am' },
+	{ id: 'read', name: 'Read', long: '30 min', day: 2, row: 7, when: 'Tue, 9:00 pm' },
+];
+---
+
+<figure class="piece loop" data-piece="loop" style="--app:#5B6CFF;--app-deep:#3F4FD8">
+	<div class="piece-head"><strong>This week</strong><span data-week></span></div>
+	<div class="week" aria-hidden="true">
+		{DAYS.map((d, i) => <span class="day" style={`grid-column:${i + 1}`}>{d}</span>)}
+		{BUSY.map((b) => <span class="busy" style={`grid-column:${b.day};grid-row:${b.row + 1} / span ${b.span}`}></span>)}
+		{TASKS.map((t) => <span class="slot" data-slot={t.id} style={`grid-column:${t.day};grid-row:${t.row + 1}`}></span>)}
+	</div>
+	<div class="tasks" role="group" aria-label="Things to find room for">
+		{TASKS.map((t) => (
+			<button type="button" data-task={t.id} data-when={t.when} aria-pressed="true"><span>{t.name}</span> <small data-when-out>{t.when}</small><small data-long hidden>{t.long}</small></button>
+		))}
+	</div>
+	<p data-say aria-live="polite">Room for all three, around what was already there.</p>
+	<figcaption>A small piece of Loop. The app uses your own week.</figcaption>
+</figure>
+
+<script>
+	import { mountLoop } from './loop.ts';
+	document.querySelectorAll<HTMLElement>('[data-piece="loop"]').forEach(mountLoop);
+</script>
+
+<style>
+	.loop { --paper: #f8f8ff; --paper-ink2: #55567a; }
+
+	.week {
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		grid-template-rows: 1.35em repeat(7, minmax(10px, 1fr));
+		gap: 3px;
+		height: clamp(118px, 19svh, 220px);
+		font-size: 0.75rem;
+		background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 7 - 1px), color-mix(in srgb, var(--app) 12%, transparent) calc(100% / 7 - 1px) calc(100% / 7));
+	}
+
+	.day { grid-row: 1; text-align: center; color: var(--paper-ink2); font-weight: 600; }
+
+	.busy {
+		border-radius: 6px;
+		background: repeating-linear-gradient(135deg, #dcdcec 0 4px, #e6e6f3 4px 8px);
+	}
+
+	.slot {
+		border-radius: 6px;
+		background: var(--app);
+		box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px color-mix(in srgb, var(--app) 45%, transparent);
+	}
+
+	.slot[data-free] {
+		background: transparent;
+		box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--app) 60%, transparent);
+		opacity: 0;
+	}
+
+	.loop:has([data-task="call"]:is(:hover, :focus-visible)) [data-slot="call"][data-free],
+	.loop:has([data-task="walk"]:is(:hover, :focus-visible)) [data-slot="walk"][data-free],
+	.loop:has([data-task="read"]:is(:hover, :focus-visible)) [data-slot="read"][data-free] { opacity: 1; }
+
+	.tasks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+	.tasks button {
+		display: grid;
+		padding: 6px 8px;
+		border-radius: 14px;
+		line-height: 1.25;
+		text-align: center;
+	}
+
+	.tasks small { font-weight: 500; font-size: 0.78rem; }
+</style>

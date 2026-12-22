@@ -1,0 +1,13 @@
+---
+/** Self: hold still and the reflection clears; choose a word for who you see (src/scripts/feel/self.ts). */
+const WORDS = ['kind', 'rested', 'patient', 'brave', 'curious', 'gentle with myself'];
+---
+
+<div class="act-controls needs-js" data-feel="self">
+	<p class="cue live-only" data-cue aria-live="polite"></p>
+	<p class="readout">I'm becoming someone who is <span data-becoming>…</span></p>
+	<div class="choices" role="group" aria-label="Words for who you're becoming">
+		{WORDS.map((a) => <button type="button" class="choice" data-act={a} aria-pressed="false">{a}</button>)}
+	</div>
+	<p class="go"><button type="button" class="button" data-open>Look closer</button></p>
+</div>

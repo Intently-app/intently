@@ -3,9 +3,9 @@
  * live hero draws them where it can, and without it the still example below follows the controls.
  */
 import { test, expect } from '@playwright/test';
-import { hoursPerYear, kmPerYear, lifeWeeks, marathons, setAside, visitsLeft, wakingDays, weeksLived, withGrowth } from '../../src/scripts/lib/math.ts';
+import { hoursPerYear, kmPerYear, lifeWeeks, marathons, setAside, visitsLeft, wakingDays, weeksLived, withGrowth } from '@intently/day/lib/math';
 import { GROWN_NOTE, POND_NOTES } from '../../src/scripts/feel/wealth.ts';
-import { pondFill, pondStage } from '../../src/world/pond.ts';
+import { pondFill, pondStage } from '@intently/day/world/pond';
 import { collectErrors, isChromium, skipSplash } from './helpers.ts';
 
 const fmt = (n: number) => Math.floor(n).toLocaleString('en');

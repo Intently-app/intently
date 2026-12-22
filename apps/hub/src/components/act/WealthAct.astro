@@ -1,0 +1,59 @@
+---
+/** Wealth: something small, most days, for ten years (src/scripts/feel/wealth.ts). */
+import { setAside } from '@intently/day/lib/math';
+import { pondNote, YEARS } from '../../scripts/feel/wealth.ts';
+
+/**
+ * A few currencies people here use; formatting is the browser's (Intl), nothing is converted. The
+ * third value sizes the examples for that currency: a coffee is 4 dollars, or 80 taka.
+ */
+const CURRENCIES: [string, string, number][] = [
+	['', 'No currency', 1], ['USD', 'US dollar', 1], ['EUR', 'Euro', 1], ['GBP', 'Pound', 1], ['BDT', 'Taka', 20],
+	['INR', 'Rupee (India)', 20], ['PKR', 'Rupee (Pakistan)', 50], ['AED', 'Dirham', 4], ['SAR', 'Riyal', 4],
+	['MYR', 'Ringgit', 2], ['IDR', 'Rupiah', 4000],
+];
+/** Three small daily amounts, in base units. Examples, not prices. */
+const LEAKS = [
+	{ label: 'A coffee', name: 'Coffee', account: 'Coffee', base: 4 },
+	{ label: 'A delivery fee', name: 'Delivery fee', account: 'Delivery', base: 3 },
+	{ label: 'A subscription', name: 'Subscription', account: 'Subscriptions', base: 0.5 },
+];
+const n = (v: number) => Math.round(v).toLocaleString('en');
+const first = LEAKS[0].base;
+---
+
+<div class="act-controls needs-js" data-feel="wealth">
+	<div class="choices" role="group" aria-label="Something small, most days">
+		{LEAKS.map((l, i) => (
+			<button type="button" class="choice" data-leak={l.base} data-name={l.name} data-account={l.account} aria-pressed={i === 0 ? 'true' : 'false'}>{l.label} <span data-leak-amount>{l.base}</span></button>
+		))}
+	</div>
+	<p class="readout" aria-live="polite">
+		<strong data-out="perDay">{first}</strong> a day is <strong data-out="year">{n(setAside(first, 1))}</strong> a year,
+		and <strong class="total" data-out="total">{n(setAside(first, YEARS))}</strong> in ten.
+	</p>
+	<p class="voice live-only pond-note" data-pond-note aria-hidden="true">{pondNote(setAside(first, YEARS))}</p>
+	<p class="go">
+		<button type="button" class="button" data-open>Write one down</button>
+		<select data-currency aria-label="Currency">
+			{CURRENCIES.map(([code, name, scale]) => <option value={code} data-scale={scale}>{code ? `${code}, ${name}` : name}</option>)}
+		</select>
+	</p>
+</div>
+
+<style>
+	.pond-note { margin: 0 0 0.4rem; color: var(--ink2); font-size: 1.05rem; }
+
+	@media (max-width: 820px) { .pond-note { display: none; } }
+
+	select {
+		font: inherit;
+		font-size: 0.92rem;
+		width: 8.6rem;
+		padding: 9px 10px;
+		border-radius: 999px;
+		border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+		background: color-mix(in srgb, var(--sky-top) 40%, #ffffff 60%);
+		color: #1d1b18;
+	}
+</style>

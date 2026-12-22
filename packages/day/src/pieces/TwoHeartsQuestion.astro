@@ -1,0 +1,73 @@
+---
+/**
+ * TwoHearts: one question, two answers, and neither shows until both are in (twohearts.ts). The
+ * other answer is an example, and says so.
+ */
+import './pieces.css';
+import { ANSWERS } from './twohearts.ts';
+---
+
+<figure class="piece hearts" data-piece="twohearts" style="--app:#E53950;--app-deep:#B3233A">
+	<p class="q">What is a small thing I do that makes you feel cared for?</p>
+	<div class="two">
+		<div class="half you"><p class="who">You</p><p class="a" data-mine>{ANSWERS[0]}</p></div>
+		<div class="half them" data-theirs>
+			<p class="who">Them</p>
+			<p class="a" data-their-answer>You laugh at my jokes before they're finished.</p>
+			<p class="sealed" data-sealed hidden>Already answered. It opens when yours is in.</p>
+		</div>
+	</div>
+	<div class="picks piece-js" role="group" aria-label="Your answer, or one like it">
+		{ANSWERS.map((a) => <button type="button" data-mine-pick={a} aria-pressed="false">{a}</button>)}
+	</div>
+	<p class="hush" data-say aria-live="polite"></p>
+	<figcaption>A small piece of TwoHearts, with an example answer. Nothing you pick leaves this page.</figcaption>
+</figure>
+
+<script>
+	import { mountTwoHearts } from './twohearts.ts';
+	document.querySelectorAll<HTMLElement>('[data-piece="twohearts"]').forEach(mountTwoHearts);
+</script>
+
+<style>
+	.hearts { --paper: #fff7f3; --paper-ink: #35151f; --paper-ink2: #74505b; }
+
+	.q {
+		font-family: var(--serif, Georgia, serif);
+		font-variation-settings: "SOFT" 100;
+		font-size: clamp(1.2rem, 2.7svh, 1.6rem);
+		line-height: 1.22;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+
+	.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+	.half {
+		min-height: 5.4em;
+		padding: 9px 12px;
+		border-radius: 16px;
+		background: #ffe7e1;
+		font-size: 0.92em;
+	}
+
+	.them { background: #f3e3f0; }
+
+	.who { font-size: 0.8rem; font-weight: 650; color: var(--paper-ink2); }
+
+	.sealed { color: var(--paper-ink2); }
+
+	.picks { display: grid; gap: 5px; }
+
+	.picks button { text-align: left; min-height: 36px; border-radius: 14px; font-weight: 550; }
+
+	.hearts[data-open] .picks { display: none; }
+
+	.hearts .hush { min-height: 0; }
+
+	.hearts .hush:empty { display: none; }
+
+	.opened .a { animation: open 620ms both cubic-bezier(.2, .8, .2, 1); }
+
+	@keyframes open { from { opacity: 0; transform: translateY(8px) scale(0.98); filter: blur(4px); } }
+</style>

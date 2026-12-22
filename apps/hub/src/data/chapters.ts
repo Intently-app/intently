@@ -4,9 +4,10 @@
  * stand behind; every number shown to a visitor states its assumptions next to it.
  */
 import { app, type App } from '@intently/registry';
-import type { SkyKey } from './sky.ts';
+import type { ChapterId } from '@intently/world/handoff';
+import type { SkyKey } from '@intently/day/sky';
 
-export type ChapterId = 'time' | 'attention' | 'health' | 'wealth' | 'relationships' | 'self' | 'faith';
+export type { ChapterId };
 
 export interface Chapter {
 	id: ChapterId;
@@ -21,8 +22,17 @@ export interface Chapter {
 	title: string;
 	/** The home page's one-paragraph version, read over the landscape. */
 	home: string;
-	/** The link from the home page to the chapter page: says what the visitor will do there. */
+	/** The one door from the home page into this hour, and the hour page's own title: what the visitor will do there. */
 	deeper: string;
+	/** Inside the hour: the one small act, then the app it turns into (layouts/Chapter.astro). */
+	inside: {
+		/** The invitation to the act, under the title. */
+		ask: string;
+		/** What the act showed, said as the app arrives. */
+		turn: string;
+		/** The app's own heading: what it does about it. */
+		title: string;
+	};
 	/**
 	 * The storyteller's line: set beside the walker on the home page when the visitor pauses at this
 	 * hour. It only shows while the live world runs, so it may point at what the world is doing.
@@ -32,8 +42,6 @@ export interface Chapter {
 	lede: string[];
 	feel: {
 		heading: string;
-		/** What the interactive asks of the visitor (shown once it can run). */
-		intro: string;
 		/** The worked example shown before (or without) JavaScript. */
 		example: string;
 		assumptions: string[];
@@ -57,6 +65,11 @@ export const CHAPTERS: Chapter[] = [
 		title: 'You get about four thousand weeks.',
 		home: "If you live to eighty, that's about four thousand Mondays. Intention can't add more of them. It decides what goes into the ones you have.",
 		deeper: 'Count your weeks',
+		inside: {
+			ask: "Each light is one week of a life. Slide to your age, then open the week you're in.",
+			turn: 'This one is yours to fill.',
+			title: 'Loop finds room for what matters.',
+		},
 		aside: 'Each light up there is one week.',
 		meta: {
 			title: 'Your life in weeks',
@@ -67,7 +80,6 @@ export const CHAPTERS: Chapter[] = [
 		],
 		feel: {
 			heading: 'Your life in weeks',
-			intro: 'Each light is one week of a life. Move the sliders and watch the weeks you have lived fill in.',
 			example: 'A life at thirty: each square is a week, and the filled ones are already lived.',
 			assumptions: [
 				'An eighty-year life, as an example, not a prediction.',
@@ -87,7 +99,7 @@ export const CHAPTERS: Chapter[] = [
 			],
 		},
 		apps: [app('loop')],
-		appLine: 'Loop places your recurring tasks into the free gaps in your week, so the things you mean to do every week actually get a slot.',
+		appLine: 'It places your recurring tasks into the free gaps in your week, so the things you mean to do every week actually get a slot.',
 	},
 	{
 		id: 'attention',
@@ -99,6 +111,11 @@ export const CHAPTERS: Chapter[] = [
 		title: 'Whatever holds your attention holds your day.',
 		home: "Before your feet touch the floor, a dozen apps have asked for you. Your attention is where your life actually happens. It's worth choosing where it goes.",
 		deeper: 'Clear the noise',
+		inside: {
+			ask: 'The morning is loud. Before you look, take one slow breath.',
+			turn: 'That gap is the whole idea.',
+			title: 'Respite puts it there for you.',
+		},
 		aside: 'Wait a moment. They leave as birds.',
 		meta: {
 			title: 'Your attention',
@@ -108,12 +125,10 @@ export const CHAPTERS: Chapter[] = [
 			"Most of us never decide to spend an hour on our phone. We decide to check one thing, and an hour happens. The fix isn't more willpower. It's a gap: one breath between the urge and the tap.",
 		],
 		feel: {
-			heading: 'Hold to breathe',
-			intro: 'The morning is loud. Before you look, take one slow breath.',
+			heading: 'What the hours add up to',
 			example: 'At four hours a day, a phone takes 1,460 hours a year: about 91 full waking days.',
 			assumptions: [
 				'A waking day is sixteen hours.',
-				'Years are counted from the age and life length you choose.',
 			],
 		},
 		reflection: [
@@ -129,7 +144,7 @@ export const CHAPTERS: Chapter[] = [
 			],
 		},
 		apps: [app('respite')],
-		appLine: 'Respite (for iPhone, Android and Chrome) puts that breath in for you: a short, kind pause before the apps you choose, with gentle daily limits.',
+		appLine: 'A short, kind pause before the apps you choose, with gentle daily limits. On iPhone, Android, Chrome and Firefox.',
 	},
 	{
 		id: 'health',
@@ -140,18 +155,22 @@ export const CHAPTERS: Chapter[] = [
 		light: '#FFE58A',
 		title: 'Your body is listening to every ordinary day.',
 		home: "Health is rarely one big decision. It's the stairs, the walk after lunch, the night you go to bed on time. Small, repeated, slightly boring, and you can start at lunch.",
-		deeper: 'Breathe and find your pace',
+		deeper: 'Find your pace',
+		inside: {
+			ask: 'No watch, no plan. Hold the button and run with me for a few seconds.',
+			turn: 'That was a run. It counts.',
+			title: 'PaceShift builds the week around it.',
+		},
 		aside: 'The grass leans when you walk.',
 		meta: {
 			title: 'Your health',
-			description: 'Small, repeated choices add up in the body. Breathe with us for a minute, see what everyday steps add up to, and meet PaceShift, marathon training that adapts to your runs.',
+			description: 'Small, repeated choices add up in the body. Run with us for a few seconds, see what everyday steps add up to, and meet PaceShift, marathon training that adapts to your runs.',
 		},
 		lede: [
 			'We tend to treat health as a project: a diet, a programme, a fresh start on Monday. But the body mostly keeps track of ordinary days. How you breathe when you are stressed. How far you walk without noticing. How you sleep.',
 		],
 		feel: {
-			heading: 'Breathe, then add it up',
-			intro: 'Breathe with the sun for a minute: four counts in, hold, out, hold. Then see what your everyday steps add up to.',
+			heading: 'Ordinary steps, added up',
 			example: 'Six thousand steps a day is about 4.5 km. Over a year that is 1,643 km: the length of 39 marathons, just from living.',
 			assumptions: [
 				'A step is about 0.75 m. Yours may be longer or shorter.',
@@ -171,7 +190,7 @@ export const CHAPTERS: Chapter[] = [
 			],
 		},
 		apps: [app('paceshift')],
-		appLine: 'PaceShift is for when the walking turns into running: marathon training that adapts to how your runs actually go, not to a plan written for someone else.',
+		appLine: 'Marathon training that adapts to how your runs actually go, not to a plan written for someone else.',
 	},
 	{
 		id: 'wealth',
@@ -183,21 +202,25 @@ export const CHAPTERS: Chapter[] = [
 		title: 'Money mostly leaves in small amounts.',
 		home: 'Nobody decides to spend a month of rent on delivery fees. It leaks out a little at a time. Knowing where it goes lets it go where you mean it to.',
 		deeper: 'Watch a small amount add up',
+		inside: {
+			ask: 'Pick something small you pay for most days, and watch ten years of it fill the pond.',
+			turn: "Written down, it's yours to decide about.",
+			title: 'Hisab keeps the books.',
+		},
 		aside: 'One drop for each day.',
 		meta: {
 			title: 'Your money',
-			description: 'Small daily amounts add up to surprising sums. See yours, set it aside on purpose, and meet Hisab, an app that logs your spending from bank SMS without typing.',
+			description: 'Small daily amounts add up to surprising sums. See yours, set it aside on purpose, and meet Hisab, a ledger you fill in by talking to your AI, or by letting bank texts do it.',
 		},
 		lede: [
 			'The big purchases we think about for weeks. The small ones we barely notice, and those are the ones that add up. None of this is about guilt. It is about seeing clearly, so your money goes to the things, and the people, you care about.',
 		],
 		feel: {
 			heading: 'A small amount, every day',
-			intro: 'Pick a small daily amount: a coffee, a delivery fee, a subscription you forgot about. Watch it fill the pond.',
 			example: 'Five a day, in any currency, is 1,825 in a year and 18,250 in ten years, simply set aside.',
 			assumptions: [
 				'Simply set aside: no interest and no returns.',
-				'Switch on growth only as an illustration. It is before inflation and fees, and it is not advice.',
+				'Example amounts, not prices, and not advice.',
 			],
 		},
 		reflection: [
@@ -213,7 +236,7 @@ export const CHAPTERS: Chapter[] = [
 			],
 		},
 		apps: [app('hisab')],
-		appLine: 'Hisab reads the transaction texts your bank already sends you and logs your spending, so you can see where your money goes without typing a thing.',
+		appLine: 'A ledger you fill in by talking to your AI, or by letting bank texts do it. You see where your money goes, and you choose what to change.',
 	},
 	{
 		id: 'relationships',
@@ -225,6 +248,11 @@ export const CHAPTERS: Chapter[] = [
 		title: 'The people you love are not a someday.',
 		home: "There's always next weekend, the next holiday, next summer. Until there isn't. That's not a reason to be sad. It's a reason to call tonight.",
 		deeper: 'See the time you have together',
+		inside: {
+			ask: "Think of someone you love who doesn't live with you. Each light is a visit ahead.",
+			turn: 'You could learn something new about them tonight.',
+			title: 'TwoHearts asks one question a day.',
+		},
 		aside: 'Someone left the light on.',
 		meta: {
 			title: 'Your people',
@@ -235,7 +263,6 @@ export const CHAPTERS: Chapter[] = [
 		],
 		feel: {
 			heading: 'The visits ahead',
-			intro: "Think of someone you love who doesn't live with you. Their age and how often you see them light the visits ahead along the path.",
 			example: 'Someone who is sixty, seen four times a year: about a hundred more visits. Each dot is one.',
 			assumptions: [
 				'They live to about eighty-five. An assumption, not a prediction.',
@@ -255,7 +282,7 @@ export const CHAPTERS: Chapter[] = [
 			],
 		},
 		apps: [app('twohearts')],
-		appLine: 'TwoHearts gives two people who love each other one question a day, so you keep learning about each other long after you think you know everything.',
+		appLine: 'You both answer, then read the answers together. You keep learning about each other long after you think you know everything.',
 	},
 	{
 		id: 'self',
@@ -267,6 +294,11 @@ export const CHAPTERS: Chapter[] = [
 		title: "You're becoming someone, either way.",
 		home: "Every day leaves a small mark on who you are. You don't need a new you. You need to notice the one you're already shaping.",
 		deeper: "Meet who you're becoming",
+		inside: {
+			ask: 'In a hurry, the reflection blurs. Hold still and it clears. Then choose a word for who you see.',
+			turn: 'That part is your own work.',
+			title: 'Mirror helps with the outside.',
+		},
 		aside: 'Slow down, and the water clears.',
 		meta: {
 			title: 'Yourself',
@@ -277,7 +309,6 @@ export const CHAPTERS: Chapter[] = [
 		],
 		feel: {
 			heading: "Who you're becoming",
-			intro: 'In a hurry, the reflection blurs. Hold still and it sharpens. Then choose the small acts you want more of, and watch each one light up.',
 			example: 'Someone who is rested, kind and present: three small acts, repeated, and the outline sharpens.',
 			assumptions: [],
 		},
@@ -294,7 +325,7 @@ export const CHAPTERS: Chapter[] = [
 			],
 		},
 		apps: [app('mirror')],
-		appLine: 'Mirror helps with the outside part: finding the hairstyles and looks that suit your face, so the way you look feels like you.',
+		appLine: 'It finds the hairstyles and looks that suit your face, so the way you look feels like you.',
 	},
 	{
 		id: 'faith',
@@ -306,6 +337,11 @@ export const CHAPTERS: Chapter[] = [
 		title: 'Every heart needs somewhere to rest.',
 		home: "At the end of the day, something in us wants to come home. For many of us it's the Quran: a lantern carried through the dark, one verse at a time.",
 		deeper: 'Light the lantern',
+		inside: {
+			ask: 'Whatever your tradition, take a still minute. Hold the lantern and let it brighten slowly.',
+			turn: 'A verse to sit with.',
+			title: "Qira'at keeps it close.",
+		},
 		aside: 'A small light, carried a long way.',
 		meta: {
 			title: 'Your heart',
@@ -317,7 +353,6 @@ export const CHAPTERS: Chapter[] = [
 		],
 		feel: {
 			heading: 'Light the lantern',
-			intro: 'Whatever your tradition, take a still minute. Hold the lantern and let it brighten slowly.',
 			example: 'A lantern, lit, and a verse to sit with.',
 			assumptions: [],
 		},
@@ -334,7 +369,7 @@ export const CHAPTERS: Chapter[] = [
 			],
 		},
 		apps: [app('qiraat')],
-		appLine: "Qira'at keeps the Quran close: recitations and translations downloaded for offline listening, on iPhone, Android and your Wear OS watch. On the App Store and Google Play. No account, no analytics, no ads.",
+		appLine: 'Recitations and translations, downloaded for offline listening, on iPhone, Android and your Wear OS watch. No account, no analytics, no ads.',
 		verse: {
 			arabic: 'ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ',
 			translation: 'Those who have believed and whose hearts are assured by the remembrance of Allāh. Unquestionably, by the remembrance of Allāh hearts are assured.',

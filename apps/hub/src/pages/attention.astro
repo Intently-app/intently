@@ -1,20 +1,22 @@
 ---
 import Chapter from '../layouts/Chapter.astro';
+import AttentionAct from '../components/act/AttentionAct.astro';
+import RespitePause from '@intently/day/pieces/RespitePause.astro';
 import NoiseAndPause from '../components/feel/NoiseAndPause.astro';
-import AttentionLive from '../components/feel/live/AttentionLive.astro';
 import { chapter } from '../data/chapters.ts';
 
 const c = chapter('attention');
 ---
 
 <Chapter chapter={c}>
-	<AttentionLive slot="live" intro={c.feel.intro} />
-	<NoiseAndPause slot="feel" caption={c.feel.example} />
+	<AttentionAct slot="act" />
+	<RespitePause slot="piece" />
+	<NoiseAndPause slot="still" />
 </Chapter>
 
 <script>
-	import { startChapter } from '../scripts/world/chapter.ts';
+	import { openHour } from '../scripts/world/hour.ts';
 	import { mountAttention } from '../scripts/feel/attention.ts';
 
-	startChapter('attention', mountAttention(document));
+	openHour('attention', (tools) => mountAttention(document, tools));
 </script>

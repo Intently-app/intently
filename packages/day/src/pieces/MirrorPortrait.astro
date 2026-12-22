@@ -1,0 +1,96 @@
+---
+/**
+ * Mirror: a face, its shape, and hair to try on it (mirror.ts). Drawn, not photographed, in the blue
+ * hour's own colours; the app does this with one photo of you, then deletes the photo.
+ */
+import './pieces.css';
+import { STYLES } from './mirror.ts';
+---
+
+<figure class="piece mirror" data-piece="mirror" style="--app:#E0578C;--app-deep:#A3134B">
+	<div class="glass">
+		<svg viewBox="0 0 200 200" aria-hidden="true">
+			<defs>
+				<radialGradient id="mp-bg" cx="0.5" cy="0.35" r="0.8"><stop offset="0" stop-color="#8f8bd0" /><stop offset="1" stop-color="#2c2f68" /></radialGradient>
+			</defs>
+			<rect width="200" height="200" fill="url(#mp-bg)" />
+			{STYLES.map((s, i) => <path class="hair" data-hair={s.id} d={s.back} opacity={i === 0 ? 1 : 0} />)}
+			<path class="skin" d="M84 146h32v22c22 5 42 14 50 32H34c8-18 28-27 50-32z" />
+			<path class="shade" d="M84 152c10 10 22 10 32 0v12c-10 8-22 8-32 0z" />
+			<path class="skin" d="M56 96C56 60 76 44 100 44s44 16 44 52c0 34-20 68-44 68S56 130 56 96z" />
+			<path class="line" d="M72 100q8 6 16 0M112 100q8 6 16 0M73 87q8-5 15-1M112 86q7-4 15 1M99 104q-4 14 3 15M86 134q14 11 28 0" />
+			<path class="shape" data-shape pathLength="1" d="M56 96C56 60 76 44 100 44s44 16 44 52c0 34-20 68-44 68S56 130 56 96z" />
+			{STYLES.map((s, i) => <path class="hair" data-hair={s.id} d={s.front} opacity={i === 0 ? 1 : 0} />)}
+		</svg>
+		<p class="reads"><span data-reads>Oval face</span></p>
+	</div>
+	<div class="side">
+		<p class="name"><strong data-name>{STYLES[0].name}</strong> <span data-keep>{STYLES[0].keep}</span></p>
+		<div class="piece-row piece-js" role="group" aria-label="Hair to try on">
+			{STYLES.map((s, i) => <button type="button" data-style={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.short}</button>)}
+		</div>
+		<p data-say aria-live="polite">Still you. That part doesn't change.</p>
+	</div>
+	<figcaption>A small piece of Mirror, drawn. The app reads one photo, then deletes it unless you keep a history.</figcaption>
+</figure>
+
+<script>
+	import { mountMirror } from './mirror.ts';
+	document.querySelectorAll<HTMLElement>('[data-piece="mirror"]').forEach(mountMirror);
+</script>
+
+<style>
+	.mirror {
+		--paper: #f6f3ff;
+		--paper-ink: #1f1b45;
+		--paper-ink2: #57527e;
+		grid-template-columns: minmax(118px, 42%) 1fr;
+		column-gap: 14px;
+		align-items: center;
+	}
+
+	.mirror figcaption { grid-column: 1 / -1; }
+
+	.glass {
+		position: relative;
+		overflow: clip;
+		border-radius: 50% 50% 18px 18px / 42% 42% 18px 18px;
+		box-shadow: 0 0 0 4px #ffffff, 0 0 0 5px rgb(31 27 69 / 0.2);
+	}
+
+	.glass svg { display: block; width: 100%; height: auto; }
+
+	.skin { fill: #d9ccf4; }
+	.shade { fill: #b8a8e0; }
+	.hair { fill: #1b173f; transition: opacity 380ms ease; }
+	.line { fill: none; stroke: #3a3370; stroke-width: 2.6; stroke-linecap: round; }
+
+	.shape {
+		fill: none;
+		stroke: var(--app);
+		stroke-width: 2.4;
+		stroke-dasharray: 0.02 0.016;
+	}
+
+	.reads {
+		position: absolute;
+		inset: auto 0 8px;
+		text-align: center;
+		font-size: 0.8rem;
+		font-weight: 650;
+	}
+
+	.reads span { padding: 3px 10px; border-radius: 999px; background: #ffffff; color: var(--paper-ink); }
+
+	.side { display: grid; gap: 9px; align-content: center; }
+
+	.name { display: grid; line-height: 1.3; }
+
+	.name strong { font-size: 1.1em; }
+
+	.name span { color: var(--paper-ink2); font-size: 0.9em; }
+
+	@media (min-width: 821px) and (min-height: 700px) {
+		.mirror { grid-template-columns: 48% 1fr; column-gap: 20px; }
+	}
+</style>

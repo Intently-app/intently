@@ -1,15 +1,14 @@
 ---
 /** Time: a whole life as weeks, 52 to a row and one row per year, the lived ones filled in. */
 import FeelFrame from './FeelFrame.astro';
-import { lifeWeeks, weeksLived } from '../../scripts/lib/math.ts';
+import { lifeWeeks, weeksLived } from '@intently/day/lib/math';
 
 interface Props {
-	caption: string;
 	age?: number;
 	life?: number;
 }
 
-const { caption, age = 30, life = 80 } = Astro.props;
+const { age = 30, life = 80 } = Astro.props;
 const COLS = 52;
 const P = 10;
 const rows = Math.ceil(lifeWeeks(life) / COLS);
@@ -21,7 +20,7 @@ const W = left + COLS * P;
 const H = rows * P;
 ---
 
-<FeelFrame caption={caption}>
+<FeelFrame>
 	<svg class="weeks" viewBox={`0 0 ${W} ${H + 4}`} role="img" aria-label={`${lifeWeeks(life).toLocaleString('en')} weeks in an ${life}-year life, ${lived.toLocaleString('en')} of them filled in for someone aged ${age}.`}>
 		<defs>
 			<pattern id="lw-lived" width={P} height={P} patternUnits="userSpaceOnUse" x={left} y="0">

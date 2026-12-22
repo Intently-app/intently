@@ -8,11 +8,15 @@ export function statusLabel(app: App): string | null {
 	return app.platforms.includes('Android') ? 'On Google Play soon' : 'On the App Store soon';
 }
 
-export function stores(app: App): { label: string; href: string }[] {
-	const out: { label: string; href: string }[] = [];
-	if (app.stores.play) out.push({ label: 'Get it on Google Play', href: app.stores.play });
-	if (app.stores.appStore) out.push({ label: 'Download on the App Store', href: app.stores.appStore });
-	if (app.stores.chrome) out.push({ label: 'Add to Chrome', href: app.stores.chrome });
+export type Store = keyof App['stores'];
+
+/** Every store the app is really in. The page puts the visitor's own first (components/Doors.astro). */
+export function stores(app: App): { how: string; where: string; href: string; on: Store }[] {
+	const out: { how: string; where: string; href: string; on: Store }[] = [];
+	if (app.stores.play) out.push({ how: 'Get it on', where: 'Google Play', href: app.stores.play, on: 'play' });
+	if (app.stores.appStore) out.push({ how: 'Download on the', where: 'App Store', href: app.stores.appStore, on: 'appStore' });
+	if (app.stores.chrome) out.push({ how: 'Add to', where: 'Chrome', href: app.stores.chrome, on: 'chrome' });
+	if (app.stores.firefox) out.push({ how: 'Add to', where: 'Firefox', href: app.stores.firefox, on: 'firefox' });
 	return out;
 }
 

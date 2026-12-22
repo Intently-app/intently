@@ -1,6 +1,8 @@
 /**
- * The dive on the home page: which link starts it, the flight frame by frame, handing over to the
- * app's site, and the way back. boot.ts owns the world and asks this for each frame's dive (if any).
+ * The home page's flights. Two of them stay on this site: the step inside an hour, when its door is
+ * chosen, and the step back out (into.ts has the hand-over). The other two are the dive into an app's
+ * own site, from a link to it, and the way back. boot.ts owns the world and asks this for each frame's
+ * camera (if a flight is on).
  *
  * Links stay plain <a href="https://<app>.liveintently.app"> in the HTML; only a plain click on one,
  * with the dive switched on (packages/world flags.ts) and a device that can draw it, is taken over.
@@ -16,11 +18,14 @@ import { speculate, cancelSpeculation } from '@intently/world/speculate';
 import { diveTiming, RETURN_MS } from '@intently/world/timing';
 import { forgetDive, readReturn, rememberDive, type Returning } from '@intently/world/reverse';
 import { CHAPTERS } from '../../data/chapters.ts';
-import { SCENES } from '../../world/scenes.ts';
-import { hexToRgb } from '../lib/color.ts';
+import { SCENES } from '@intently/day/world/scenes';
+import { hexToRgb } from '@intently/day/lib/color';
 import { diveAt, focusOf, returnAt, type DivePlan } from './dive.ts';
-import type { DiveDraw } from './renderer.ts';
-import type { Frame } from './timeline.ts';
+import type { DiveDraw } from '@intently/day/live/renderer';
+import type { Frame } from '@intently/day/live/timeline';
+import { easeInOut, poseInto } from '@intently/day/live/pose';
+import { arrivalColor } from '@intently/world/arrival-color';
+import { INTO_MS, leaveFrame, OUT_MS, snapshot } from './into.ts';
 
 const sceneIndex = (ch: ChapterId) => SCENES.findIndex((s) => s.id === ch);
 
@@ -28,6 +33,20 @@ const sceneIndex = (ch: ChapterId) => SCENES.findIndex((s) => s.id === ch);
 const slowmo = () => Math.max(1, (window as Window & { __intentlyDiveSlowmo?: number }).__intentlyDiveSlowmo ?? 1);
 const clock = () => performance.now() / slowmo();
 const chapterOfApp = (id: string): ChapterId | undefined => CHAPTERS.find((c) => c.apps.some((a) => a.id === id))?.id;
+
+/** The step inside (or back out of) an hour: a flight that never leaves the site. */
+interface Step {
+	dir: 'in' | 'out';
+	ch: ChapterId;
+	t0: number;
+	/** The day position the visitor was at: the flight brings the hour to the middle as it goes in. */
+	fromU: number;
+	url: string;
+	link?: HTMLAnchorElement;
+	/** The last frame of the way in is on the canvas: it can be handed over. */
+	arrived: boolean;
+	left: boolean;
+}
 
 interface Flight {
 	kind: 'dive' | 'return';
@@ -60,6 +79,7 @@ export interface DiveHooks {
 
 export class DiveDirector {
 	private flight: Flight | null = null;
+	private step: Step | null = null;
 	private live: HTMLElement;
 	private dwell = 0;
 
@@ -71,15 +91,32 @@ export class DiveDirector {
 	}
 
 	get active(): boolean {
-		return !!this.flight;
+		return !!this.flight || !!this.step;
 	}
 
 	/** The hour to draw, when the flight isn't at the scroll position. */
 	get u(): number | null {
+		const s = this.step;
+		if (s) return s.fromU + (sceneIndex(s.ch) - s.fromU) * easeInOut(this.inside(s));
 		return this.flight?.u ?? null;
 	}
 
+	/** How far inside the hour a step has got: 0 outside, 1 in. */
+	private inside(s: Step): number {
+		const t = Math.min(1, Math.max(0, (clock() - s.t0) / (s.dir === 'in' ? INTO_MS : OUT_MS)));
+		return s.dir === 'in' ? t : 1 - t;
+	}
+
 	attach(): void {
+		document.addEventListener('click', (e) => this.onStep(e));
+		for (const ev of ['pointerover', 'focusin'] as const) document.addEventListener(ev, (e) => this.warm(e), { passive: true });
+		addEventListener('keydown', (e) => this.onKey(e), { capture: true });
+		addEventListener('pointerdown', () => this.skip(), { capture: true, passive: true });
+		addEventListener('wheel', () => this.skip(), { capture: true, passive: true });
+		// Back from the hour through the bfcache: this page still shows the inside of it. Step back out.
+		addEventListener('pageshow', (e) => {
+			if (e.persisted && this.step) this.step = { ...this.step, dir: 'out', t0: clock(), arrived: false, left: false };
+		});
 		if (!browserDiveEnabled()) return;
 		document.addEventListener('click', (e) => this.onClick(e));
 		// Start loading the app's page while the visitor is about to choose it.
@@ -92,15 +129,62 @@ export class DiveDirector {
 		document.addEventListener('pointerover', intent, { passive: true });
 		document.addEventListener('focusin', intent);
 		document.addEventListener('touchstart', intent, { passive: true });
-		addEventListener('keydown', (e) => this.onKey(e), { capture: true });
-		addEventListener('pointerdown', () => this.skip(), { capture: true, passive: true });
-		addEventListener('wheel', () => this.skip(), { capture: true, passive: true });
 		// Coming back through the bfcache: this page still holds the app's colour.
 		addEventListener('pageshow', (e) => {
 			if (!e.persisted) return;
 			const r = readReturn(history.state, 'back_forward', true, '');
 			if (r) this.back(r);
 		});
+	}
+
+	/** A door into an hour: fly in, then open the hour's page on this flight's last frame. */
+	private onStep(e: MouseEvent): void {
+		const a = (e.target as Element | null)?.closest?.('a[data-step-inside]') as HTMLAnchorElement | null;
+		if (!a || this.active || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+		const tier = this.tier();
+		if (!tier || tier === 'bridge') return;
+		e.preventDefault();
+		const ch = a.dataset.stepInside as ChapterId;
+		this.step = { dir: 'in', ch, t0: clock(), fromU: this.hooks.u(), url: a.href, link: a, arrived: false, left: false };
+		document.documentElement.classList.add('stepping');
+		this.hooks.begin();
+	}
+
+	/** The hour's page is fetched while the visitor is still reaching for its door. */
+	private warm(e: Event): void {
+		const a = (e.target as Element | null)?.closest?.('a[data-step-inside]') as HTMLAnchorElement | null;
+		if (!a || a.dataset.warm !== undefined) return;
+		a.dataset.warm = '';
+		const l = document.createElement('link');
+		l.rel = 'prefetch';
+		l.href = a.href;
+		document.head.append(l);
+	}
+
+	/** After each frame is drawn, while its pixels can still be read: the step's last one goes along. */
+	drawn(canvas: HTMLCanvasElement, time: number): void {
+		const s = this.step;
+		if (!s || s.dir !== 'in' || !s.arrived || s.left) return;
+		s.left = true;
+		leaveFrame({ ch: s.ch, time, frame: snapshot(canvas), at: Date.now() });
+		location.assign(s.url);
+		// If the page never comes (offline), step back out.
+		setTimeout(() => {
+			if (this.step === s && document.visibilityState === 'visible') this.step = { ...s, dir: 'out', t0: clock(), arrived: false, left: false };
+		}, 6000);
+	}
+
+	private drawStep(s: Step, frame: Frame): DiveDraw | null {
+		const k = this.inside(s);
+		if (s.dir === 'in' && k >= 1) s.arrived = true;
+		if (s.dir === 'out' && k <= 0) {
+			this.step = null;
+			document.documentElement.classList.remove('stepping');
+			this.hooks.end();
+			s.link?.focus({ preventScroll: true });
+			return null;
+		}
+		return { eye: poseInto(frame, s.ch, k), fill: 0, color: [0, 0, 0], focus: [0, 0] };
 	}
 
 	/** The tier for a dive now, or null when the browser should simply navigate. */
@@ -129,7 +213,7 @@ export class DiveDirector {
 
 	private onClick(e: MouseEvent): void {
 		const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-		if (!a || this.flight) return;
+		if (!a || this.active) return;
 		const appId = diveTarget(e, a);
 		const tier = appId && this.tier();
 		const ch = appId && this.chapterOf(a, appId);
@@ -147,6 +231,14 @@ export class DiveDirector {
 	}
 
 	private onKey(e: KeyboardEvent): void {
+		const s = this.step;
+		if (s && !s.left) {
+			if (e.key !== 'Escape') return this.skip();
+			// Changed your mind: back out from wherever the step has got to.
+			e.preventDefault();
+			if (s.dir === 'in') this.step = { ...s, dir: 'out', t0: clock() - OUT_MS * (1 - this.inside(s)) };
+			return;
+		}
 		const f = this.flight;
 		if (!f) return;
 		if (e.key === 'Escape' && f.kind === 'dive' && !f.navigated) {
@@ -157,6 +249,7 @@ export class DiveDirector {
 
 	/** Any input during a flight: go straight to its end. */
 	private skip(): void {
+		if (this.step) this.step.t0 = Math.min(this.step.t0, clock() - (this.step.dir === 'in' ? INTO_MS : OUT_MS));
 		const f = this.flight;
 		if (!f) return;
 		const d = diveTiming(f.tier);
@@ -197,9 +290,10 @@ export class DiveDirector {
 
 	/** The dive to draw in this frame, if a flight is on. */
 	draw(frame: Frame, now: number): DiveDraw | null {
+		if (this.step) return this.drawStep(this.step, frame);
 		const f = this.flight;
 		if (!f) return null;
-		f.plan ??= { tier: f.tier, focus: focusOf(frame, f.ch), color: hexToRgb(appOf(f.app).color), visW: frame.visW };
+		f.plan ??= { tier: f.tier, focus: focusOf(frame, f.ch), color: hexToRgb(arrivalColor(appOf(f.app))), visW: frame.visW };
 		const t = now / slowmo() - f.t0;
 		if (f.kind === 'return') {
 			if (t >= RETURN_MS) {
@@ -235,6 +329,6 @@ export class DiveDirector {
 
 /** For tests and tuning: the dive into `app` from chapter `ch`, t ms in, without going anywhere. */
 export function previewDive(frame: Frame, p: { app: string; ch: ChapterId; t: number; tier?: Tier; back?: boolean }): DiveDraw {
-	const plan: DivePlan = { tier: p.tier ?? 'full', focus: focusOf(frame, p.ch), color: hexToRgb(appOf(p.app).color), visW: frame.visW };
+	const plan: DivePlan = { tier: p.tier ?? 'full', focus: focusOf(frame, p.ch), color: hexToRgb(arrivalColor(appOf(p.app))), visW: frame.visW };
 	return p.back ? returnAt(plan, p.t) : diveAt(plan, p.t);
 }

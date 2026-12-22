@@ -8,8 +8,8 @@ import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { SCENES } from '../src/world/scenes.ts';
-import { renderScene } from '../src/world/render-svg.ts';
+import { SCENES } from '@intently/day/world/scenes';
+import { renderScene } from '@intently/day/world/render-svg';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;

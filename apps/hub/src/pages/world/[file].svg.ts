@@ -4,8 +4,8 @@
  */
 import type { APIRoute, GetStaticPaths } from 'astro';
 import logo from '../../../public/brand/intently-logo.svg?raw';
-import { SCENES, VARIANTS, type Scene, type Variant } from '../../world/scenes.ts';
-import { renderScene } from '../../world/render-svg.ts';
+import { SCENES, VARIANTS, type Scene, type Variant } from '@intently/day/world/scenes';
+import { renderScene } from '@intently/day/world/render-svg';
 
 export const prerender = true;
 

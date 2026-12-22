@@ -1,20 +1,20 @@
 ---
 import Chapter from '../layouts/Chapter.astro';
-import BecomingMirror from '../components/feel/BecomingMirror.astro';
-import SelfLive from '../components/feel/live/SelfLive.astro';
+import SelfAct from '../components/act/SelfAct.astro';
+import MirrorPortrait from '@intently/day/pieces/MirrorPortrait.astro';
 import { chapter } from '../data/chapters.ts';
 
 const c = chapter('self');
 ---
 
 <Chapter chapter={c}>
-	<SelfLive slot="live" intro={c.feel.intro} />
-	<BecomingMirror slot="feel" caption={c.feel.example} />
+	<SelfAct slot="act" />
+	<MirrorPortrait slot="piece" />
 </Chapter>
 
 <script>
-	import { startChapter } from '../scripts/world/chapter.ts';
+	import { openHour } from '../scripts/world/hour.ts';
 	import { mountSelf } from '../scripts/feel/self.ts';
 
-	startChapter('self', mountSelf(document));
+	openHour('self', (tools) => mountSelf(document, tools));
 </script>

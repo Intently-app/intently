@@ -1,0 +1,90 @@
+---
+/**
+ * Qira'at: a verse, each word lit in turn, on the phone and on the watch at the same moment
+ * (qiraat.ts). In the app a reciter leads; here it goes at reading pace, in silence. The Arabic and
+ * its translation are given by the page, complete and unchanged.
+ */
+import './pieces.css';
+import '@fontsource/amiri-quran/arabic-400.css';
+import { words } from './qiraat.ts';
+
+interface Props {
+	verse: { arabic: string; translation: string; source: string; translator: string };
+}
+
+const { verse } = Astro.props;
+const list = words(verse.arabic);
+---
+
+<figure class="piece qiraat" data-piece="qiraat" style="--app:#F2B84B">
+	<blockquote>
+		<div class="phone"><p class="arabic" lang="ar" dir="rtl">{list.map((w, i) => <><span data-word={i}>{w}</span>{' '}</>)}</p></div>
+		<div class="watch" aria-hidden="true"><span class="arabic" lang="ar" dir="rtl" data-watch>{list[list.length - 1]}</span></div>
+		<p class="translation">{verse.translation}</p>
+		<footer>{verse.source}. Translation: {verse.translator}.</footer>
+	</blockquote>
+	<div class="foot">
+		<button type="button" class="piece-js" data-again>Follow it again</button>
+		<figcaption>A small piece of Qira'at. In the app a reciter leads.</figcaption>
+	</div>
+</figure>
+
+<script>
+	import { mountQiraat } from './qiraat.ts';
+	document.querySelectorAll<HTMLElement>('[data-piece="qiraat"]').forEach(mountQiraat);
+</script>
+
+<style>
+	.qiraat {
+		--paper: #0f2c20;
+		--paper-ink: #f4efe1;
+		--paper-ink2: #b9c9ba;
+		background: radial-gradient(120% 90% at 70% 0%, #1c4a35, #0d271c 70%);
+	}
+
+	blockquote {
+		margin: 0;
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 8px 12px;
+		align-items: center;
+	}
+
+	.arabic { font-family: "Amiri Quran", serif; color: #f3d9a0; }
+
+	.phone .arabic { font-size: clamp(1.15rem, 2.9svh, 1.75rem); line-height: 1.85; }
+
+	.phone [data-word] { transition: color 260ms ease, text-shadow 260ms ease; }
+
+	/* While it reads: what is still to come waits in the dark, the word being read is lit. */
+	.reading [data-word] { color: #9fae9b; }
+	.reading [data-word].read { color: #f3d9a0; }
+	.reading [data-word].now { color: #ffffff; text-shadow: 0 0 18px #f2b84b, 0 0 4px #f2b84b; }
+
+	.watch {
+		display: grid;
+		place-items: center;
+		width: clamp(78px, 13svh, 112px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #060f0b;
+		box-shadow: 0 0 0 4px #24382e, 0 0 0 5px #4b6455, 0 10px 24px rgb(0 0 0 / 0.4);
+		overflow: clip;
+	}
+
+	.watch .arabic { font-size: clamp(1.1rem, 2.4svh, 1.45rem); line-height: 1.8; color: #ffe2a3; }
+
+	.translation {
+		grid-column: 1 / -1;
+		font-family: var(--serif, Georgia, serif);
+		font-variation-settings: "SOFT" 100;
+		line-height: 1.38;
+		text-wrap: pretty;
+	}
+
+	footer { grid-column: 1 / -1; font-size: 0.82rem; color: var(--paper-ink2); }
+
+	.foot { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+
+	html:not(.js) .foot { grid-template-columns: 1fr; }
+</style>

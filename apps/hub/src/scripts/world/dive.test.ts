@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { diveTiming } from '@intently/world/timing';
-import { MAX_ZETA, project } from './depth.ts';
+import { MAX_ZETA, project } from '@intently/day/live/depth';
 import { diveAt, returnAt, type DivePlan } from './dive.ts';
 
 const plan: DivePlan = { tier: 'full', focus: [-260, 790], color: [0.18, 0.38, 0.47], visW: 1600 };

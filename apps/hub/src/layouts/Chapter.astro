@@ -1,15 +1,21 @@
 ---
 /**
- * A chapter page: the moment of the day (hero), a way to feel it (slot "feel"), questions to sit
- * with, one practice, the app we made for it, and the rest of the day. The page lives under its
- * chapter's sky.
+ * An hour of the day, from the inside. One screen, pinned while you pass through it: something small
+ * to do in the landscape (slot "act"), then the camera steps closer and the app for that part of life
+ * comes out of the scene, as a working piece of itself (slot "piece"). Below it, on the hour's own
+ * ground: the thought, a question, a practice, and the door to the next hour.
+ *
+ * It is all plain HTML in that order; src/scripts/world/hour.ts pins it and moves the camera where the
+ * live world can run (html.staged), and everywhere else the parts simply follow one another.
  */
 import Base from './Base.astro';
-import Postcard from '../components/world/Postcard.astro';
+import AppMark from '@intently/ui/AppMark.astro';
+import Doors from '../components/Doors.astro';
+import Hour from '../components/world/Hour.astro';
 import Reflection from '../components/Reflection.astro';
 import Practice from '../components/Practice.astro';
-import AppCard from '../components/AppCard.astro';
 import { neighbours, type Chapter } from '../data/chapters.ts';
+import { figureSide } from '@intently/day/live/pose';
 import { STUDIO, appSchemaId } from '@intently/registry';
 import { WEBSITE_ID } from '../data/schema.ts';
 import '../styles/feel.css';
@@ -20,6 +26,7 @@ interface Props {
 
 const { chapter: c } = Astro.props;
 const { prev, next } = neighbours(c.id);
+const app = c.apps[0];
 const url = new URL(c.path, Astro.site).href;
 const schema = [
 	{
@@ -45,24 +52,62 @@ const schema = [
 ];
 const isFirst = c.id === 'time';
 const isLast = c.id === 'faith';
+// The figure stands on one side of the scene; the words take the other (@intently/day/live/pose).
+const words = figureSide(c.id) === 1 ? 'left' : 'right';
 ---
 
 <Base title={c.meta.title} description={c.meta.description} sky={c.sky} schema={schema} ogScene={c.id}
 	ogAlt={`The ${c.name.toLowerCase()} hour of the Intently day: a hand-drawn ${c.sky} landscape.`}>
 	<main class="chapter" data-chapter={c.id} style={`--light:${c.light}`}>
-		<Postcard id={c.id} as="header" eager class="hero">
-			<p class="when"><span class="light" aria-hidden="true"></span><span>{c.clock}</span><strong>{c.name}</strong></p>
-			<h1 class="display">{c.title}</h1>
-			<slot name="live" />
-		</Postcard>
+		<section class:list={['stage', `words-${words}`]} data-stage-section data-sky={c.sky}>
+			<div class="view hero" data-at="act">
+				<picture class="land" aria-hidden="true">
+					<source media="(max-aspect-ratio: 1/1)" srcset={`/world/${c.id}-tall.svg`} />
+					<img src={`/world/${c.id}-wide.svg`} alt="" width="2800" height="1000" decoding="async" fetchpriority="high" />
+				</picture>
+				<div class="carried" aria-hidden="true"></div>
+				<div class="shade" aria-hidden="true"></div>
 
-		<div class="wrap intro">
-			{c.lede.map((p) => <p class="lede">{p}</p>)}
+				<div class="beat act sky-words" data-beat="act">
+					<div class="wrap">
+						<div class="act-words">
+							<p class="when"><span class="light" aria-hidden="true"></span><span>{c.clock}</span><strong>{c.name}</strong></p>
+							<h1 class="display">{c.deeper}</h1>
+							<p class="ask">{c.inside.ask}</p>
+						</div>
+						<div class="act-scene"><slot name="scene" /></div>
+						<div class="act-do">
+							<slot name="act" />
+							<p class="no-js-only">{c.feel.example}</p>
+							<p class="skip"><a class="step" href={`#${app.id}`} data-skip>Or go straight to {app.name}</a></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="beat app sky-words" data-beat="app" id={app.id}>
+					<div class="wrap">
+						<div class="thing"><slot name="piece" /></div>
+						<div class="app-words">
+							<p class="turn voice">{c.inside.turn}</p>
+							<p class="brand"><AppMark app={app} size={44} /><strong>{app.name}</strong></p>
+							<h2 class="display">{c.inside.title}</h2>
+							<p class="line">{c.appLine}</p>
+							<Doors app={app} />
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<div class="wrap thought">
+			<h2 class="display">{c.title}</h2>
+			<div>{c.lede.map((p) => <p class="lede">{p}</p>)}</div>
 		</div>
 
-		<section class="wrap feel" aria-labelledby="feel-title" data-still-feel>
+		<section class="wrap feel" aria-labelledby="feel-title">
 			<h2 id="feel-title" class="display">{c.feel.heading}</h2>
-			<slot name="feel" />
+			<p class="lede">{c.feel.example}</p>
+			<div data-still-feel><slot name="still" /></div>
 			{c.feel.assumptions.length > 0 && (
 				<ul class="assumptions" aria-label="Assumptions">
 					{c.feel.assumptions.map((a) => <li>{a}</li>)}
@@ -78,106 +123,264 @@ const isLast = c.id === 'faith';
 			<Practice heading={c.practice.heading} body={c.practice.body} />
 		</div>
 
-		<section class="wrap narrow apps" aria-labelledby="apps-title">
-			<h2 id="apps-title" class="display">{c.apps.length > 1 ? 'The apps we made for this' : 'The app we made for this'}</h2>
-			<p class="lede">{c.appLine}</p>
-			{c.apps.map((a) => <AppCard app={a} chapter={c} />)}
-		</section>
-
-		<nav class="wrap narrow day" aria-label="The rest of the day">
-			<a class="prev" href={prev.path} data-sky={prev.sky}>
-				<span class="dir">{isFirst ? 'The night before' : 'Earlier'}</span>
-				<span class="when"><span class="light" aria-hidden="true" style={`--light:${prev.light}`}></span><span>{prev.clock}</span><strong>{prev.name}</strong></span>
-				<span class="title display">{prev.title}</span>
+		<nav class="onward" aria-label="The rest of the day">
+			<a class="next" href={next.path} data-hour={next.id}>
+				<Hour chapter={next} land={150} as="div">
+					<div class="wrap door">
+						<span class="dir voice">{isLast ? 'And tomorrow, at dawn' : 'The day goes on'}</span>
+						<span class="when"><span class="light" aria-hidden="true" style={`--light:${next.light}`}></span><span>{next.clock}</span><strong>{next.name}</strong></span>
+						<span class="title display">{next.deeper}</span>
+					</div>
+				</Hour>
 			</a>
-			<a class="next" href={next.path} data-sky={next.sky}>
-				<span class="dir">{isLast ? 'Tomorrow, at dawn' : 'Later'}</span>
-				<span class="when"><span class="light" aria-hidden="true" style={`--light:${next.light}`}></span><span>{next.clock}</span><strong>{next.name}</strong></span>
-				<span class="title display">{next.title}</span>
-			</a>
+			<p class="wrap back">
+				<a class="step prev" href={prev.path}>{isFirst ? 'Last night' : 'Earlier'}: {prev.name}, {prev.clock}</a>
+				<a class="step" href={`/#${c.id}`}>Back to the whole day</a>
+			</p>
 		</nav>
 	</main>
 </Base>
 
 <script>
-	import { watchRanges } from '../scripts/feel/range.ts';
-	import { attachBridge } from '../scripts/world/bridge.ts';
-	import type { ChapterId } from '@intently/world/handoff';
+	import { watchRanges } from '@intently/day/feel/range';
 
 	watchRanges(document);
-	const ch = document.querySelector<HTMLElement>('main[data-chapter]')?.dataset.chapter as ChapterId | undefined;
-	if (ch) attachBridge(ch);
 </script>
 
 <style>
-	h1 {
-		font-size: clamp(2.3rem, 4.6vw, 4.2rem);
-		margin: 0;
+	/* ——— The stage ——— */
+	.stage {
+		position: relative;
+		background: var(--sky-top);
 	}
 
-	/* The hands-on part sits on a soft piece of its own sky, so it stays readable over the far hills. */
-	:global(.hero .feel-live) {
-		padding: 18px 20px 16px;
-		border-radius: 24px;
-		background: color-mix(in srgb, var(--sky-top) 64%, transparent);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
+	.view {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
 	}
 
-	/* The land needs about a third of the hero; the interactive takes the rest of the sky. */
-	:global(html .hero.postcard .words:has(.feel-live)) { padding-bottom: 34svh; }
+	/* One screen, held still for two and a half: the act, the turn, the app. */
+	:global(html.staged) .stage { height: 260svh; }
 
-	/* With an interactive, wide heroes have two columns (the thought, then the hands-on part), so
-	   everything sits in the sky above the land. Specific enough to beat the postcard's alignment. */
-	@media (min-width: 1024px) {
-		:global(html .hero.postcard .words:has(.feel-live)) {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-			column-gap: 5vw;
-			align-items: start;
-		}
-
-		:global(html .hero.postcard .words:has(.feel-live) > *) { max-width: none; margin-inline: 0; grid-column: 1; }
-
-		:global(html .hero.postcard .words:has(.feel-live) > .feel-live) {
-			grid-column: 2;
-			grid-row: 1 / span 3;
-			margin-top: 0;
-		}
+	:global(html.staged) .view {
+		position: sticky;
+		top: 0;
+		height: 100svh;
 	}
 
-	/* The live hero: the world draws behind the words; its interactive replaces the still example. */
-	:global(.hero > canvas.hero-world) {
+	:global(html.staged) .beat {
 		position: absolute;
 		inset: 0;
+	}
+
+	.land,
+	.carried,
+	.view > :global(canvas.hero-world) {
+		position: absolute;
+		inset: 0 0 auto;
 		width: 100%;
-		height: 100%;
-		z-index: 1;
+		height: 100svh;
+		z-index: 0;
 		pointer-events: none;
 	}
 
-	:global(html.hero-live .hero .land) { display: none; }
-
-	:global(html.hero-live [data-still-feel]) { display: none; }
-
-	.intro {
-		padding-top: 56px;
+	.land img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 100%;
 	}
 
-	.intro .lede { margin: 0 0 1rem; }
+	.view > :global(canvas.hero-world) { z-index: 1; }
 
-	.feel {
-		padding-top: 40px;
+	:global(html.hero-live) .land { visibility: hidden; }
+
+	/* The last frame of the home page's flight, until the same scene is alive here (scripts/world/into.ts). */
+	.carried {
+		z-index: 2;
+		opacity: 0;
+		background: var(--into, none) center bottom / 100% 100%;
+		transition: opacity 320ms ease;
 	}
 
-	.feel > h2,
-	.apps > h2 {
-		font-size: clamp(2rem, 4vw, 3rem);
-		margin: 0 0 1rem;
+	:global(html.into) .carried { opacity: 1; transition: none; }
+
+	:global(html.into) .act .wrap > * { animation: arrive 620ms 60ms both var(--ease-out); }
+	:global(html.into) .act .act-do { animation-delay: 160ms; }
+
+	@keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
+
+	/* Behind the words, the hour's own sky, so they read over any part of the landscape. It leaves the
+	   figure's side clear. */
+	.shade {
+		position: absolute;
+		inset: 0 0 auto;
+		height: 100svh;
+		z-index: 3;
+		pointer-events: none;
+		--deep: color-mix(in srgb, var(--sky-top) 92%, transparent);
+		--soft: color-mix(in srgb, var(--sky-top) 58%, transparent);
+		background: linear-gradient(90deg, var(--deep) 0%, var(--soft) 34%, transparent 58%);
 	}
+
+	.words-right .shade { transform: scaleX(-1); }
+
+	.beat {
+		position: relative;
+		z-index: 4;
+		min-height: 100svh;
+		display: grid;
+	}
+
+	.act { align-items: start; padding-top: max(92px, 14svh); }
+
+	.app { align-items: center; padding: 76px 0 28px; }
+
+	/* Following the act down the page, the app has the hour's evening-out of sky to itself. */
+	:global(html:not(.staged)) .app {
+		background: linear-gradient(var(--sky-top), var(--sky-upper));
+		min-height: 0;
+		padding: clamp(56px, 9vw, 110px) 0;
+	}
+
+	:global(html.staged) [data-at="act"] .app,
+	:global(html.staged) [data-at="app"] .act { pointer-events: none; }
+
+	/* Until the stage has been placed once, the app waits out of sight. */
+	:global(html.staged) .app :is(.thing, .app-words) { opacity: 0; will-change: transform, opacity; }
+
+	.beat .wrap {
+		width: 100%;
+		display: grid;
+		column-gap: clamp(28px, 5vw, 72px);
+	}
+
+	.act .wrap {
+		grid-template: "words scene" auto "do scene" 1fr / minmax(0, 29rem) minmax(0, 1fr);
+	}
+
+	.words-right .act .wrap { grid-template: "scene words" auto "scene do" 1fr / minmax(0, 1fr) minmax(0, 29rem); }
+
+	.act-words { grid-area: words; }
+	.act-scene { grid-area: scene; }
+	.act-do { grid-area: do; }
+
+	h1 {
+		font-size: clamp(2.5rem, 5vw, 4.3rem);
+		margin: 0;
+	}
+
+	.ask {
+		margin: 1rem 0 1.4rem;
+		font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+		line-height: 1.55;
+		text-wrap: pretty;
+	}
+
+	.skip { margin: 1.3rem 0 0; font-size: 0.95rem; }
+
+	.skip .step { font-weight: 550; color: var(--ink2); }
+
+	.app .wrap { grid-template-columns: minmax(0, 29rem) minmax(0, 27rem); align-items: center; justify-content: space-between; }
+
+	.app .thing { order: 2; }
+
+	.words-right .app .wrap { grid-template-columns: minmax(0, 27rem) minmax(0, 29rem); }
+
+	.words-right .app .thing { order: 0; }
+
+	.thing { display: grid; justify-items: center; }
+
+	.turn { margin: 0 0 1.1rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); color: var(--ink2); }
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin: 0 0 0.7rem;
+		font-size: 1.15rem;
+	}
+
+	.app h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); margin: 0; }
+
+	.line {
+		margin: 0.9rem 0 1.5rem;
+		font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+		line-height: 1.55;
+		text-wrap: pretty;
+	}
+
+	/* A short window (a laptop with its toolbars) keeps everything on one screen by standing closer. */
+	@media (min-width: 821px) and (max-height: 760px) {
+		.act { padding-top: 84px; }
+		h1 { font-size: clamp(2.2rem, 3.9vw, 3.1rem); }
+		.when { margin-bottom: 0.6rem; }
+		.ask { margin: 0.7rem 0 1rem; font-size: 1.05rem; }
+		.skip { margin-top: 0.8rem; }
+		.app { padding: 24px 0; }
+		.app h2 { font-size: clamp(1.9rem, 3vw, 2.4rem); }
+		.turn { margin-bottom: 0.7rem; }
+		.line { margin: 0.6rem 0 1.1rem; }
+	}
+
+	/* On a phone the words sit over the land, the figure stands below them, and the app's piece comes
+	   up between the two. */
+	@media (max-width: 820px) {
+		.act { padding-top: 74px; }
+		.act .wrap,
+		.words-right .act .wrap { grid-template: "words" auto "scene" auto "do" auto / minmax(0, 1fr); }
+		.when { margin-bottom: 0.6rem; }
+		h1 { font-size: clamp(2.1rem, 9.4vw, 2.9rem); }
+		.ask { margin: 0.6rem 0 0.9rem; font-size: 1.02rem; line-height: 1.45; }
+		.skip { margin-top: 0.8rem; font-size: 0.9rem; }
+		.shade,
+		.words-right .shade { transform: none; background: linear-gradient(180deg, var(--deep) 0%, var(--soft) 46%, transparent 74%); }
+		.app { padding: 18px 0 12px; }
+		.app .wrap,
+		.words-right .app .wrap { grid-template-columns: minmax(0, 1fr); row-gap: 12px; justify-items: stretch; }
+		.app .thing { order: 0; }
+		.thing :global(.piece) { max-width: 26rem; }
+		.turn { display: none; }
+		.brand { margin-bottom: 0.35rem; gap: 9px; font-size: 1.02rem; }
+		.brand :global(.mark) { --size: 32px !important; width: 32px; height: 32px; }
+		.app h2 { font-size: clamp(1.5rem, 6.4vw, 2rem); }
+		.line { margin: 0.4rem 0 0.8rem; font-size: 0.98rem; line-height: 1.42; }
+		:global(html.staged) .shade { background: linear-gradient(180deg, var(--deep) 0%, var(--soft) calc(46% + 40% * var(--turn, 0)), transparent calc(74% + 60% * var(--turn, 0))); }
+		/* The weeks are small lights between the words: don't dim them until the app is here. */
+		:global([data-chapter="time"]) .shade { opacity: calc(0.42 + 0.58 * var(--turn, 0)); }
+	}
+
+	/* ——— The hour's ground ——— */
+	.thought {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: 24px clamp(28px, 6vw, 88px);
+		align-items: end;
+		padding-top: clamp(72px, 11vw, 130px);
+	}
+
+	.thought h2 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); margin: 0; }
+
+	.thought .lede { margin: 0 0 1rem; }
+
+	.thought .lede:last-child { margin: 0; }
+
+	.feel { padding-top: clamp(72px, 10vw, 120px); }
+
+	.feel > h2 {
+		font-size: clamp(1.7rem, 3vw, 2.4rem);
+		margin: 0 0 0.8rem;
+	}
+
+	.feel > .lede { margin: 0; }
+
+	/* The still picture of the numbers is for visitors without the live one. */
+	:global(html.hero-live) [data-still-feel] { display: none; }
 
 	.assumptions {
-		margin: 24px 0 0;
+		margin: 20px 0 0;
 		padding: 0;
 		list-style: none;
 		font-size: 0.92rem;
@@ -203,50 +406,51 @@ const isLast = c.id === 'faith';
 		margin-top: clamp(80px, 12vw, 140px);
 	}
 
-	.apps .lede { margin: 0 0 28px; }
+	/* ——— On to the next hour: its own sky, waiting below this one's ground ——— */
+	.onward { margin-top: clamp(90px, 13vw, 160px); }
 
-	.day {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 20px;
-	}
+	.next { display: block; text-decoration: none; }
 
-	.day a {
+	.next :global(.orb) { transition: transform 700ms var(--ease-out); }
+
+	.next:is(:hover, :focus-visible) :global(.orb) { transform: translateY(-14px) scale(1.12); }
+
+	.next:is(:hover, :focus-visible) .title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+
+	.next:focus-visible { outline-offset: -6px; }
+
+	.door {
 		display: grid;
 		gap: 10px;
-		align-content: start;
-		padding: 28px;
-		border-radius: 30px;
-		text-decoration: none;
-		background: linear-gradient(180deg, var(--sky-top), var(--sky-upper));
-		color: var(--ink);
-		transition: transform 300ms var(--ease-out);
+		padding-block: clamp(44px, 7vw, 84px) 26px;
 	}
 
-	.day a:hover { transform: translateY(-3px); }
+	.door .dir { font-size: 1.2rem; color: var(--ink2); }
 
-	.day .next { text-align: right; justify-items: end; }
+	.door .when { margin: 0; color: var(--ink2); }
 
-	.day .when { margin: 0; color: var(--ink2); }
+	.door .when strong { color: var(--ink); }
 
-	.day .when strong { color: var(--ink); }
+	.door .title { font-size: clamp(2.2rem, 5.4vw, 4.2rem); max-width: 16ch; }
 
-	.dir {
-		font-weight: 650;
-		font-size: 0.95rem;
+	.back {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 10px 24px;
+		margin-block: 26px 0;
 	}
 
-	.day .title {
-		font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-	}
+	.back .step { font-weight: 550; color: var(--text-2); }
+
+	:global(.chapter + .site-footer) { margin-top: 48px; }
 
 	@media (max-width: 820px) {
-		.day { grid-template-columns: 1fr; }
-		.day .next { text-align: left; justify-items: start; }
+		.thought { grid-template-columns: 1fr; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.day a { transition: none; }
-		.day a:hover { transform: none; }
+		.next :global(.orb) { transition: none; }
+		.next:is(:hover, :focus-visible) :global(.orb) { transform: none; }
 	}
 </style>

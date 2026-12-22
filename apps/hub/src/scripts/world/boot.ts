@@ -5,25 +5,16 @@
  * draws the day from the scroll position every frame. If frames are too slow it lowers the
  * resolution, and if that isn't enough it steps back to the static landscapes.
  */
-import logo from '../../../public/brand/intently-logo.svg?raw';
-import { SCENES } from '../../world/scenes.ts';
+import { SCENES } from '@intently/day/world/scenes';
 import { CHAPTERS } from '../../data/chapters.ts';
-import { seeded } from '../lib/random.ts';
-import { buildAtlas, markPoints } from './atlas.ts';
-import { Renderer, MAX_POINTS, type PointCloud } from './renderer.ts';
-import { frameAt } from './timeline.ts';
-import { FrameBudget } from './budget.ts';
+import { buildAtlas } from '@intently/day/live/atlas';
+import { Renderer } from '@intently/day/live/renderer';
+import { canRun, markInner, pointCloud } from '@intently/day/live/setup';
+import { frameAt } from '@intently/day/live/timeline';
+import { FrameBudget } from '@intently/day/live/budget';
 import { DiveDirector, previewDive } from './dive-ui.ts';
 import type { ChapterId, Tier } from '@intently/world/handoff';
-import { canAnimate, deviceSignals } from '@intently/world/capability';
 import { parseReturn } from '@intently/world/handoff';
-
-export const markInner = logo.replace(/^[\s\S]*?<\/title>/, '').replace(/<\/svg>\s*$/, '').replace(/id="/g, 'id="w-');
-
-/** Reduced motion, Save-Data, ?world=static or no WebGL2 keep the static landscapes (@intently/world capability). */
-export function canRun(): boolean {
-	return canAnimate(deviceSignals());
-}
 
 /** Without the live world, a link back from an app (#from=) still lands on its hour. */
 function landOnReturn(): void {
@@ -37,18 +28,6 @@ function landOnReturn(): void {
 function afterSplash(): Promise<void> {
 	if (!document.documentElement.classList.contains('splashing')) return Promise.resolve();
 	return new Promise((r) => document.addEventListener('intently:splash-done', () => r(), { once: true }));
-}
-
-export async function pointCloud(markInner: string): Promise<PointCloud> {
-	const rand = seeded(4160);
-	const star = new Float32Array(MAX_POINTS * 2);
-	const seed = new Float32Array(MAX_POINTS);
-	for (let i = 0; i < MAX_POINTS; i++) {
-		star[i * 2] = rand();
-		star[i * 2 + 1] = rand() ** 1.25;
-		seed[i] = rand();
-	}
-	return { star, seed, mark: await markPoints(markInner, MAX_POINTS, rand) };
 }
 
 /** The static landscapes may load now: the world either runs or won't. */
@@ -294,6 +273,7 @@ async function run(): Promise<void> {
 		if (state.hide.length) frame.sprites = frame.sprites.filter((d) => !state.hide.includes(d.kind ?? ''));
 		const dive = state.preview ? previewDive(frame, state.preview) : director.draw(frame, now);
 		renderer.render(frame, time, dive);
+		director.drawn(canvas, time);
 		state.dive = dive ? { zeta: dive.eye.zeta, fill: dive.fill } : null;
 		// The page's own colour layer (Base.astro) steps aside once the world draws the way back.
 		if (dive && root.classList.contains('returning')) requestAnimationFrame(() => root.classList.remove('returning'));

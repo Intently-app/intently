@@ -4,8 +4,8 @@
  * the static landscapes mid-journey). Runs on every device project.
  */
 import { test, expect } from '@playwright/test';
-import { SCENES } from '../../src/world/scenes.ts';
-import { SKY } from '../../src/data/sky.ts';
+import { SCENES } from '@intently/day/world/scenes';
+import { SKY } from '@intently/day/sky';
 import { CHAPTERS } from '../../src/data/chapters.ts';
 import { collectErrors, gesture, isChromium, scrollToScene, skipSplash, waitForWorld, world, wordsOpacity } from './helpers.ts';
 

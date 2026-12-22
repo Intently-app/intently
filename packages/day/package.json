@@ -1,0 +1,21 @@
+{
+	"name": "@intently/day",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "The Intently day: its light, its land, the live world that draws them, and a working piece of each app",
+	"exports": {
+		"./*.astro": "./src/*.astro",
+		"./*.css": "./src/*.css",
+		"./*.svg": "./src/*.svg",
+		"./*": "./src/*.ts"
+	},
+	"scripts": {
+		"test": "node --test 'src/**/*.test.ts'"
+	},
+	"dependencies": {
+		"@fontsource/amiri-quran": "^5.3.0",
+		"@intently/registry": "workspace:*",
+		"@intently/world": "workspace:*"
+	}
+}

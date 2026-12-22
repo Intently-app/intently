@@ -9,10 +9,11 @@ import lottiePlayer from 'lottie-web/build/player/lottie_light.min.js?url';
 import SkyStyles from '../components/SkyStyles.astro';
 import MarkSymbol from '../components/MarkSymbol.astro';
 import { CHAPTERS } from '../data/chapters.ts';
-import { SKY, type SkyKey } from '../data/sky.ts';
-import type { SceneId } from '../world/scenes.ts';
+import { SKY, type SkyKey } from '@intently/day/sky';
+import type { SceneId } from '@intently/day/world/scenes';
 import { organization } from '../data/schema.ts';
 import { DIVE_DEFAULT } from '@intently/world/flags';
+import { arrivalColor } from '@intently/world/arrival-color';
 
 interface Props {
 	title: string;
@@ -41,7 +42,7 @@ const fullTitle = title === STUDIO.name ? title : `${title} · ${STUDIO.name}`;
 const year = new Date().getFullYear();
 const listed = APPS.filter((a) => a.status !== 'soon');
 const ogImage = new URL(`/og/${ogScene}.jpg`, Astro.site).href;
-const appColors = Object.fromEntries(APPS.map((a) => [a.id, a.color]));
+const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 ---
 
 <!doctype html>
@@ -56,16 +57,35 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, a.color]));
 			// come before deferred scripts run.
 			addEventListener('pagereveal', function (e) {
 				if (!e.viewTransition) return;
+				// Stepped inside from the home page: that page's last frame is already here (below).
+				if (document.documentElement.classList.contains('into')) { e.viewTransition.skipTransition(); return; }
 				var C = /^\/(time|attention|health|wealth|relationships|self|faith)\/$/;
 				var here = C.exec(location.pathname);
 				var from = window.navigation && navigation.activation && navigation.activation.from;
 				var id = here ? here[1] : from && (C.exec(new URL(from.url).pathname) || [])[1];
 				if (!id) return;
-				var el = here ? document.querySelector('main[data-chapter="' + id + '"] .hero') : document.querySelector('[data-moment="' + id + '"] .when .light');
+				var el = here ? document.querySelector('main[data-chapter="' + id + '"] .view') : document.querySelector('[data-moment="' + id + '"] .when .light');
 				if (!el) return;
 				el.style.viewTransitionName = 'chapter-hour';
 				e.viewTransition.finished.finally(function () { el.style.viewTransitionName = ''; });
 			});
+		</script>
+		<script is:inline>
+			// Stepping from the home page into an hour (src/scripts/world/into.ts): the last frame of its
+			// flight comes along, and is this page's first paint, until the same scene is alive here.
+			try {
+				var raw = sessionStorage.getItem('intently:into');
+				if (raw) {
+					sessionStorage.removeItem('intently:into');
+					var into = JSON.parse(raw), root = document.documentElement;
+					if (location.pathname === '/' + into.ch + '/' && Date.now() - into.at < 8000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(into.frame)) {
+						window.__intentlyInto = { ch: into.ch, time: +into.time || 0 };
+						root.classList.add('into');
+						root.style.setProperty('--into', 'url(' + into.frame + ')');
+						setTimeout(function () { root.classList.remove('into'); }, 5000);
+					}
+				}
+			} catch (e) {}
 		</script>
 		<script is:inline define:vars={{ appColors, diveDefault: DIVE_DEFAULT }}>
 			// Coming back from an app's site after a dive (back button, or the app's link to us with

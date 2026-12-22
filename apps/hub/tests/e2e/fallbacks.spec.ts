@@ -3,7 +3,7 @@
  * JavaScript at all each get the static landscapes and every word.
  */
 import { test, expect, type Page } from '@playwright/test';
-import { SCENES } from '../../src/world/scenes.ts';
+import { SCENES } from '@intently/day/world/scenes';
 import { CHAPTERS } from '../../src/data/chapters.ts';
 import { collectErrors, expectNoHorizontalScroll, isMobile, skipSplash } from './helpers.ts';
 

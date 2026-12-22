@@ -1,22 +1,21 @@
 ---
 /** Relationships: the visits ahead with someone you love, one dot each. */
 import FeelFrame from './FeelFrame.astro';
-import { visitsLeft } from '../../scripts/lib/math.ts';
+import { visitsLeft } from '@intently/day/lib/math';
 
 interface Props {
-	caption: string;
 	theirAge?: number;
 	perYear?: number;
 }
 
-const { caption, theirAge = 60, perYear = 4 } = Astro.props;
+const { theirAge = 60, perYear = 4 } = Astro.props;
 const n = visitsLeft(theirAge, perYear);
 const COLS = 20;
 const P = 22;
 const rows = Math.ceil(n / COLS);
 ---
 
-<FeelFrame caption={caption}>
+<FeelFrame>
 	<svg class="visits" viewBox={`0 0 ${COLS * P} ${rows * P}`} role="img" aria-label={`${n} dots, one for each visit ahead.`}>
 		{Array.from({ length: n }, (_, i) => (
 			<circle cx={(i % COLS) * P + P / 2} cy={Math.floor(i / COLS) * P + P / 2} r={P * 0.32} />

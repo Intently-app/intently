@@ -38,14 +38,18 @@ if(document.prerendering)document.addEventListener('prerenderingchange',start,{o
 }catch(e){document.documentElement.classList.remove('arriving');}})();`;
 }
 
-/** The veil's CSS, in the app's colour. Content underneath is never hidden or moved: the veil is a fixed layer above it. */
+/**
+ * The veil's CSS, in the arrival colour. Content underneath is never hidden or moved: the veil is a
+ * fixed layer above it. It is whole until it parts: a mask from the start would leave a soft hole in
+ * the middle, and the page would show through for a moment before the arrival world covers it again.
+ */
 export function veilCss(color: string): string {
 	if (!/^#[0-9a-fA-F]{6}$/.test(color)) throw new Error(`bad colour: ${color}`);
 	return `@property --arrival-open{syntax:'<percentage>';inherits:false;initial-value:0%}
-html.arriving::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:${color};
--webkit-mask-image:radial-gradient(circle at 50% 45%,transparent var(--arrival-open),#000 calc(var(--arrival-open) + 18%));
-mask-image:radial-gradient(circle at 50% 45%,transparent var(--arrival-open),#000 calc(var(--arrival-open) + 18%))}
-html.arrival-parting::after{animation:intently-part 450ms cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes intently-part{from{--arrival-open:0%;opacity:1}70%{opacity:1}to{--arrival-open:120%;opacity:0}}
+html.arriving::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:${color}}
+html.arrival-parting::after{-webkit-mask-image:radial-gradient(circle at 50% 45%,transparent var(--arrival-open),#000 calc(var(--arrival-open) + 18%));
+mask-image:radial-gradient(circle at 50% 45%,transparent var(--arrival-open),#000 calc(var(--arrival-open) + 18%));
+animation:intently-part 450ms cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes intently-part{from{--arrival-open:-18%;opacity:1}70%{opacity:1}to{--arrival-open:120%;opacity:0}}
 @media (prefers-reduced-motion:reduce){html.arriving::after{display:none}}`;
 }

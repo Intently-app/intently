@@ -1,16 +1,17 @@
 /**
- * Relationships: someone you love, their age and how often you see them. The visits ahead light
- * the path from the two figures on the hill towards the setting sun, nearest first, each one a
- * light. Without the live world, the still dots below the hero follow the same numbers.
+ * Relationships: someone you love, their age and how often you see them. The visits ahead light the
+ * path from the two figures on the hill to the setting sun, nearest first. Then something to do
+ * about it tonight: TwoHearts' question rises from between the two of them.
  */
-import { visitsLeft } from '../lib/math.ts';
-import type { Feel } from '../world/chapter.ts';
+import { visitsLeft } from '@intently/day/lib/math';
+import type { Feel } from '@intently/day/live/hero';
+import type { HourTools } from '../world/hour.ts';
 
 const LIFESPAN = 85;
 const MAX_DOTS = 2000;
 const fmt = (n: number) => Math.round(n).toLocaleString('en');
 
-export function mountRelationships(doc: Document): Feel {
+export function mountRelationships(doc: Document, tools: HourTools): Feel {
 	const root = doc.querySelector<HTMLElement>('[data-feel="relationships"]');
 	if (!root) return {};
 	const age = root.querySelector<HTMLInputElement>('[data-their-age]')!;
@@ -35,39 +36,51 @@ export function mountRelationships(doc: Document): Feel {
 	};
 	age.addEventListener('input', update);
 	per.addEventListener('input', update);
+	root.querySelector('[data-open]')!.addEventListener('click', () => tools.done(0));
 	update();
 
 	return {
 		busy: () => Math.abs(shown - target) > 0.5,
-		patch(frame, { dt, time }) {
+		patch(frame, { dt, time, eye, toWorld, toScreen, progress }) {
 			shown += (target - shown) * Math.min(1, dt * 2.5);
 			const n = Math.min(MAX_DOTS, Math.round(shown));
 			if (n === 0) {
 				frame.dots = null;
 				return;
 			}
-			// From just past the two figures to the horizon under the sun, nearest visits first.
+			// From just past the two figures to the sun, which is so far off that it stays put however
+			// close the camera comes: the path is laid out on screen, then handed to the world.
 			const figures = frame.sprites.filter((d) => d.kind === 'walker' || d.kind === 'figure');
-			const x0 = Math.max(...figures.map((d) => d.x)) + 50;
-			const y0 = Math.max(...figures.map((d) => d.y)) + 4;
+			const near = 1 - eye.zeta;
+			const [x0, y0] = toScreen(Math.max(...figures.map((d) => d.x)) + 40, Math.max(...figures.map((d) => d.y)) + 4);
 			const x1 = (frame.sky.sun.x - 0.5) * frame.visW;
 			const y1 = frame.sky.sun.y * 1000 + 40;
+			const dim = 1 - 0.6 * progress;
 			for (let k = 0; k < n; k++) {
 				const t = (k + 0.5) / n;
 				const e = Math.pow(t, 0.7);
 				const o = k * 4;
-				dots[o] = x0 + (x1 - x0) * e + Math.sin(e * Math.PI * 2.4) * 70 * (1 - e);
-				dots[o + 1] = y0 + (y1 - y0) * Math.pow(e, 0.85);
-				dots[o + 2] = 11 - 8.5 * e;
-				dots[o + 3] = (1 - 0.45 * e) * (0.85 + 0.15 * Math.sin(time * 2 + k));
+				const [x, y] = toWorld(
+					x0 + (x1 - x0) * e + Math.sin(e * Math.PI * 2.4) * 70 * (1 - e),
+					y0 + (y1 - y0) * Math.pow(e, 0.85),
+				);
+				dots[o] = x;
+				dots[o + 1] = y;
+				dots[o + 2] = (13 - 10 * e) * near;
+				dots[o + 3] = (1 - 0.45 * e) * (0.85 + 0.15 * Math.sin(time * 2 + k)) * dim;
 			}
 			frame.dots = dots.subarray(0, n * 4);
 			frame.dotColor = [1, 0.84, 0.58];
 		},
+		source(frame, { toScreen }) {
+			const two = frame.sprites.filter((d) => (d.kind === 'walker' && !d.flipY) || d.kind === 'figure');
+			if (!two.length) return null;
+			return toScreen(two.reduce((s, d) => s + d.x, 0) / two.length, two[0].y - 60);
+		},
 	};
 }
 
-/** The still dots below the hero: one per visit (20 to a row). */
+/** The still dots below: one per visit (20 to a row). */
 function redrawStill(doc: Document, n: number) {
 	const svg = doc.querySelector<SVGSVGElement>('.feel svg.visits');
 	if (!svg) return;

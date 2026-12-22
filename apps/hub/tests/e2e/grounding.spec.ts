@@ -4,7 +4,7 @@
  * strongest edge in that column of the empty scene is the ground (or the boardwalk). They must meet.
  */
 import { test, expect, type Page } from '@playwright/test';
-import { SCENES } from '../../src/world/scenes.ts';
+import { SCENES } from '@intently/day/world/scenes';
 import { skipSplash, scrollToScene, waitForWorld, world } from './helpers.ts';
 
 test.use({ reducedMotion: 'no-preference' });

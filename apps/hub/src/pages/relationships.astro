@@ -1,20 +1,22 @@
 ---
 import Chapter from '../layouts/Chapter.astro';
+import RelationshipsAct from '../components/act/RelationshipsAct.astro';
+import TwoHeartsQuestion from '@intently/day/pieces/TwoHeartsQuestion.astro';
 import TailEnd from '../components/feel/TailEnd.astro';
-import RelationshipsLive from '../components/feel/live/RelationshipsLive.astro';
 import { chapter } from '../data/chapters.ts';
 
 const c = chapter('relationships');
 ---
 
 <Chapter chapter={c}>
-	<RelationshipsLive slot="live" intro={c.feel.intro} />
-	<TailEnd slot="feel" caption={c.feel.example} />
+	<RelationshipsAct slot="act" />
+	<TwoHeartsQuestion slot="piece" />
+	<TailEnd slot="still" />
 </Chapter>
 
 <script>
-	import { startChapter } from '../scripts/world/chapter.ts';
+	import { openHour } from '../scripts/world/hour.ts';
 	import { mountRelationships } from '../scripts/feel/relationships.ts';
 
-	startChapter('relationships', mountRelationships(document));
+	openHour('relationships', (tools) => mountRelationships(document, tools));
 </script>
