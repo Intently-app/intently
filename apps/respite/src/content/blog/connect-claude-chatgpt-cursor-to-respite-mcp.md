@@ -88,7 +88,7 @@ Allow only what you want. If you deny, nothing is connected. Connections made be
 
 ## What can I ask it today?
 
-The assistant has six read tools (your account, usage, insights, limits, events and game progress), plus, if you opted in, `set_limit`, `add_schedule`, `list_changes` and `undo_change`; `remove_limit` and `remove_schedule` always create a request for you. Try:
+The assistant has six read tools (your account, usage, insights, limits, events and game progress), plus, if you opted in, `respite_set_limit`, `respite_add_schedule`, `respite_list_changes` and `respite_undo_change`; `respite_remove_limit` and `respite_remove_schedule` always create a request for you. Try:
 
 > How did my screen time this week compare with last week, and which apps changed most?
 

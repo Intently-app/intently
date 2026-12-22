@@ -3,10 +3,10 @@ title: 'How to Sync Respite on Android, iPhone, Chrome and Firefox'
 description: 'Step-by-step: sync Respite between Android, iPhone, Chrome and Firefox with one account. Sign in, add devices, match apps, and fix common sync problems.'
 pubDate: 2026-11-03
 author: 'Respite Team'
-answer: 'To sync Respite across Android, iPhone, Chrome and Firefox, update each, open You, then Account and devices (in the extension, its sign-in page), and sign in with the same Google or Apple account on each. A free account syncs one device; Respite Plus syncs every device. On iPhone, match your apps to their counterparts.'
+answer: 'To sync Respite across Android, iPhone, Chrome and Firefox, update each, open You, then Account and devices (in the extension, its sign-in page), and sign in with the same Google or Apple account on each. A free account syncs one device; Respite Plus syncs up to 5 devices. On iPhone, match your apps to their counterparts.'
 keyTakeaways:
   - 'Use the same Google or Apple account on every device you want to sync.'
-  - 'A free account syncs one device; Respite Plus syncs them all.'
+  - 'A free account syncs one device; Respite Plus syncs up to 5 devices.'
   - 'On iPhone, app names are private, so you match your apps to your other devices'' apps.'
   - 'Turn on Count all devices toward limits to make one limit cover your total time.'
 tags: ['respite', 'how to', 'sync', 'android', 'iphone', 'chrome extension', 'account', 'respite plus']
@@ -18,16 +18,16 @@ howToSteps:
   - name: 'Sign in with the same account'
     text: 'On each device, sign in with the same Google or Apple account. In the apps it is under You, then Account and devices.'
   - name: 'Add Respite Plus if you want more than one device'
-    text: 'A free account syncs one device. Buy Respite Plus in the iPhone or Android app to sync all of them.'
+    text: 'A free account syncs one device. Buy Respite Plus in the iPhone or Android app to sync up to 5 devices.'
   - name: 'Choose which limits to keep'
     text: 'If your account already has limits, Respite asks whether to use the account''s or this device''s.'
   - name: 'Match your apps'
     text: 'On iPhone, open Match your apps and confirm which apps are the same as those on your other devices.'
   - name: 'Turn on Count all devices toward limits'
-    text: 'Switch it on in Account and devices so one limit counts your time on every device.'
+    text: 'Switch it on in Account and devices so one limit counts your time on every synced device.'
 faq:
   - question: 'How do I sync Respite between devices?'
-    answer: 'Install the latest Respite on each device, then sign in with the same Google or Apple account on all of them. In the phone apps, sign-in is under You, Account and devices. A free account syncs one device; Respite Plus syncs all of them. Changes appear within moments of being online.'
+    answer: 'Install the latest Respite on each device, then sign in with the same Google or Apple account on all of them. In the phone apps, sign-in is under You, Account and devices. A free account syncs one device; Respite Plus syncs up to 5 devices. Changes appear within moments of being online.'
   - question: 'Why is my second device not syncing?'
     answer: 'Most often it is because the account is free, and a free account syncs one device. The second device then shows that sync is paused. Upgrade to Respite Plus to sync both, or move the single slot to the device you use most. Also check that you signed in with the same account on each.'
   - question: 'Which limits win when I sign in on a second device?'
@@ -58,7 +58,7 @@ You have Respite on your phone and want the same limits on your laptop, or you h
 
 A free account syncs **one device**. When you sign in on a second device, Respite pauses sync there and shows it. You have two choices:
 
-- **Upgrade to Respite Plus**, bought in the iPhone or Android app, and all devices sync.
+- **Upgrade to Respite Plus**, bought in the iPhone or Android app, and up to 5 devices sync.
 - **Move the slot** to the device you want, which free accounts can do about once a week.
 
 ## How do I match iPhone apps with my other devices?

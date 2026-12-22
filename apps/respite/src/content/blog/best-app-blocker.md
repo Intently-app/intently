@@ -63,12 +63,12 @@ Cold Turkey takes blocking seriously. In its strictest mode, you literally canno
 **Strengths:** Nearly impossible to bypass, one-time purchase, scheduling, allowlists
 **Weaknesses:** Desktop-focused, aggressive approach can feel oppressive, no mobile app for direct phone blocking
 
-### Opal — Best iOS-Focused Blocker
+### Opal — Best for Polished Focus Sessions
 
-**Platforms:** iOS
+**Platforms:** iPhone, Android, Mac
 **Price:** Free basic; Opal Pro (around $100/year)
 
-Opal provides session-based blocking for iPhone with a polished interface. Create focus sessions that block distracting apps, with options for gentle reminders or hard blocks.
+Opal provides session-based blocking with a polished interface. Create focus sessions that block distracting apps, with options for gentle reminders or hard blocks.
 
 **Strengths:** Beautiful iOS-native design, group blocking sessions, usage insights, Deep Focus mode
 **Weaknesses:** iOS only, premium pricing for full features, subscription model
@@ -144,8 +144,8 @@ One Sec shows a breathing exercise before opening selected apps. The pause creat
 
 ### ScreenZen
 
-**Platforms:** iOS, Android
-**Price:** Free with optional premium
+**Platforms:** iPhone, Android, Mac, Windows
+**Price:** Free (donations)
 
 ScreenZen uses a "take a breath" countdown before app launches. Simple, consistent, with streak tracking built in.
 

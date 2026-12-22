@@ -89,12 +89,12 @@ These are the tools Claude sees. Claude chooses between them; you just ask.
 
 | Tool | What it gives Claude |
 |---|---|
-| `get_account` | Your plan, your devices and when Claude was connected. Works on a free account. |
-| `get_usage` | Minutes per app or per day for up to 92 days, merged across your devices, with opens and longest session where recorded. |
-| `get_insights` | A period compared with the one before: top apps, busiest and lightest day, limits kept, walk-aways, your first-week baseline. |
-| `list_limits` | Your per-app daily limits and blocking schedules. |
-| `list_events` | Individual sessions, or the moments Respite interrupted you at a limit and what you chose. |
-| `get_progress` | Acorns, XP, streak, streak freezes, quests and your league tier. Never other people. |
+| `respite_get_account` | Your plan, your devices and when Claude was connected. Works on a free account. |
+| `respite_get_usage` | Minutes per app or per day for up to 92 days, merged across your devices, with opens and longest session where recorded. |
+| `respite_get_insights` | A period compared with the one before: top apps, busiest and lightest day, limits kept, walk-aways, your first-week baseline. |
+| `respite_list_limits` | Your per-app daily limits and blocking schedules. |
+| `respite_list_events` | Individual sessions, or the moments Respite interrupted you at a limit and what you chose. |
+| `respite_get_progress` | Acorns, XP, streak, streak freezes, quests and your league tier. Never other people. |
 
 Two resources, `respite://today` and `respite://week`, hold ready-made summaries. Resources only read. If a device did not record something, the answer leaves it out rather than inventing it, and Claude is told to say so.
 
@@ -104,7 +104,7 @@ Start with one broad question, then narrow:
 
 > How did my screen time this week compare with last week? Which three apps changed most, and on which days?
 
-Claude should call `get_insights`, then maybe `get_usage` for the days. Then try the questions that dashboards bury:
+Claude should call `respite_get_insights`, then maybe `respite_get_usage` for the days. Then try the questions that dashboards bury:
 
 - "Did I stay inside my limits? Which limit do I break most, and is it a particular weekday?"
 - "When Respite paused me, how often did I walk away? Which app am I worst at?"
@@ -132,7 +132,7 @@ When Claude calls a Respite tool, the result becomes part of your conversation, 
 - **Claude does not mention Respite.** Check the connector is switched on in this chat, and say "use my Respite data" in your question.
 - **"This needs Respite Plus."** The connection is fine; the plan is not. Upgrade in the app, then ask again.
 - **"Does not have the permission."** Disconnect and reconnect. If you want Claude to make limits stricter, tick "Also let it make my limits stricter" on the approval page.
-- **Empty or small numbers.** Check sync is on and the device has synced recently. `get_account` shows each device and when it was last seen.
+- **Empty or small numbers.** Check sync is on and the device has synced recently. `respite_get_account` shows each device and when it was last seen.
 - **The sign-in page will not load.** Use a normal browser window and allow cookies for the sign-in page.
 
 ## Next step

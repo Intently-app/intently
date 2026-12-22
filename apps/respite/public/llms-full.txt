@@ -12,7 +12,7 @@ Respite: Screen Time Control is a free screen time app for Android, iPhone, Chro
 - Limits: daily limits per app, website or category, with a lock once today's time is used (refreshes at midnight). Reels and Shorts blocking on Android, Chrome and Firefox. Home screen widgets on Android.
 - Price: free, no ads. Free includes the pause, usage tracking, app, website and category limits, 1 schedule, focus sessions up to 25 minutes, the game layer and sync for one device. Respite Plus (optional) adds sync on up to 5 devices, unlimited schedules, focus sessions up to 90 minutes, richer insights, bring your own AI, and on iPhone a Live Activity and Control Center control. Plus is bought in the iPhone or Android app; the extension uses the account's Plus. At the time of writing: $4.99 a month, $29.99 a year with a one-week free trial, $59.99 lifetime; the stores set prices and they vary by country.
 - Account: optional (Google or Apple sign-in), needed only for sync, Plus on several devices and the game layer.
-- Game layer (free, iPhone and Android): acorns, daily quests, streak milestones, streak freezes, a shop, friends and weekly leagues.
+- Game layer (free, iPhone, Android, Chrome and Firefox; needs a free sign-in): acorns, daily quests, streak milestones, streak freezes, a shop, friends and weekly leagues.
 - You cannot type your own pause messages in the app, and there is no journaling feature. A connected AI can add short pause messages (see below).
 
 ## Bring your own AI (MCP)
@@ -21,22 +21,24 @@ Respite hosts a remote MCP server at https://respite-api.liveintently.app/mcp. Y
 
 To our knowledge Respite is the first mobile screen time app with a built-in MCP server (November 2026). It is not the only screen time or blocking product with MCP: LockIn MCP (lockinmcp.com) is a desktop-centric website blocker driven by your AI, and community MCP servers exist for Mac Screen Time, RescueTime and ActivityWatch.
 
-### Read tools (default access, Respite Plus except get_account)
+### Read tools (default access, Respite Plus except respite_get_account)
 
 | Tool | What it returns |
 |---|---|
-| get_account | Email, plan (plus or free), devices, when the AI was connected. Works on the free plan. |
-| get_usage | Minutes per app, per day, or per app and day, for up to 92 days, merged across the person's synced devices; optional per-device breakdown. |
-| get_insights | A period against the previous period of equal length: totals, top apps with changes, busiest and lightest day, time-of-day pattern, limits kept, how often the person walked away from a limit prompt, first-week baseline. |
-| list_limits | Per-app daily limits (lock, reels blocking, intervention style, streaks) and blocking schedules. |
-| list_events | Raw sessions or pauses, newest first, with what the person chose at each pause; paginated. |
-| list_intentions | The reasons the person gave for continuing past a pause (a task, a break, habit). |
-| get_progress | Acorns, XP and level, streak, streak freezes, quests, owned items, recent ledger, league tier and rank (never other people). |
-| get_block_status | What is blocked right now: an AI-started focus session, approved unblocks, each limited app's state today. |
-| list_pause_messages | The short messages AIs added to the pauses. |
-| get_guidelines | Respite's fixed rules for AIs plus this connection's permissions, plan and change budget. |
+| respite_get_account | Email, plan (plus or free), devices, when the AI was connected. Works on the free plan. |
+| respite_get_usage | Minutes per app, per day, or per app and day, for up to 92 days, merged across the person's synced devices; optional per-device breakdown. |
+| respite_get_insights | A period against the previous period of equal length: totals, top apps with changes, busiest and lightest day, time-of-day pattern, limits kept, how often the person walked away from a limit prompt, first-week baseline. |
+| respite_list_limits | Per-app daily limits (lock, reels blocking, intervention style, streaks) and blocking schedules. |
+| respite_list_events | Raw sessions or pauses, newest first, with what the person chose at each pause; paginated. |
+| respite_list_intentions | The reasons the person gave for continuing past a pause (a task, a break, habit). |
+| respite_get_progress | Acorns, XP and level, streak, streak freezes, quests, owned items, recent ledger, league tier and rank (never other people). |
+| respite_get_block_status | What is blocked right now: an AI-started focus session, approved unblocks, each limited app's state today. |
+| respite_list_pause_messages | The short messages AIs added to the pauses. |
+| respite_get_guidelines | Respite's fixed rules for AIs plus this connection's permissions, plan and change budget. |
 
 Resources: respite://today and respite://week (ready-made summaries), respite://timeline (every pause of the last 7 days and what the person chose).
+
+Prompts (ready-made starts, in AI apps that show MCP prompts): weekly_review, plan_focus_block, set_up_limits, why_do_i_open.
 
 ### Opt-in tools (Respite Plus)
 
@@ -44,17 +46,17 @@ Resources: respite://today and respite://week (ready-made summaries), respite://
 
 | Tool | What it does |
 |---|---|
-| set_limit | Add or lower a per-app daily limit; applies at once and syncs to the person's devices. Raising a limit becomes a request instead. |
-| remove_limit | Always becomes a request for the person to approve. |
-| add_schedule | Adds a blocking schedule; applies at once. |
-| remove_schedule | Always becomes a request for the person to approve. |
-| start_focus_session | Blocks the chosen apps (or all tracked apps) for 5 to 180 minutes on all the person's devices; applies at once. |
-| stop_focus_session | Ending an AI-started session early is always a request. |
-| request_unblock | Asks to unblock one app for 5 to 30 minutes; always a request. |
-| list_changes | The AI's changes and pending requests. |
-| undo_change | Undo one of its own logged changes. |
+| respite_set_limit | Add or lower a per-app daily limit; applies at once and syncs to the person's devices. Raising a limit becomes a request instead. |
+| respite_remove_limit | Always becomes a request for the person to approve. |
+| respite_add_schedule | Adds a blocking schedule; applies at once. |
+| respite_remove_schedule | Always becomes a request for the person to approve. |
+| respite_start_focus_session | Blocks the chosen apps (or all tracked apps) for 5 to 180 minutes on all the person's devices; applies at once. |
+| respite_stop_focus_session | Ending an AI-started session early is always a request. |
+| respite_request_unblock | Asks to unblock one app for 5 to 30 minutes; always a request. |
+| respite_list_changes | The AI's changes and pending requests. |
+| respite_undo_change | Undo one of its own logged changes. |
 
-"Add short messages to my pauses" option: add_pause_message (a short "note from" the AI on the launch pause, for chosen apps or all, at most 10 in total) and remove_pause_message. The person can remove any message in the app.
+"Add short messages to my pauses" option: respite_add_pause_message (a short "note from" the AI on the launch pause, for chosen apps or all, at most 10 in total) and respite_remove_pause_message. The person can remove any message in the app.
 
 Rules: tightening applies immediately. Loosening (raising or removing a limit, removing a schedule, ending a focus session early, unblocking an app) never applies on its own; it becomes a request the person approves or declines in the Respite app under You › Connected AI. Requests expire after 7 days. Every AI change is logged (which AI, what changed, before and after, the reason the AI gave) and the log is kept 90 days. At most 30 changes per connection per hour. Guide: https://respite.liveintently.app/blog/let-ai-change-your-limits/
 

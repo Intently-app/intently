@@ -40,7 +40,7 @@ faq:
 
 Some people want a nudge from a crowd. Others would rather eat glass. Respite's leagues are for the first group, and entirely skippable for the second. This page explains how weekly leagues and friends work, what other people can see about you, and how to step out.
 
-Leagues are part of the [game layer](/blog/introducing-acorns-quests-and-leagues/), which is free on iPhone and Android and needs a free sign-in with Google or Apple. The browser extension does not have them yet.
+Leagues are part of the [game layer](/blog/introducing-acorns-quests-and-leagues/), which is free on iPhone, Android and in the extension for Chrome and Firefox, and needs a free sign-in with Google or Apple.
 
 ## How do weekly leagues work?
 

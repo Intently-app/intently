@@ -58,12 +58,12 @@ If any of that resonates, here's what else is out there.
 
 | App | What it does | Price | Platform |
 |---|---|---|---|
-| **Forest** | Gamified focus timer | Free, with a paid Plus subscription | iOS, Android, Chrome |
+| **Forest** | Gamified focus timer | Free, with a paid Plus subscription | iPhone, Android, Chrome, Firefox |
 | **Flora** | Focus timer with group rooms | Free to start, in-app purchases | iOS, Android |
 | **Respite** | Always-on mindful pause, streaks | Free (optional Plus) | iPhone, Android, Chrome, Firefox |
 | **One Sec** | Breathing pause | Paid | iOS, Android |
-| **ScreenZen** | Countdown delay, open counter | Free | iOS, Android |
-| **Opal** | Hard blocking | Paid | iOS |
+| **ScreenZen** | Countdown delay, open counter | Free | iPhone, Android, Mac, Windows |
+| **Opal** | Hard blocking | Paid | iPhone, Android, Mac |
 
 ## Flora -- Forest's Social Cousin
 

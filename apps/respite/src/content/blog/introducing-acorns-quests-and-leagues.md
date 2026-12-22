@@ -8,7 +8,7 @@ keyTakeaways:
   - 'Acorns reward days kept within limits and walk-aways, never more time in an app.'
   - 'Daily quests, streak milestones, a weekly chest and streak freezes are included.'
   - 'Friends and weekly leagues are optional, and you can hide from leagues at any time.'
-  - 'It is free on iPhone and Android; it needs a free Google or Apple sign-in. The browser extension comes later.'
+  - 'It is free on iPhone and Android; it needs a free Google or Apple sign-in. The browser extension has it too.'
 tags: ['respite', 'announcement', 'acorns', 'quests', 'leagues', 'streaks', 'gamification']
 heroImage: '/images/blog/introducing-acorns-quests-and-leagues.jpg'
 heroImageAlt: 'A treasure chest bursting with acorns, a quest scroll under its lid and a pennant on top, one acorn tumbling free.'
@@ -50,13 +50,13 @@ Because the hard part of cutting back is not the first day; it is the third week
 
 ## Is it really free?
 
-Yes. The game layer is free for everyone, with no ads and no sign-up fee. There is nothing to buy with money in it: acorns are earned, never purchased. [Respite Plus](/blog/respite-plus-whats-included/) is a separate, optional upgrade for syncing across all your devices, unlimited schedules, longer focus sessions and richer insights.
+Yes. The game layer is free for everyone, with no ads and no sign-up fee. There is nothing to buy with money in it: acorns are earned, never purchased. [Respite Plus](/blog/respite-plus-whats-included/) is a separate, optional upgrade for syncing across up to 5 devices, unlimited schedules, longer focus sessions and richer insights.
 
 ## What do I need to play?
 
 A free sign-in with Google or Apple. We keep your acorns on Respite's server, not just on your phone, so your balance, streak and quests stay right if you change phone or use two devices, and so a freeze cannot be spent twice. That is also why you do not need to do anything to "sync" the game. If you have been using Respite without an account, the app shows a single "sign in to earn acorns" card in Journey, and nothing else changes until you tap it.
 
-On the web side of things, the Respite browser extension has the same game pieces built in, but its sign-in arrives in a later extension update, so for now the game is for iPhone and Android.
+The Respite extension for Chrome and Firefox has the same Journey page. Sign in there with the same account, and your acorns, streak and quests are the ones from your phone.
 
 ## How do I try it?
 

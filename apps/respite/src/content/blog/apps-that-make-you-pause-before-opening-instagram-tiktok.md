@@ -43,7 +43,7 @@ It intercepts the opening of an app you chose and puts something in front of it 
 |---|---|---|---|
 | Respite | Short, gentle check-in; leave or continue after a moment. Limits, streaks, free game layer | iPhone, Android, Chrome, Firefox | Free; optional Plus |
 | one sec | Breathing and other interventions; newer versions add on-device reflection | iPhone (an Android version exists) | Free for one app; Pro around $20 a year |
-| ScreenZen | Delay timers and pause prompts; open-rate stats | iPhone, Android | Free |
+| ScreenZen | Delay timers and pause prompts; open-rate stats | iPhone, Android, Mac, Windows | Free |
 | MindPause, Focus Pause, Naze, Mivo, others | Breathing, purpose questions or reflection prompts | Mostly iPhone; Naze is Android | Varies |
 
 For the small indie apps in the last row we have only their store listings to go on, not hands-on tests, so we do not rate them. Treat them as names to try.

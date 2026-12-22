@@ -8,7 +8,7 @@ answer: 'Pick ScreenZen if you want a simple, free countdown delay before apps o
 keyTakeaways:
   - 'Both apps put a short pause before distracting apps instead of blocking them.'
   - 'Both are free to use; each has an optional paid upgrade for extras.'
-  - 'Respite adds an extension for Chrome and Firefox for websites; ScreenZen is mobile only.'
+  - 'Respite adds an extension for Chrome and Firefox for websites; ScreenZen has Mac and Windows apps, and no browser extension that we found.'
   - 'ScreenZen is the lighter choice if you only want a timed delay.'
 section: 'App Comparisons'
 tags: ['respite', 'screenzen', 'screenzen review', 'free screen time app comparison', 'digital wellbeing', 'mindful screen time']
@@ -24,7 +24,7 @@ faq:
   - question: 'Do pause apps work better than hard blockers?'
     answer: 'Many people find a pause easier to live with than a lock, because it keeps the choice with them and gives less reason to hunt for workarounds. Blocking is firmer and suits short, defined stretches. See [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/) for the trade-offs.'
   - question: 'Can I use Respite or ScreenZen on iPhone?'
-    answer: 'Yes, both. ScreenZen is on iOS and Android. Respite is on iPhone through the [App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), on Android, and as an extension for Chrome and Firefox. The iPhone app is built on Apple''s Screen Time API.'
+    answer: 'Yes, both. ScreenZen is on iPhone, Android, Mac and Windows. Respite is on iPhone through the [App Store](https://apps.apple.com/us/app/respite-screen-time-control/id6757760293), on Android, and as an extension for Chrome and Firefox. The iPhone app is built on Apple''s Screen Time API.'
   - question: 'Which is more private: Respite or ScreenZen?'
     answer: 'Respite needs no account for core features, and your usage history stays on your device unless you turn on sync by signing in. ScreenZen is also light on data, but check its privacy policy for what it collects. Both are friendlier than most screen time tools.'
 ---
@@ -35,7 +35,7 @@ If hard blockers have not worked for you, Respite and ScreenZen are two free app
 
 | | Respite | ScreenZen |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome, Firefox | iOS, Android |
+| Platforms | iPhone, Android, Chrome, Firefox | iPhone, Android, Mac, Windows |
 | Price model | Free; optional Plus for sync and extras | Free core; optional paid extras |
 | Approach | A short, gentle pause before chosen apps and sites | A countdown delay before chosen apps |
 | Account | Optional; sign in only for sync | Check app listing |
@@ -47,7 +47,7 @@ If hard blockers have not worked for you, Respite and ScreenZen are two free app
 
 **Choose ScreenZen if** you want the lightest setup: pick your apps, pick a delay, done. It is free on both iOS and Android and barely gets in the way.
 
-**Choose Respite if** you want to see how your habits change over time, use daily limits and timers, keep streaks, or extend the same pause to websites on your computer.
+**Choose Respite if** you want to see how your habits change over time, use daily limits and timers, keep streaks, or put the same pause on single websites in your browser.
 
 ## How does ScreenZen work?
 
@@ -97,7 +97,7 @@ You do not need an account; sign in only if you want sync across devices.
 
 - **A first-timer who wants the smallest possible experiment:** ScreenZen's countdown takes minutes to set up.
 - **Someone who wants to see change over time:** Respite's history and streaks give feedback.
-- **A person who spends evenings on a laptop:** Respite's extension for Chrome and Firefox covers websites; ScreenZen is mobile only.
+- **A person who spends evenings on a laptop:** Respite's extension for Chrome and Firefox puts the pause on websites; ScreenZen has apps for Mac and Windows.
 - **A household with an old phone and a new one:** either app works, but Respite's optional sync helps across devices if you sign in.
 
 ## What are the honest trade-offs?

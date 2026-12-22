@@ -20,7 +20,7 @@ faq:
   - question: 'Why does loosening a limit need approval?'
     answer: 'Because the risk is asymmetric. If an AI makes a limit stricter, the worst outcome is that you are blocked sooner than you wanted, which you can reverse. If it loosens one, it could undo the very protection you set up, perhaps at 11 pm. Requiring your approval keeps that decision with you.'
   - question: 'Can I undo what an AI changed?'
-    answer: 'Yes. Every change is logged with which AI made it, what changed, the before and after, and the reason the AI gave, and the log is kept for 90 days. An AI can undo its own changes with undo_change, and you can ask it to list them with list_changes.'
+    answer: 'Yes. Every change is logged with which AI made it, what changed, the before and after, and the reason the AI gave, and the log is kept for 90 days. An AI can undo its own changes with respite_undo_change, and you can ask it to list them with respite_list_changes.'
   - question: 'How do I let my AI make changes if I connected it earlier?'
     answer: 'Connections made before this update stay read-only. Disconnect Respite in your AI app''s connector settings, add it again, and tick "Also let it make my limits stricter" on the approval page.'
   - question: 'Where do I approve requests?'
@@ -62,7 +62,7 @@ It cannot change your pause or intervention messages or your custom rules (plann
 
 ## Which tools does it use?
 
-`set_limit`, `add_schedule`, `remove_limit`, `remove_schedule`, `list_changes` and `undo_change`, alongside the read tools. The full list is on [AI and screen time](/ai/).
+`respite_set_limit`, `respite_add_schedule`, `respite_remove_limit`, `respite_remove_schedule`, `respite_list_changes` and `respite_undo_change`, alongside the read tools. The full list is on [AI and screen time](/ai/).
 
 ## Related articles
 

@@ -4,11 +4,11 @@ description: 'Respite vs Opal compared: a free mindful pause versus a paid app b
 pubDate: 2026-01-16
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Pick Opal if you are on iPhone, want strong scheduled blocking for a deadline or exam period, and are happy to pay around $100 a year. Pick Respite if you want a free, gentler pause before the apps you choose, with usage tracking and streaks, on iPhone, Android, Chrome and Firefox. Respite nudges you; Opal locks apps.'
+answer: 'Pick Opal if you want strong scheduled blocking for a deadline or exam period, and are happy to pay around $100 a year. Pick Respite if you want a free, gentler pause before the apps you choose, with usage tracking and streaks, on iPhone, Android, Chrome and Firefox. Respite nudges you; Opal locks apps.'
 keyTakeaways:
   - 'Opal blocks apps on a schedule; Respite adds a short pause and lets you decide.'
   - 'Opal Pro costs around $100 a year for full features; Respite is free, with an optional Plus for sync.'
-  - 'Respite covers iPhone, Android, Chrome and Firefox; Opal is built around iPhone.'
+  - 'Respite covers iPhone, Android, Chrome and Firefox; Opal is on iPhone, Android and Mac, with no browser extension that we found.'
   - 'Opal is deeper on focus sessions and scheduled blocking; Respite is lighter and needs no account.'
 section: 'App Comparisons'
 tags: ['respite', 'opal', 'screen time app', 'app comparison', 'digital wellbeing', 'productivity']
@@ -16,7 +16,7 @@ heroImage: '/images/blog/respite-vs-opal.jpg'
 heroImageAlt: 'A castle drawbridge raised by a handless clock tower beside a row of stepping stones across a sunlit stream.'
 faq:
   - question: 'Which is better: Respite or Opal?'
-    answer: 'Neither is better for everyone. Opal is better if you want firm scheduled blocking and focus sessions on iPhone and accept a paid subscription. Respite is better if you want a free, gentler pause before the apps you pick, usage tracking and streaks, and coverage across iPhone, Android, Chrome and Firefox. Many people prefer a pause; some need a lock.'
+    answer: 'Neither is better for everyone. Opal is better if you want firm scheduled blocking and focus sessions and accept a paid subscription. Respite is better if you want a free, gentler pause before the apps you pick, usage tracking and streaks, and coverage across iPhone, Android, Chrome and Firefox. Many people prefer a pause; some need a lock.'
   - question: 'Is Opal free?'
     answer: 'Opal has a limited free plan, but most of its useful features sit behind a paid subscription that has cost around $100 a year at the time of writing (also sold monthly or as a lifetime plan). Respite is free to use, with an optional Respite Plus upgrade that adds sync across devices and extras.'
   - question: 'Is there a free alternative to Opal?'
@@ -35,7 +35,7 @@ Respite and Opal both want you to use your phone less, but they take opposite ro
 
 | | Respite | Opal |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome, Firefox | iPhone |
+| Platforms | iPhone, Android, Chrome, Firefox | iPhone, Android, Mac |
 | Price model | Free; optional Plus for sync and extras | Limited free plan; paid subscription (around $100 a year at the time of writing) |
 | Approach | A short pause before chosen apps and sites | Scheduled blocking and focus sessions |
 | Account | Optional; sign in only for sync | Account created during setup |
@@ -47,7 +47,7 @@ Respite and Opal both want you to use your phone less, but they take opposite ro
 
 **Choose Respite if** you want to try something free, you respond better to awareness than restriction, you use Android, Chrome or Firefox as well as iPhone, or you have tried blocking before and found yourself hunting for workarounds.
 
-**Choose Opal if** you need hard limits for a specific stretch, you are on iPhone, you like a polished focus-session tool, and you are happy to pay for it.
+**Choose Opal if** you need hard limits for a specific stretch, you like a polished focus-session tool, and you are happy to pay for it.
 
 ## How does Opal work?
 
@@ -101,7 +101,7 @@ No account is needed unless you want sync.
 - **A student in exam week** who needs the phone out of reach from 9 to 5: Opal's scheduled blocking fits.
 - **A professional who wastes ten minutes here and there** rather than whole afternoons: a pause tackles that pattern better.
 - **Someone who has tried blockers and kept disabling them:** Respite's softer approach may last longer, and it costs nothing to find out.
-- **A person who wants to stay on one platform:** if you are iPhone only and love Opal's design, there is no pressure to switch.
+- **A person who is happy with what they have:** if you already use Opal and love its design, there is no pressure to switch.
 
 ## What are the honest trade-offs?
 

@@ -1,10 +1,10 @@
 ---
 title: 'Respite Plus: Everything That Is Included, and What Is Free'
-description: 'What Respite Plus includes and costs: sync across all devices, unlimited schedules, longer focus sessions and richer insights. Free vs Plus compared.'
+description: 'What Respite Plus includes and costs: sync across up to 5 devices, unlimited schedules, longer focus sessions and richer insights. Free vs Plus compared.'
 pubDate: 2026-11-03
 updatedDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Respite Plus is the optional upgrade for Respite. It adds sync across all your devices, unlimited schedules, focus sessions longer than 25 minutes, richer insights, and on iPhone a Live Activity and Control Center control. At the time of writing it costs $4.99 a month, $29.99 a year with a one-week free trial, or $59.99 once for lifetime. Respite itself stays free.'
+answer: 'Respite Plus is the optional upgrade for Respite. It adds sync across up to 5 devices, unlimited schedules, focus sessions longer than 25 minutes, richer insights, and on iPhone a Live Activity and Control Center control. At the time of writing it costs $4.99 a month, $29.99 a year with a one-week free trial, or $59.99 once for lifetime. Respite itself stays free.'
 keyTakeaways:
   - 'Free keeps the pause, website and app limits, usage tracking, 1 schedule, 25-minute focus and the game.'
   - 'Plus adds multi-device sync, unlimited schedules, longer focus sessions and richer insights.'
@@ -16,13 +16,13 @@ heroImage: '/images/blog/respite-plus-whats-included.jpg'
 heroImageAlt: 'A layered cake with big blue lower tiers and a small orange acorn-topped tier, a full slice cut on a plate.'
 faq:
   - question: 'What is Respite Plus?'
-    answer: 'Respite Plus is the optional paid upgrade for Respite. It adds sync across all your devices, unlimited schedules, focus sessions longer than 25 minutes and richer insights, plus a Live Activity and Control Center control on iPhone. Everything else in Respite, including the pause, limits and the game, is free.'
+    answer: 'Respite Plus is the optional paid upgrade for Respite. It adds sync across up to 5 devices, unlimited schedules, focus sessions longer than 25 minutes and richer insights, plus a Live Activity and Control Center control on iPhone. Everything else in Respite, including the pause, limits and the game, is free.'
   - question: 'How much does Respite Plus cost?'
     answer: 'At the time of writing, Respite Plus is $4.99 a month, $29.99 a year with a one-week free trial, or $59.99 once for lifetime. Prices are set by the app stores and can vary by country, so the price shown in the app when you buy is the one that counts.'
   - question: 'Is Respite free without Plus?'
     answer: 'Yes. Free Respite includes the pause before apps, website and category limits, usage tracking, one schedule, focus sessions up to 25 minutes and the whole game layer (acorns, quests, freezes, shop, friends and leagues), with no ads. Plus only adds the extras listed here.'
   - question: 'Do I need an account to buy Respite Plus?'
-    answer: 'No. You can buy Plus in the iPhone or Android app without signing in, and the local features unlock straight away. To sync Plus across your other devices, sign in with Google or Apple; your purchase then follows you. Sign-in is also needed for the game, which is free.'
+    answer: 'No. You can buy Plus in the iPhone or Android app without signing in, and the local features unlock straight away. To use Plus on your other devices (up to 5 in total), sign in with Google or Apple; your purchase then follows you. Sign-in is also needed for the game, which is free.'
   - question: 'Can I use Respite Plus on the browser extension?'
     answer: 'The extension does not sell anything. It uses your account''s Plus once you are signed in. Buy Plus on iPhone or Android, then sign in to the extension with the same account.'
   - question: 'What happens to my schedules if Plus ends?'
@@ -33,7 +33,7 @@ Respite is free: the pause, your limits, your usage and the whole game layer cos
 
 ## What is in Respite Plus?
 
-- **Sync across all your devices.** One set of limits, one streak and one history across your phone, tablet and browser, with one sign-in.  A free account syncs one device; Plus lifts that limit.
+- **Sync across up to 5 devices.** One set of limits, one streak and one history across your phone, tablet and browser, with one sign-in. A free account syncs one device; Plus syncs up to 5.
 - **Unlimited schedules.** Block apps on a timetable, such as bedtime, work hours or mornings. Free has one. See [how to schedule app blocking](/blog/schedule-app-blocking-iphone-android/).
 - **Focus sessions longer than 25 minutes.** Free sessions stop at 25 minutes. Plus goes up to 90 minutes.
 - **Richer insights.** Free shows today with your apps and limits. Plus adds the weekly and monthly views, trends, and per-app and per-site detail.
@@ -81,7 +81,7 @@ Prices come from the App Store and Google Play and can differ by country and cha
 
 ## Where do I buy it, and do I need an account?
 
-You buy Plus **inside the iPhone or Android app**, from You, then Respite Plus (or from any locked feature). You do not need to sign in to buy, and the local features, such as schedules and longer focus sessions, unlock straight away. To use Plus on your other devices, sign in with Google or Apple; your purchase then follows you. Respite does not sell anything in the browser. The extension uses your account's Plus once you are signed in, and that sign-in is coming in an upcoming extension update.
+You buy Plus **inside the iPhone or Android app**, from You, then Respite Plus (or from any locked feature). You do not need to sign in to buy, and the local features, such as schedules and longer focus sessions, unlock straight away. To use Plus on your other devices, sign in with Google or Apple; your purchase then follows you. Respite does not sell anything in the browser. The extension uses your account's Plus once you sign in to it with the same account.
 
 ## Who is Plus for?
 

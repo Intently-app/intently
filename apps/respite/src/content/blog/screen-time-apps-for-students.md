@@ -99,8 +99,8 @@ It's extreme, and it's desktop-only, so it won't help with your phone. But for e
 | App | Price | How It Works | Platforms | Best Scenario |
 |-----|-------|-------------|-----------|---------------|
 | Respite | Free (optional Plus) | Shows a mindful pause before you open distracting apps | iPhone, Android, Chrome, Firefox | Reducing impulsive phone use throughout the day |
-| Forest | Free + paid Plus | Gamified focus timer -- your tree dies if you leave | iOS, Android, Chrome | Dedicated 25-50 min study blocks |
-| ScreenZen | Free | Countdown pause before apps | iOS, Android | A simple free countdown |
+| Forest | Free + paid Plus | Gamified focus timer -- your tree dies if you leave | iPhone, Android, Chrome, Firefox | Dedicated 25-50 min study blocks |
+| ScreenZen | Free | Countdown pause before apps | iPhone, Android, Mac, Windows | A simple free countdown |
 | Freedom | ~$40/yr | Blocks apps and sites across devices; can't be overridden | All major platforms | Exam prep, scheduled blocks |
 | Cold Turkey | ~$40 once | Locks your computer to approved apps only | Desktop | Laptop-based distractions during assignments |
 

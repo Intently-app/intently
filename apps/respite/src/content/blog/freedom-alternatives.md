@@ -104,13 +104,13 @@ Rating: 4/5 -- A thoughtful approach that many users find more sustainable than 
 
 ## Best for iOS Blocking: Opal
 
-Platform: iOS | Price: Pro around $100/year
+Platform: iPhone, Android, Mac | Price: Pro around $100/year
 
 If you're on iPhone and want something that feels like Freedom, Opal is the closest you'll get. It's a polished blocking experience with a "focus score," session-based deep work tools, and team features for workplace accountability.
 
 The "Opal Shield" feature provides harder-to-bypass blocking through device management profiles, which genuinely works -- though installing a device management profile is a privacy trade-off you should think about.
 
-The real question with Opal is whether it's worth around $100 a year. That's about two and a half times Freedom's price, and it's iOS-only (no Android, no desktop). The free tier is too limited to be useful. If you're a professional who wants group accountability features and you're committed to the iOS ecosystem, it makes sense. For most people, that price tag is hard to justify for a single-platform tool that still shares Freedom's fundamental limitation: blocking alone doesn't change the underlying habits.
+The real question with Opal is whether it's worth around $100 a year. That's about two and a half times Freedom's price, and it covers iPhone, Android and Mac, but not Windows. The free tier is too limited to be useful. If you're a professional who wants group accountability features , it makes sense. For most people, that price tag is hard to justify for a tool that still shares Freedom's fundamental limitation: blocking alone doesn't change the underlying habits.
 
 Rating: 3.5/5 -- Well-designed but expensive, iOS-only, and philosophically still in the "blocking" camp.
 
@@ -118,7 +118,7 @@ Rating: 3.5/5 -- Well-designed but expensive, iOS-only, and philosophically stil
 
 ## Best Free Delay-Based Tool: ScreenZen
 
-Platform: Android, iOS | Price: Free
+Platform: iPhone, Android, Mac, Windows | Price: Free
 
 ScreenZen's pitch is refreshingly simple: it adds short delays (5-30 seconds) before you can open distracting apps. Nothing gets blocked. You just have to wait -- and that's enough friction to make most impulsive opens feel not worth the effort.
 

@@ -3,18 +3,18 @@ title: 'One Respite Account Across Your Phone and Browser'
 description: 'Respite now syncs limits, streaks and history across Android, iPhone, Chrome and Firefox with one free sign-in. What syncs, what is free, what Plus adds.'
 pubDate: 2026-11-03
 author: 'Respite Team'
-answer: 'Respite now works as one account across Android, iPhone and your browser. Sign in with Google or Apple and your limits, settings and usage history follow you, and limits can count your time on all devices together. A free account syncs one device; Respite Plus syncs all of them. The browser extension now includes sign-in.'
+answer: 'Respite now works as one account across Android, iPhone and your browser. Sign in with Google or Apple and your limits, settings and usage history follow you, and limits can count your time on all devices together. A free account syncs one device; Respite Plus syncs up to 5 devices. The browser extension now includes sign-in.'
 keyTakeaways:
   - 'One free sign-in with Google or Apple links Android, iPhone and the browser extension.'
   - 'Limits can count your total time across all your devices, so a limit means one thing everywhere.'
-  - 'A free account syncs one device; Respite Plus syncs all of them.'
+  - 'A free account syncs one device; Respite Plus syncs up to 5 devices.'
   - 'Signing in is optional; Respite still works fully on one device without an account.'
 tags: ['respite', 'announcement', 'sync', 'cross-device', 'account', 'chrome extension', 'respite plus']
 heroImage: '/images/blog/one-respite-account-phone-and-browser.jpg'
 heroImageAlt: 'A key ring with an acorn fob holding three keys shaped like an Android phone, an iPhone and a browser window.'
 faq:
   - question: 'Does Respite sync between my phone and my computer?'
-    answer: 'Yes, when you sign in. With one Google or Apple account on your Android phone, iPhone and the browser extension, your limits, settings and usage history follow you. A free account syncs one device and Respite Plus syncs all of them. Without an account, each device keeps its own history on that device.'
+    answer: 'Yes, when you sign in. With one Google or Apple account on your Android phone, iPhone and the browser extension, your limits, settings and usage history follow you. A free account syncs one device and Respite Plus syncs up to 5 devices. Without an account, each device keeps its own history on that device.'
   - question: 'Do I need an account to use Respite?'
     answer: 'No. Respite works on one device without signing in: the pause, limits and tracking all run locally. You sign in only for sync, the game layer (acorns and leagues) or Respite Plus. Your usage history stays on your device unless you turn on sync.'
   - question: 'What does Respite sync?'
@@ -46,7 +46,7 @@ No. Respite works on a single device without an account, and it always will. You
 
 A free account syncs **one device**: enough to back up your limits and restore them on a new phone. If you switch phone, you can move the slot to your new device. To avoid a slot bouncing between two devices that are both in use, moves are limited to about once a week unless the old device has gone quiet for two weeks.
 
-**Respite Plus** lifts the limit, so your phone, tablet and browser all sync together. See [Respite Plus: everything that is included](/blog/respite-plus-whats-included/).
+**Respite Plus** raises the limit to 5 devices, so your phone, tablet and browser sync together. See [Respite Plus: everything that is included](/blog/respite-plus-whats-included/).
 
 ## What happens on iPhone?
 

@@ -69,7 +69,7 @@ Rating: 4/5 — The most full-featured free option in this space.
 
 ### ScreenZen — No Frills, Just Friction
 
-**Platform**: Android, iOS | **Price**: Free
+**Platform**: iPhone, Android, Mac, Windows | **Price**: Free
 
 ScreenZen strips the concept down to its simplest form: a countdown timer (5-30 seconds) before you can open an app. No breathing exercises, no motivational prompts. Just a delay that makes you wait.
 

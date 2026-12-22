@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+// Claims that were true once and were corrected in December 2026 (respite-tracker#236, #77).
+const root = new URL('../', import.meta.url);
+const blog = readdirSync(new URL('src/content/blog/', root)).filter((f) => f.endsWith('.md')).map((f) => `src/content/blog/${f}`);
+const lines = [...blog, 'public/llms.txt', 'public/llms-full.txt'].flatMap((file) =>
+	readFileSync(new URL(file, root), 'utf8').split('\n').map((text, i) => ({ at: `${file}:${i + 1}`, text }))
+);
+const hits = (re, skip = () => false) => lines.filter((l) => re.test(l.text) && !skip(l.text)).map((l) => l.at);
+
+test('Respite Plus syncs up to 5 devices, never all of them', () => {
+	assert.deepEqual(hits(/Plus[^.]{0,60}sync\w*[^.]{0,20}\b(all|every)\b[^.]{0,20}(devices?|of them)|Plus syncs (them )?all/i), []);
+});
+
+test('MCP tools carry the respite_ prefix', () => {
+	const bare = /(?<![a-z_])(get_(account|usage|insights|progress|block_status|guidelines)|list_(limits|events|intentions|pause_messages|changes)|(set|remove)_limit|(add|remove)_schedule|(start|stop)_focus_session|request_unblock|undo_change|(add|remove)_pause_message)(?![a-z_])/;
+	// LockIn's own server has a get_block_status too, always listed next to its block_domains.
+	assert.deepEqual(hits(bare, (t) => t.includes('block_domains')), []);
+});
+
+test('Opal and ScreenZen are not described as phone-only', () => {
+	assert.deepEqual(hits(/ScreenZen (is|:) mobile only|Opal is (iPhone|iOS)-only|\*\*Opal\*\*[^\n]*\| (iOS|iPhone) \||\*\*ScreenZen\*\*[^\n]*\| iOS, Android \|/i), []);
+});
