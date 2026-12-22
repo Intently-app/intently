@@ -122,7 +122,7 @@ The full list, from strict to gentle, is in [best app blockers](/blog/best-app-b
 
 That tells you something. A block is good at protecting time you planned. It is bad at the thirty small opens you never decided to make, and you will switch it off to get to the one that matters.
 
-For those, put a pause in front of the app instead. **Respite** is our free app for this. You pick the apps one by one, Apple's Screen Time screen appears before they open, and you decide. You can add a daily limit; when it runs out, the app is locked until midnight; after a short wait you can still take a few more minutes. It needs no account unless you want sync.
+For those, put a pause in front of the app instead. **Respite** is our free app for this. You pick the apps one by one, Apple's Screen Time screen appears before they open, and you decide. You can also give an app a daily limit. Choose "Lock at my limit" for it, and the app is locked until midnight once the time is used; a few more minutes then take a short wait. It needs no account unless you want sync.
 
 A pair that works for many people: a schedule for the night, a pause for the day.
 

@@ -72,9 +72,9 @@ You give up Opal's design and its reports. We found no browser extension. If the
 
 **Runs on**: iPhone, Android, Chrome, Firefox | **Price**: Free (optional Plus upgrade)
 
-Opal and Respite step in at different moments. An Opal rule works during a session, on a schedule, or once you use up a time or a number of opens. Respite, which we make, starts when your thumb lands on the app: a short pause, then you decide.
+Opal and Respite step in at different moments. An Opal rule works through sessions, schedules, and limits on time or opens. Respite, which we make, starts with the moment your thumb lands on the app: a short pause, then you decide.
 
-That suits you if you open apps without meaning to. For an app that takes too much time, add a daily limit; when it runs out, the app is locked until midnight; after a short wait you can still take a few more minutes. In Chrome and Firefox it covers websites as well.
+That suits you if you open apps without meaning to. An app that takes too much time can have a daily limit. Choose "Lock at my limit" for it, and the app is locked until midnight once the time is used; a few more minutes then take a short wait. In Chrome and Firefox it covers websites as well.
 
 For set hours, use a schedule or a focus session: while one runs, there is no "continue" button. One schedule and sessions of up to 25 minutes are free.
 
