@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy for Respite for Chrome and Firefox
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 > **Updated 22 December 2026.** This version says what our server keeps for each Respite Plus purchase, renewal and refund: the store, product, country, price in US dollars and time.

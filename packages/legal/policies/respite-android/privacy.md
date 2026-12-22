@@ -1,13 +1,13 @@
 ---
 title: Privacy Policy for Respite (Android)
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 > **Updated 22 December 2026.** This version says what our server keeps for each Respite Plus purchase, renewal and refund: the store, product, country, price in US dollars and time.
 
 Respite helps you notice and cut back on compulsive app use by showing a short
 pause before the apps you choose. This policy explains what the Android app collects, why, and
-where it goes. The [Chrome extension](/privacy/chrome/) has its own policy, and so does the iPhone and
+where it goes. The [extension for Chrome and Firefox](/privacy/chrome/) has its own policy, and so does the iPhone and
 iPad app ([Respite for iPhone](/privacy/)).
 
 **Developer:** MD Sadakat Hussain Fahad, publishing as Intently ·
@@ -99,13 +99,13 @@ While you are signed in and sync is on, Respite uploads to our server:
 
 **App names and websites.** Apps are identified by their **Android package name** (for example
 `com.instagram.android`), or by an ID from our app catalogue once it knows the app, so the same
-app can be recognised on your iPhone and in Chrome. A website you limit is identified by its
+app can be recognised on your iPhone and in your browser. A website you limit is identified by its
 domain (for example `example.com`). Each goal also carries the **name** your phone shows for the
 app (for example "Instagram"). Respite looks apps up in the catalogue by sending it the package
 name. Categories you track (such as "Social") are not uploaded.
 
 When you have **Respite Plus**, your other devices' data (for example, your minutes on iPhone or in
-Chrome) is stored on our server and shown on all your signed-in devices. Without Plus, one device
+your browser) is stored on our server and shown on all your signed-in devices. Without Plus, one device
 syncs, which is enough to back up and restore.
 
 Our server runs on **Cloudflare** (Workers and D1 database). Data is encrypted in transit

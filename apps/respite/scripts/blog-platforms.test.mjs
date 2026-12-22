@@ -57,18 +57,23 @@ test("every Respite platform list names iPhone, Android, Chrome and Firefox", ()
  * Sentences (or table rows) about Respite that name Chrome, or Android next to iPhone, but not Firefox. A sentence is about Respite when
  * it says so, or when it describes a phone-and-browser app under no other app's heading and names no other app.
  */
-const OTHERS = /freedom|forest|flowbuddy|one sec|screenzen|opal|clearspace|refocus|brick|stayfocusd|leechblock|blocksite|cold turkey|stayfree|actiondash|unhook|news feed|lockin|digital wellbeing|screen time (is|has|covers)|socratic|rescuetime/i;
-const OTHERS_SPLIT = new RegExp(OTHERS.source.replace(/\(is\|has\|covers\)/, "(?:is|has|covers)"), "i");
+const OTHERS = /freedom|forest|flowbuddy|one sec|screenzen|opal|clearspace|refocus|brick|stayfocusd|leechblock|blocksite|cold turkey|stayfree|actiondash|unhook|news feed|lockin|socratic|rescuetime/i;
+const RESPITE_LIST = /\b(iPhone, Android|Android, iPhone|iPhone and Android|Android and iPhone),?( and| or)? Chrome\b/;
 export function withoutFirefox(lines) {
 	const found = [];
 	let heading = "";
 	lines.forEach((line, i) => {
 		if (/^#+ /.test(line)) heading = line;
-		if (/^(tags|heroImage|title|description):/.test(line) || /^#+ /.test(line)) return;
+		if (/^(tags|heroImage):/.test(line)) return;
 		for (const s of line.replace(/\]\([^)]*\)/g, "]").split(/(?<=[.!?])\s+/)) {
+			// The list itself, in any order: posts write it this way only for Respite ("iOS, Android, Chrome" is other apps).
+			if (RESPITE_LIST.test(s) && !/firefox/i.test(s)) {
+				found.push({ at: i + 1, text: s.trim() });
+				continue;
+			}
 			// Next to another app: only what follows "Respite", up to that app's name.
 			if (OTHERS.test(s)) {
-				const parts = s.split(/\brespite\b/i).slice(1).map((part) => part.split(OTHERS_SPLIT)[0]);
+				const parts = s.split(/\brespite\b/i).slice(1).map((part) => part.split(OTHERS)[0]);
 				if (parts.some((part) => /\bchrome\b/i.test(part) && !/firefox/i.test(part))) found.push({ at: i + 1, text: s.trim() });
 				continue;
 			}
@@ -97,10 +102,13 @@ test("the sentence check catches prose, bullets, answers and linked rows, and le
 		"answer: 'Pick Respite for a free pause on iPhone, Android and Chrome.'",
 		"| [Respite](/download/) | Free | iPhone, Android, Chrome |",
 		"On Android and Chrome the pause rotates questions.",
+		"description: 'Free screen time apps for iPhone, Android and Chrome'",
+		"Respite is a free digital wellbeing app for iPhone, Android, Chrome.",
 		"The best are Forest (a timer), Respite (free, on iPhone, Android and Chrome) and ScreenZen.",
 	];
 	for (const s of caught) assert.equal(withoutFirefox([s]).length, 1, s);
-	for (const s of ["Freedom covers iPhone, Android and Chrome.", "Respite is on iPhone, Android, Chrome and Firefox."]) assert.equal(withoutFirefox([s]).length, 0, s);
+	for (const s of ["Freedom covers iOS, Android and Chrome.", "Respite is on iPhone, Android, Chrome and Firefox."]) assert.equal(withoutFirefox([s]).length, 0, s);
+	assert.equal(withoutFirefox(["### Cold Turkey", "It is free on iPhone, Android and Chrome."]).length, 1);
 	assert.equal(withoutFirefox(["### Forest", "Free | iOS, Android, Chrome"]).length, 0);
 });
 

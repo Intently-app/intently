@@ -40,7 +40,7 @@ But the extension is showing its age. The interface hasn't had a major refresh i
 
 ## Which extensions are the best StayFocusd alternatives?
 
-### Respite for Chrome — Mindful Awareness, Not Blocking
+### Respite for Chrome and Firefox — Mindful Awareness, Not Blocking
 
 **Price**: Free (optional Plus upgrade for sync) | **Approach**: Mindful pause before sites load
 
