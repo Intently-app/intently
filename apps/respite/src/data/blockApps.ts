@@ -129,7 +129,7 @@ export const BLOCK_APPS: BlockApp[] = [
 			"TikTok's limit lives inside TikTok. The person who set it can switch it off in the same menu.",
 		],
 		respite: {
-			line: 'A short pause each time TikTok opens, so scrolling is a choice. Set a daily limit and TikTok locks until midnight once it is used.',
+			line: 'A short pause each time TikTok opens, so scrolling is a choice. Set a daily limit, and once it is used, TikTok locks until midnight unless you wait for a few more minutes.',
 			shots: [
 				{ slug: '3d-pause-tiktok', title: 'A pause before TikTok', line: 'Do something else, or continue on purpose.' },
 				{ slug: '3d-limitsheet', title: 'A daily limit', line: 'Pick the minutes. When they run out, TikTok locks.' },
@@ -178,7 +178,7 @@ export const BLOCK_APPS: BlockApp[] = [
 			"Instagram's daily limit doesn't lock anything. Treat it as a clock, not a door.",
 		],
 		respite: {
-			line: 'A pause before Instagram opens, a daily limit that locks it until midnight, and on Android, optional Reels blocking.',
+			line: 'A pause before Instagram opens, a daily limit that locks it once the time is used, and on Android, optional Reels blocking.',
 			shots: [
 				{ slug: 'pause-android', title: 'A pause before Instagram', line: 'Do something else, or continue on purpose.' },
 				{ slug: 'limits-android', title: 'Limits you can see', line: 'Minutes left today, per app.' },
@@ -324,9 +324,9 @@ export const BLOCK_APPS: BlockApp[] = [
 			'**x.com** in a browser can skip an app limit. Cover the site too.',
 		],
 		respite: {
-			line: 'A pause before X opens and a daily limit. When the time is used, X locks until midnight.',
+			line: 'A pause before X opens and a daily limit. When the time is used, X locks, and more time takes a wait.',
 			shots: [
-				{ slug: 'limits-android', title: 'Locked until midnight', line: "When today's time is used, X stays shut." },
+				{ slug: 'limits-android', title: 'Locked until midnight', line: "When today's time is used, X locks. More takes a wait." },
 				{ slug: 'pause-ios', title: 'A pause on iPhone', line: 'A short check-in before the app opens.' },
 			],
 			chips: ['Pause before X', 'Daily limit', '1 schedule free'],
@@ -372,7 +372,7 @@ export const BLOCK_APPS: BlockApp[] = [
 			'**facebook.com** in a browser can skip an app limit. Cover the site too.',
 		],
 		respite: {
-			line: 'A pause before Facebook opens and a daily limit that locks it until midnight, with Messenger left alone unless you add it.',
+			line: 'A pause before Facebook opens and a daily limit that locks it once the time is used, with Messenger left alone unless you add it.',
 			shots: [
 				{ slug: '3d-pause-facebook', title: 'A pause before Facebook', line: 'Do something else, or continue on purpose.' },
 				{ slug: 'limits-android', title: 'A daily limit', line: 'Minutes left today, per app.' },

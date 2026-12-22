@@ -80,7 +80,7 @@ None of this removes X. It removes the reasons you didn't choose.
 
 The step-by-step version is in [how to block X](/block/x/).
 
-**Limit or pause?** If you open X thirty times a day for two minutes, use a pause. If you open it twice and stay an hour, use a limit. [Respite](/download/) does both, for free. You can pass the pause; on iPhone, the app locks when the limit is used up.
+**Limit or pause?** If you open X thirty times a day for two minutes, use a pause. If you open it twice and stay an hour, use a limit. [Respite](/download/) does both, for free. You can pass the pause. When the limit is used up, the app locks until midnight, and a few more minutes take a wait.
 
 ## Don't forget the browser
 
