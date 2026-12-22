@@ -2,9 +2,9 @@
 import QiraatLayout from '../layouts/QiraatLayout.astro';
 import ArchesHero from '../components/ArchesHero.astro';
 import StoreButton from '../components/StoreButton.astro';
+import Continue from '../components/Continue.astro';
 import Shot from '../components/Shot.astro';
 import { content } from '../content';
-import { FEATURES } from '../data/features';
 import surahs from '../data/quran.json';
 import player from '../assets/shots/player-night.png';
 import wordByWord from '../assets/shots/word-by-word-night.png';
@@ -14,6 +14,15 @@ import homeDawn from '../assets/shots/home-dawn.png';
 import wear from '../assets/shots/wear-now-playing.png';
 
 const popular = [1, 18, 36, 55, 56, 67, 78, 112].map((n) => surahs[n - 1]);
+/** What people come for, in their words, and the page that answers it. */
+const PATHS = [
+	{ want: 'Understand what I hear', how: 'Each word lights up as it is recited, with its meaning under it.', href: '/features/word-by-word-quran/' },
+	{ want: 'Memorise a surah', how: 'Repeat an ayah or a range, slow it down, and see what you have heard.', href: '/features/quran-memorization/' },
+	{ want: 'Listen without internet', how: 'Download a surah once. The text is already in the app.', href: '/features/offline-quran-audio/' },
+	{ want: 'Hear it in Bangla', how: 'Arabic, then the Bangla translation, in one of three voices.', href: '/features/quran-bangla-translation-audio/' },
+	{ want: 'Listen from my watch', how: 'A full player for Wear OS that works without your phone.', href: '/features/quran-wear-os/' },
+	{ want: 'Take a few quiet minutes', how: 'Reels: short, complete passages, with no likes and no music.', href: '/features/quran-reels/' },
+];
 const faqLd = {
 	'@type': 'FAQPage',
 	mainEntity: content.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -22,6 +31,27 @@ const faqLd = {
 
 <QiraatLayout title="Qira'at" description={content.subhead} jsonLd={[faqLd]}>
 	<ArchesHero />
+
+	<section class="section wrap" id="surahs">
+		<h2 class="h2">Which surah are you looking for?</h2>
+		<div class="picker">
+			<a class="searchbox" href="/surah/" data-search>
+				<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm5-1.5L20 20" /></svg>
+				Name, number, or 2:255
+			</a>
+			<Continue />
+		</div>
+		<div class="surahs">
+			{popular.map((s) => (
+				<a class="glass surah" href={`/surah/${s.slug}/`}>
+					<span class="num"><span>{s.number}</span></span>
+					<span class="names"><strong>{s.simpleName}</strong><span class="muted">{s.meaning} · {s.ayahs} ayahs</span></span>
+					<span class="ar" lang="ar">{s.arabic.replace('سُورَةُ ', '')}</span>
+				</a>
+			))}
+		</div>
+		<p><a href="/surah/">See all 114 surahs</a></p>
+	</section>
 
 	<section class="section wrap" id="features">
 		<p class="eyebrow">Made for listening</p>
@@ -35,17 +65,17 @@ const faqLd = {
 	</section>
 
 	<section class="section wrap">
-		<p class="eyebrow">What it does</p>
-		<h2 class="h2">Few features, each one made for listening.</h2>
-		<div class="grid three">
-			{FEATURES.map((f) => (
-				<a class="glass card feature" href={`/features/${f.slug}/`}>
-					<p class="eyebrow">{f.eyebrow}</p>
-					<h3>{f.h1}</h3>
-					<p>{f.description}</p>
-				</a>
+		<h2 class="h2">What would you like to do?</h2>
+		<ul class="paths">
+			{PATHS.map((p) => (
+				<li>
+					<a href={p.href}>
+						<strong>{p.want}</strong>
+						<span>{p.how}</span>
+					</a>
+				</li>
 			))}
-		</div>
+		</ul>
 	</section>
 
 	<section class="section wrap split">
@@ -58,21 +88,6 @@ const faqLd = {
 		<Shot src={wear} alt="Qira'at playing on a round Wear OS watch, showing the ayah." device="watch" />
 	</section>
 
-	<section class="section wrap">
-		<p class="eyebrow">Read and listen</p>
-		<h2 class="h2">Start with a surah.</h2>
-		<div class="surahs">
-			{popular.map((s) => (
-				<a class="glass surah" href={`/surah/${s.slug}/`}>
-					<span class="num"><span>{s.number}</span></span>
-					<span class="names"><strong>{s.simpleName}</strong><span class="muted">{s.meaning} · {s.ayahs} ayahs</span></span>
-					<span class="ar" lang="ar">{s.arabic.replace('سُورَةُ ', '')}</span>
-				</a>
-			))}
-		</div>
-		<p><a href="/surah/">All 114 surahs →</a></p>
-	</section>
-
 	<section class="section wrap split">
 		<div class="pair">
 			<Shot src={homeNight} alt="Home in the night theme: the voice arches under an indigo sky." width={240} />
@@ -81,7 +96,11 @@ const faqLd = {
 		<div>
 			<p class="eyebrow">Night and dawn</p>
 			<h2 class="h2">A sky to read under.</h2>
-			<p class="lede">An indigo night lit by mushaf gold, or the same sky at first light on warm parchment. It follows your phone, or you choose.</p>
+			<p class="lede">An indigo night lit by mushaf gold, or the same sky at first light on warm parchment. It follows your phone, or you choose. This page can do it too:</p>
+			<div class="skies">
+				<button class="button ghost" type="button" data-sky="night" aria-pressed="false">Night</button>
+				<button class="button ghost" type="button" data-sky="dawn" aria-pressed="false">Dawn</button>
+			</div>
 		</div>
 	</section>
 
@@ -109,9 +128,19 @@ const faqLd = {
 	<section class="section wrap end">
 		<h2 class="h2">Listen tonight.</h2>
 		<p class="lede">Qira'at for iPhone, Android and Wear OS. Free, with no account.</p>
-		<StoreButton />
+		<StoreButton qr />
 	</section>
 </QiraatLayout>
+
+<script>
+	import { applyReading } from '../lib/reading';
+
+	const skies = [...document.querySelectorAll<HTMLButtonElement>('[data-sky]')];
+	const sync = () => skies.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sky === document.documentElement.dataset.theme)));
+	skies.forEach((b) => b.addEventListener('click', () => applyReading({ theme: b.dataset.sky })));
+	window.addEventListener('reading-change', sync);
+	sync();
+</script>
 
 <style>
 	.h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
@@ -127,11 +156,54 @@ const faqLd = {
 
 	figcaption { text-align: center; margin-top: 14px; color: var(--text-2); font-weight: 600; }
 
-	.feature { text-decoration: none; color: inherit; transition: transform 0.2s ease, border-color 0.2s ease; }
+	.picker { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; }
 
-	.feature:hover { transform: translateY(-3px); border-color: rgba(242, 208, 138, 0.4); }
+	.searchbox {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex: 1 1 300px;
+		max-width: 520px;
+		min-height: 60px;
+		padding: 0 20px;
+		border: 1px solid var(--control);
+		border-radius: 18px;
+		background: var(--surface);
+		color: var(--text-2);
+		font-size: 1.1rem;
+		text-decoration: none;
+	}
 
-	.feature .eyebrow { margin-bottom: 8px; }
+	.searchbox:hover { background: var(--surface-hover); }
+
+	.searchbox svg { color: var(--gold); flex: none; }
+
+	.paths {
+		list-style: none;
+		margin: 32px 0 0;
+		padding: 0;
+		display: grid;
+		column-gap: 48px;
+		border-top: 1px solid var(--line);
+	}
+
+	@media (min-width: 760px) {
+		.paths { grid-template-columns: 1fr 1fr; }
+	}
+
+	.paths li { border-bottom: 1px solid var(--line); }
+
+	.paths a { display: grid; align-content: start; gap: 4px; height: 100%; padding: 22px 0; color: var(--text); text-decoration: none; }
+
+	.paths strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
+
+	.paths span { color: var(--text-2); }
+
+	.paths a:hover strong { color: var(--gold-bright); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+	.skies { display: flex; gap: 10px; margin-top: 24px; }
+
+	.skies [aria-pressed='true'] { background: var(--button); color: var(--on-gold); border-color: transparent; }
 
 	.split {
 		display: grid;
@@ -162,14 +234,14 @@ const faqLd = {
 		color: var(--text);
 	}
 
-	.surah:hover { border-color: rgba(242, 208, 138, 0.4); }
+	.surah:hover { border-color: var(--edge); }
 
 	.num {
 		width: 34px;
 		height: 34px;
 		display: grid;
 		place-items: center;
-		border: 1px solid rgba(227, 188, 106, 0.5);
+		border: 1px solid var(--edge);
 		border-radius: 9px;
 		transform: rotate(45deg);
 		font-size: 0.85rem;
@@ -196,4 +268,6 @@ const faqLd = {
 	details p { color: var(--text-2); margin: 10px 0 0; }
 
 	.end { text-align: center; display: grid; justify-items: center; }
+
+	.end :global(.stores), .end :global(.scan) { justify-content: center; }
 </style>

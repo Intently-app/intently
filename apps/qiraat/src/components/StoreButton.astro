@@ -2,35 +2,46 @@
 /**
  * The download buttons: the App Store and Google Play. Each links to its listing once the registry has
  * it (stores.appStore / stores.play in packages/registry); until then it says the app is coming, so no
- * visitor lands on a missing page.
+ * visitor lands on a missing page. On a phone its own store comes first and the other steps back
+ * (html[data-os], set by the layout). With [qr], a computer also gets a code to scan (/get/).
  */
+import QRCode from 'qrcode';
 import { app } from '@intently/registry';
 
 interface Props {
-	ghost?: boolean;
+	qr?: boolean;
 }
 
 const a = app('qiraat');
-const { ghost = false } = Astro.props;
+const { qr = false } = Astro.props;
 const stores = [
-	{ href: a.stores.appStore, name: 'the App Store', icon: 'M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5Zm2.5 16.5h3' },
-	{ href: a.stores.play, name: 'Google Play', icon: 'M6 3.5v17l14-8.5-14-8.5Z' },
+	{ id: 'ios', href: a.stores.appStore, name: 'the App Store', label: 'Download on the App Store', icon: 'M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5Zm2.5 16.5h3' },
+	{ id: 'android', href: a.stores.play, name: 'Google Play', label: 'Get it on Google Play', icon: 'M6 3.5v17l14-8.5-14-8.5Z' },
 ];
+const code = qr ? await QRCode.toString(`https://${a.host}/get/`, { type: 'svg', margin: 0, color: { dark: '#1a1405', light: '#0000' } }) : '';
 ---
 
-<div class="stores">
-	{stores.map((s) =>
-		s.href ? (
-			<a class:list={['button', { ghost }]} href={s.href} rel="noopener">
-				<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d={s.icon} /></svg>
-				{s.name === 'Google Play' ? 'Get it on Google Play' : 'Download on the App Store'}
-			</a>
-		) : (
-			<span class:list={['button', { ghost }]} aria-disabled="true">
-				<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d={s.icon} /></svg>
-				Coming soon to {s.name}
-			</span>
-		),
+<div class="get-app">
+	<div class="stores">
+		{stores.map((s) =>
+			s.href ? (
+				<a class="button store" data-store={s.id} href={s.href} rel="noopener">
+					<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d={s.icon} /></svg>
+					{s.label}
+				</a>
+			) : (
+				<span class="button store" data-store={s.id} aria-disabled="true">
+					<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d={s.icon} /></svg>
+					Coming soon to {s.name}
+				</span>
+			),
+		)}
+	</div>
+	{qr && (
+		<div class="scan">
+			<div class="code" role="img" aria-label="QR code that opens Qira'at in your phone's app store" set:html={code} />
+			<p>On a computer?<br />Scan with your phone.</p>
+		</div>
 	)}
 </div>
 
@@ -40,4 +51,27 @@ const stores = [
 		flex-wrap: wrap;
 		gap: 0.75rem;
 	}
+
+	.store { min-height: 50px; }
+
+	/* The visitor's own store first; the other one still there, quieter. */
+	:global(html[data-os='ios']) .store[data-store='android'],
+	:global(html[data-os='android']) .store[data-store='ios'] {
+		order: 2;
+		background: var(--panel);
+		color: var(--text);
+		border: 1px solid var(--control);
+	}
+
+	.scan { display: none; }
+
+	@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+		.scan { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+	}
+
+	.scan p { margin: 0; text-align: left; font-size: 0.92rem; line-height: 1.45; color: var(--text-2); }
+
+	.code { width: 92px; height: 92px; padding: 9px; border-radius: 14px; background: #fbf3df; }
+
+	.code :global(svg) { display: block; width: 100%; height: 100%; }
 </style>

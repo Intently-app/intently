@@ -4,33 +4,79 @@
  * Overrides @intently/ui's base variables so the shared support and legal sections fit in.
  */
 :root {
-	--sky-top: #0a1036;
-	--sky-bottom: #07251f;
-	--bg: #0a1330;
-	--surface: rgba(255, 255, 255, 0.06);
-	--surface-strong: rgba(18, 26, 51, 0.94);
-	--text: #f4ecdd;
-	--text-2: #bdb6a8;
-	--text-3: #8a8577;
-	--line: rgba(255, 255, 255, 0.12);
-	--gold: #e3bc6a;
-	--gold-bright: #f2d08a;
-	--on-gold: #1a1405;
-	--accent: #e3bc6a;
-	--arabic: #f7eedb;
 	--max: 1120px;
 	--radius: 24px;
+	--read: 1;
 	--font-display: 'Fraunces Variable', Georgia, serif;
 	--font-ui: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--font-arabic: 'Amiri Quran', 'Amiri', 'Scheherazade New', serif;
+	--on-gold: #1a1405;
+	--button: linear-gradient(180deg, #f2d08a, #e3bc6a);
+}
+
+/* Night, and any part that stays night in both themes (the home page's sky: class "night"). */
+:root, .night {
+	--sky-top: #0a1036;
+	--sky-mid: #0b1a35;
+	--sky-bottom: #07251f;
+	--sky-glow: rgba(91, 107, 224, 0.16);
+	--bg: #0a1330;
+	--surface: rgba(255, 255, 255, 0.06);
+	--surface-hover: rgba(255, 255, 255, 0.1);
+	--surface-strong: rgba(18, 26, 51, 0.94);
+	--panel: #141d3f;
+	--header: rgba(10, 16, 54, 0.88);
+	--footer: rgba(4, 12, 14, 0.35);
+	--text: #f4ecdd;
+	--text-2: #c6bfb1;
+	--text-3: #a8a293;
+	--line: rgba(255, 255, 255, 0.12);
+	--control: rgba(255, 255, 255, 0.42);
+	--edge: rgba(242, 208, 138, 0.45);
+	--gold: #e3bc6a;
+	--gold-bright: #f2d08a;
+	--gold-wash: rgba(227, 188, 106, 0.14);
+	--accent: #e3bc6a;
+	--focus: #f2d08a;
+	--arabic: #f7eedb;
 	color-scheme: dark;
 }
+
+/* Dawn: the app's other sky, first light on parchment. Gold as text is darkened to stay readable. */
+:root[data-theme='dawn'] {
+	--sky-top: #f7edd9;
+	--sky-mid: #f5ead6;
+	--sky-bottom: #ece7d6;
+	--sky-glow: rgba(233, 172, 110, 0.28);
+	--bg: #f7edd9;
+	--surface: rgba(255, 253, 246, 0.72);
+	--surface-hover: rgba(122, 84, 16, 0.12);
+	--surface-strong: #fffaf0;
+	--panel: #fffaf0;
+	--header: rgba(249, 241, 225, 0.93);
+	--footer: rgba(122, 84, 16, 0.07);
+	--text: #2b2314;
+	--text-2: #574b36;
+	--text-3: #665a44;
+	--line: rgba(74, 52, 14, 0.18);
+	--control: rgba(74, 52, 14, 0.58);
+	--edge: rgba(122, 84, 16, 0.5);
+	--gold: #7a5410;
+	--gold-bright: #6b4809;
+	--gold-wash: rgba(176, 124, 30, 0.16);
+	--accent: #7a5410;
+	--focus: #6b4809;
+	--arabic: #2b1d05;
+	color-scheme: light;
+}
+
+html { background: var(--bg); }
 
 body {
 	font-family: var(--font-ui);
 	background:
-		radial-gradient(1200px 600px at 50% -10%, rgba(91, 107, 224, 0.16), transparent 70%),
-		linear-gradient(180deg, var(--sky-top) 0%, #0b1a35 45%, var(--sky-bottom) 100%) fixed;
+		radial-gradient(1200px 600px at 50% -10%, var(--sky-glow), transparent 70%),
+		linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 100%) fixed;
 	color: var(--text);
 	min-height: 100vh;
 }
@@ -66,7 +112,7 @@ a { color: var(--gold-bright); text-underline-offset: 3px; }
 }
 
 .button {
-	background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+	background: var(--button);
 	color: var(--on-gold);
 	font-weight: 700;
 }
@@ -74,12 +120,14 @@ a { color: var(--gold-bright); text-underline-offset: 3px; }
 .button.ghost {
 	background: transparent;
 	color: var(--text);
-	border: 1px solid var(--line);
+	border: 1px solid var(--control);
 }
 
 .button[aria-disabled='true'] { cursor: default; }
 
-.section { padding: 88px 0; }
+:is(a, button, summary, input):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.section { padding-block: clamp(56px, 9vw, 88px); }
 
 .grid { display: grid; gap: 20px; }
 
@@ -106,7 +154,7 @@ a { color: var(--gold-bright); text-underline-offset: 3px; }
 
 .prose h3 { font-size: 1.2rem; margin-top: 1.6em; }
 
-.prose p, .prose li { color: var(--text-2); }
+.prose p, .prose li { color: var(--text-2); font-size: calc(1rem * var(--read)); }
 
 .prose strong { color: var(--text); }
 
@@ -115,6 +163,7 @@ a { color: var(--gold-bright); text-underline-offset: 3px; }
 	padding: 8px;
 	background: linear-gradient(160deg, #2a2f45, #10131f);
 	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+	width: 100%;
 	max-width: 300px;
 	margin: 0 auto;
 }
@@ -126,6 +175,7 @@ a { color: var(--gold-bright); text-underline-offset: 3px; }
 	padding: 10px;
 	background: linear-gradient(160deg, #2a2f45, #0d0f18);
 	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+	width: 100%;
 	max-width: 240px;
 	margin: 0 auto;
 }

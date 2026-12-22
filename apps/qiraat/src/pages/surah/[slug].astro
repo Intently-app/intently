@@ -108,12 +108,22 @@ const ld = {
 			<StoreButton />
 		</section>
 
-		<nav class="pager" aria-label="Other surahs">
+		<nav class="pager" data-surah={s.slug} data-name={s.simpleName} aria-label="Other surahs">
 			{prev ? <a class="glass" href={`/surah/${prev.slug}/`} rel="prev"><span class="muted">← Surah {prev.number}</span>{prev.simpleName}</a> : <span />}
 			{next ? <a class="glass next" href={`/surah/${next.slug}/`} rel="next"><span class="muted">Surah {next.number} →</span>{next.simpleName}</a> : <span />}
 		</nav>
 	</main>
 </QiraatLayout>
+
+<script>
+	// For "Continue with …" on the home page and the list. It stays in this browser.
+	const here = document.querySelector<HTMLElement>('[data-surah]');
+	try {
+		if (here) localStorage.setItem('qiraat-last', JSON.stringify({ slug: here.dataset.surah, name: here.dataset.name }));
+	} catch {
+		/* storage blocked: nothing to continue */
+	}
+</script>
 
 <style>
 	.head { text-align: center; padding: 24px 0 8px; }
@@ -158,7 +168,9 @@ const ld = {
 
 	.ayahs { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 14px; }
 
-	.ayah { padding: 20px 24px; }
+	.ayah { padding: 20px 24px; scroll-margin-top: 84px; }
+
+	.ayah:target { border-color: var(--gold); }
 
 	.ref { margin: 0; }
 
@@ -166,14 +178,14 @@ const ld = {
 		font-size: 0.8rem;
 		font-weight: 700;
 		color: var(--gold);
-		border: 1px solid rgba(227, 188, 106, 0.45);
+		border: 1px solid var(--edge);
 		border-radius: 999px;
 		padding: 2px 10px;
 	}
 
-	.verse { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 6px 0 10px; text-align: right; }
+	.verse { font-size: calc(clamp(1.6rem, 4vw, 2.1rem) * var(--read)); margin: 6px 0 10px; text-align: right; }
 
-	.en { margin: 0; color: var(--text-2); }
+	.en { margin: 0; color: var(--text-2); font-size: calc(1rem * var(--read)); }
 
 	.words { margin-top: 12px; }
 
@@ -194,7 +206,7 @@ const ld = {
 		font-size: 0.9rem;
 		padding: 4px 10px;
 		border-radius: 10px;
-		background: rgba(227, 188, 106, 0.12);
+		background: var(--gold-wash);
 		color: var(--text);
 	}
 

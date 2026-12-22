@@ -10,6 +10,9 @@ import '@fontsource-variable/manrope';
 import '@fontsource/amiri-quran';
 import '../styles/qiraat.css';
 import AppMark from '@intently/ui/AppMark.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import ReadingPanel from '../components/ReadingPanel.astro';
+import { HEAD_SCRIPT } from '../lib/reading';
 import ArrivalVeil from '@intently/world/ArrivalVeil.astro';
 import { STUDIO, appSchemaId, app } from '@intently/registry';
 import { content } from '../content';
@@ -39,6 +42,16 @@ const ogImage = `${origin}/og.jpg`;
 const year = new Date().getFullYear();
 const popular = [1, 18, 36, 55, 56, 67, 112].map((n) => surahs[n - 1]);
 
+const stores = [a.stores.appStore, a.stores.play].filter((u): u is string => !!u);
+const appleId = a.stores.appStore?.match(/id(\d+)/)?.[1];
+const nav = [
+	{ href: '/surah/', name: 'Surahs' },
+	{ href: '/features/', name: 'Features' },
+	{ href: '/guides/', name: 'Guides' },
+	{ href: '/support/', name: 'Support' },
+];
+const current = (href: string) => (Astro.url.pathname.startsWith(href) ? ('page' as const) : undefined);
+
 const graph: object[] = [
 	{
 		'@type': 'MobileApplication',
@@ -51,7 +64,7 @@ const graph: object[] = [
 		applicationCategory: 'ReferenceApplication',
 		inLanguage: ['ar', 'en', 'bn'],
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-		...(a.stores.play ? { installUrl: a.stores.play, downloadUrl: a.stores.play } : {}),
+		...(stores.length ? { installUrl: stores, downloadUrl: stores } : {}),
 		author: { '@type': 'Organization', '@id': `${STUDIO.url}/#organization`, name: STUDIO.name, url: STUDIO.url },
 		publisher: { '@id': `${STUDIO.url}/#organization` },
 	},
@@ -68,7 +81,7 @@ const graph: object[] = [
 ---
 
 <!doctype html>
-<html lang="en" style={`--accent:#e3bc6a`} data-app={a.id} data-app-color={a.color}>
+<html lang="en" data-theme="night" data-app={a.id} data-app-color={a.color}>
 	<head>
 		<meta charset="utf-8" />
 		<ArrivalVeil app={a} />
@@ -79,6 +92,8 @@ const graph: object[] = [
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="theme-color" content="#0a1036" />
+		<script is:inline set:html={HEAD_SCRIPT} />
+		{appleId && <meta name="apple-itunes-app" content={`app-id=${appleId}`} />}
 		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content={a.name} />
 		<meta property="og:title" content={fullTitle} />
@@ -101,14 +116,22 @@ const graph: object[] = [
 		<header class="site-header">
 			<div class="wrap bar">
 				<a href="/" class="brand"><AppMark app={a} size={30} /> <span>{a.name}</span></a>
-				<nav aria-label="Main">
-					<a href="/surah/">Surahs</a>
-					<a href="/features/">Features</a>
-					<a href="/guides/">Guides</a>
-					<a href="/support/" class="hide-small">Support</a>
-				</nav>
+				<div class="tools">
+					<nav aria-label="Main" class="wide">
+						{nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.name}</a>)}
+					</nav>
+					<a class="find" href="/surah/" data-search aria-label="Find a surah">
+						<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm5-1.5L20 20" /></svg>
+						<span class="find-text">Find a surah</span>
+					</a>
+					<ReadingPanel />
+				</div>
 			</div>
 		</header>
+		{/* On a phone the links stay visible, on their own row that scrolls away. */}
+		<nav aria-label="Main" class="narrow wrap">
+			{nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.name}</a>)}
+		</nav>
 
 		<div id="main">
 			{crumbs && (
@@ -152,6 +175,7 @@ const graph: object[] = [
 				</p>
 			</div>
 		</footer>
+		<SearchDialog />
 		<script>
 			// After a dive from liveintently.app, the app's colour becomes mist and parts (packages/world
 			// worlds/mist.ts); links back to Intently carry the hour the visitor came from.
@@ -175,7 +199,7 @@ const graph: object[] = [
 		left: -999px;
 		top: 8px;
 		z-index: 20;
-		background: var(--gold);
+		background: var(--button);
 		color: var(--on-gold);
 		padding: 8px 14px;
 		border-radius: 999px;
@@ -187,7 +211,7 @@ const graph: object[] = [
 		position: sticky;
 		top: 0;
 		z-index: 10;
-		background: rgba(10, 16, 54, 0.72);
+		background: var(--header);
 		backdrop-filter: saturate(140%) blur(12px);
 		border-bottom: 1px solid var(--line);
 	}
@@ -210,26 +234,61 @@ const graph: object[] = [
 		color: var(--text);
 	}
 
-	.bar nav { display: flex; gap: 22px; }
+	.tools { display: flex; align-items: center; gap: 8px; }
 
-	.bar nav a, .foot a {
+	.wide { display: flex; gap: 22px; margin-right: 14px; }
+
+	.find {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 44px;
+		height: 44px;
+		padding: 0 16px 0 12px;
+		border: 1px solid var(--control);
+		border-radius: 999px;
+		color: var(--text);
+		font-size: 0.92rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.find:hover { background: var(--surface-hover); }
+
+	.narrow { display: none; }
+
+	.wide a, .narrow a, .foot a {
 		color: var(--text-2);
 		text-decoration: none;
 		font-weight: 600;
 	}
 
-	.bar nav a:hover, .foot a:hover { color: var(--text); }
+	.wide a:hover, .narrow a:hover, .foot a:hover { color: var(--text); }
 
-	@media (max-width: 520px) {
-		.bar nav { gap: 14px; font-size: 0.95rem; }
-		.hide-small { display: none; }
+	.wide a[aria-current], .narrow a[aria-current] { color: var(--gold); }
+
+	@media (max-width: 760px) {
+		.wide { display: none; }
+
+		.narrow {
+			display: flex;
+			justify-content: space-between;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.narrow a { display: grid; place-items: center; min-height: 44px; font-size: 0.95rem; }
+	}
+
+	@media (max-width: 400px) {
+		.find { padding: 0; justify-content: center; }
+		.find-text { display: none; }
 	}
 
 	.site-footer {
 		margin-top: 96px;
 		padding: 48px 0 40px;
 		border-top: 1px solid var(--line);
-		background: rgba(4, 12, 14, 0.35);
+		background: var(--footer);
 	}
 
 	.foot { display: grid; gap: 24px; }

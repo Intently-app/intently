@@ -80,16 +80,18 @@ export const APPS: App[] = [
 		host: 'qiraat.liveintently.app',
 		status: 'live',
 		email: 'qiraat@liveintently.app',
-		// Live on Google Play since 2026-12-20; one listing installs the phone and the Wear OS app.
-		// iOS is in App Store review: add 'iOS' and stores.appStore together once it is out, since
-		// a live app's platforms are shown as available everywhere.
-		platforms: ['Android', 'Wear OS'],
-		stores: { play: 'https://play.google.com/store/apps/details?id=dev.sadakat.qandeel' },
+		// Google Play since 2026-12-20 (one listing installs the phone and the Wear OS app), the App
+		// Store since 2026-12-21.
+		platforms: ['iOS', 'Android', 'Wear OS'],
+		stores: {
+			appStore: 'https://apps.apple.com/app/id6842373284',
+			play: 'https://play.google.com/store/apps/details?id=dev.sadakat.qandeel',
+		},
 		color: '#195039',
 		icon: '/icons/qiraat.svg',
 		highlights: [
 			'Recitations and translations, downloaded for offline listening',
-			'Phone and Wear OS watch stay in sync',
+			'Android phone and Wear OS watch stay in sync',
 			'No account, no analytics, no ads',
 		],
 		// Former names redirect here: Qandeel, and QIt before it.

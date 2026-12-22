@@ -21,10 +21,12 @@
 		"@intently/ui": "workspace:*",
 		"@intently/world": "workspace:*",
 		"astro": "^7.3.8",
+		"qrcode": "^1.5.4",
 		"three": "0.180.0",
 		"typescript": "5.9.3"
 	},
 	"devDependencies": {
+		"@types/qrcode": "^1.5.6",
 		"@types/three": "^0.180.0",
 		"wrangler": "^4.149.0"
 	}
