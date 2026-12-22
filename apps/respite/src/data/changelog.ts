@@ -19,6 +19,15 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
 	{
 		date: '2026-12-14',
+		title: 'Journey: a living valley',
+		summary:
+			'Journey opens on a valley that fills most of the screen. Each kept day lays a stepping stone along a footpath, over a creek and its wooden footbridge, and the path glows up to the next landmark you can build. Mist rolls in when an app nears its limit and lifts when you ease off. Levels now have names, from Wanderer to Valley Elder.',
+		platforms: ['iPhone', 'Android', 'Chrome'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
 		title: 'Plus syncs up to 5 devices',
 		summary:
 			'Respite Plus now syncs up to 5 devices at once; the free plan still syncs one. If you try to add a sixth, the app says so and lets you remove a device to make room. Accounts that already have more than 5 devices keep them.',
