@@ -10,7 +10,7 @@ into installs (conversion). Never trade truth for any of them.
   them on purpose. It also tracks usage, keeps streaks, and has daily limits and timers.
 - Platforms: **iPhone, Android and Chrome** (the Chrome extension also works in other Chromium browsers).
   The iPhone app is built on Apple's Screen Time API; it adds an app lock that refreshes at midnight.
-- Price: **free**. An optional **Respite Plus** upgrade adds sync across all devices, unlimited schedules,
+- Price: **free**. An optional **Respite Plus** upgrade adds sync across up to 5 devices, unlimited schedules,
   focus sessions longer than 25 minutes, richer insights, and on iPhone a Live Activity and Control Center
   control. Prices (checked 2026-11-03, set by the stores, vary by country): $4.99 a month, $29.99 a year with a
   one-week free trial, $59.99 lifetime. Always add "at the time of writing". Free keeps the pause, app, website
