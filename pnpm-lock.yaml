@@ -296,6 +296,9 @@ importers:
       '@fontsource-variable/inter':
         specifier: ^5.2.5
         version: 5.3.0
+      '@intently/day':
+        specifier: workspace:*
+        version: link:../../packages/day
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
@@ -327,6 +330,9 @@ importers:
       '@fontsource-variable/inter':
         specifier: ^5.2.5
         version: 5.3.0
+      '@intently/day':
+        specifier: workspace:*
+        version: link:../../packages/day
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
@@ -358,6 +364,9 @@ importers:
       '@fontsource-variable/inter':
         specifier: ^5.2.5
         version: 5.3.0
+      '@intently/day':
+        specifier: workspace:*
+        version: link:../../packages/day
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
@@ -582,6 +591,9 @@ importers:
       '@fontsource-variable/inter':
         specifier: ^5.2.5
         version: 5.3.0
+      '@intently/day':
+        specifier: workspace:*
+        version: link:../../packages/day
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
@@ -607,12 +619,21 @@ importers:
 
   packages/day:
     dependencies:
+      '@fontsource-variable/fraunces':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource-variable/inter':
+        specifier: ^5.2.5
+        version: 5.3.0
       '@fontsource/amiri-quran':
         specifier: ^5.3.0
         version: 5.3.0
       '@intently/registry':
         specifier: workspace:*
         version: link:../registry
+      '@intently/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@intently/world':
         specifier: workspace:*
         version: link:../world

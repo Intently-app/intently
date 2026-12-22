@@ -4,6 +4,7 @@
  * stand behind; every number shown to a visitor states its assumptions next to it.
  */
 import { app, type App } from '@intently/registry';
+import { hour } from '@intently/day/hours';
 import type { ChapterId } from '@intently/world/handoff';
 import type { SkyKey } from '@intently/day/sky';
 
@@ -56,12 +57,7 @@ export interface Chapter {
 
 export const CHAPTERS: Chapter[] = [
 	{
-		id: 'time',
-		name: 'Time',
-		path: '/time/',
-		sky: 'dawn',
-		clock: '5:50 am',
-		light: '#FFB077',
+		...hour('time'),
 		title: 'You get about four thousand weeks.',
 		home: "If you live to eighty, that's about four thousand Mondays. Intention can't add more of them. It decides what goes into the ones you have.",
 		deeper: 'Count your weeks',
@@ -102,12 +98,7 @@ export const CHAPTERS: Chapter[] = [
 		appLine: 'It places your recurring tasks into the free gaps in your week, so the things you mean to do every week actually get a slot.',
 	},
 	{
-		id: 'attention',
-		name: 'Attention',
-		path: '/attention/',
-		sky: 'morning',
-		clock: '7:10 am',
-		light: '#7FC8FF',
+		...hour('attention'),
 		title: 'Whatever holds your attention holds your day.',
 		home: "Before your feet touch the floor, a dozen apps have asked for you. Your attention is where your life actually happens. It's worth choosing where it goes.",
 		deeper: 'Clear the noise',
@@ -147,12 +138,7 @@ export const CHAPTERS: Chapter[] = [
 		appLine: 'A short, kind pause before the apps you choose, with gentle daily limits. On iPhone, Android, Chrome and Firefox.',
 	},
 	{
-		id: 'health',
-		name: 'Health',
-		path: '/health/',
-		sky: 'noon',
-		clock: '12:40 pm',
-		light: '#FFE58A',
+		...hour('health'),
 		title: 'Your body is listening to every ordinary day.',
 		home: "Health is rarely one big decision. It's the stairs, the walk after lunch, the night you go to bed on time. Small, repeated, slightly boring, and you can start at lunch.",
 		deeper: 'Find your pace',
@@ -193,12 +179,7 @@ export const CHAPTERS: Chapter[] = [
 		appLine: 'Marathon training that adapts to how your runs actually go, not to a plan written for someone else.',
 	},
 	{
-		id: 'wealth',
-		name: 'Wealth',
-		path: '/wealth/',
-		sky: 'afternoon',
-		clock: '3:30 pm',
-		light: '#FFCB6B',
+		...hour('wealth'),
 		title: 'Money mostly leaves in small amounts.',
 		home: 'Nobody decides to spend a month of rent on delivery fees. It leaks out a little at a time. Knowing where it goes lets it go where you mean it to.',
 		deeper: 'Watch a small amount add up',
@@ -239,12 +220,7 @@ export const CHAPTERS: Chapter[] = [
 		appLine: 'A ledger you fill in by talking to your AI, or by letting bank texts do it. You see where your money goes, and you choose what to change.',
 	},
 	{
-		id: 'relationships',
-		name: 'Relationships',
-		path: '/relationships/',
-		sky: 'dusk',
-		clock: '6:40 pm',
-		light: '#FF8E8E',
+		...hour('relationships'),
 		title: 'The people you love are not a someday.',
 		home: "There's always next weekend, the next holiday, next summer. Until there isn't. That's not a reason to be sad. It's a reason to call tonight.",
 		deeper: 'See the time you have together',
@@ -285,12 +261,7 @@ export const CHAPTERS: Chapter[] = [
 		appLine: 'You both answer, then read the answers together. You keep learning about each other long after you think you know everything.',
 	},
 	{
-		id: 'self',
-		name: 'Self',
-		path: '/self/',
-		sky: 'bluehour',
-		clock: '8:15 pm',
-		light: '#C9B8FF',
+		...hour('self'),
 		title: "You're becoming someone, either way.",
 		home: "Every day leaves a small mark on who you are. You don't need a new you. You need to notice the one you're already shaping.",
 		deeper: "Meet who you're becoming",
@@ -328,12 +299,7 @@ export const CHAPTERS: Chapter[] = [
 		appLine: 'It finds the hairstyles and looks that suit your face, so the way you look feels like you.',
 	},
 	{
-		id: 'faith',
-		name: 'Faith',
-		path: '/faith/',
-		sky: 'lantern',
-		clock: '10:30 pm',
-		light: '#F2B84B',
+		...hour('faith'),
 		title: 'Every heart needs somewhere to rest.',
 		home: "At the end of the day, something in us wants to come home. For many of us it's the Quran: a lantern carried through the dark, one verse at a time.",
 		deeper: 'Light the lantern',

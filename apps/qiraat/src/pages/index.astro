@@ -1,5 +1,7 @@
 ---
 import QiraatLayout from '../layouts/QiraatLayout.astro';
+import WayBack from '@intently/world/WayBack.astro';
+import { app } from '@intently/registry';
 import ArchesHero from '../components/ArchesHero.astro';
 import StoreButton from '../components/StoreButton.astro';
 import Continue from '../components/Continue.astro';
@@ -30,6 +32,7 @@ const faqLd = {
 ---
 
 <QiraatLayout title="Qira'at" description={content.subhead} jsonLd={[faqLd]}>
+	<WayBack app={app('qiraat')} />
 	<main>
 	<ArchesHero />
 

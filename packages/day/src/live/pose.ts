@@ -31,11 +31,11 @@ export const figureSide = (id: ChapterId): 1 | -1 => (id === 'attention' ? -1 : 
 /** Where the figure stands at the act and at the app; some hours have more than the figure to show. */
 const AIMS: Partial<Record<ChapterId, { wide?: [Partial<Aim>, Partial<Aim>]; tall?: [Partial<Aim>, Partial<Aim>] }>> = {
 	// On a phone the buttons are on the left: the figure crosses over to the right as the app comes up.
-	attention: { tall: [{}, { zeta: 0.62, x: 0.3, y: 985 }] },
+	attention: { tall: [{}, { zeta: 0.54, x: 0.32, y: 985 }] },
 	// The pond is the picture: it lies to the figure's right, just below its feet.
 	wealth: { wide: [{ zeta: 0.34, x: 0.09, y: 806 }, { zeta: 0.5, x: 0.03, y: 850 }], tall: [{ zeta: 0.3, x: 0.04, y: 850 }, {}] },
 	// Two figures, and a path of lights from them to the sun on the right.
-	relationships: { wide: [{ zeta: 0.47, x: 0.05 }, {}], tall: [{ zeta: 0.38, x: -0.02, y: 925 }, { zeta: 0.62, x: 0.17, y: 985 }] },
+	relationships: { wide: [{ zeta: 0.47, x: 0.05 }, {}], tall: [{ zeta: 0.38, x: -0.02, y: 925 }, { zeta: 0.4, x: 0.2, y: 985 }] },
 	// The reflection needs water under it.
 	self: { wide: [{ y: 830 }, { y: 860 }], tall: [{ y: 850 }, {}] },
 };

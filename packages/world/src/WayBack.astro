@@ -1,0 +1,51 @@
+---
+/**
+ * On an app site's home page, for a visitor who came from liveintently.app: a small way back to the
+ * hour they left, at the foot of the first screen. It scrolls away with that screen, and nobody who
+ * came from anywhere else ever sees it (the footer's link is there for everyone).
+ */
+import { STUDIO, type App } from '@intently/registry';
+import { APP_CHAPTER } from './handoff.ts';
+
+interface Props {
+	app: App;
+}
+
+const { app } = Astro.props;
+---
+
+<a class="intently-back" data-intently-back href={`${STUDIO.url}/${APP_CHAPTER[app.id]}/`} hidden>
+	<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+	Back to the Intently day
+</a>
+
+<script>
+	import { cameFromHub } from './reverse.ts';
+
+	const back = document.querySelector<HTMLElement>('[data-intently-back]');
+	if (back && cameFromHub()) back.hidden = false;
+</script>
+
+<style>
+	.intently-back:not([hidden]) {
+		position: absolute;
+		top: calc(100svh - 60px);
+		left: max(16px, env(safe-area-inset-left));
+		z-index: 40;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 44px;
+		padding: 0 18px 0 12px;
+		border-radius: 999px;
+		background: rgb(18 22 48 / 0.88);
+		color: #ffffff;
+		font-size: 0.94rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.intently-back:hover { background: rgb(18 22 48); }
+
+	.intently-back:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 6px rgb(18 22 48); }
+</style>

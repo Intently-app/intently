@@ -3,10 +3,11 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/fraunces/soft.css';
 import '@fontsource-variable/fraunces/soft-italic.css';
 import '@intently/ui/base.css';
+import '@intently/day/day.css';
 import '../styles/tokens.css';
 import { APPS, STUDIO } from '@intently/registry';
 import lottiePlayer from 'lottie-web/build/player/lottie_light.min.js?url';
-import SkyStyles from '../components/SkyStyles.astro';
+import Skies from '@intently/day/Skies.astro';
 import MarkSymbol from '../components/MarkSymbol.astro';
 import { CHAPTERS } from '../data/chapters.ts';
 import { SKY, type SkyKey } from '@intently/day/sky';
@@ -104,6 +105,8 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 					d.style.setProperty('--returning', appColors[id]);
 					setTimeout(function () { d.classList.remove('returning'); }, 1600);
 				}
+				// The home page reads the fragment itself (dive-ui.ts); an hour's page only needs the colour.
+				if (m && location.pathname !== '/') history.replaceState(history.state, '', location.pathname + location.search);
 			} catch (e) {}
 		</script>
 		{world && (
@@ -168,7 +171,7 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 		{noindex && <meta name="robots" content="noindex" />}
 		<script type="application/ld+json" set:html={JSON.stringify(organization())} />
 		{schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
-		<SkyStyles />
+		<Skies />
 		<!-- Google Analytics 4: the same web stream as respite.liveintently.app ("Respite Website",
 		     G-40F2MVBEQE) on purpose. Both sit under liveintently.app, so the first-party cookie is
 		     shared and hub → Respite stays one session; never put UTMs on hub links to Respite.

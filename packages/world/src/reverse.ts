@@ -49,7 +49,18 @@ export function readReturn(state: HistoryState, navigationType: string, restored
 	return r ? { app: r.app, ch: r.ch } : null;
 }
 
-/** On an app site: links to the hub's home carry #from=<app>.<chapter> when clicked. */
+/** Whether this visit to an app site came from the hub: by the dive, or by a plain link where the dive doesn't run. */
+export function cameFromHub(): boolean {
+	if (window.__intentlyArrival) return true;
+	try {
+		const from = new URL(document.referrer).origin;
+		return from === browserOrigin('hub') || from === 'https://liveintently.app';
+	} catch {
+		return false;
+	}
+}
+
+/** On an app site: links to the hub's home, or to the app's own hour there, carry #from=<app>.<chapter> when clicked. */
 export function markHubLinks(root: ParentNode, appId: string, ch: ChapterId): void {
 	const hub = browserOrigin('hub');
 	const apex = new Set([hub, 'https://liveintently.app']);
@@ -62,7 +73,7 @@ export function markHubLinks(root: ParentNode, appId: string, ch: ChapterId): vo
 		} catch {
 			return;
 		}
-		if (!apex.has(url.origin) || (url.pathname !== '/' && url.pathname !== '') || url.hash) return;
-		a.href = `${hub}/${encodeReturn({ app: appId, ch })}`;
+		if (!apex.has(url.origin) || !['', '/', `/${ch}/`].includes(url.pathname) || url.hash) return;
+		a.href = `${hub}${url.pathname || '/'}${encodeReturn({ app: appId, ch })}`;
 	}, { capture: true });
 }

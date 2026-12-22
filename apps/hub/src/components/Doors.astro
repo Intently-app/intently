@@ -27,7 +27,7 @@ const status = statusLabel(app);
 </div>
 
 <script>
-	// The store for the device in the visitor's hand goes first. Everyone still sees every store.
+	// The store for the device in the visitor's hand goes first.
 	const ua = navigator.userAgent;
 	const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
 	const mine = /iPhone|iPad|iPod/.test(ua) || touchMac ? 'appStore' : /Android/.test(ua) ? 'play' : /Firefox\//.test(ua) ? 'firefox' : /Chrome\//.test(ua) ? 'chrome' : 'appStore';
@@ -70,6 +70,11 @@ const status = statusLabel(app);
 	.more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 0.98rem; }
 
 	.platforms { color: var(--ink2); font-size: 0.92rem; }
+
+	/* A phone or a tablet can't use a computer's browser add-on; the app's site has those links. */
+	@media (hover: none) and (pointer: coarse) {
+		.stores:has([data-store="appStore"], [data-store="play"]) :is([data-store="chrome"], [data-store="firefox"]) { display: none; }
+	}
 
 	@media (max-width: 820px) {
 		.doors { gap: 9px; }
