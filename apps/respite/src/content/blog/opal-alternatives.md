@@ -22,7 +22,7 @@ faq:
   - question: 'What is the best Opal alternative for Android?'
     answer: 'Opal is on Android too, so you may not need one. If the price is the reason, ScreenZen and Respite are free there, and Nudge is a free, open-source blocker from F-Droid. Google''s Digital Wellbeing covers simple timers and is already on most Android phones, with a PIN if you want it to be harder to undo.'
   - question: 'How do I cancel Opal?'
-    answer: 'Cancel where you paid. On iPhone, open Settings, tap your name, then Subscriptions. On Android, open Google Play, then Payments and subscriptions. Deleting the app doesn''t stop the renewal.'
+    answer: 'Cancel where you paid. On iPhone, open Settings, tap your name, then Subscriptions. On Android, open Google Play, then Payments and subscriptions. Deleting the app doesn''t stop the renewal. You normally keep what you paid for until the period ends, so you can cancel first and switch in your own time.'
 ---
 
 Opal is well made. It looks good, it blocks properly, and its Hard Mode is one of the few that you really can't cancel.
