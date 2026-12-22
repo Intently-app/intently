@@ -70,7 +70,7 @@ The best-known evidence is One Sec's study with the Max Planck Institute, which 
 
 ## How does Respite do this?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. It is free on iPhone, Android, Chrome and Firefox; no account is needed unless you want sync. Compare it with the alternatives in [Respite vs One Sec](/blog/respite-vs-one-sec/).
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue. It also tracks usage, keeps streaks, and has daily limits and timers. It is free on iPhone, Android, Chrome and Firefox; no account is needed unless you want sync. Compare it with the alternatives in [Respite vs One Sec](/blog/respite-vs-one-sec/).
 
 ## When does blocking still make sense?
 

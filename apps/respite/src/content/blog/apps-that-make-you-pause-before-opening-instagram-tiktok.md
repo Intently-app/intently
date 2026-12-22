@@ -54,7 +54,7 @@ For the small indie apps in the last row we have only their store listings to go
 
 **ScreenZen** is simple and free: a delay before the app opens, plus stats on how often the delay turned you away. If you want the minimum, it is a good minimum. See [Respite vs ScreenZen](/blog/respite-vs-screenzen/).
 
-**Respite** adds a short pause and then everything around it: usage tracking, per-app limits, schedules, streaks and a free game layer (acorns, quests, a weekly chest), plus sync across iPhone, Android, Chrome and Firefox with Respite Plus. On Android and Chrome the pause rotates reflection questions, a short breathing exercise, your own usage stats and activity suggestions; on iPhone the pause is Apple's Screen Time shield. You cannot write your own pause messages. It is free to start, and Plus adds sync and bring your own AI, where Claude or ChatGPT can read your usage to help you tune it ([how that works](/ai/)).
+**Respite** adds a short pause and then everything around it: usage tracking, per-app limits, schedules, streaks and a free game layer (acorns, quests, a weekly chest), plus sync across iPhone, Android, Chrome and Firefox with Respite Plus. On Android, Chrome and Firefox the pause rotates reflection questions, a short breathing exercise, your own usage stats and activity suggestions; on iPhone the pause is Apple's Screen Time shield. You cannot write your own pause messages. It is free to start, and Plus adds sync and bring your own AI, where Claude or ChatGPT can read your usage to help you tune it ([how that works](/ai/)).
 
 ## What's the right way to set up a pause?
 

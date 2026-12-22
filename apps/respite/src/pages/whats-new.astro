@@ -57,7 +57,7 @@ const entries = getChangelog().map((entry) => ({
 							<p>{entry.summary}</p>
 							<div class="entry-foot">
 								<ul class="platforms" aria-label="Available on">
-									{entry.platforms.map((platform) => <li>{platform}</li>)}
+									{entry.platforms.map((platform) => <li>{platform === 'Chrome' ? 'Chrome and Firefox' : platform}</li>)}
 								</ul>
 								<a href={entry.link} class="entry-link" data-cta={ctaForHref(entry.link)} data-placement="changelog">Read the details →</a>
 							</div>

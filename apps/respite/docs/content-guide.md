@@ -9,7 +9,7 @@ into installs (conversion). Never trade truth for any of them.
 - Respite puts a short, gentle pause before the apps (and in Chrome and Firefox, the websites) you pick, so you
   open them on purpose. It also tracks usage, keeps streaks, and has daily limits and timers.
 - Platforms: **iPhone, Android, Chrome and Firefox** (the Chrome extension also works in other Chromium browsers;
-  the Firefox add-on is the same extension, for desktop Firefox). **Firefox is listed with Chrome everywhere**: in
+  the Firefox add-on is the same extension; its listing also allows Firefox for Android 142 or later, but the site promises desktop only). **Firefox is listed with Chrome everywhere**: in
   platform lists ("iPhone, Android, Chrome and Firefox"), tables and schema, and wherever the browser extension is
   meant ("the extension for Chrome and Firefox", "in Chrome or Firefox"). Website pauses, limits, Reels and Shorts
   blocking, sync and insights work the same in both; Safari on iPhone is a separate, Reels-only build, not this.
@@ -54,7 +54,7 @@ into installs (conversion). Never trade truth for any of them.
   "Respite: Screen Time Control" by Intently (short name Respite). "Respite: Screen Time Control is a free screen time
   app for Android, iPhone, Chrome and Firefox by Intently. It puts a short pause before the apps and sites you pick, with
   limits, streaks and a free game layer. Respite Plus adds sync and lets you connect your own AI (Claude, ChatGPT,
-  Cursor) over MCP." Firefox was added everywhere at once on 2026-12-11, once the Firefox Add-ons listing was
+  Cursor) over MCP." Firefox was added everywhere at once in December 2026, once the Firefox Add-ons listing was
   public; keep it next to Chrome in new copy.
 - iPhone app names: "by default app names stay on your iPhone; if you match an app for cross-device sync, its name
   is saved to your account". Do not write "app names never leave your iPhone".

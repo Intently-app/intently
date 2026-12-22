@@ -71,7 +71,7 @@ We cannot cite a precise optimum, and it varies by person. As a rule of thumb: l
 
 ## How does Respite use friction?
 
-Respite puts a short, gentle pause before the apps (and on Chrome, the websites) you pick, so you open them on purpose. You can always continue, which keeps the choice yours. It is free on iPhone, Android, Chrome and Firefox, with an optional Plus for sync. Compare it with its closest rivals in [Respite vs One Sec](/blog/respite-vs-one-sec/), and read why we favour pauses in [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/).
+Respite puts a short, gentle pause before the apps (and on Chrome and Firefox, the websites) you pick, so you open them on purpose. You can always continue, which keeps the choice yours. It is free on iPhone, Android, Chrome and Firefox, with an optional Plus for sync. Compare it with its closest rivals in [Respite vs One Sec](/blog/respite-vs-one-sec/), and read why we favour pauses in [mindful interventions vs blocking](/blog/mindful-tech-interventions-vs-blocking/).
 
 ## What other habits can friction help?
 

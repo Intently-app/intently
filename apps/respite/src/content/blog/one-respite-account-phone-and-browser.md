@@ -29,7 +29,7 @@ For a while, Respite on your phone and Respite on your laptop were strangers. Ea
 
 ## What is new?
 
-- **Sign-in on the browser extension.** The Chrome (and Chromium) extension now has Sign in with Google or Apple, like the phone apps.
+- **Sign-in on the browser extension.** The extension for Chrome and Firefox now has Sign in with Google or Apple, like the phone apps.
 - **One account across Android, iPhone and the browser.** Your limits, settings and usage history sync once you sign in.
 - **Limits that count every device.** With "Count all devices toward limits" on, a limit covers your total time on that app or site, across all your devices.
 - **Plus follows your account.** Buy Respite Plus on iPhone or Android and the browser picks it up.

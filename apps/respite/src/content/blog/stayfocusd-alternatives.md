@@ -4,10 +4,10 @@ description: 'Apps and extensions like StayFocusd: Respite, LeechBlock, Cold Tur
 pubDate: 2026-02-28
 updatedDate: 2026-11-01
 author: 'Respite Team'
-answer: 'The best StayFocusd alternatives are LeechBlock (free, far more flexible schedules and rules), Respite (free Chrome extension that adds a mindful pause instead of blocking), Cold Turkey (around $40 one-time, unbypassable desktop blocking) and Freedom (paid, blocks across devices). StayFocusd still wins on free daily time limits and its Nuclear Option.'
+answer: 'The best StayFocusd alternatives are LeechBlock (free, far more flexible schedules and rules), Respite (free extension for Chrome and Firefox that adds a mindful pause instead of blocking), Cold Turkey (around $40 one-time, unbypassable desktop blocking) and Freedom (paid, blocks across devices). StayFocusd still wins on free daily time limits and its Nuclear Option.'
 keyTakeaways:
   - 'LeechBlock is the closest free swap, with more flexible rules than StayFocusd.'
-  - 'Respite''s Chrome extension pauses you before sites load instead of blocking them; it is free.'
+  - 'Respite''s extension for Chrome and Firefox pauses you before sites load instead of blocking them; it is free.'
   - 'Cold Turkey (around $40 once) and Freedom (subscription) close the other-browser and other-device loopholes.'
   - 'StayFocusd still has the Nuclear Option and costs nothing.'
   - 'News Feed Eradicator and Unhook YouTube remove feeds rather than whole sites.'
@@ -17,7 +17,7 @@ heroImage: '/images/blog/stayfocusd-alternatives.jpg'
 heroImageAlt: 'A canal stepping down through different lock gates, a paper boat waiting, toward a reservoir shaped like a browser window.'
 faq:
   - question: 'What is the best free alternative to StayFocusd?'
-    answer: 'LeechBlock is the closest free alternative for blocking, with more flexible rules and schedules. For a different approach, Respite''s Chrome extension is free and adds a mindful pause before the sites you pick instead of blocking them. News Feed Eradicator is a free option that removes feeds rather than sites.'
+    answer: 'LeechBlock is the closest free alternative for blocking, with more flexible rules and schedules. For a different approach, Respite''s extension for Chrome and Firefox is free and adds a mindful pause before the sites you pick instead of blocking them. News Feed Eradicator is a free option that removes feeds rather than sites.'
   - question: 'Is StayFocusd still being updated?'
     answer: 'StayFocusd has been around since 2011 and still works for its core job, daily time limits and the Nuclear Option. Its interface and settings feel dated next to newer tools, so people wanting modern design, more flexible rules or a gentler approach often look elsewhere. Check the Chrome Web Store for its latest update.'
   - question: 'What is the Nuclear Option in StayFocusd?'
@@ -29,7 +29,7 @@ faq:
   - question: 'Do Chrome focus extensions work in incognito mode?'
     answer: 'Not by default. Chrome extensions are off in incognito unless you enable them in the extension settings, so do that for any blocker you rely on, since incognito is a common bypass route. Check each extension''s settings page to confirm it is allowed there.'
   - question: 'Can I use StayFocusd and Respite together?'
-    answer: 'Yes. They take different approaches that can complement each other. Use StayFocusd''s time limits or Nuclear Option for specific enforcement periods, and Respite''s pause on Chrome for the rest of your browsing. Check that both are not set to act on the same sites, which can feel like double friction.'
+    answer: 'Yes. They take different approaches that can complement each other. Use StayFocusd''s time limits or Nuclear Option for specific enforcement periods, and Respite''s pause on Chrome or Firefox for the rest of your browsing. Check that both are not set to act on the same sites, which can feel like double friction.'
   - question: 'Which is better for students, blocking or a pause?'
     answer: 'For study sessions, a guaranteed block such as StayFocusd''s Nuclear Option or Cold Turkey can help. For long-term habits, a pause builds awareness that carries beyond school. Many students use both: enforcement during study blocks, awareness the rest of the time.'
 ---
@@ -52,7 +52,7 @@ There's no time limit, no scheduling, no Nuclear Option. It's purely about creat
 
 Rating: 4/5 — Best for building lasting habits. Free and lightweight, with history kept on your device unless you sync. Different philosophy than StayFocusd.
 
-[Add Respite to Chrome](/download/)
+[Add Respite to Chrome or Firefox](/download/)
 
 ---
 
@@ -173,7 +173,7 @@ The best approach for many people combines tools: Respite for daily mindful awar
 
 ## Getting Started
 
-If StayFocusd has been working for you, keep it for the Nuclear Option during critical focus periods. [Download Respite](/download/) and add its Chrome extension for daily awareness-building; the mindful pause approach complements StayFocusd's enforcement. For more options see the [best Chrome extensions for focus](/blog/best-chrome-extensions-focus/) and our [app blocker roundup](/blog/best-app-blocker/).
+If StayFocusd has been working for you, keep it for the Nuclear Option during critical focus periods. [Download Respite](/download/) and add its extension for Chrome or Firefox for daily awareness-building; the mindful pause approach complements StayFocusd's enforcement. For more options see the [best Chrome extensions for focus](/blog/best-chrome-extensions-focus/) and our [app blocker roundup](/blog/best-app-blocker/).
 
 [Take the Phone Habit Quiz](/quiz/)
 
