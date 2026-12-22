@@ -59,7 +59,7 @@ It looks like a tax form, and it is the most exact tool here.
 
 You get, say, 15 minutes a day for all your distracting sites together. When they are gone, they're gone until tomorrow. The **Nuclear Option** blocks sites for hours and can't be cancelled.
 
-It is old, but it is looked after: version 4.9 came out in December 2026, and it can now hide Shorts too. If you searched for the "stay focused extension", this is the one. We compare it with others in [StayFocusd alternatives](/blog/stayfocusd-alternatives/).
+It is old, but it is looked after: it was updated in December 2026, and it can now hide Shorts too. If you searched for the "stay focused extension", this is the one. We compare it with others in [StayFocusd alternatives](/blog/stayfocusd-alternatives/).
 
 **Skip it if** you find ways around things. A budget is only as good as your respect for it.
 
@@ -132,7 +132,7 @@ If you close the tab and pick up the phone, the extension did its job and you di
 
 ## Are there AI focus extensions?
 
-A few ask an AI model to judge whether a page fits the task you typed in, and block it if it doesn't. They usually cost a monthly fee, and the page's content goes to the model, so read their privacy pages first. We compare them in [best AI app blockers](/blog/best-ai-app-blockers-screen-time-apps-2026/).
+A few ask an AI model to judge whether a page fits the task you typed in, and block it if it doesn't. The page's content goes to the model, so read their privacy pages first. We compare them in [best AI app blockers](/blog/best-ai-app-blockers-screen-time-apps-2026/).
 
 ## Next step
 
