@@ -1,6 +1,6 @@
 ---
 title: Terms of Service for Respite
-updated: 2026-12-14
+updated: 2026-12-22
 ---
 
 ## 1. Acceptance of Terms
@@ -107,15 +107,13 @@ The lifetime plan means:
 
 - **Paid once.** You pay one time. There are no renewals and no further charges for Plus
 
-- **For the life of the service.** You get Respite Plus for as long as Respite runs its service. "Lifetime" means the life of the Respite product, not your life and not the life of your device
+- **For the life of the service.** Lifetime: Respite Plus for as long as Respite runs the service. "Lifetime" means the life of the Respite product, not your life and not the life of your device
 
-- **If Respite ever shuts down.** We will tell you in the App and on our website before the service ends
+- **Add-ons.** Add-ons with running costs, if we ever offer them, are sold separately. They are not part of Plus or lifetime
 
-- **Add-ons.** If we ever offer an extra that costs us money to run for each user, it can be sold separately and is not part of Plus or lifetime
+- **When Plus can end early.** Plus can end for chargebacks, fraud or abuse
 
-- **When Plus can end early.** We can end Plus on an account for a chargeback, fraud or abuse
-
-- **Lifetime sold earlier.** A lifetime purchase made before 14 December 2026 keeps Plus exactly as it was sold. These terms do not shorten it
+- **Lifetime sold earlier.** A lifetime purchase made before 22 December 2026 keeps Plus exactly as it was sold. These terms do not shorten it
 
 ## 7. User Conduct and Responsibilities
 
