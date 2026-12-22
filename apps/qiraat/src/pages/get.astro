@@ -1,0 +1,28 @@
+---
+/** Where the QR code points: a phone goes straight to its own store; anything else gets both buttons. */
+import { app } from '@intently/registry';
+import QiraatLayout from '../layouts/QiraatLayout.astro';
+import StoreButton from '../components/StoreButton.astro';
+
+const { appStore, play } = app('qiraat').stores;
+---
+
+<QiraatLayout title="Get the app" description="Download Qira'at for iPhone, Android and Wear OS. Free, with no account." noindex>
+	<main class="wrap get">
+		<h1>Get Qira'at</h1>
+		<p class="lede">Free on iPhone, Android and Wear OS, with no account.</p>
+		<StoreButton />
+	</main>
+</QiraatLayout>
+
+<script is:inline define:vars={{ appStore, play }}>
+	const os = document.documentElement.dataset.os;
+	const to = os === 'ios' ? appStore : os === 'android' ? play : undefined;
+	if (to) location.replace(to);
+</script>
+
+<style>
+	.get { display: grid; justify-items: center; text-align: center; padding-top: 88px; }
+
+	.get :global(.stores) { margin-top: 20px; }
+</style>

@@ -1,0 +1,98 @@
+/**
+ * Finding a surah the way people type it, by the same rules as the app's search (SurahSearch.kt in
+ * Intently-app/qiraat): Yasin or Yaseen, Baqara or Baqarah, with or without the "al-", الفاتحة or
+ * الفاتحه, by meaning, by number, or by reference (2:255), in Western, Arabic-Indic, Persian or
+ * Bengali digits. Shared by the search dialog (every page) and the list at /surah/.
+ */
+export interface Entry {
+	/** number */
+	n: number;
+	slug: string;
+	name: string;
+	arabic: string;
+	meaning: string;
+	ayahs: number;
+	/** the folded names without spaces, with and without the article */
+	names: string[];
+	/** every folded word of the names and the meaning */
+	key: string;
+}
+
+const ZEROS = [0x0660, 0x06f0, 0x09e6];
+
+export const westernDigits = (s: string): string =>
+	s.replace(/[٠-٩۰-۹০-৯]/g, (c) => {
+		const code = c.charCodeAt(0);
+		const zero = ZEROS.find((z) => code >= z && code <= z + 9)!;
+		return String(code - zero);
+	});
+
+const once = (s: string): string => s.replace(/([a-z])\1+/g, '$1');
+
+/** One spelling for all: marks and apostrophes gone, long vowels and doubled letters once, no final h. */
+export const fold = (s: string): string =>
+	once(
+		westernDigits(s)
+			.toLowerCase()
+			.normalize('NFKD')
+			.replace(/[\u0300-\u036f\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed'’‘ʿʾ`]/g, '')
+			.replace(/\u0671/g, 'ا')
+			.replace(/ة/g, 'ه')
+			.replace(/[ىی]/g, 'ي')
+			.replace(/ک/g, 'ك')
+			.replace(/[-\s]+/g, ' ')
+			.trim()
+			.replace(/^(sura[ht]?|سوره)( +|$)/, '')
+			.replace(/ee/g, 'i')
+			.replace(/oo/g, 'u')
+			.replace(/eh/g, 'ah'),
+	).replace(/([aeiou])h(?= |$)/g, '$1');
+
+const bare = (folded: string): string => folded.replace(/^(al|an|ar|as|ash|ad|adh|at|ath|az) (?=.)/, '').replace(/^ال(?=.)/, '');
+const join = (folded: string): string => once(folded.replace(/ /g, ''));
+
+// Common names that no folding reaches.
+const ALSO: Record<number, string[]> = { 62: ['Juma'] };
+
+export function entry(s: Omit<Entry, 'names' | 'key'>, spellings: string[]): Entry {
+	const names = [...spellings, s.name, s.arabic, ...(ALSO[s.n] ?? [])].map(fold);
+	return {
+		...s,
+		names: [...new Set(names.flatMap((n) => [join(n), join(bare(n))]))],
+		key: [...new Set([...names, fold(s.meaning)].join(' ').split(' '))].join(' '),
+	};
+}
+
+export interface Hit {
+	entry: Entry;
+	/** the ayah asked for, when the query was a reference such as 2:255 */
+	ayah?: number;
+}
+
+/** Best match first: the whole name, a whole word, the start of a name or word, then anywhere. */
+export function find(entries: Entry[], query: string): Hit[] {
+	const q = fold(query);
+	if (!q) return [];
+	const ref = q.match(/^(\d{1,3})(?:\s*[:.]\s*(\d{0,3}))?$/);
+	if (ref) {
+		const entry = entries.find((e) => e.n === Number(ref[1]));
+		if (!entry) return [];
+		const ayah = Number(ref[2] || 0);
+		return ayah > entry.ayahs ? [] : [{ entry, ayah: ayah || undefined }];
+	}
+	const whole = join(q);
+	const stem = join(bare(q));
+	const rank = (e: Entry): number => {
+		if (e.names.includes(whole)) return 0;
+		if (e.names.includes(stem)) return 1;
+		const words = e.key.split(' ');
+		if (words.includes(q)) return 2;
+		if (e.names.some((n) => n.startsWith(whole) || n.startsWith(stem)) || words.some((w) => w.startsWith(q))) return 3;
+		return e.key.includes(q) || e.names.some((n) => n.includes(stem)) ? 4 : 9;
+	};
+	return entries
+		.map((entry) => ({ entry, r: rank(entry) }))
+		.filter((x) => x.r < 9)
+		.sort((a, b) => a.r - b.r || a.entry.n - b.entry.n)
+		.map(({ entry }) => ({ entry }));
+}

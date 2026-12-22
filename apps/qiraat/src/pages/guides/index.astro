@@ -33,7 +33,7 @@ const guides = (await getCollection('guides', (g) => !g.data.draft)).sort((a, b)
 
 	.guide { display: block; text-decoration: none; color: inherit; }
 
-	.guide:hover { border-color: rgba(242, 208, 138, 0.4); }
+	.guide:hover { border-color: var(--edge); }
 
 	.guide h2 { font-size: 1.4rem; margin-bottom: 6px; }
 </style>

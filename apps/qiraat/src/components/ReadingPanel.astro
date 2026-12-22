@@ -1,0 +1,132 @@
+---
+/**
+ * "Aa": text size for the ayahs and guides, and the theme (the app's Night and Dawn, or the device's
+ * choice). Kept in this browser only; the layout's head script applies them before the page paints.
+ */
+const sizes = [
+	{ v: '0.88', label: 'Small' },
+	{ v: '1', label: 'Normal' },
+	{ v: '1.2', label: 'Large' },
+	{ v: '1.45', label: 'Largest' },
+];
+const themes = [
+	{ v: 'auto', label: 'Auto' },
+	{ v: 'night', label: 'Night' },
+	{ v: 'dawn', label: 'Dawn' },
+];
+---
+
+<details class="aa" data-aa data-needs-js>
+	<summary aria-label="Text size and theme"><span aria-hidden="true">Aa</span></summary>
+	<div class="aa-panel">
+		<fieldset>
+			<legend>Text size</legend>
+			<div class="choices">
+				{sizes.map((s) => (
+					<label><input type="radio" name="reading-size" value={s.v} checked={s.v === '1'} /><span>{s.label}</span></label>
+				))}
+			</div>
+		</fieldset>
+		<fieldset>
+			<legend>Theme</legend>
+			<div class="choices">
+				{themes.map((t) => (
+					<label><input type="radio" name="reading-theme" value={t.v} checked={t.v === 'auto'} /><span>{t.label}</span></label>
+				))}
+			</div>
+		</fieldset>
+	</div>
+</details>
+
+<script>
+	import { applyReading, readReading } from '../lib/reading';
+
+	const box = document.querySelector<HTMLDetailsElement>('[data-aa]');
+	if (box) {
+		const radios = (name: string) => [...box.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)];
+		const sync = () => {
+			const now = readReading();
+			radios('reading-size').forEach((r) => (r.checked = r.value === now.size));
+			radios('reading-theme').forEach((r) => (r.checked = r.value === now.theme));
+		};
+		sync();
+		box.addEventListener('change', (ev) => {
+			const r = ev.target as HTMLInputElement;
+			applyReading(r.name === 'reading-size' ? { size: r.value } : { theme: r.value });
+		});
+		window.addEventListener('reading-change', sync);
+		// Another tab, or the page coming back from the back-forward cache.
+		window.addEventListener('storage', () => applyReading({}));
+		window.addEventListener('pageshow', (ev) => ev.persisted && applyReading({}));
+		matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => applyReading({}));
+		document.addEventListener('click', (ev) => {
+			if (box.open && !box.contains(ev.target as Node)) box.open = false;
+		});
+		box.addEventListener('keydown', (ev) => {
+			if (ev.key === 'Escape' && box.open) {
+				box.open = false;
+				box.querySelector('summary')?.focus();
+			}
+		});
+	}
+</script>
+
+<style>
+	.aa { position: relative; }
+
+	summary {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		font-family: var(--font-display);
+		font-size: 1.15rem;
+		font-weight: 600;
+		color: var(--text);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker { display: none; }
+
+	summary:hover, .aa[open] summary { background: var(--surface-hover); }
+
+	.aa-panel {
+		position: absolute;
+		right: 0;
+		top: calc(100% + 10px);
+		width: min(330px, calc(100vw - 32px));
+		padding: 18px;
+		display: grid;
+		gap: 16px;
+		background: var(--panel);
+		border: 1px solid var(--line);
+		border-radius: 20px;
+		box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+	}
+
+	fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+	legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 0.92rem; }
+
+	.choices { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+
+	.choices label { flex: 1; position: relative; cursor: pointer; }
+
+	.choices input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+
+	.choices span {
+		display: grid;
+		place-items: center;
+		min-height: 40px;
+		border-radius: 10px;
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: var(--text-2);
+	}
+
+	.choices input:checked + span { background: var(--button); color: var(--on-gold); }
+
+	.choices input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+</style>

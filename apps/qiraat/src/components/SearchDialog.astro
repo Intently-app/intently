@@ -1,0 +1,192 @@
+---
+/**
+ * Find a surah from any page. Anything with [data-search] opens it (they are links to /surah/, so they
+ * work without JavaScript). The index (/search.json) loads on first open.
+ */
+import { SURAHS, arabicName } from '../lib/quran';
+import { OPENING } from '../lib/entries';
+
+const popular = [1, 18, 36, 55, 56, 67, 112].map((n) => SURAHS[n - 1]);
+---
+
+<dialog class="finder" data-finder data-opening={OPENING} aria-label="Find a surah">
+	<form method="dialog" class="top">
+		<input type="search" data-finder-input aria-label="Surah name, number or reference" placeholder="Kahf, 36, 2:255, الملك" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+		<button type="submit" value="close" class="close" data-finder-close>Close</button>
+	</form>
+	<p class="hint" data-finder-hint role="status">Suggestions</p>
+	<ul data-finder-list>
+		{popular.map((s) => (
+			<li>
+				<a href={`/surah/${s.slug}/`}>
+					<span class="n">{s.number}</span>
+					<span class="t"><strong>{s.simpleName}</strong><small>{s.meaning} · {s.ayahs} ayahs</small></span>
+					<span class="ar" lang="ar">{arabicName(s)}</span>
+				</a>
+			</li>
+		))}
+	</ul>
+	<p class="all"><a href="/surah/">See all 114 surahs</a></p>
+</dialog>
+
+<script>
+	import { find, fold, type Entry } from '../lib/search';
+
+	const dialog = document.querySelector<HTMLDialogElement>('[data-finder]');
+	const input = dialog?.querySelector<HTMLInputElement>('[data-finder-input]');
+	const list = dialog?.querySelector<HTMLUListElement>('[data-finder-list]');
+	const hint = dialog?.querySelector<HTMLElement>('[data-finder-hint]');
+
+	if (dialog && input && list && hint && typeof dialog.showModal === 'function') {
+		const opening = Number(dialog.dataset.opening);
+		const popular = [...list.children];
+		let entries: Entry[] | undefined;
+		const load = async () => (entries ??= (await (await fetch('/search.json')).json()) as Entry[]);
+
+		const row = (e: Entry, ayah?: number) => {
+			const li = document.createElement('li');
+			const a = document.createElement('a');
+			a.href = `/surah/${e.slug}/${ayah && ayah <= opening ? `#ayah-${ayah}` : ''}`;
+			const n = document.createElement('span');
+			n.className = 'n';
+			n.textContent = String(e.n);
+			const t = document.createElement('span');
+			t.className = 't';
+			const strong = document.createElement('strong');
+			strong.textContent = ayah ? `${e.name} ${e.n}:${ayah}` : e.name;
+			const small = document.createElement('small');
+			small.textContent = ayah && ayah > opening ? `This page has the opening ayahs; ${e.n}:${ayah} is in the app` : `${e.meaning} · ${e.ayahs} ayahs`;
+			t.append(strong, small);
+			const ar = document.createElement('span');
+			ar.className = 'ar';
+			ar.lang = 'ar';
+			ar.textContent = e.arabic;
+			a.append(n, t, ar);
+			li.append(a);
+			return li;
+		};
+
+		const update = async () => {
+			if (!fold(input.value)) {
+				list.replaceChildren(...popular);
+				hint.textContent = 'Suggestions';
+				return;
+			}
+			try {
+				const all = await load();
+				// The box may have changed while the index loaded: read it again.
+				const hits = find(all, input.value);
+				list.replaceChildren(...hits.slice(0, 8).map((h) => row(h.entry, h.ayah)));
+				hint.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'surah' : 'surahs'}` : 'Nothing found. Try the surah’s number, 1 to 114.';
+			} catch {
+				hint.textContent = 'Search could not load. Use the full list below.';
+			}
+		};
+
+		const links = () => [...list.querySelectorAll<HTMLAnchorElement>('a')];
+		const open = () => {
+			if (dialog.open) return;
+			dialog.showModal();
+			input.select();
+			void load().catch(() => {});
+		};
+
+		document.addEventListener('click', (ev) => {
+			const t = ev.target as Element;
+			const opener = t.closest?.('[data-search]');
+			if (opener && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) {
+				ev.preventDefault();
+				open();
+			} else if (t === dialog) dialog.close();
+			else if (t.closest?.('[data-finder-list] a, .all a') && dialog.contains(t)) dialog.close();
+		});
+		input.addEventListener('input', () => void update());
+		dialog.addEventListener('keydown', async (ev) => {
+			if (ev.isComposing) return;
+			const all = links();
+			const at = all.indexOf(document.activeElement as HTMLAnchorElement);
+			if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+				ev.preventDefault();
+				const to = ev.key === 'ArrowDown' ? Math.min(all.length - 1, at + 1) : at - 1;
+				(to < 0 ? input : all[to])?.focus();
+			} else if (ev.key === 'Enter' && document.activeElement === input) {
+				ev.preventDefault();
+				await update();
+				if (fold(input.value)) links()[0]?.click();
+			}
+		});
+	}
+</script>
+
+<style is:global>
+	.finder {
+		width: min(560px, calc(100vw - 24px));
+		max-height: min(640px, calc(100dvh - 24px));
+		margin: 12px auto auto;
+		padding: 16px;
+		border: 1px solid var(--line);
+		border-radius: 22px;
+		background: var(--panel);
+		color: var(--text);
+		overflow-y: auto;
+		box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+	}
+
+	@media (min-width: 700px) {
+		.finder { margin-top: 12vh; max-height: 76vh; }
+	}
+
+	.finder::backdrop { background: rgba(6, 10, 34, 0.62); }
+
+	.finder .top { display: flex; gap: 8px; }
+
+	.finder input {
+		flex: 1;
+		min-width: 0;
+		font: inherit;
+		font-size: 1.1rem;
+		padding: 12px 16px;
+		color: var(--text);
+		background: var(--surface);
+		border: 1px solid var(--control);
+		border-radius: 14px;
+	}
+
+	.finder .close {
+		font: inherit;
+		font-weight: 600;
+		color: var(--text-2);
+		background: none;
+		border: 0;
+		padding: 0 10px;
+		cursor: pointer;
+	}
+
+	.finder .hint { margin: 16px 8px 6px; font-size: 0.88rem; color: var(--text-2); }
+
+	.finder ul { list-style: none; margin: 0; padding: 0; }
+
+	.finder li a {
+		display: grid;
+		grid-template-columns: 34px 1fr auto;
+		align-items: center;
+		gap: 10px;
+		min-height: 56px;
+		padding: 8px;
+		border-radius: 12px;
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	.finder li a:hover, .finder li a:focus-visible { background: var(--surface-hover); }
+
+	.finder .n { color: var(--gold); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+
+	.finder .t { display: grid; line-height: 1.35; }
+
+	.finder small { color: var(--text-2); font-size: 0.85rem; }
+
+	.finder .ar { font-size: 1.35rem; line-height: 1.4; }
+
+	.finder .all { margin: 10px 8px 4px; font-weight: 600; }
+</style>

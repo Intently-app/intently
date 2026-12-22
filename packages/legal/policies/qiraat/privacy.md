@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy for Qira'at (iPhone, Android and Wear OS)
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 **Developer:** MD Sadakat Hussain Fahad, publishing as Intently ·
@@ -36,6 +36,14 @@ Qira'at streams and downloads recitation audio directly from these hosts:
 Like any website, these hosts can see your IP address and which audio file was requested. Their own
 privacy policies apply to those requests. The Quran text, translations, word meanings and word
 timings are bundled in the app and need no network.
+
+## This website
+
+`qiraat.liveintently.app` remembers your theme, your text size and the last surah you opened in your
+browser's own storage, so the site opens the way you left it. When you
+arrive from liveintently.app it also keeps, until you close the tab, which part of that page you came
+from, and if you switch the animated arrival off or on by its link, that choice. None of this is sent to
+us, and clearing the site's data in your browser removes it.
 
 ## Permissions
 

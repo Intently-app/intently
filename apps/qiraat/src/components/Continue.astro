@@ -1,0 +1,44 @@
+---
+/** "Continue with Surah …": the last surah page opened in this browser (localStorage). Hidden until there is one. */
+---
+
+<a class="continue glass" data-continue hidden href="/surah/">
+	<span class="muted">Continue with</span>
+	<strong data-continue-name></strong>
+	<span aria-hidden="true">→</span>
+</a>
+
+<script>
+	const show = () => {
+		try {
+			const last = JSON.parse(localStorage.getItem('qiraat-last') ?? 'null');
+			const link = document.querySelector<HTMLAnchorElement>('[data-continue]');
+			if (link && typeof last?.slug === 'string' && /^\d{1,3}-[a-z0-9-]+$/.test(last.slug) && typeof last.name === 'string' && last.name && last.name.length < 40) {
+				link.href = `/surah/${last.slug}/`;
+				link.querySelector('[data-continue-name]')!.textContent = `Surah ${last.name}`;
+				link.hidden = false;
+			}
+		} catch {
+			/* storage blocked: no link */
+		}
+	};
+	// Also when Back brings the page from the back-forward cache, after another surah was opened.
+	window.addEventListener('pageshow', show);
+</script>
+
+<style>
+	.continue {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 48px;
+		padding: 8px 18px;
+		border-radius: 999px;
+		text-decoration: none;
+		color: var(--text);
+	}
+
+	.continue[hidden] { display: none; }
+
+	.continue:hover { border-color: var(--edge); }
+</style>
