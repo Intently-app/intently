@@ -32,7 +32,7 @@ People look for something else for two reasons: the pricing changed, or they not
 ## How much does Forest cost now?
 
 - **Free**, with the timer, group planting and app blocking during a session. It shows ads, but not while you focus.
-- **Forest Plus**, a subscription without ads and with more statistics and settings. The price varies by region, so we won't quote one.
+- **Forest Plus**, a subscription without ads and with extras such as your own list of allowed apps and more coins per session. The price varies by region, so we won't quote one.
 - **Forest Pro**, the old one-time purchase, is no longer sold to new users. If you bought it years ago, you're lucky.
 
 So if you left because "Forest costs money now", have another look. The free version is still a complete timer.
@@ -55,7 +55,7 @@ So if you left because "Forest costs money now", have another look. The free ver
 
 Flora is Forest with a different gardener. A plant grows while you leave the phone alone and dies when you leave the app. You can challenge friends: if everyone holds out, everyone gets an extra tree.
 
-Real trees are possible too, through a paid option that you have to choose. Some reviewers complain about trees that died without a reason, so test it before an important study week.
+Real trees are possible too, through a paid option that you have to choose. In the App Store, its makers have answered a complaint that server updates killed trees by mistake, so test it before an important study week.
 
 **Choose it if** you like Forest's idea and want to do it with friends without a subscription.
 
@@ -75,7 +75,7 @@ There is a [one-screen version of this switch](/compare/#forest), and a longer o
 
 ## ScreenZen and One Sec: if you want no game at all
 
-**ScreenZen** makes you wait before an app opens and can lock your limits. It is free on four platforms and has no garden, no score and no fuss.
+**ScreenZen** makes you wait before an app opens and can lock your limits. It is free on four platforms and is about the wait and the limits, not about collecting something.
 
 **One Sec** asks you to breathe first. A [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) reported 57% fewer openings. It is free for one app. [Apps like One Sec](/blog/one-sec-alternatives/) has more of this kind.
 

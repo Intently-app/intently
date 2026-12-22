@@ -4,7 +4,7 @@ description: 'How to stop doomscrolling on Twitter (X) without quitting: read a 
 pubDate: 2026-01-23
 updatedDate: 2026-12-23
 author: 'Respite Team'
-answer: 'To stop doomscrolling on Twitter (X), stop starting in the feed. Make a list of about twenty accounts you want to hear from, and read only that. Turn off notifications, mute the words that hook you, and put a pause or a daily limit on the app and on x.com in your browser, because X has no time limit of its own. Keep it out of the bedroom.'
+answer: 'To stop doomscrolling on Twitter (X), stop starting in the feed. Make a list of about twenty accounts you want to hear from, and read only that. Turn off notifications, mute the words that hook you, and put a pause or a daily limit on the app and on x.com in your browser, because we found no time limit in X itself. Keep it out of the bedroom.'
 keyTakeaways:
   - 'X has no daily limit that we could find, so set one on your phone and in the browser.'
   - 'A list ends. The For You feed doesn''t.'
@@ -29,7 +29,7 @@ howToSteps:
     text: 'Read X at two fixed times a day, about ten minutes each, and never in bed.'
 faq:
   - question: 'Does Twitter (X) have a time limit setting?'
-    answer: 'We found no daily limit and no break reminder in the X app. You need one from outside: Time Allowances on iPhone, called App Limits on iOS 26 and earlier, an app timer in Digital Wellbeing on Android, or an app such as Respite that pauses X before it opens and can limit it per day.'
+    answer: 'We found no daily limit and no break reminder in the X app. You need one from outside: Time Allowances on iPhone, which cover a whole category (App Limits on iOS 26 and earlier can pick X alone), an app timer in Digital Wellbeing on Android, or an app such as Respite that pauses X before it opens and can limit it per day.'
   - question: 'How do I block X on my computer?'
     answer: 'Use a browser extension. Respite, for Chrome and Firefox, puts a pause before x.com and can set a daily limit. LeechBlock, for Firefox, Chrome and Edge, blocks it at the hours you choose. Add both x.com and twitter.com, because old links still use the old address.'
   - question: 'Should I just delete Twitter?'
@@ -48,7 +48,7 @@ X is the hardest app to stop scrolling for one plain reason: it feels useful. Ne
 - **Anger travels.** Posts that make people reply spread, and nothing gets replies like something infuriating.
 - **It passes for research.** Nobody says they're on TikTok "for work".
 
-It also gives you no tools. We found no daily limit and no break reminder in the app, so the brakes have to come from outside.
+It also leaves the time to you. We found no daily limit and no break reminder in the app, so those have to come from outside.
 
 ## What is the one change that helps most?
 
@@ -74,13 +74,13 @@ None of this removes X. It removes the reasons you didn't choose.
 
 | | iPhone | Android |
 |---|---|---|
-| Daily limit | Settings › Screen Time › Time Allowances (App Limits on iOS 26 and earlier) | Digital Wellbeing › App timers |
+| Daily limit | Settings › Screen Time › Time Allowances, for the category X is in (iOS 26 and earlier: App Limits, for X alone) | Digital Wellbeing › App timers |
 | Set hours | Screen Time Schedule (Downtime) | Focus mode, with a schedule |
 | Pause before it opens | Respite, ScreenZen, One Sec | Respite, ScreenZen, One Sec |
 
 The step-by-step version is in [how to block X](/block/x/).
 
-**Limit or pause?** If you open X thirty times a day for two minutes, use a pause. If you open it twice and stay an hour, use a limit. [Respite](/download/) does both, for free. You can pass the pause. When the limit is used up, the app locks until midnight, and a few more minutes take a wait.
+**Limit or pause?** If you open X thirty times a day for two minutes, use a pause. If you open it twice and stay an hour, use a limit. [Respite](/download/) does both, for free. You can pass the pause. For the limit, choose "Lock at my limit": the app then locks when the time is used, and a few more minutes take a short wait.
 
 ## Don't forget the browser
 
@@ -88,7 +88,7 @@ This is the hole in most plans. You limit the app, and next morning you have x.c
 
 - **Respite's extension** for Chrome and Firefox pauses x.com and twitter.com, with the same daily limit if you want one.
 - **LeechBlock** blocks both at set hours in Firefox, Chrome and Edge.
-- **Digital Wellbeing** on Android can put a timer on single websites.
+- **Digital Wellbeing** on Android can put a timer on a website that you open in Google's own browser there.
 
 Or log out in the browser. Typing a password is an excellent pause.
 
@@ -100,6 +100,21 @@ Then separate two jobs that look the same:
 - **Keeping up.** Your list, at two fixed times, with a timer.
 
 Post without staying, too. Write in your notes app, paste it into X, close it, and read the replies at your next fixed time. Most of the lost hours are spent waiting to see what people say.
+
+## What do I do when I'm already deep in it?
+
+You notice it somewhere around the thirtieth reply. Then:
+
+1. **Don't finish the thread.** There is no end where someone wins.
+2. **Don't answer.** Write the reply in your notes if you have to. Tomorrow you won't want to post it.
+3. **Close the app from the app switcher**, so that you don't land in the same thread next time.
+4. **Stand up** and put the phone down somewhere else.
+
+Then look at what got you there. If it was one account, mute it. If it was one topic, add the word to your muted words. Do that each time for two weeks, and your feed gets calmer without any big clean-up.
+
+## What if I use X for company?
+
+Many people do, late in the evening. That is a good reason to open it and a poor reason to stay in the feed. Go straight to messages or to your list, talk to the people you came for, and leave when they do. If nobody is there, the feed won't replace them. A voice message to a friend does more in two minutes.
 
 ## What should I do on a big news day?
 

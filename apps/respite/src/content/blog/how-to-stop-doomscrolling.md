@@ -85,7 +85,7 @@ Most doomscrolling starts without a decision: a gap, a thumb, a feed. A pause be
 
 [Respite](/download/) does this for free on iPhone, Android, Chrome and Firefox. Add it to the one or two apps you fall into. You can continue past it, and some days you will have a good reason to.
 
-If you nearly always continue, use a limit instead: Time Allowances on iPhone (App Limits on iOS 26 and earlier), or an app timer on Android. The [block guides](/block/) show how for each app.
+If you nearly always continue, use a limit instead: Time Allowances on iPhone, which cover a whole category (App Limits on iOS 26 and earlier can pick one app), or an app timer on Android. The [block guides](/block/) show how for the big apps.
 
 ### 4. Mute the hook
 
@@ -115,6 +115,19 @@ You notice it at minute twenty. Don't try to finish the thread. Do these in orde
 4. **Say what you were looking for.** "I wanted to know if it's getting better." You often can't find that out tonight.
 
 And count it as a success. You noticed at minute twenty, and last month it was minute ninety.
+
+## What if my job is the news?
+
+Or your family lives where the news is. Then "read less" isn't an answer, and you need edges instead:
+
+- **One place.** Read at a desk, on the computer, and not on the phone in bed.
+- **One question.** Before you open anything, say what you need to know. Stop when you know it.
+- **A handover.** After work, do one thing that marks the end: a walk, a shower, cooking.
+- **One person** who will call you if something really happens. That lets you put the phone down.
+
+## How do I help someone else stop?
+
+Don't send them articles about doomscrolling. Suggest something for the time it usually happens: a walk after dinner, a film, a call. If you live together, charge the phones in the same place at night. It is much easier when nobody is the only one.
 
 ## How do I know that it's getting better?
 

@@ -82,7 +82,7 @@ It ends the last scroll of the day and the first one. You need an alarm clock, a
 
 Don't go from two hours to twenty minutes. Take your daily average and cut about a quarter. A limit that you keep for a month does more than one that you delete on day two.
 
-- **iPhone:** Settings › Screen Time › Time Allowances. On iOS 26 and earlier it's App Limits. The steps are in [how to block apps on iPhone](/blog/how-to-block-apps-iphone/).
+- **iPhone:** Settings › Screen Time › Time Allowances. On iOS 27 these cover a whole category, such as social apps. On iOS 26 and earlier it's App Limits, which can also pick one app. The steps are in [how to block apps on iPhone](/blog/how-to-block-apps-iphone/).
 - **Android:** Digital Wellbeing › App timers. Set the PIN too, as described in [making Digital Wellbeing stricter](/blog/google-digital-wellbeing-alternatives/).
 
 ### 5. Close certain hours completely

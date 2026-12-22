@@ -16,7 +16,7 @@ heroImage: '/images/blog/best-chrome-extensions-focus.jpg'
 heroImageAlt: 'Four browser windows in a rising row wearing horse blinkers, earmuffs, a sleep mask and a small bell.'
 faq:
   - question: 'What is the "stay focused" Chrome extension?'
-    answer: 'It is called StayFocusd, spelled without the e. You give distracting sites a daily time budget, and it blocks them when the time is used up. Its Nuclear Option blocks sites for a number of hours and can''t be cancelled. It is made by Sensor Tower and was updated in December 2026.'
+    answer: 'It is called StayFocusd, spelled without the e. You give distracting sites a time limit, and it blocks them when the time is used up. Its Nuclear Option blocks sites for a number of hours and can''t be cancelled. It is made by Sensor Tower and was updated in December 2026.'
   - question: 'What is the best free extension to block websites in Chrome?'
     answer: 'LeechBlock, if you want rules: sites you choose, hours you choose, a password in front of the settings. StayFocusd, if you would rather have a daily budget. Both can be added for free. If blocking makes you switch the extension off, try Respite, which pauses a site and lets you decide.'
   - question: 'How do I stop myself from turning the extension off?'
@@ -57,7 +57,7 @@ It looks like a tax form, and it is the most exact tool here.
 
 **Price**: Free to add | **Also for**: it can sync limits with Android
 
-You get, say, 15 minutes a day for all your distracting sites together. When they are gone, they're gone until tomorrow. The **Nuclear Option** blocks sites for hours and can't be cancelled.
+You set a time limit for distracting sites, say 15 minutes a day. When it's used up, they are blocked. The **Nuclear Option** blocks sites for hours and can't be cancelled.
 
 It is old, but it is looked after: it was updated in December 2026, and it can now hide Shorts too. If you searched for the "stay focused extension", this is the one. We compare it with others in [StayFocusd alternatives](/blog/stayfocusd-alternatives/).
 
@@ -89,7 +89,7 @@ Its developer says that it collects no data.
 
 **Price**: Free, open source | **Also for**: Firefox
 
-It replaces the feed on social sites with a quote. Messages, groups and events still work. That is just right for people who need Facebook for the school group and nothing else.
+It replaces the feed on social sites with a quote. The rest of the site stays. That suits people who need Facebook for the school group and nothing else.
 
 Its maker describes it as mostly finished. When a site changes its design, the feed can come back until there is an update, so check the list of supported sites on its store page.
 
@@ -99,7 +99,7 @@ Its maker describes it as mostly finished. When a site changes its design, the f
 
 **Price**: Free with ads; optional Plus | **Also for**: iPhone, Android, Firefox
 
-Start a session, and a tree grows. Go to a blocked site, and it doesn't. It is a timer with feelings. It helps you begin, and does nothing until you press the button. See [apps like Forest](/blog/forest-app-alternatives/).
+Start a session, and a tree grows while you stay with your work. It is a timer with feelings, and its Deep Focus keeps you off other sites. It helps you begin, and does nothing until you press the button. See [apps like Forest](/blog/forest-app-alternatives/).
 
 ### StayFree: for the numbers
 
@@ -122,7 +122,7 @@ Two work well when they do different jobs, such as Unhook for YouTube and a bloc
 
 ## Can I block sites in Chrome without an extension?
 
-Chrome has no blocker of its own for adults. You can log out of a site, delete its shortcut from the new-tab page, and turn off its notifications in Chrome's settings. It sounds like nothing, but having to log in again is a very good pause.
+We found no site blocker in Chrome's own settings. You can log out of a site, delete its shortcut from the new-tab page, and turn off its notifications in Chrome's settings. It sounds like nothing, but having to log in again is a very good pause.
 
 To block a site in every browser and in apps as well, you need a program on your computer. **Cold Turkey** (Windows and Mac) and **Freedom** do that; see [apps like Freedom](/blog/freedom-alternatives/).
 
@@ -132,7 +132,7 @@ If you close the tab and pick up the phone, the extension did its job and you di
 
 ## Are there AI focus extensions?
 
-A few ask an AI model to judge whether a page fits the task you typed in, and block it if it doesn't. The page's content goes to the model, so read their privacy pages first. We compare them in [best AI app blockers](/blog/best-ai-app-blockers-screen-time-apps-2026/).
+A few ask an AI model to judge whether a page fits the task you typed in, and block it if it doesn't. Before you add one, read its privacy label in the store, because it works by looking at your pages. We compare them in [best AI app blockers](/blog/best-ai-app-blockers-screen-time-apps-2026/).
 
 ## Next step
 
