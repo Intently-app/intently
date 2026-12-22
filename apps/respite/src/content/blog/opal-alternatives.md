@@ -76,7 +76,9 @@ Opal and Respite step in at different moments. An Opal rule starts when a sessio
 
 That suits you if you open apps without meaning to. For the app you can't trust yourself with, add a daily limit. In Chrome and Firefox it covers websites as well.
 
-**What you would miss:** there is no Hard Mode. You can always choose to continue past the pause. And there is no Mac app, only the browser extension.
+For set hours, use a schedule or a focus session: while one runs, there is no "continue" button. One schedule and sessions of up to 25 minutes are free.
+
+**What you would miss:** Opal's Hard Mode. The pause can be passed, and you can edit your own schedule. And there is no Mac app, only the browser extension.
 
 The [short version of this switch](/compare/#opal) fits on one screen, and [Respite vs Opal](/blog/respite-vs-opal/) goes deeper.
 

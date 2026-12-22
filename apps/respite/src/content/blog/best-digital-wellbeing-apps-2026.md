@@ -53,7 +53,7 @@ New to the idea? Read [what digital wellbeing means](/blog/what-is-digital-wellb
 | **Respite** | Pause, limits, streaks | iPhone, Android, Chrome, Firefox | Free; optional Plus |
 | **ScreenZen** | Wait, limits, lock | iPhone, Android, Mac, Windows | Free, donations |
 | **One Sec** | Breathing before apps | iPhone, Android, Mac, browsers | Free for one app; Pro around $20 a year |
-| **StayFree** | Statistics, limits | Android, iPhone, Mac, Windows, Chrome | Free to download |
+| **StayFree** | Statistics, limits | Android, iPhone, Mac, Windows, Chrome | Download is free; other prices not stated |
 | **Forest** | Focus timer | iPhone, Android, Chrome, Firefox | Free; optional Plus |
 | **Freedom** | Blocking everywhere | Mac, Windows, iPhone, Android, Chromebook | Free plan; around $40 a year |
 | **Opal** | Polished blocking | iPhone, Android, Mac | Free plan; Pro around $100 a year |
@@ -72,7 +72,9 @@ Both have the same weakness. You set the rule, so you can remove it. The remedy 
 
 It is free without ads, and you need an account only for sync and the game. The optional Plus adds sync across up to five devices, more schedules and longer focus sessions.
 
-**Skip it if** you want to be stopped. You can always continue past the pause.
+For fixed hours there are schedules and focus sessions, which have no "continue" button. One schedule and sessions of up to 25 minutes are free.
+
+**Skip it if** you want rules that you can't change yourself. You can edit yours at any time.
 
 **One Sec** has the best evidence of any app here: a [study in PNAS](https://www.pnas.org/doi/10.1073/pnas.2213114120) that reported 57% fewer app openings. Before an app opens you breathe, turn the phone round or type a line of text. It covers one app for free.
 

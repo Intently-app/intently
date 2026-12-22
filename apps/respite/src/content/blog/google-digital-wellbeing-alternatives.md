@@ -61,7 +61,7 @@ If this solves it, close this page. You don't need another app.
 | **Digital Wellbeing** | Timers and Bedtime mode | Android | Free, built in |
 | **Respite** | A pause before apps | iPhone, Android, Chrome, Firefox | Free; optional Plus |
 | **ScreenZen** | Limits with a lock | iPhone, Android, Mac, Windows | Free, donations |
-| **StayFree** | Charts across devices | Android, iPhone, Mac, Windows, Chrome | Free to download |
+| **StayFree** | Charts across devices | Android, iPhone, Mac, Windows, Chrome | Download is free; other prices not stated |
 | **Nudge** | Open source, many settings | Android | Free |
 | **One Sec** | Breathing, with research | iPhone, Android, Mac, browsers | Free for one app; Pro around $20 a year |
 | **Freedom** | Phone and computer together | Mac, Windows, iPhone, Android, Chromebook | Free plan; around $40 a year |
@@ -73,7 +73,7 @@ This one is ours. A Digital Wellbeing timer speaks once, at the end. Respite spe
 
 On Android it also has daily limits, a schedule, a blocker for Reels and Shorts, and streaks. It is free without ads, and it works without an account. Your usage history stays on the phone unless you turn on sync.
 
-**What you would miss:** Bedtime mode. Respite doesn't turn your screen gray, so leave Google's on. And like Google's timers, our pause can be passed. It makes you choose; it doesn't choose for you.
+**What you would miss:** Bedtime mode. Respite doesn't turn your screen gray, so leave Google's on. And like Google's timers, our pause can be passed. A schedule or a focus session can't, although you can edit it.
 
 The [one-screen comparison](/compare/#digital-wellbeing) and the longer [Respite vs Google Digital Wellbeing](/blog/respite-vs-google-digital-wellbeing/) have the details.
 
@@ -85,7 +85,7 @@ ScreenZen does limits, schedules and a wait before apps, and its lock mode makes
 
 StayFree counts your phone, your computer and Chrome together, with charts for days and weeks. It has limits, including one per session, and can hide feeds inside some apps. We couldn't find its prices on its site, so check what the free version includes before you settle in.
 
-ActionDash is the older name in this group. It shows more history than Google's dashboard, but we couldn't confirm its current price or how often it is updated.
+Older lists also recommend ActionDash. We couldn't confirm what it costs or how often it is updated now, so check its Google Play page first.
 
 ## Nudge: when you want to see the code
 
