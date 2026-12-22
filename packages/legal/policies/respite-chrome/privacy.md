@@ -3,6 +3,8 @@ title: Privacy Policy for Respite for Chrome and Firefox
 updated: 2026-12-23
 ---
 
+> **Updated 23 December 2026.** Correction: in Chrome, sharing anonymous usage and crash data is on by default, and you can turn it off in You → Help and about → Privacy. This page said it was off until you switched it on, which is true only in Firefox. It also said your answers to the ten questions are never sent; while sharing is on, seven of the ten are, and so is your answer to "Who is Respite for?". The page now lists these, and the error reports and sign-in results.
+>
 > **Updated 22 December 2026.** This version says what our server keeps for each Respite Plus purchase, renewal and refund: the store, product, country, price in US dollars and time.
 
 Respite: Screen Time Control is the browser extension of Respite, for Chrome, other
@@ -14,13 +16,13 @@ their own policies.
 
 Respite is a browser extension that pauses you before the websites you choose and
 shows you how much time you spend on them. Everything it records stays in your
-browser, on your device, unless you sign in to sync it or choose to share anonymous
-usage statistics.
+browser, on your device, unless you sign in to sync it or share anonymous usage and
+crash data (on by default in Chrome, which you can turn off; off by default in Firefox).
 
 ## The short version
 
-- You don't need an account. Without one, nothing leaves your device except the
-  usage statistics you can choose to share.
+- You don't need an account. Without one, your data stays on your device, except the
+  usage and crash data described below.
 - Signing in, with Google or Apple, is optional. It syncs your goals, daily totals per
   site, journey progress and, if you join them, leagues and friends to our server.
   What syncs is listed below.
@@ -29,8 +31,8 @@ usage statistics.
   stricter and add short messages to your pauses. Nothing is shared until you
   approve it, and the AI provider's own privacy policy then applies to what it receives. See
   [Connecting an AI app](#connecting-an-ai-app-optional-respite-plus).
-- Usage statistics are off until you switch on "Share anonymous usage statistics"
-  (You → More settings).
+- Usage and crash data: in Chrome it is on until you turn off "Share usage and crash
+  data" (You → Help and about → Privacy). In Firefox it is off until you turn it on there.
 - It records time only for the sites you add to it.
 - You can export everything Respite has stored, or delete it all, and delete your
   account if you made one.
@@ -90,8 +92,9 @@ estimate is not saved. You can skip this step.
 
 ## Account and sync (optional)
 
-You don't need an account. Without one, everything above stays in this browser and
-Respite talks to no server of ours.
+You don't need an account. Without one, none of the above is synced to our server.
+What can still leave this browser is the usage and crash data described below and, when you open
+Account and devices, a request asking our server which sign-in buttons to show.
 
 If you sign in (You → Account and devices), Respite backs up your goals and keeps them
 the same on your phone and your other browsers.
@@ -137,7 +140,7 @@ without an account ID.
 **Pause messages from your AI.** If you connect an AI app and allow it, it can add short messages to
 your pauses. We store the text, which AI wrote it and when, and sync it to your devices. With Respite
 Plus this browser shows one of them, as plain text, when you open a site it applies to. They are never
-used to choose what else Respite shows you and never sent to usage statistics. You can remove any of
+used to choose what else Respite shows you and never sent to usage and crash data. You can remove any of
 them, or all, in You › Connected AI; removing one sends the list without it to your account.
 
 **Journey.** While you are signed in, the acorns you earn for days kept, quests, shop
@@ -241,39 +244,60 @@ If you can't disconnect either way, email us and we'll end the connection. A
 disconnected connection leaves a record of its name, permissions and dates (and its change log entries until they are 90 days old) until you delete your
 account. **Deleting your account removes all your AI connections.**
 
-## Usage statistics (off unless you switch them on)
+## Usage and crash data (on by default in Chrome, off by default in Firefox)
 
-Respite can send anonymous statistics about how it is used, to help improve it. This is
-off when you install Respite and stays off until you switch on "Share anonymous usage
-statistics" in You → More settings. On Firefox, the browser asks you as well. You can switch it off
-again at any time, here or in Firefox's own add-on settings.
+Respite can send anonymous statistics about how it is used, and reports of its own errors,
+to help improve it. **In Chrome this is on from the first run, and you can turn it off at any
+time** in You → Help and about → Privacy ("Share usage and crash data"). **In Firefox it is
+off until you turn it on in the same place**, and Firefox asks you as well; you can take that
+back in Firefox's own add-on settings. A copy of Respite built without analytics credentials
+has none of this and no switch.
 
 **While it is off:** nothing is collected for sending, nothing is sent, and no identifier
-exists. If you are not signed in either, Respite makes no network requests.
+exists. If you are not signed in either, Respite makes no network requests, with one exception: opening
+You → Account and devices asks our server which sign-in buttons to show. That request carries nothing about you
+or your browsing.
 
 **While it is on, Respite sends:**
 
-- What happened inside Respite, as counts and choices: a pause was shown, you went back or
+- What happened inside Respite, as counts and choices: a pause was shown, skipped or put off and
+  why, which kinds of pause work best for you, you went back or
   continued and how long that took, a lock or a Shorts/Reels block was shown, a goal was met
   or missed, a streak grew or ended, a setting was changed, which Respite page was opened,
   a reminder was shown or clicked.
-- A summary of each day from the day you switched it on: minutes and sessions per tracked
-  site, your limit, and how many pauses you had. Earlier days are never sent.
+- A summary of each day from the day sharing started: minutes and sessions per tracked
+  site, your limit, and how many pauses you had. Earlier days are never sent, and a day
+  missed because the browser was closed is caught up for at most seven days.
+- If you use an account: that a sign-in (Google or Apple) worked or failed (the kind of
+  failure only), that you signed out or deleted the account, and that a sync ran and how
+  long it took, and the kind of error if it failed. Never your e-mail address or what was synced.
+- Errors in Respite itself: when something in Respite fails, a short note of what kind of
+  failure it was (the error's name and message with any web address, e-mail address, host
+  name or long number removed and cut to 80 characters, never a stack or file name), which
+  part of Respite it was in, and the version. At most five an hour.
+- If you answer the optional ten questions: the seven multiple-choice answers (how much you think
+  you use, when, what sets it off, why you use Respite, what is hardest, the kind of reminder you
+  like and how aware of the time you are). The three where you rate yourself are not sent.
 - A few broad facts about your setup, in buckets: how long you have had Respite, how many
   sites you track, light or heavy use and how often you kept to your limits over the last
   seven days, your most-used tracked site (named only if it is a well-known one), your
-  streak, your pause mode, whether strict mode and reminders are on, and which permissions
-  Respite has.
-- A random id made when you switch statistics on. It is not linked to you, your Respite
+  streak, your pause mode and length, whether strict mode, locks, Shorts/Reels limits and reminders
+  are on, which permissions Respite has, whether you use Chrome or Firefox, the usage pattern Respite works out from your use and your answers to time your pauses, whether you answered the
+  ten questions, and your answer to "Who is Respite for?" (study, work or family).
+- A random id made when sharing starts. It is not linked to you, your Respite
   account, your browser account or anything else, and it is deleted when you switch statistics off. Switching
   them on again makes a new one.
 
 **How sites are named.** A well-known site from Respite's built-in list (YouTube,
 Instagram and similar) is named. Any other site, including every address you typed in
-yourself, is sent only as "other". Its address never leaves your device.
+yourself, is sent only as "other" with a broad category, such as "other, game" or "other, unknown". Its address never leaves your device.
 
-**Never sent:** addresses of pages, page content, what you type, your answers to the ten
-questions, the reason you give when you continue past a pause, the text of an AI pause message, or your browsing on sites you have not added.
+**On every event:** the platform (`web`), the version of the statistics format, and how many
+days you have had Respite.
+
+**Never sent:** addresses of pages, page content, what you type, how you rated yourself in the ten
+questions, the reason you give when you continue past a pause, the text of an AI pause message, or
+your browsing on sites you have not added.
 
 **Where it goes.** To Google Analytics (Google LLC), directly from your browser, over
 HTTPS, marked as not for ad personalisation. Google receives your IP address as part of
@@ -288,10 +312,10 @@ The full list of events and their fields is in the extension's source code.
 
 ## What Respite does not do
 
-- It does not send anything anywhere unless you sign in or switch on usage statistics.
+- It does not send your data anywhere unless you sign in or usage and crash data is on.
 - It does not record sites you have not added.
 - It does not read page content, forms, passwords or messages.
-- It does not sell data, show ads or build a profile of you.
+- It does not sell data, show ads or use what it knows for advertising.
 - It does not run an AI on your data. An AI app sees your data only if you connect it, as
   described above.
 
@@ -321,9 +345,10 @@ used for "go back", which is never stored.
 history, streaks, answers and settings from this browser, takes down anything Respite
 had set up because of them (locks, reminders, the video counter), hands back the
 optional permissions, and starts Respite over as if newly installed. If usage
-statistics were on, the random id and anything not yet sent are deleted without
+and crash data was on, the random id and anything not yet sent are deleted without
 sending anything. If you are signed in, it signs this browser out; your synced data
-stays on your account until you delete the account. This cannot be undone.
+stays on your account until you delete the account. If you had
+switched off sharing usage and crash data, it stays off. This cannot be undone.
 
 Remove a single site on the Sites page to stop tracking it. Removing the extension
 from your browser also deletes everything Respite stored.
