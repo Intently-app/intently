@@ -1,0 +1,250 @@
+/* /compare/ on top of info-pages.css (Mist): the switcher, the link cards and the table. */
+
+.cp .m-section > :is(h2, .m-caption) {
+	text-align: center;
+}
+
+.cp .m-tool-hero {
+	padding-top: 1.5rem;
+}
+
+/* ------------------------------------------------------------ what do you use now? */
+.sw {
+	display: grid;
+	gap: 1.5rem;
+	justify-items: center;
+	text-align: center;
+}
+
+.sw-picks {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.6rem;
+	max-width: 46rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sw-pick {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 1.2rem;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: var(--m-paper);
+	box-shadow: var(--m-shadow-sm);
+	color: var(--m-ink);
+	font-family: var(--font-heading);
+	font-weight: 800;
+	text-decoration: none;
+	transition: border-color 0.15s ease;
+}
+
+.sw-pick:hover {
+	border-color: var(--m-line);
+	color: var(--m-ink);
+}
+
+.sw-pick[aria-current] {
+	border-color: var(--m-accent);
+	background: var(--m-accent-soft);
+	color: var(--m-accent-ink);
+}
+
+.sw-answers {
+	display: grid;
+	gap: 1.5rem;
+	width: 100%;
+	max-width: 56rem;
+}
+
+.sw-answer {
+	display: grid;
+	gap: 1.5rem;
+	padding: clamp(1.4rem, 1rem + 2vw, 2.5rem);
+	border-radius: 32px;
+	background: var(--m-paper);
+	box-shadow: var(--m-shadow-md);
+	scroll-margin-top: 6rem;
+}
+
+.sw-answer[hidden] {
+	display: none;
+}
+
+.sw-answer h3 {
+	margin: 0;
+	font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+	font-weight: 800;
+}
+
+.sw-rows {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+}
+
+.sw-row {
+	padding: 1.4rem 1.25rem;
+	border-radius: 24px;
+	background: var(--m-ground);
+}
+
+.sw-row dt {
+	display: grid;
+	justify-items: center;
+	gap: 0.6rem;
+	font-family: var(--font-heading);
+	font-size: 1.08rem;
+	font-weight: 800;
+}
+
+.sw-row dd {
+	margin: 0.4rem 0 0;
+	line-height: 1.5;
+	color: var(--m-ink-soft);
+	text-wrap: balance;
+}
+
+.sw-row.is-gain .m-tile {
+	background: var(--m-success-soft);
+	color: var(--m-success-ink);
+}
+
+.sw-row.is-miss .m-tile {
+	background: var(--m-warning-soft);
+	color: var(--m-warning-ink);
+}
+
+.sw-row.is-cost .m-tile {
+	background: var(--m-reward-soft);
+	color: var(--m-reward-ink);
+}
+
+.sw-actions {
+	justify-content: center;
+}
+
+/* ------------------------------------------------------------ link cards */
+.cp-links {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cp-link {
+	position: relative;
+	display: grid;
+	align-content: center;
+	gap: 0.3rem;
+	box-sizing: border-box;
+	height: 100%;
+	padding: 1.4rem 4rem 1.4rem 1.5rem;
+	border-radius: 24px;
+	background: var(--m-paper);
+	box-shadow: var(--m-shadow-sm);
+	color: inherit;
+	text-decoration: none;
+	transition: transform 0.15s ease;
+}
+
+.cp-link:hover {
+	color: inherit;
+	transform: translateY(-2px);
+}
+
+.cp-links-title {
+	font-family: var(--font-heading);
+	font-size: 1.12rem;
+	font-weight: 800;
+	line-height: 1.3;
+}
+
+.cp-links-line {
+	font-size: 0.95rem;
+	line-height: 1.45;
+	color: var(--m-ink-soft);
+}
+
+.cp-links-go {
+	position: absolute;
+	top: 50%;
+	right: 1.25rem;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--m-accent-soft);
+	color: var(--m-accent-ink);
+	transform: translateY(-50%);
+}
+
+@media (min-width: 760px) {
+	.sw-rows,
+	.cp-links {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1000px) {
+	.cp-links {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* ------------------------------------------------------------ the table */
+.cp-table {
+	overflow-x: auto;
+	border-radius: 24px;
+	background: var(--m-paper);
+	box-shadow: var(--m-shadow-sm);
+}
+
+.cp-table table {
+	width: 100%;
+	min-width: 760px;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+
+.cp-table :is(th, td) {
+	padding: 0.9rem 1rem;
+	border-bottom: 1px solid var(--m-line);
+	text-align: center;
+}
+
+.cp-table tr:last-child :is(th, td) {
+	border-bottom: 0;
+}
+
+.cp-table th {
+	font-family: var(--font-heading);
+	font-weight: 800;
+}
+
+.cp-table tbody tr:nth-child(n) .is-us,
+.cp-table thead .is-us {
+	background: var(--m-accent-soft);
+	color: var(--m-accent-ink);
+}
+
+.cp-table .is-us a {
+	color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sw-pick,
+	.cp-link {
+		transition: none;
+	}
+
+	.cp-link:hover {
+		transform: none;
+	}
+}

@@ -132,6 +132,9 @@ export function ctaClickParams(cta: string, src: Utm, pg: Page, where: string) {
 	return { cta: clean(cta), page: pg.slug, section: pg.section, placement: where, ...visitor(src) };
 }
 
+/** switcher_pick: the app picked on /compare/ (its id in src/data/switcher.ts), nothing about the visitor. */
+export const switcherPickParams = (app: string) => ({ app: clean(app) });
+
 /**
  * How something was shared. native_share: the system share sheet (articles, the app score).
  * The calculator's report card: native_image (the sheet, with the card picture), native_link (the

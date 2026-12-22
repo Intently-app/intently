@@ -11,7 +11,6 @@
 				"src/pages/ai.astro",
 				"src/pages/app-addiction-score.astro",
 				"src/pages/blog/index.astro",
-				"src/pages/compare.astro",
 				"src/pages/delete-account.astro",
 				"src/pages/index.astro",
 				"src/scripts/phone-journey.ts",

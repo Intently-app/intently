@@ -1,0 +1,40 @@
+---
+/**
+ * "What do you use now?" on /compare/: pick your app, get an honest answer (src/data/switcher.ts).
+ * Every answer is in the HTML: without JavaScript the picks are links down to a list of all seven.
+ * With it (src/scripts/switcher.ts) only the picked one shows, and the pick is kept in the hash.
+ */
+import Icon from '../ui/Icon.astro';
+import { SWITCH_APPS, SWITCH_ROWS } from '../../data/switcher';
+---
+
+<section class="sw" id="switcher" aria-labelledby="sw-title" data-switcher>
+	<h2 id="sw-title" class="m-h2">What do you use now?</h2>
+	<ul class="sw-picks">
+		{SWITCH_APPS.map((a) => <li><a class="sw-pick" href={`#${a.id}`} data-pick={a.id}>{a.name}</a></li>)}
+	</ul>
+	<div class="sw-answers">
+		{SWITCH_APPS.map((a) => (
+			<article class="sw-answer" id={a.id} aria-labelledby={`${a.id}-title`} tabindex="-1">
+				<h3 id={`${a.id}-title`}>From {a.name} to Respite</h3>
+				<dl class="sw-rows">
+					{SWITCH_ROWS.map((r) => (
+						<div class={`sw-row is-${r.key}`}>
+							<dt><span class="m-tile"><Icon name={r.icon} size={22} /></span>{r.label}</dt>
+							<dd>{a[r.key]}</dd>
+						</div>
+					))}
+				</dl>
+				<div class="m-actions sw-actions" data-placement="switcher">
+					<a href="/download/" class="m-btn" data-cta="download">Get Respite free</a>
+					<a href={a.guide.href} class="m-btn is-soft" data-cta="switcher_guide">{a.guide.label}</a>
+				</div>
+			</article>
+		))}
+	</div>
+	<p class="m-caption">Prices at the time of writing; they vary by country.</p>
+</section>
+
+<script>
+	import '../../scripts/switcher';
+</script>

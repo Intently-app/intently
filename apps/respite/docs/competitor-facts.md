@@ -53,6 +53,21 @@ the AI themselves; Respite Plus runs no AI (your own AI account does the thinkin
 iPhone-only; Respite covers Android, iPhone and the browser. Never say a competitor "sends your data" unless the
 listing's own privacy label says so, and then quote the label, not an inference.
 
+## The switcher on /compare/ (checked 2026-12-23)
+
+Used by `src/data/switcher.ts`; `scripts/switcher.test.mjs` needs a row here for every app. [V] = read on the vendor's own
+page, [S] = from other coverage. "None found" is an absence on that date, never "does not exist".
+
+| Key | Facts used | Confidence | Source (accessed 2026-12-23) |
+|---|---|---|---|
+| switcher:one-sec | Free for one app; Pro around $20 a year. Breathing pause; the Max Planck study (57% fewer opens). | [V] help page, via search summary | https://tutorials.one-sec.app/whats-included-in-one-sec-pro |
+| switcher:freedom | Mac, Windows, iPhone, Android, Chromebook. Free plan: sessions up to 2 hours, synced. Premium: schedules and Locked Mode (can't quit a session), $39.99 a year. Account needed. | [V] | https://freedom.to/premium ; https://freedom.to/ |
+| switcher:opal | iPhone, Android, Mac; no browser extension found. Free plan with a few rules (its pages disagree on one or three). Pro: Hard Mode, $99.99 a year. | [V] | https://opalapp.com/pricing |
+| switcher:screenzen | iPhone, Android, **Mac and Windows** (older posts say "mobile only"). Free, donations. Pause, daily limits, schedules, Lock Mode. No browser extension found. | [V] | https://www.screenzen.co/ |
+| switcher:forest | iPhone, iPad, Android, Chrome and Firefox extension. Focus timer, Plant Together (group sessions), real trees with Plus. The free plan shows ads outside sessions. Plus price varies. | [V] | https://www.forestapp.cc/ |
+| switcher:apple-screen-time | Daily allowances and schedules, parental controls, on iPhone, iPad and Mac. No pause before an app opens. | [V] (see the menus section) | https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/27/ios/27 |
+| switcher:digital-wellbeing | App timers, Focus mode, Bedtime mode (grayscale). No pause before an app opens. | [V] | https://support.google.com/android/answer/9346420 |
+
 ## Per-app settings and OS menus (checked 2026-11-12)
 
 Used by the `/block/<app>/` pages (`src/data/blockApps.ts`). Menu labels move between app versions, so the pages name
