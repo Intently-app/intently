@@ -60,7 +60,7 @@ On iPhone, [Respite](https://apps.apple.com/us/app/respite-screen-time-control/i
 
 ### 2. Forest -- Gamified Study Timer
 
-Free, with a paid Plus subscription | iOS, Android, Chrome
+Free, with a paid Plus subscription | iPhone, Android, Chrome, Firefox
 
 Forest is the one your friends have probably heard of. You plant a virtual tree, set a timer (25-120 minutes), and if you leave the app before time's up, your tree dies. Over a semester, you build a little forest that represents all your focused study time. It's surprisingly motivating.
 
@@ -70,7 +70,7 @@ The main limitation: Forest only helps during dedicated study blocks. It doesn't
 
 ### 3. ScreenZen -- Solid Free Option for iPhone
 
-Free | iOS, Android
+Free | iPhone, Android, Mac, Windows
 
 If you want a free, no-fuss pause on iOS or Android, ScreenZen is worth a look. It works similarly to Respite -- adding a delay before distracting apps open -- but takes a plain countdown approach. Setup is straightforward and the core features are free.
 
@@ -99,8 +99,8 @@ It's extreme, and it's desktop-only, so it won't help with your phone. But for e
 | App | Price | How It Works | Platforms | Best Scenario |
 |-----|-------|-------------|-----------|---------------|
 | Respite | Free (optional Plus) | Shows a mindful pause before you open distracting apps | iPhone, Android, Chrome, Firefox | Reducing impulsive phone use throughout the day |
-| Forest | Free + paid Plus | Gamified focus timer -- your tree dies if you leave | iOS, Android, Chrome | Dedicated 25-50 min study blocks |
-| ScreenZen | Free | Countdown pause before apps | iOS, Android | A simple free countdown |
+| Forest | Free + paid Plus | Gamified focus timer -- your tree dies if you leave | iPhone, Android, Chrome, Firefox | Dedicated 25-50 min study blocks |
+| ScreenZen | Free | Countdown pause before apps | iPhone, Android, Mac, Windows | A simple free countdown |
 | Freedom | ~$40/yr | Blocks apps and sites across devices; can't be overridden | All major platforms | Exam prep, scheduled blocks |
 | Cold Turkey | ~$40 once | Locks your computer to approved apps only | Desktop | Laptop-based distractions during assignments |
 

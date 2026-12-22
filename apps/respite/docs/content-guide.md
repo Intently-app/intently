@@ -33,12 +33,11 @@ into installs (conversion). Never trade truth for any of them.
   ("a short, gentle pause"). There is no journaling and no intention-setting feature.
 - You **cannot** type your own pause messages or customize prompts per app in the app. Don't promise custom
   messages, custom prompts or per-app prompt text. (A connected AI can add short pause messages; see below.)
-- The game layer is **free** and live on **iPhone and Android** (Journey tab): acorns, daily quests, streak
+- The game layer is **free** and live on **iPhone, Android and in the extension for Chrome and Firefox** (Journey): acorns, daily quests, streak
   milestones, a weekly chest, streak freezes, a shop (garden, Biscuit outfits), friends and weekly leagues. It needs a
   free sign-in (Google or Apple) because the server keeps the ledger. Numbers: see
-  `src/content/blog/how-acorns-streaks-streak-freezes-work.md`. The browser extension does not show it until the
-  extension release with sign-in ships. Never reward-more-use framing.
-- Bring your own AI (MCP) is Respite Plus only (get_account also works on the free plan). **Live (checked 2026-11-12
+  `src/content/blog/how-acorns-streaks-streak-freezes-work.md`. Never reward-more-use framing.
+- Bring your own AI (MCP) is Respite Plus only (respite_get_account also works on the free plan). **Live (checked 2026-11-12
   against intently-api main and `/ai/`):** reading usage, insights, limits, pause history, reasons for continuing and
   progress; opt-in "stricter" changes that apply at once (add or lower a limit, add a schedule, start a focus session);
   opt-in pause messages from the AI; anything looser (raise or remove a limit or schedule, end a focus session early,

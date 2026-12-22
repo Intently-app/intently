@@ -93,10 +93,10 @@ With that in mind, here are the alternatives worth considering.
 | App | Approach | Price | Platform |
 |---|---|---|---|
 | **Respite** | Mindful pause, tracking | Free (optional Plus) | iPhone, Android, Chrome, Firefox |
-| **ScreenZen** | Countdown delay | Free | iOS, Android |
+| **ScreenZen** | Countdown delay | Free | iPhone, Android, Mac, Windows |
 | **One Sec** | Breathing pause | Paid | iOS, Android |
 | **ClearSpace** | Pause and limits | Freemium | iOS |
-| **Opal** | Hard blocking, sessions | Paid | iOS |
+| **Opal** | Hard blocking, sessions | Paid | iPhone, Android, Mac |
 | **Freedom** | Cross-device blocking | Paid | All platforms |
 
 ## Mindful Pause Apps

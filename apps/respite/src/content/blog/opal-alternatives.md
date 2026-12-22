@@ -4,9 +4,9 @@ description: 'Looking for an Opal alternative? Respite, One Sec, ScreenZen and m
 pubDate: 2026-02-01
 updatedDate: 2026-11-17
 author: 'Respite Team'
-answer: 'The best Opal alternatives are Respite (free, a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), ScreenZen (free countdown delays on iOS and Android), One Sec (free for one app, Pro around $20 a year, a breathing pause) and Cold Turkey (around $40 one-time desktop blocking). Opal Pro costs around $100 a year and is iPhone-only, so most of these are cheaper or free.'
+answer: 'The best Opal alternatives are Respite (free, a mindful pause before the apps you pick, on iPhone, Android, Chrome and Firefox), ScreenZen (free countdown delays on iOS and Android), One Sec (free for one app, Pro around $20 a year, a breathing pause) and Cold Turkey (around $40 one-time desktop blocking). Opal Pro costs around $100 a year, so most of these are cheaper or free.'
 keyTakeaways:
-  - 'Opal Pro is around $100/year and iPhone-only; Respite and ScreenZen are free alternatives.'
+  - 'Opal Pro is around $100/year, on iPhone, Android and Mac; Respite and ScreenZen are free alternatives.'
   - 'Respite runs on iPhone, Android, Chrome and Firefox; sign-in is optional and only needed for sync.'
   - 'Cold Turkey (around $40 once) is the pick for hard desktop blocking.'
   - 'Opal still wins on polished iPhone blocking and team focus features.'
@@ -24,7 +24,7 @@ faq:
   - question: 'Can I block apps without paying for Opal?'
     answer: 'Yes. Apple Screen Time on every iPhone offers free app limits, ScreenZen adds free delays, and Respite adds a free pause on iPhone, Android, Chrome and Firefox (its iPhone app also has an app lock that refreshes at midnight). Cold Turkey Pro is a one-time purchase of around $40 for desktop blocking.'
   - question: 'Is there an Opal alternative for Android?'
-    answer: 'Opal is iPhone-only. On Android, Respite is a free option with mindful pauses and tracking, and ScreenZen, One Sec, Forest and Freedom also run on Android. Google Digital Wellbeing is built into most Android phones.'
+    answer: 'Opal now has an Android app too, with Pro at around $100 a year. For a free start, Respite is a free option with mindful pauses and tracking, and ScreenZen, One Sec, Forest and Freedom also run on Android. Google Digital Wellbeing is built into most Android phones.'
   - question: 'Does Opal actually reduce screen time?'
     answer: 'Blocking can cut screen time while a block is active. Many people find the habit returns once the block ends, so tools that add a pause and awareness, such as Respite or One Sec, are worth trying alongside or instead of blocking.'
   - question: 'Does blocking apps reduce screen time long-term?'
@@ -33,7 +33,7 @@ faq:
     answer: 'Download the alternative you want, set it up (most take a few minutes) and cancel your Opal subscription. There is no data to migrate, because screen time apps track usage going forward. Cancel through the platform you subscribed on, so you are not billed again.'
 ---
 
-Opal's a well-made screen time app, and it deserves its popularity on iOS. But at around $100 a year for Opal Pro at the time of writing, it's one of the priciest apps in the category -- and it's iPhone-only, with a blocking-first approach that doesn't click for everyone.
+Opal's a well-made screen time app, and it deserves its popularity on iOS. But at around $100 a year for Opal Pro at the time of writing, it's one of the priciest apps in the category -- and its blocking-first approach doesn't click for everyone.
 
 If you're here, you're probably already weighing your options. Maybe the price tag stings, maybe you're on Android, or maybe you've tried blocking and found yourself just... turning it off. Whatever the reason, here's what's actually worth your time.
 
@@ -42,11 +42,10 @@ If you're here, you're probably already weighing your options. Maybe the price t
 The complaints we see most often:
 
 - Around $100 a year is a lot when several solid alternatives are free
-- No Android support at all
 - Blocking can create a frustrating cycle -- restrict, bypass, feel guilty, repeat
 - The free tier feels more like a demo than a real product
 - Requires an account and collects usage data
-- No desktop support for browser habits
+- No Windows app, and no browser extension that we found
 
 ## Respite -- Mindful Interventions, Not Blocking
 
@@ -84,12 +83,12 @@ Rating: 4/5
 
 ## ScreenZen -- Simple, Free, No Frills
 
-Platform: Android, iOS | Price: Free
+Platform: iPhone, Android, Mac, Windows | Price: Free
 
 ScreenZen is the most stripped-down option on this list. It adds short delays (5-30 seconds) and usage prompts before you can open distracting apps. No blocking, no breathing exercises, no gamification. Just friction.
 
 - Completely free, no ads, no paywalls
-- Works on both Android and iOS
+- Works on iPhone, Android, Mac and Windows
 - Lightweight and takes about two minutes to set up
 - Respects your autonomy -- you can always proceed after the delay
 
@@ -117,7 +116,7 @@ Rating: 4/5
 
 ## Forest -- Grow Trees, Stay Focused
 
-Platform: iOS, Android | Price: Free, with a paid Plus subscription
+Platform: iPhone, Android, Chrome, Firefox | Price: Free, with a paid Plus subscription
 
 Forest takes a completely different tack. Set a focus timer, and a virtual tree starts growing. Leave the app before the timer's up, and your tree dies. Earn enough coins, and Forest will fund the planting of a real tree through Trees for the Future.
 
@@ -189,10 +188,10 @@ Rating: 3.5/5
 
 | App | Approach | Price | Platform |
 |---|---|---|---|
-| **Opal** | Blocking, focus score | Pro ~$100/yr | iPhone |
+| **Opal** | Blocking, focus score | Pro ~$100/yr | iPhone, Android, Mac |
 | **Respite** | Mindful pause, tracking | Free (optional Plus) | iPhone, Android, Chrome, Firefox |
 | **One Sec** | Breathing pause | Free for one app; Pro ~$20/yr | iOS, Android |
-| **ScreenZen** | Countdown delay | Free | iOS, Android |
+| **ScreenZen** | Countdown delay | Free | iPhone, Android, Mac, Windows |
 | **Cold Turkey** | Hard desktop blocking | ~$40 one-time | Windows, Mac |
 | **Forest** | Gamified focus timer | Free + paid Plus | iOS, Android |
 | **Apple Screen Time** | Limits, schedules | Free (built in) | iPhone, Mac |
@@ -205,7 +204,7 @@ Opal's strengths are real: a polished iPhone experience, a focus score, session-
 
 Here's how to narrow it down quickly:
 
-On a budget? Respite, ScreenZen, and Apple Screen Time are all free. Forest is a couple of bucks.
+On a budget? Respite, ScreenZen, and Apple Screen Time are all free. Forest is free, with a paid Plus.
 
 Want to build awareness, not just block things? Respite (mindful pauses), One Sec (breathing exercises), and ScreenZen (delays) all take a friction-based approach rather than hard blocking.
 

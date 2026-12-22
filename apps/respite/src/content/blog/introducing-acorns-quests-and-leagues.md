@@ -8,7 +8,7 @@ keyTakeaways:
   - 'Acorns reward days kept within limits and walk-aways, never more time in an app.'
   - 'Daily quests, streak milestones, a weekly chest and streak freezes are included.'
   - 'Friends and weekly leagues are optional, and you can hide from leagues at any time.'
-  - 'It is free on iPhone and Android; it needs a free Google or Apple sign-in. The browser extension comes later.'
+  - 'It is free on iPhone and Android; it needs a free Google or Apple sign-in. The browser extension has it too.'
 tags: ['respite', 'announcement', 'acorns', 'quests', 'leagues', 'streaks', 'gamification']
 heroImage: '/images/blog/introducing-acorns-quests-and-leagues.jpg'
 heroImageAlt: 'A treasure chest bursting with acorns, a quest scroll under its lid and a pennant on top, one acorn tumbling free.'
@@ -16,7 +16,7 @@ faq:
   - question: 'Is the game layer in Respite free?'
     answer: 'Yes. Acorns, quests, streak freezes, the shop, friends and weekly leagues are free for everyone, with no ads. Respite Plus is a separate optional upgrade for sync, schedules, longer focus sessions and richer insights, and none of the game depends on it.'
   - question: 'Which platforms have acorns, quests and leagues?'
-    answer: 'The iPhone and Android apps. The browser extension has the pieces but they depend on signing in, and the extension version that includes sign-in is not out yet, so the game does not appear there for now. We will say so here and on the What''s new page when it does.'
+    answer: 'The iPhone and Android apps, and the extension for Chrome and Firefox. Sign in with the same Google or Apple account on each, and your acorns, streak and quests stay the same everywhere.'
   - question: 'Do I need an account to earn acorns?'
     answer: 'Yes, a free one. Your acorns, streak and quests are kept by Respite''s server so they stay correct if you switch phone, so the game needs you to sign in with Google or Apple. The pause, daily limits and usage tracking still work without an account.'
   - question: 'Can I turn the game off or hide from leagues?'
@@ -50,13 +50,13 @@ Because the hard part of cutting back is not the first day; it is the third week
 
 ## Is it really free?
 
-Yes. The game layer is free for everyone, with no ads and no sign-up fee. There is nothing to buy with money in it: acorns are earned, never purchased. [Respite Plus](/blog/respite-plus-whats-included/) is a separate, optional upgrade for syncing across all your devices, unlimited schedules, longer focus sessions and richer insights.
+Yes. The game layer is free for everyone, with no ads and no sign-up fee. There is nothing to buy with money in it: acorns are earned, never purchased. [Respite Plus](/blog/respite-plus-whats-included/) is a separate, optional upgrade for syncing across up to 5 devices, unlimited schedules, longer focus sessions and richer insights.
 
 ## What do I need to play?
 
 A free sign-in with Google or Apple. We keep your acorns on Respite's server, not just on your phone, so your balance, streak and quests stay right if you change phone or use two devices, and so a freeze cannot be spent twice. That is also why you do not need to do anything to "sync" the game. If you have been using Respite without an account, the app shows a single "sign in to earn acorns" card in Journey, and nothing else changes until you tap it.
 
-On the web side of things, the Respite browser extension has the same game pieces built in, but its sign-in arrives in a later extension update, so for now the game is for iPhone and Android.
+The Respite extension for Chrome and Firefox has the same Journey page. Sign in there with the same account, and your acorns, streak and quests are the ones from your phone.
 
 ## How do I try it?
 
@@ -70,7 +70,7 @@ New to Respite? [Download it](/download/) first and set a limit on your most aut
 
 ## What is next?
 
-The browser extension will join once its sign-in update ships. App themes are listed in the shop and will unlock when they are ready. We will keep the [What's new](/whats-new/) page up to date as things land.
+App themes are listed in the shop and will unlock when they are ready. We will keep the [What's new](/whats-new/) page up to date as things land.
 
 ## Next step
 

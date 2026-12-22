@@ -8,7 +8,7 @@ answer: 'The best screen time app in 2026 depends on your approach. Respite is t
 keyTakeaways:
   - 'Best free pick: Respite on iPhone, Android, Chrome and Firefox (optional Plus adds sync).'
   - 'Best research-backed pause: One Sec, with a Max Planck study showing 57% fewer app opens.'
-  - 'Best blockers: Freedom (all devices), Cold Turkey (desktop, around $40 once), Opal (iPhone).'
+  - 'Best blockers: Freedom (all devices), Cold Turkey (desktop, around $40 once), Opal (iPhone, Android, Mac).'
   - 'Built-in Screen Time and Digital Wellbeing are free but easy to bypass.'
   - 'Most people do best combining a pause tool with a blocker for specific windows.'
 section: 'App Comparisons'
@@ -76,25 +76,25 @@ The app triggers a brief breathing exercise when you tap a flagged app. It's ele
 
 ---
 
-## 3. ScreenZen — Best Free Option for iOS
+## 3. ScreenZen — Best Free Countdown
 
-**Platform**: iOS, Android | **Price**: Free | **Approach**: Countdown delay
+**Platform**: iPhone, Android, Mac, Windows | **Price**: Free | **Approach**: Countdown delay
 
 ScreenZen strips the concept to its bare essentials: a countdown timer (5-30 seconds) before apps open. No breathing exercises, no motivational prompts. Just a delay that makes you wait.
 
-Setup takes two minutes, battery impact is minimal, and it works on both platforms. The simplicity is both strength and weakness — a plain countdown is easier to zone out through than a mindful prompt, and users often report the delays feeling routine after a few weeks. Tracking is minimal.
+Setup takes two minutes, battery impact is minimal, and it works on phones and computers. The simplicity is both strength and weakness — a plain countdown is easier to zone out through than a mindful prompt, and users often report the delays feeling routine after a few weeks. Tracking is minimal.
 
 **Rating: 3.5/5** — The best free pause option on iOS. May need to be paired with other tools for long-term results.
 
 ---
 
-## 4. Opal — Best Premium Blocker (iOS)
+## 4. Opal — Best Premium Blocker
 
-**Platform**: iOS | **Price**: Pro around $100/year | **Approach**: App blocking + focus sessions
+**Platform**: iPhone, Android, Mac | **Price**: Pro around $100/year | **Approach**: App blocking + focus sessions
 
 Opal is the premium option in the blocking category. It groups apps into customizable "sessions" and blocks them during scheduled focus times. The interface is polished, and the scheduling system is more flexible than most blockers.
 
-The catch: it's expensive, iOS-only, and — like all blockers — doesn't build the internal awareness muscle. When your subscription lapses or you disable a session, old habits are right where you left them. The social features (group focus sessions) are a nice idea but depend on having friends who also use Opal.
+The catch: it's expensive, and — like all blockers — doesn't build the internal awareness muscle. When your subscription lapses or you disable a session, old habits are right where you left them. The social features (group focus sessions) are a nice idea but depend on having friends who also use Opal.
 
 **Rating: 3.5/5** — Well-designed blocking for iOS users willing to pay. Doesn't address the underlying habits.
 
@@ -126,7 +126,7 @@ For people who need absolute enforcement during work hours, nothing else comes c
 
 ## 7. Forest — Best for Focus Sessions
 
-**Platform**: iOS, Android | **Price**: Free, with a paid Plus subscription | **Approach**: Gamified focus timer
+**Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free, with a paid Plus subscription | **Approach**: Gamified focus timer
 
 Forest gamifies staying off your phone during timed sessions. You plant a virtual tree, and it grows as long as you don't leave the app. Use your phone and the tree dies. Real trees get planted through a partnership with Trees for the Future.
 
@@ -166,8 +166,8 @@ The main issue: the "one more minute" bypass completely undermines the time limi
 |-----|----------|-------|---------|----------|----------|
 | **Respite** | Overall mindful approach | Free (optional Plus) | On-device history, optional sync | iPhone, Android, Chrome, Firefox | Mindful pause + tracking |
 | **One Sec** | Research-backed pause | Free for one app; Pro ~$20/yr | Good | iOS, Android | Breathing exercise |
-| **ScreenZen** | Free iOS pause | Free | Good | iOS, Android | Countdown delay |
-| **Opal** | Premium iOS blocking | Pro ~$100/yr | Cloud-based | iOS | App blocking + sessions |
+| **ScreenZen** | Free pause | Free | Good | iPhone, Android, Mac, Windows | Countdown delay |
+| **Opal** | Premium blocking | Pro ~$100/yr | Cloud-based | iPhone, Android, Mac | App blocking + sessions |
 | **Freedom** | Multi-device blocking | ~$40/yr | Cloud-based | All platforms | Site/app blocking |
 | **Cold Turkey** | Desktop enforcement | ~$40 once | Local | Windows, Mac | Hardcore blocking |
 | **Forest** | Focus sessions | Free + paid Plus | Good | iOS, Android | Gamified timer |

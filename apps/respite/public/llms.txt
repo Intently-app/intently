@@ -34,9 +34,10 @@ Last updated 2026-12-14. Respite runs no AI of its own and does not train models
 
 - [AI and screen time (hub)](https://respite.liveintently.app/ai/): what you can ask your AI, how to connect, privacy, comparison with in-app AI coaches
 - MCP server: https://respite-api.liveintently.app/mcp (remote, streamable HTTP, OAuth sign-in with Google or Apple; Respite Plus). Official MCP Registry name: app.liveintently/respite
-- Reading is the default: usage, insights, limits and schedules, pause history and reasons for continuing, progress (tools get_usage, get_insights, list_limits, list_events, list_intentions, get_progress, get_block_status; resources respite://today, respite://week, respite://timeline)
-- Opt-in, stricter only (applies at once, logged, can be undone): add or lower a limit, add a schedule, start a focus session (set_limit, add_schedule, start_focus_session)
-- Opt-in pause messages: a short "note from" your AI on the pause screen, removable in the app (add_pause_message)
+- Reading is the default: usage, insights, limits and schedules, pause history and reasons for continuing, progress (tools respite_get_usage, respite_get_insights, respite_list_limits, respite_list_events, respite_list_intentions, respite_get_progress, respite_get_block_status; resources respite://today, respite://week, respite://timeline)
+- Prompts (ready-made starts, in AI apps that show MCP prompts): weekly_review, plan_focus_block, set_up_limits, why_do_i_open
+- Opt-in, stricter only (applies at once, logged, can be undone): add or lower a limit, add a schedule, start a focus session (respite_set_limit, respite_add_schedule, respite_start_focus_session)
+- Opt-in pause messages: a short "note from" your AI on the pause screen, removable in the app (respite_add_pause_message)
 - Looser always waits for the person's approval in the Respite app (You › Connected AI): raising or removing a limit or schedule, ending a focus session early, unblocking an app for 5 to 30 minutes
 - Not possible: writing usage history, earning or spending acorns, blocking apps outside Respite's limits and schedules
 - [How to connect Claude](https://respite.liveintently.app/blog/connect-claude-to-screen-time/)

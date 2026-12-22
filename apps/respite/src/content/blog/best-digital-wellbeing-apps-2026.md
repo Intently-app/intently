@@ -10,7 +10,7 @@ answer: 'The best digital wellbeing apps in 2026 are Respite (free, a mindful pa
 keyTakeaways:
   - 'Best free pick: Respite (iPhone, Android, Chrome, Firefox), with an optional Plus for sync.'
   - 'Best built-in: Google Digital Wellbeing on Android, Apple Screen Time on iPhone.'
-  - 'Best for hard blocking: Freedom (all devices) or Opal (iPhone).'
+  - 'Best for hard blocking: Freedom (all devices) or Opal (iPhone, Android, Mac).'
   - 'Best breathing pause: One Sec; best focus timer: Forest.'
   - 'Built-in tools are easy to bypass, so most people outgrow them.'
 tags: ["digital wellbeing", "screen time apps", "app reviews", "mindful tech", "productivity", "mindful phone app free"]
@@ -148,16 +148,16 @@ Worth using if you're already in the Apple ecosystem and want basic visibility. 
 ## 6. Opal -- Best for Aesthetics-Minded Focus
 
 **Price:** Free basic; Opal Pro around $100/year
-**Platforms:** iOS, Mac
+**Platforms:** iPhone, Android, Mac
 **Approach:** App blocking during scheduled focus sessions
 
 Opal is, without question, the most beautiful app on this list. The interface is minimalist and calming in a way that feels intentional rather than trendy. If design matters to you (and for a tool you're supposed to interact with daily, it probably should), Opal stands out.
 
 Functionally, it's a focus-blocking app with smart scheduling -- it learns your patterns and suggests focus times. The "focus score" gives you a daily rating of how well you stayed on task, and the gemstone reward system adds light gamification without feeling juvenile.
 
-The catch is the price. At around $100 a year for Pro, it's one of the most expensive options here, and the free tier is quite limited. It's also Apple-only. And like Freedom, the underlying approach is blocking rather than building awareness, which limits its long-term impact for some people.
+The catch is the price. At around $100 a year for Pro, it's one of the most expensive options here, and the free tier is quite limited. And like Freedom, the underlying approach is blocking rather than building awareness, which limits its long-term impact for some people.
 
-If you're a Mac/iPhone user doing knowledge work and you don't mind paying for premium software, Opal is a polished choice. For everyone else, it's a tough sell at that price point.
+If you're doing knowledge work and you don't mind paying for premium software, Opal is a polished choice. For everyone else, it's a tough sell at that price point.
 
 **Rating: 4.3/5**
 

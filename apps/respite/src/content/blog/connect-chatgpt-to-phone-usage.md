@@ -70,12 +70,12 @@ Read. ChatGPT can call these tools, and picks which for each question:
 
 | Tool | What ChatGPT gets |
 |---|---|
-| `get_account` | Your plan, devices and when this connection was made. Works on a free account. |
-| `get_usage` | Minutes per app or per day for up to 92 days, merged across your devices. |
-| `get_insights` | This period against the last: top apps, busiest day, limits kept, walk-aways, baseline. |
-| `list_limits` | Your per-app limits and schedules. |
-| `list_events` | Sessions, or the moments Respite interrupted you at a limit and what you chose. |
-| `get_progress` | Acorns, XP, streak, freezes, quests and league tier. |
+| `respite_get_account` | Your plan, devices and when this connection was made. Works on a free account. |
+| `respite_get_usage` | Minutes per app or per day for up to 92 days, merged across your devices. |
+| `respite_get_insights` | This period against the last: top apps, busiest day, limits kept, walk-aways, baseline. |
+| `respite_list_limits` | Your per-app limits and schedules. |
+| `respite_list_events` | Sessions, or the moments Respite interrupted you at a limit and what you chose. |
+| `respite_get_progress` | Acorns, XP, streak, freezes, quests and league tier. |
 
 By default everything is read-only. If you ticked "Also let it make my limits stricter", ChatGPT can lower a limit or add a schedule; raising or removing a limit needs your approval in the app. If it says it changed something you did not allow, check the app.
 
@@ -112,7 +112,7 @@ Whatever a Respite tool returns is placed in your conversation, so it is process
 - **ChatGPT answers without calling Respite.** Switch the connector on in the chat and say "use my Respite data".
 - **"This needs Respite Plus."** Upgrade in the Respite app, then ask again.
 - **A permission error.** Disconnect the connector, add it again and allow read access.
-- **The numbers look low.** Check sync. `get_account` lists your devices and when each was last seen, so ask ChatGPT to run it.
+- **The numbers look low.** Check sync. `respite_get_account` lists your devices and when each was last seen, so ask ChatGPT to run it.
 
 ## How do I disconnect?
 

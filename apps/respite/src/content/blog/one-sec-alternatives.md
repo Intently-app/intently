@@ -69,11 +69,11 @@ Rating: 4/5 — The most full-featured free option in this space.
 
 ### ScreenZen — No Frills, Just Friction
 
-**Platform**: Android, iOS | **Price**: Free
+**Platform**: iPhone, Android, Mac, Windows | **Price**: Free
 
 ScreenZen strips the concept down to its simplest form: a countdown timer (5-30 seconds) before you can open an app. No breathing exercises, no motivational prompts. Just a delay that makes you wait.
 
-This simplicity is both its strength and its weakness. Setup takes about two minutes, it barely uses any battery, and it's free on both platforms. But a plain countdown is easier to zone out through than a breathing exercise or mindful prompt. Users often report that the delays start to feel routine after a few weeks, which can erode effectiveness. There's also minimal tracking — you won't get much insight into how your habits are actually changing.
+This simplicity is both its strength and its weakness. Setup takes about two minutes, it barely uses any battery, and it's free on every platform it runs on. But a plain countdown is easier to zone out through than a breathing exercise or mindful prompt. Users often report that the delays start to feel routine after a few weeks, which can erode effectiveness. There's also minimal tracking — you won't get much insight into how your habits are actually changing.
 
 Still, for anyone who wants basic pause friction without paying for One Sec, it's one of the simplest free options available.
 
@@ -97,7 +97,7 @@ Rating: 3.5/5 — Polished and well-designed, but the iOS-only limitation and fr
 
 ### Forest — A Different Problem Entirely
 
-**Platform**: iOS, Android | **Price**: Free, with a paid Plus subscription
+**Platform**: iPhone, Android, Chrome, Firefox | **Price**: Free, with a paid Plus subscription
 
 Forest comes up in a lot of One Sec alternative searches, so it's worth addressing directly: it solves a different problem. Forest gamifies timed focus sessions — you plant a virtual tree and it grows as long as you stay off your phone. It's about sustained focus, not about that split-second moment when you reach for Instagram.
 

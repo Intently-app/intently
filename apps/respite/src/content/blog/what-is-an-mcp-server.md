@@ -63,14 +63,14 @@ Respite's is remote: `https://respite-api.liveintently.app/mcp`. You add that ad
 
 Take Respite, the app this site is about. Respite is, to our knowledge, the first mobile screen time app with a built-in MCP server (November 2026). It offers read tools and, if you opt in, tools that make limits stricter:
 
-- `get_account`: your plan, devices and when the AI connected
-- `get_usage`: minutes per app or day, merged across devices
-- `get_insights`: this period against the previous one, with limits kept and walk-aways
-- `list_limits`: your limits and schedules
-- `list_events`: individual sessions and interruptions
-- `get_progress`: streak, acorns, quests
+- `respite_get_account`: your plan, devices and when the AI connected
+- `respite_get_usage`: minutes per app or day, merged across devices
+- `respite_get_insights`: this period against the previous one, with limits kept and walk-aways
+- `respite_list_limits`: your limits and schedules
+- `respite_list_events`: individual sessions and interruptions
+- `respite_get_progress`: streak, acorns, quests
 
-You ask Claude, "Which app grew most this week, and what day was my worst?" Claude calls `get_insights`, gets back structured numbers, and writes a plain answer. The read tools only look. If you opted in to stricter limits, the write tools can lower a limit or add a schedule, but never loosen one without your approval. The [AI hub](/ai/) lists what is live and what is coming, and the connect guides cover [Claude](/blog/connect-claude-to-screen-time/) and [ChatGPT](/blog/connect-chatgpt-to-phone-usage/).
+You ask Claude, "Which app grew most this week, and what day was my worst?" Claude calls `respite_get_insights`, gets back structured numbers, and writes a plain answer. The read tools only look. If you opted in to stricter limits, the write tools can lower a limit or add a schedule, but never loosen one without your approval. The [AI hub](/ai/) lists what is live and what is coming, and the connect guides cover [Claude](/blog/connect-claude-to-screen-time/) and [ChatGPT](/blog/connect-chatgpt-to-phone-usage/).
 
 ## Why would an app offer MCP rather than its own AI?
 
