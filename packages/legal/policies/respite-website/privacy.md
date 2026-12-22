@@ -32,6 +32,7 @@ address, which Google doesn't store). It also counts a few actions on the site:
   or "2 to 4 hours a day"), never your answers, ages, hours or chosen apps;
 - the first choice on the "time back" card: how much less time a day (for example "1 hour");
 - the app you pick under "What do you use now?" on the comparison page (for example "Opal");
+- "Feel the pause" in a blog article: that it was played, and which of its two buttons ended it;
 - a contact message sent, without anything you wrote in it.
 
 - **In the EEA, the UK and Switzerland** it runs in Google's Consent Mode with analytics storage

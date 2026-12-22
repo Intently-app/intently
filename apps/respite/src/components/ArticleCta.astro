@@ -1,0 +1,95 @@
+---
+/**
+ * The call to action inside every blog post (src/scripts/article.ts moves it before the third section).
+ * "Feel the pause" plays Respite's pause inside this box: only when pressed, never over the article.
+ * Its code (src/scripts/pause-demo.ts) loads on the first press; without JavaScript the button stays hidden.
+ */
+import PauseDemo from './PauseDemo.astro';
+---
+
+<aside class="inline-cta" id="inline-cta" data-placement="inline_cta" aria-label="Try Respite">
+	<div data-cta-main>
+		<p class="inline-cta-title">Want the pause without the willpower?</p>
+		<p>Respite puts a gentle, few-second pause before the apps you pick, so you open them on purpose. Free on iPhone, Android, Chrome and Firefox.</p>
+		<p class="inline-cta-actions">
+			<a href="/download/" class="inline-cta-button" data-cta="article_cta">Get Respite free</a>
+			<button type="button" class="inline-cta-button is-soft" data-pause-start aria-controls="pause-demo" aria-expanded="false" hidden>Feel the pause</button>
+			<a href="/quiz/" class="inline-cta-link" data-cta="quiz">Or take the 2-minute phone habit quiz</a>
+		</p>
+	</div>
+	<PauseDemo />
+</aside>
+
+<script>
+	const start = document.querySelector<HTMLButtonElement>('[data-pause-start]');
+	if (start) {
+		start.hidden = false;
+		start.addEventListener('click', async () => (await import('../scripts/pause-demo')).play());
+	}
+</script>
+
+<style>
+	.inline-cta {
+		margin: 2.25em 0;
+		padding: 1.25rem 1.5rem;
+		border-radius: var(--ds-radius-md);
+		background: var(--ds-bg-info);
+		font-family: var(--font-heading);
+		font-size: 1rem;
+	}
+
+	.inline-cta p {
+		margin: 0 0 0.5rem;
+		line-height: 1.55;
+		color: var(--ds-text-secondary);
+	}
+
+	.inline-cta .inline-cta-title {
+		font-weight: 800;
+		font-size: 1.1rem;
+		color: var(--ds-text-primary);
+	}
+
+	.inline-cta .inline-cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+		margin: 1rem 0 0;
+	}
+
+	.inline-cta :global(.inline-cta-button) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		padding: 0 1.2rem;
+		border: 0;
+		border-radius: var(--ds-radius-full);
+		background: var(--ds-primary);
+		color: var(--ds-on-primary);
+		font: inherit;
+		font-weight: 800;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.inline-cta :global(.inline-cta-button:hover) {
+		background: var(--ds-primary-dark);
+	}
+
+	.inline-cta :global(.inline-cta-button.is-soft) {
+		background: transparent;
+		box-shadow: inset 0 0 0 2px var(--ds-primary);
+		color: var(--ds-text-primary);
+	}
+
+	.inline-cta :global(.inline-cta-button[hidden]) {
+		display: none;
+	}
+
+	.inline-cta .inline-cta-link {
+		font-size: 0.95rem;
+		font-weight: 700;
+	}
+</style>
