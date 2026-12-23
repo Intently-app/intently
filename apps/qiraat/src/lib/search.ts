@@ -16,6 +16,8 @@ export interface Entry {
 	names: string[];
 	/** every folded word of the names and the meaning */
 	key: string;
+	/** the letters of the names and the meaning as written, for a name that is still being typed */
+	plain: string[];
 }
 
 const ZEROS = [0x0660, 0x06f0, 0x09e6];
@@ -57,6 +59,8 @@ export const fold = (s: string): string =>
 		.replace(/iy(?=[aeiou])/g, 'i')
 		.replace(/([^aeiou ])y(?=[aeiou])/g, '$1i');
 
+const letters = (s: string): string => s.toLowerCase().replace(/[^a-z]/g, '');
+
 const bare = (folded: string): string => folded.replace(/^(al|an|ar|as|ash|ad|adh|at|ath|az) (?=.)/, '').replace(/^ال(?=.)/, '');
 const join = (folded: string): string => once(folded.replace(/ /g, ''));
 
@@ -66,14 +70,15 @@ const ALSO: Record<number, string[]> = {
 };
 
 /** What is no surah's name but folds into one: a letter held down (zzz), and Allah, which would open Al-A'la. */
-const NO_NAME = /^(([a-z])\2+|allah)$/i;
+const NO_NAME = /^(([a-z])\2{2,}|allah)$/i;
 
-export function entry(s: Omit<Entry, 'names' | 'key'>, spellings: string[]): Entry {
+export function entry(s: Omit<Entry, 'names' | 'key' | 'plain'>, spellings: string[]): Entry {
 	const names = [...spellings, s.name, s.arabic, ...(ALSO[s.n] ?? [])].map(fold);
 	return {
 		...s,
 		names: [...new Set(names.flatMap((n) => [join(n), join(bare(n))]))],
 		key: [...new Set([...names, fold(s.meaning)].join(' ').split(' '))].join(' '),
+		plain: [...new Set([s.name, ...spellings, s.meaning].map(letters))],
 	};
 }
 
@@ -96,6 +101,7 @@ export function find(entries: Entry[], query: string): Hit[] {
 	}
 	const whole = join(q);
 	const stem = join(bare(q));
+	const typed = letters(query.replace(/^\s*sura[ht]?\s+/i, ''));
 	const rank = (e: Entry): number => {
 		const meaning = fold(e.meaning);
 		if (e.names.includes(whole) || meaning === q) return 0;
@@ -103,7 +109,9 @@ export function find(entries: Entry[], query: string): Hit[] {
 		const words = e.key.split(' ');
 		if (words.includes(q)) return 2;
 		if (e.names.some((n) => n.startsWith(whole) || n.startsWith(stem)) || meaning.startsWith(q) || words.some((w) => w.startsWith(q))) return 3;
-		return e.key.includes(q) || e.names.some((n) => n.includes(stem)) ? 4 : 9;
+		// Folding depends on the next letter, which may not be typed yet (Bay, Mumino): so the plain letters count too.
+		if (typed && e.plain.some((p) => p.startsWith(typed))) return 3;
+		return e.key.includes(q) || e.names.some((n) => n.includes(stem)) || (typed && e.plain.some((p) => p.includes(typed))) ? 4 : 9;
 	};
 	return entries
 		.map((entry) => ({ entry, r: rank(entry) }))

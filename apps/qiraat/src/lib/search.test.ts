@@ -48,6 +48,20 @@ test('every meaning, typed whole, finds its surah first or beside another of the
 	assert.deepEqual(wrong, []);
 });
 
+test('a name or a meaning finds its surah at every letter while it is typed', () => {
+	const lost: string[] = [];
+	for (const s of rows) {
+		for (const name of [s.name, s.simpleName, s.name.replace(/^[^-]+-/, ''), s.meaning]) {
+			for (let i = 1; i <= name.length; i++) {
+				const q = name.slice(0, i);
+				if (!find(entries, q).some((h) => h.entry.n === s.number)) lost.push(q);
+			}
+		}
+		for (const word of s.meaning.split(' ')) if (!find(entries, word).some((h) => h.entry.n === s.number)) lost.push(word);
+	}
+	assert.deepEqual(lost, []);
+});
+
 test('the word surah alone asks for nothing yet, and nonsense finds nothing', () => {
 	for (const q of ['', '  ', 'surah', 'Surah ', 'سورة']) assert.equal(fold(q), '');
 	for (const q of ['xyz', 'zzz', 'Allah', 'allah ']) assert.deepEqual(find(entries, q), [], q);
