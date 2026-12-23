@@ -292,7 +292,7 @@ export async function startArches(canvas: HTMLCanvasElement, options: ArchesOpti
 	});
 	io.observe(canvas);
 
-	const clock = new THREE.Clock();
+	let started: number | undefined;
 	let raf = 0;
 	let camZ = 4.6;
 	const lookAt = new THREE.Vector3();
@@ -300,7 +300,8 @@ export async function startArches(canvas: HTMLCanvasElement, options: ArchesOpti
 	const frame = () => {
 		raf = requestAnimationFrame(frame);
 		if (!visible || document.hidden) return;
-		const t = clock.getElapsedTime();
+		started ??= performance.now();
+		const t = (performance.now() - started) / 1000;
 		const p = clamp(options.progress());
 		const energy = voice(t);
 

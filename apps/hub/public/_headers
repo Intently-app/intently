@@ -3,7 +3,12 @@
 # gets page views and clicks on links to the apps, never anything typed or chosen on a page (see
 # src/layouts/Base.astro). Everything else is blocked. The Google hosts are the ones GA4's CSP
 # guide lists for connect-src.
+#
+# Speculation-Rules is an empty set on purpose. Without the header Cloudflare adds its own (Speed
+# Brain), which prefetches each link as it is pressed, and then refuses every one of those requests
+# with a 503, because this site is a Worker (cf-speculation-refused). It keeps a header we send.
 /*
   Content-Security-Policy: connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
+  Speculation-Rules: "data:application/speculationrules+json,{}"

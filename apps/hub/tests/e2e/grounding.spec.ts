@@ -2,6 +2,8 @@
  * The walker's feet touch the ground, measured in the rendered pixels on each device: the scene
  * is drawn with and without the walker, the lowest row where they differ is the feet, and the
  * strongest edge in that column of the empty scene is the ground (or the boardwalk). They must meet.
+ * Each picture is the average of a few frames: film grain and moving water change from frame to frame,
+ * and in a single one they can look stronger than the ground's own edge.
  */
 import { test, expect, type Page } from '@playwright/test';
 import { SCENES } from '@intently/day/world/scenes';
@@ -30,6 +32,20 @@ async function grab(page: Page, clip: { x: number; y: number; width: number; hei
 		ctx.drawImage(bmp, 0, 0);
 		return { data: Array.from(ctx.getImageData(0, 0, c.width, c.height).data), w: c.width, h: c.height };
 	}, png.toString('base64'));
+}
+
+/** The average of `n` frames, drawn without the sprites of these kinds. */
+async function average(page: Page, clip: Parameters<typeof grab>[1], hide: string[], n = 6): Promise<Shot> {
+	await setHidden(page, hide);
+	await frames(page, 2);
+	const first = await grab(page, clip);
+	for (let k = 1; k < n; k++) {
+		await frames(page, 1);
+		const next = await grab(page, clip);
+		for (let i = 0; i < first.data.length; i++) first.data[i] += next.data[i];
+	}
+	first.data = first.data.map((v) => v / n);
+	return first;
 }
 
 const px = (s: Shot, x: number, y: number) => {
@@ -74,16 +90,13 @@ test('the walker stands on the ground at every hour', async ({ page }) => {
 			width: Math.round(2 * half + 12),
 			height: Math.round(110 * st.scale),
 		};
-		await setHidden(page, []);
-		await frames(page, 2);
-		const withWalker = await grab(page, clip);
-		await setHidden(page, ['walker']);
-		await frames(page, 2);
-		const without = await grab(page, clip);
+		// The reflection in the lake is left out of both, so it can't be taken for the feet.
+		const withWalker = await average(page, clip, ['reflection']);
+		const without = await average(page, clip, ['reflection', 'walker']);
 		await setHidden(page, []);
 
-		// The feet: the lowest differing row (above the feet line plus a margin, so a lake reflection
-		// below the boardwalk isn't mistaken for them), and the column where it is.
+		// The feet: the lowest differing row (no lower than the feet line plus a margin), and the column
+		// where it is.
 		const limit = Math.min(withWalker.h - 1, Math.round(feet - clip.y + 6));
 		let feetRow = -1;
 		let feetCol = -1;

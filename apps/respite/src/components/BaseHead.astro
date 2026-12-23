@@ -182,8 +182,10 @@ const noindexRobots = follow ? 'noindex, follow' : 'noindex, nofollow';
 </script>
 <script is:inline>
   // gtag.js, once the page is actually shown: a page prerendered by liveintently.app (or the
-  // browser) that is never opened sends nothing.
+  // browser) that is never opened sends nothing. Only on the real site: local servers, previews and
+  // tests send nothing either.
   (function () {
+    if (location.hostname !== 'respite.liveintently.app') return;
     function load() {
       var s = document.createElement('script');
       s.async = true;
