@@ -2,7 +2,7 @@
  * Stepping from the home page into an hour. Both pages are ours (one origin), so the last frame of the
  * home page's flight can travel with the visitor: it is kept for a moment in sessionStorage, and the
  * hour's page paints it before anything else (layouts/Base.astro, inline). The live scene there starts
- * from the same camera and the same clock (@intently/day/live/pose), then takes over from the picture.
+ * from the same camera and the same clock (`act` in @intently/planet/shots), then takes over from the picture.
  *
  * Going back works the same way round: the home page's history entry remembers the hour (history.state
  * .step), its first paint is that same frame, and the camera steps back out of it.

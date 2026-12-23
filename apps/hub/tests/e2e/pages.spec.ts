@@ -1,12 +1,12 @@
 /** Every page: loads, says what it is, has one h1, no errors, and never scrolls sideways. */
 import { test, expect } from '@playwright/test';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { collectErrors, expectNoHorizontalScroll, skipSplash } from './helpers.ts';
+import { collectErrors, expectNoHorizontalScroll, noAnalytics } from './helpers.ts';
 
 const PAGES = ['/', ...CHAPTERS.map((c) => c.path), '/about/', '/contact/', '/legal/privacy/', '/legal/terms/'];
 
 test.beforeEach(async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 

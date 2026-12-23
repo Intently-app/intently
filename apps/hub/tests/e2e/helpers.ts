@@ -5,15 +5,17 @@ import { expect, type BrowserContext, type Page, type TestInfo } from '@playwrig
 export interface WorldState {
 	u: number;
 	scene: string;
+	hour: number;
+	/** 0 on the ground … 1 where the planet is the logo's dot. */
+	out: number;
 	frames: number;
 	resting: boolean;
 	zenith: string;
-	/** The walker's feet, in world units from the screen centre and the top. */
-	walker: { x: number; y: number };
-	/** CSS pixels per world unit. */
-	scale: number;
-	/** Sprite kinds the test asked the world to leave out. */
-	hide: string[];
+	/** The creature on screen, in CSS pixels: its feet, and the top of its head. */
+	walker: { x: number; y: number; head: number };
+	/** Hours fetched so far, 0 … 7. */
+	here: number[];
+	dive: { push: number; fill: number } | null;
 }
 
 /** Console errors and uncaught exceptions, minus GPU driver chatter that isn't ours. */
@@ -57,19 +59,9 @@ export async function serveSite(page: Page, id: string) {
 	});
 }
 
-/** The live scenes are drawn in software here: tell them to keep going where a visitor's page would settle for a still. */
+/** The planet is drawn in software here: tell it to keep going where a visitor's page would settle for the pictures, and with fewer pixels. */
 export async function keepLive(target: Page | BrowserContext) {
-	await target.addInitScript(() => { (window as unknown as { __intentlyPatience: boolean }).__intentlyPatience = true; });
-}
-
-/** Skip the first-visit splash so tests start on the page itself. */
-export async function skipSplash(page: Page) {
-	await noAnalytics(page);
-	await page.addInitScript(() => {
-		try {
-			sessionStorage.setItem('introSeen', '1');
-		} catch {}
-	});
+	await target.addInitScript(() => Object.assign(window, { __intentlyPatience: true, __intentlyScale: 0.25 }));
 }
 
 export async function world(page: Page): Promise<WorldState | null> {
@@ -106,12 +98,12 @@ export async function toApp(page: Page) {
 	await page.waitForFunction(() => getComputedStyle(document.querySelector('.view')!).getPropertyValue('--turn').trim() === '1.000', null, { timeout: 20_000 });
 }
 
-/** Puts scene i's centre at the centre of the viewport. */
+/** Puts scene i's centre at the centre of the viewport; the opening is the top of the page. */
 export async function scrollToScene(page: Page, i: number) {
 	await page.evaluate((i) => {
 		const s = document.querySelectorAll<HTMLElement>('[data-scene]')[i];
 		const r = s.getBoundingClientRect();
-		window.scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight / 2, behavior: 'instant' as ScrollBehavior });
+		window.scrollTo({ top: i === 0 ? 0 : r.top + scrollY + r.height / 2 - innerHeight / 2, behavior: 'instant' as ScrollBehavior });
 	}, i);
 }
 

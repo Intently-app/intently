@@ -4,15 +4,15 @@
 html:not(.js) .needs-js { display: none !important; }
 html.js .no-js-only { display: none !important; }
 
-/* The dive into an app's site (src/scripts/world/dive-ui.ts): the page steps aside while the world flies. */
+/* The dive into an app's site (src/scripts/world/dive-ui.ts): the page steps aside while the camera flies. */
 html.diving body > :not(canvas.world) {
 	opacity: 0;
 	pointer-events: none;
 	transition: opacity 150ms ease-out;
 }
 
-/* Back from an app's site: its colour first (Base.astro), then the world flies out of it, or, without
-   the world, the colour simply fades. */
+/* Back from an app's site: its colour first (Base.astro), then the camera flies out of it, or, without
+   the planet, the colour simply fades. */
 html.returning::after {
 	content: "";
 	position: fixed;
@@ -23,7 +23,7 @@ html.returning::after {
 	animation: intently-unveil 420ms ease-out 120ms forwards;
 }
 
-html.returning.world-pending::after { animation-delay: 1100ms; }
+html.returning.walk::after { animation-delay: 1100ms; }
 
 @keyframes intently-unveil { to { opacity: 0; } }
 

@@ -1,13 +1,13 @@
 /** Not a test: frames of the dive for a person to look at (DIVE_LOOK=1). */
 import { test } from '@playwright/test';
-import { keepLive, noAnalytics, scrollToScene, serveSite, skipSplash, waitForWorld } from './helpers.ts';
+import { keepLive, noAnalytics, scrollToScene, serveSite, waitForWorld } from './helpers.ts';
 
 test.skip(!process.env.DIVE_LOOK, 'only on request');
 
 for (const [ch, app, i] of [['attention', 'respite', 2], ['wealth', 'hisab', 4]] as const) {
 	test(`dive frames ${ch}`, async ({ page }, info) => {
 		test.skip(info.project.name !== 'desktop-chrome');
-		await skipSplash(page);
+		await noAnalytics(page);
 		await keepLive(page);
 		await page.goto('/');
 		await waitForWorld(page);

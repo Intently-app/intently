@@ -3,7 +3,57 @@
 Status: live (Intently-app/tracker#298). `DIVE_DEFAULT` in `packages/world/src/flags.ts` was turned on on
 2026-11-26 with the owner's go-ahead. Setting it to `false` switches the dive off in production.
 
-The walk through the day goes left to right. Everything else goes *in*:
+## One planet
+
+Since 2026-12-24 the hub's day is a small planet in three.js (`packages/planet`, owner's decision,
+Intently-app/tracker#469). It is the dot of the Intently logo: the page opens on the still logo, comes down
+to the planet, walks round it from dawn to night, and ends far out on the logo again. Seven hours stand
+on it, an eighth of the way round from each other, so the next one is always below the horizon: one place
+at a time, with open land to walk through between them. Each place has **one big thing that says the
+hour's sentence**, and one creature, which is the logo in another body:
+
+| Hour | Creature | The one thing | The visitor's act changes |
+|---|---|---|---|
+| Time | Niya | a dandelion whose seeds are the weeks of a life | how many seeds are still on it |
+| Attention | Joma | a phone as tall as a house, pouring out notifications | the crowd thins, and the screen becomes a window on the sky |
+| Health | Gulp | wide steps up a green hill | how far up them Gulp has run |
+| Wealth | Hati | a dripping brass tap over a pond | how full the pond is, and what lives there |
+| Relationships | Peek | a house with its lights on | the lights on the path to it, one for each visit |
+| Self | Kuri | a tall mirror; the seedling in front of it is in full flower in it | how clear the mirror is |
+| Faith | Hush | a single lantern by still water | how bright it is |
+
+Hush has no eyes and doesn't play near the verse: at that hour there is only its light.
+
+The app sites that open in their hour (Loop, PaceShift, TwoHearts, Mirror) still use the earlier drawn
+landscapes and their WebGL2 renderer, `packages/day/src/live`.
+
+## Words and a picture first, then 3D
+
+The page is finished before any 3D is asked for, and stays finished without it:
+
+1. **HTML**: every word, link and example, with structured data, as before. Nothing is said only in the scene.
+2. **A still picture** of the same view (`src/stills`, `components/world/Still.astro`; AVIF, 10 to 95 KB). A
+   window gets one of three shapes: wide, tall, or short (a phone with its browser's bars showing).
+3. **The planet**, after the page has loaded and painted (`when.ts`): three.js and the camera, the ground near
+   the visitor, then that hour's place and creature. It draws its first frame behind the picture, from the
+   same viewpoint, and the picture fades. After that, hours are fetched one ahead of the visitor. An hour's
+   own page only ever loads its own place.
+
+The camera's viewpoints are in `packages/planet/src/shots.ts`, for wide and tall windows and for each hour
+(`home`, `act`, `app`). The stills are cropped by the same numbers, and `planet.test.ts` holds the two
+together. **After changing how a place looks or a viewpoint, take the pictures again**
+(`apps/hub/scripts/stills.mjs`; it needs a real graphics card, so CI can't) and then the share images
+(`scripts/render-og.ts`), and commit both.
+
+Classes on `<html>` say what is there: `walk` (the scenes have room to walk through), `world-near` (the planet
+is drawn), `world-live` (the pictures have faded); on an hour's page `stage-pending`, `staged`, `hero-live`.
+
+With reduced motion, Save-Data, `?world=static`, no WebGL2, a graphics card that can't keep up, or a dropped
+connection, the pictures stay.
+
+## In, not along
+
+The walk through the day goes round the planet. Everything else goes *in*:
 
 1. **Home → hour.** Each hour has one door. The camera steps closer to the figure and the hour's page
    opens on that same frame. (Two doors, a page about the idea and the app's site, were one too many:
@@ -18,11 +68,11 @@ The walk through the day goes left to right. Everything else goes *in*:
 ## Stepping inside (`apps/hub/src/scripts/world/into.ts`, `dive-ui.ts`)
 
 Both pages are one origin, so the last frame can travel. The flight (760 ms) ends at the camera the hour's
-page starts from (`packages/day/src/live/pose.ts`); that frame goes into `sessionStorage` as a small JPEG,
+page starts from (`act` in `shots.ts`); that frame goes into `sessionStorage` as a small JPEG,
 an inline script in `Base.astro` paints it before anything else, and the live scene takes over from it at
 the same camera and the same clock. Back works the same way round: the home page's history entry
 remembers the hour (`history.state.step`), its first paint is that frame again, and the camera steps back
-out to where the visitor was. The page has its full height from the first paint (`html.world-pending`), so
+out to where the visitor was. The page has its full height from the first paint (`html.walk`), so
 the browser can restore the scroll exactly. Without the live world the door is a plain link.
 
 ## The stage (`hour.ts`, `stage.ts`, `stage-timing.ts`)
@@ -39,29 +89,34 @@ word they chose. It stays on the page; nothing is sent.
 ## Adding or changing an hour
 
 - Its words: `apps/hub/src/data/chapters.ts`. When, which sky and which app: `packages/day/src/hours.ts`.
-- Its act: `components/act/<Hour>Act.astro` + `scripts/feel/<hour>.ts`, which returns a `Feel`: what to
-  change in each frame, and `source`, the place on screen the app grows out of.
+- Its place: `packages/planet/src/places/<hour>.ts`. One big thing, and very little else. It returns `act()`
+  (what the visitor's act changes) and `source` (what the app grows out of, and what the dive flies into).
+- Its creature: `packages/planet/src/creatures/`. The bodies are sculpted from the logo by
+  `packages/planet/scripts/sculpt.py` and packed by `pack-shapes.mjs`, so from the front each one is the logo
+  exactly.
+- Its act: `components/act/<Hour>Act.astro` + `scripts/feel/<hour>.ts`, which returns a `Feel`: `act()` gives the
+  place its numbers in each frame (`Act` in `places/place.ts`).
 - The app's piece: `packages/day/src/pieces/`. It must be true to the app, say it is a small piece of it, and
   say the same thing without JavaScript.
-- Where the camera stands: `AIMS` in `pose.ts`, for wide and tall screens.
+- Where the camera stands: `shots.ts`. Then take the stills again.
 
-## Depth (`packages/day/src/live/depth.ts`)
+## The dive
 
-The hub's world stays the raw WebGL2 renderer (decided 2026-11-25, tracker #301). A minimal three.js
-build is 485 KB raw / 121 KB gzip, the whole world today 84 KB / 32 KB, and three.js adds nothing to
-this scene. The landscape is four flat layers facing the viewer at parallax p = 0.12, 0.3, 0.58 and 1,
-and the sky is at infinity. Read in 3D, layer p sits at distance D/p. An eye that moves forward by
+`apps/hub/src/scripts/world/dive.ts` flies the camera into the hour's one thing (`Place.source`): the phone, the
+pond, the lantern, the house. The app's colour blooms out of it. `packages/world/src/timing.ts` keeps the
+zoom rate the app's site picks up.
+
+## Depth on the app sites (`packages/day/src/live/depth.ts`)
+
+The landscapes of the app sites are four flat layers facing the viewer at parallax p = 0.12, 0.3, 0.58 and
+1, and the sky is at infinity. Read in 3D, layer p sits at distance D/p. An eye that moves forward by
 ζ·D and sideways by (cx, cy) sees a layer-p point that was at screen (x, y) at
 
     x' = (x − p·cx) / (1 − p·ζ)        y' = 500 + (y − 500 − p·cy) / (1 − p·ζ)
 
 which is exactly a pinhole projection (`depth.test.ts` checks it). Sprites, dots and the pond's box
 use this map; the landscape and pond shaders use its inverse per layer, and so does every light. The
-sky never moves. At rest the shaders take the old code path, so the scroll looks exactly as before.
-
-The dive (`dive.ts`) flies toward each chapter's subject: the phone (Attention), the pond (Wealth),
-the lantern (Faith), the house (Relationships), the walker otherwise. The app's colour blooms out of
-it (`FILL_FS`, drawn last).
+sky never moves.
 
 ## Arrival worlds
 
@@ -127,15 +182,20 @@ just navigate, and so does a page that takes too long to first paint.
 
 ## Testing it
 
-- `pnpm --filter @intently/hub-site test` covers the package, the depth map and the camera path.
+- `pnpm --filter @intently/hub-site test` covers the hand-over, the walk, the dive's path, the planet (`packages/planet`)
+  and the words.
 - `apps/hub/tests/e2e/dive.spec.ts` checks a click, the hand-over, Esc, back, `#from=`, and the cases
   that must stay plain links. `arrival.spec.ts` serves the built Respite and Hisab sites under their
   real hosts and checks each arrival and the whole flight there and back.
+- `world.spec.ts` checks the walk, turning the planet by hand, and that hours arrive one ahead;
+  `performance.spec.ts` what is fetched when, and that nothing moves while the page loads; `fallbacks.spec.ts`
+  the page without the planet, WebGL or JavaScript.
 - `journey.spec.ts` checks the one door, the step inside and back, and the stage; `interactives.spec.ts` the
   acts and the pieces; `sites.spec.ts` the app sites that open in their hour, and the ways back.
 - Headless browsers draw the world in software at a few frames a second, so the specs set
   `window.__intentlyDiveSlowmo` to watch the flight in slow motion, and `window.__intentlyPatience` to keep a
   scene that a visitor's slow device would swap for the still page (`packages/day/src/live/budget.ts`).
+  `window.__intentlyScale` draws it smaller, and `window.__intentlyWorld` says where the visitor is.
 - `DIVE_LOOK=<dir> pnpm exec playwright test dive-look --project=desktop-chrome` saves frames of a dive.
 - Try it in a browser: on `localhost` and `*.workers.dev` the dive is on; elsewhere add `?dive=1`
   (`?dive=0` turns it off again).

@@ -5,14 +5,17 @@
  * here they share one screen, the camera walks from one to the other, and the app's piece comes out
  * of the thing in the scene it belongs to (the phone in the figure's hand, the pond, the lantern).
  */
-import { startHero, type Feel } from '@intently/day/live/hero';
-import { canRun } from '@intently/day/live/setup';
-import { easeInOut, poseInside } from '@intently/day/live/pose';
-import { REST } from '@intently/day/live/depth';
+import { SCENES } from '@intently/day/world/scenes';
+import { ahead } from '@intently/planet/ahead';
+import type { Feel, Hero } from '@intently/planet/hero';
+import { canAnimate, deviceSignals } from '@intently/world/capability';
 import type { ChapterId } from '@intently/world/handoff';
 import { attachBridge } from './bridge.ts';
 import { beats } from './stage-timing.ts';
 import { Stage } from './stage.ts';
+import { afterFirstPaint } from './when.ts';
+
+const canRun = () => canAnimate(deviceSignals());
 
 export interface HourTools {
 	/** The act is done: bring in the app (after `wait` ms, so the visitor sees what they did). */
@@ -99,38 +102,64 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		thing.style.transform = `translate(${((source[0] - cx) * (1 - e)).toFixed(1)}px, ${((source[1] - cy) * (1 - e)).toFixed(1)}px) scale(${k.toFixed(4)})`;
 	};
 
-	// Following each other: where the words have a column of their own the figure keeps to the other side;
-	// on a narrow screen it stands below them, seen from the path.
-	const column = matchMedia('(min-width: 821px)');
-	const into = window.__intentlyInto;
-	void startHero({
-		id,
-		host: view,
-		feel,
-		time: into?.time,
-		progress: () => stage.turn,
-		pose: (frame) => {
-			if (!stage.pinned) return column.matches ? poseInside(frame, id, 0) : REST;
+	const still = () => {
+		root.classList.add('stage-off');
+		root.classList.remove('staged', 'hero-live', 'into');
+		clear();
+	};
+	/** The page is readable, and looks finished, before any of this is fetched. */
+	const alive = async (): Promise<Hero | null> => {
+		if (!canRun()) {
+			still();
+			return null;
+		}
+		await afterFirstPaint(!!window.__intentlyInto);
+		ahead(SCENES.findIndex((s) => s.id === id));
+		const { startHero } = await import('@intently/planet/hero');
+		return startHero({
+			id,
+			host: view,
+			feel,
+			time: window.__intentlyInto?.time,
+			progress: () => {
+				if (!stage.pinned) return 0;
+				const now = performance.now();
+				stage.step(Math.min(0.1, (now - last) / 1000));
+				last = now;
+				return stage.turn;
+			},
+			busy: () => stage.moving,
+			onFrame: ({ source }) => {
+				if (stage.pinned) place(source);
+			},
+			onLive: () => {
+				root.classList.add('hero-live');
+				// Lines that only make sense with the scene have just appeared: does it all still fit?
+				settle();
+				// The picture carried over from the home page steps aside for the scene it was taken from.
+				requestAnimationFrame(() => root.classList.remove('into'));
+			},
+			onStop: still,
+		});
+	};
+	// Until the scene is there (or if it never comes) the stage still turns with the scroll.
+	const waiting = () => {
+		if (root.classList.contains('hero-live') || root.classList.contains('stage-off')) return;
+		if (stage.pinned) {
 			const now = performance.now();
 			stage.step(Math.min(0.1, (now - last) / 1000));
 			last = now;
-			return poseInside(frame, id, easeInOut(stage.turn));
-		},
-		busy: () => stage.moving,
-		onFrame: ({ source }) => {
-			if (stage.pinned) place(source);
-		},
-		onLive: () => {
-			root.classList.add('hero-live');
-			// Lines that only make sense with the scene have just appeared: does it all still fit?
-			settle();
-			// The picture carried over from the home page steps aside for the scene it was taken from.
-			requestAnimationFrame(() => root.classList.remove('into'));
-		},
-		onStop: () => {
-			root.classList.add('stage-off');
-			root.classList.remove('staged', 'hero-live', 'into');
-			clear();
-		},
-	}).then((hero) => attachBridge(id, () => (hero && stage.pinned && root.classList.contains('hero-live') && stage.turn > 0.5 ? hero : null)));
+			const box = view.getBoundingClientRect();
+			place([box.width * 0.7, box.height * 0.6]);
+		}
+		requestAnimationFrame(waiting);
+	};
+	requestAnimationFrame(waiting);
+	void alive()
+		.catch((e: unknown) => {
+			console.warn('[world] the scene stays still:', e);
+			still();
+			return null;
+		})
+		.then((hero) => attachBridge(id, () => (hero && stage.pinned && root.classList.contains('hero-live') && stage.turn > 0.5 ? hero : null)));
 }

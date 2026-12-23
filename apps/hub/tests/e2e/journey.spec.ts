@@ -5,10 +5,10 @@
 import { test, expect, type Page } from '@playwright/test';
 import { SCENES } from '@intently/day/world/scenes';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { collectErrors, expectNoHorizontalScroll, hourLive, isChromium, keepLive, scrollToScene, skipSplash, toApp, waitForWorld, world } from './helpers.ts';
+import { collectErrors, expectNoHorizontalScroll, hourLive, isChromium, keepLive, scrollToScene, noAnalytics, toApp, waitForWorld, world } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await keepLive(page);
 });
 
@@ -138,9 +138,9 @@ test.describe('the stage', () => {
 		await expect(html).not.toHaveClass(/leaving/);
 	});
 
-	test('without its artwork the hour is still all there', async ({ page }) => {
+	test('without its creature the hour is still all there', async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'no-preference' });
-		await page.addInitScript(() => { HTMLImageElement.prototype.decode = () => Promise.reject(new Error('no artwork')); });
+		await page.route(/\.bin$/, (r) => r.abort());
 		await page.goto('/time/');
 		await expect(page.locator('html')).toHaveClass(/stage-off/);
 		await expect(page.locator('html')).not.toHaveClass(/staged/);

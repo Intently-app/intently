@@ -45,7 +45,7 @@ test('store-listing paths still go to the apps', async ({ request }) => {
 	}
 });
 
-test('chapter pages and landscapes are served, not redirected', async ({ request }) => {
+test('chapter pages and the drawn landscapes are served, not redirected', async ({ request }) => {
 	for (const c of CHAPTERS) {
 		const res = await request.get(c.path, { maxRedirects: 0 });
 		expect(res.status(), c.path).toBe(200);

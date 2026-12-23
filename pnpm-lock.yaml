@@ -181,9 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-patchedDependencies:
-  lottie-web@5.13.0: ff469b45021e7b838b197a3fdec79c83e85fbd0b90d5857f1c166948e3b39d98
-
 importers:
 
   .: {}
@@ -245,6 +242,9 @@ importers:
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
+      '@intently/planet':
+        specifier: workspace:*
+        version: link:../../packages/planet
       '@intently/registry':
         specifier: workspace:*
         version: link:../../packages/registry
@@ -263,9 +263,6 @@ importers:
       lenis:
         specifier: ^1.3.26
         version: 1.3.26
-      lottie-web:
-        specifier: ^5.13.0
-        version: 5.13.0(patch_hash=ff469b45021e7b838b197a3fdec79c83e85fbd0b90d5857f1c166948e3b39d98)
       typescript:
         specifier: 5.9.3
         version: 5.9.3
@@ -641,6 +638,22 @@ importers:
       '@intently/registry':
         specifier: workspace:*
         version: link:../registry
+
+  packages/planet:
+    dependencies:
+      '@intently/day':
+        specifier: workspace:*
+        version: link:../day
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
+      meshoptimizer:
+        specifier: 1.1.1
+        version: 1.1.1
 
   packages/registry: {}
 
@@ -3100,9 +3113,6 @@ packages:
   locate-path@5.0.0:
     resolution: {integrity: sha512-t7hw9pI+WvuwNJXwk5zVHpyhIqzg2qTlklJOf0mVxGSbe3Fp2VieZcduNYjaLDoy6p9uGpQEGWG87WpMKlNq8g==}
     engines: {node: '>=8'}
-
-  lottie-web@5.13.0:
-    resolution: {integrity: sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==}
 
   lru-cache@11.5.3:
     resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
@@ -6229,8 +6239,6 @@ snapshots:
   locate-path@5.0.0:
     dependencies:
       p-locate: 4.1.0
-
-  lottie-web@5.13.0(patch_hash=ff469b45021e7b838b197a3fdec79c83e85fbd0b90d5857f1c166948e3b39d98): {}
 
   lru-cache@11.5.3: {}
 

@@ -1,65 +1,86 @@
 /**
- * Without the live world, the day still reads: reduced motion, ?world=static, no WebGL2, and no
- * JavaScript at all each get the static landscapes and every word.
+ * Without the live planet, the day still reads: reduced motion, ?world=static, no WebGL2, and no
+ * JavaScript at all each get a picture of every place and every word.
  */
 import { test, expect, type Page } from '@playwright/test';
 import { SCENES } from '@intently/day/world/scenes';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { collectErrors, expectNoHorizontalScroll, isMobile, skipSplash } from './helpers.ts';
+import { stillFor } from '@intently/planet/shots';
+import { collectErrors, expectNoHorizontalScroll, isMobile, keepLive, noAnalytics, scrollToScene, wordsOpacity } from './helpers.ts';
 
-async function expectStaticDay(page: Page, tall: boolean) {
+async function expectStaticDay(page: Page) {
 	await expect(page.locator('canvas.world')).toHaveCount(0);
 	await expect(page.locator('html')).not.toHaveClass(/world-live/);
 	for (const s of SCENES) {
 		const scene = page.locator(`[data-scene="${s.id}"]`);
 		await scene.scrollIntoViewIfNeeded();
+		await expect(scene.locator('.words')).toHaveCSS('opacity', '1');
+		// The end of the day is only its sky, with the logo and its lights on it.
+		if (s.id === 'finale') continue;
 		const img = scene.locator('.land img');
 		await expect(img).toBeVisible();
-		await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { message: `${s.id} landscape loads` }).toBe(true);
+		await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { message: `${s.id} picture loads` }).toBe(true);
 		const src = await img.evaluate((i: HTMLImageElement) => i.currentSrc);
-		expect(src, `${s.id} picks the ${tall ? 'tall' : 'wide'} composition`).toMatch(tall ? /-tall\.svg$/ : /-wide\.svg$/);
-		await expect(scene.locator('.words')).toHaveCSS('opacity', '1');
+		const { width, height } = page.viewportSize()!;
+		expect(src, `${s.id} picks the picture for this window`).toContain(`-${stillFor(width / height)}.`);
 	}
 }
 
-for (const [what, file] of [['the live world', 'boot'], ['a part of the live world', 'lenis']]) {
-	test(`the script for ${what} never arrives: the landscapes are there at once`, async ({ page }) => {
-		await skipSplash(page);
+for (const [what, file] of [['the walk', 'boot'], ['a part of the walk', 'shots']]) {
+	test(`the script for ${what} never arrives: every picture and word is there`, async ({ page }) => {
+		await noAnalytics(page);
 		await page.emulateMedia({ reducedMotion: 'no-preference' });
 		const errors: string[] = [];
 		page.on('pageerror', (e) => errors.push(e.message));
 		let cut = 0;
 		await page.route(new RegExp(`/_astro/${file}\\.[^/]+\\.js`), (r) => (cut++, r.abort()));
 		await page.goto('/');
-		await expect(page.locator('html')).not.toHaveClass(/world-pending/, { timeout: 4000 });
+		await expect(page.locator('html')).not.toHaveClass(/\bwalk\b/, { timeout: 4000 });
 		test.skip(cut === 0, 'this browser never asks for it');
-		await expectStaticDay(page, await page.evaluate(() => innerWidth / innerHeight <= 1));
+		await expectStaticDay(page);
 		expect(errors).toEqual([]);
 	});
 }
 
-test('reduced motion: the static day, every landscape and every word', async ({ page }, info) => {
-	await skipSplash(page);
+test('the planet itself never arrives: the walk goes on over the pictures', async ({ page }) => {
+	await noAnalytics(page);
+	await keepLive(page);
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.route(/\/_astro\/run\.[^/]+\.js/, (r) => r.abort());
+	await page.goto('/');
+	for (const i of [0, 2, 7]) {
+		await scrollToScene(page, i);
+		const scene = page.locator('[data-scene]').nth(i);
+		await expect.poll(() => wordsOpacity(page, i)).toBeGreaterThan(0.9);
+		const img = scene.locator('.land img');
+		await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+		await expect(scene.locator('.land')).toHaveCSS('opacity', '1');
+	}
+	await expect(page.locator('canvas.world')).toHaveCount(0);
+});
+
+test('reduced motion: the static day, every picture and every word', async ({ page }, info) => {
+	await noAnalytics(page);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	const errors = collectErrors(page);
 	await page.goto('/');
-	const tall = await page.evaluate(() => innerWidth / innerHeight <= 1);
+	const tall = await page.evaluate(() => innerWidth / innerHeight <= 0.9);
 	expect(tall, 'phones and portrait tablets get the tall compositions').toBe(isMobile(info));
-	await expectStaticDay(page, tall);
+	await expectStaticDay(page);
 	await expectNoHorizontalScroll(page);
 	expect(errors).toEqual([]);
 });
 
 test('?world=static keeps the static day even when motion is fine', async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await page.goto('/?world=static');
 	await page.waitForTimeout(1500);
-	await expectStaticDay(page, await page.evaluate(() => innerWidth / innerHeight <= 1));
+	await expectStaticDay(page);
 });
 
 test('without WebGL2 the page falls back quietly', async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await page.addInitScript(() => {
 		const get = HTMLCanvasElement.prototype.getContext;
@@ -71,7 +92,7 @@ test('without WebGL2 the page falls back quietly', async ({ page }) => {
 	const errors = collectErrors(page);
 	await page.goto('/');
 	await page.waitForTimeout(1500);
-	await expectStaticDay(page, await page.evaluate(() => innerWidth / innerHeight <= 1));
+	await expectStaticDay(page);
 	expect(errors).toEqual([]);
 });
 
@@ -83,7 +104,6 @@ test.describe('without JavaScript', () => {
 		await expect(page.getByRole('heading', { level: 1, name: 'Most days just happen.' })).toBeVisible();
 		for (const c of CHAPTERS) await expect(page.getByRole('heading', { level: 2, name: c.title })).toBeAttached();
 		await expect(page.locator('[data-scene="prologue"] .land img')).toBeVisible();
-		await expect(page.locator('.splash')).toBeHidden();
 		await expectNoHorizontalScroll(page);
 	});
 

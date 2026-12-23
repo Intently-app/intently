@@ -4,7 +4,7 @@
  * served here under their real hosts from apps/<app>/dist (build them first; otherwise these skip).
  */
 import { test, expect, type Page } from '@playwright/test';
-import { isBuilt, keepLive, noAnalytics, scrollToScene, serveSite, skipSplash, waitForWorld } from './helpers.ts';
+import { isBuilt, keepLive, noAnalytics, scrollToScene, serveSite, waitForWorld } from './helpers.ts';
 
 const APPS = ['respite', 'hisab', 'loop'];
 
@@ -113,7 +113,7 @@ test('the veil clears even when the arrival world never loads', async ({ page })
 
 test('the whole flight: hub to Respite, and back', async ({ page }) => {
 	test.setTimeout(150_000);
-	await skipSplash(page);
+	await noAnalytics(page);
 	await keepLive(page);
 	await serveApps(page);
 	await page.goto('/');

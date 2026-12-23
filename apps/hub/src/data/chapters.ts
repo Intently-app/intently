@@ -62,11 +62,11 @@ export const CHAPTERS: Chapter[] = [
 		home: "If you live to eighty, that's about four thousand Mondays. Intention can't add more of them. It decides what goes into the ones you have.",
 		deeper: 'Count your weeks',
 		inside: {
-			ask: "Each light is one week of a life. Slide to your age, then open the week you're in.",
+			ask: "Each seed is one week of a life. Slide to your age, then open the week you're in.",
 			turn: 'This one is yours to fill.',
 			title: 'Loop finds room for what matters.',
 		},
-		aside: 'Each light up there is one week.',
+		aside: 'Each seed up there is one week.',
 		meta: {
 			title: 'Your life in weeks',
 			description: 'See your life as about 4,000 weeks and decide what goes into this one. A quiet page about time, with Loop, our app for fitting what matters into your week.',
@@ -147,7 +147,7 @@ export const CHAPTERS: Chapter[] = [
 			turn: 'That was a run. It counts.',
 			title: 'PaceShift builds the week around it.',
 		},
-		aside: 'The grass leans when you walk.',
+		aside: 'The top is nearer than it looks.',
 		meta: {
 			title: 'Your health',
 			description: 'Small, repeated choices add up in the body. Run with us for a few seconds, see what everyday steps add up to, and meet PaceShift, marathon training that adapts to your runs.',
@@ -266,11 +266,11 @@ export const CHAPTERS: Chapter[] = [
 		home: "Every day leaves a small mark on who you are. You don't need a new you. You need to notice the one you're already shaping.",
 		deeper: "Meet who you're becoming",
 		inside: {
-			ask: 'In a hurry, the reflection blurs. Hold still and it clears. Then choose a word for who you see.',
+			ask: 'In a hurry, the mirror blurs. Hold still and it clears. Then choose a word for who you see.',
 			turn: 'That part is your own work.',
 			title: 'Mirror helps with the outside.',
 		},
-		aside: 'Slow down, and the water clears.',
+		aside: 'Slow down, and the mirror clears.',
 		meta: {
 			title: 'Yourself',
 			description: 'Who you become is built from small daily acts. Slow down, choose a few, and watch the figure take shape. With Mirror, an app for finding the looks that suit your face.',

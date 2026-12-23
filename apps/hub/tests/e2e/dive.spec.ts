@@ -4,7 +4,7 @@
  * The app's site is stubbed here; the hub runs on 127.0.0.1, where the dive is on (flags.ts).
  */
 import { test, expect, type Page } from '@playwright/test';
-import { keepLive, scrollToScene, skipSplash, waitForWorld, world } from './helpers.ts';
+import { keepLive, scrollToScene, noAnalytics, waitForWorld, world } from './helpers.ts';
 
 const RESPITE = 'https://respite.liveintently.app';
 
@@ -24,7 +24,7 @@ async function stubApps(page: Page, delay = 0, prerender = false) {
 }
 
 async function atAttention(page: Page, delay = 0, slowmo = 10, prerender = false) {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await keepLive(page);
 	// Software rendering draws a few frames a second: slow the flight down to watch it.
 	await page.addInitScript((k) => { (window as unknown as { __intentlyDiveSlowmo: number }).__intentlyDiveSlowmo = k; }, slowmo);
@@ -36,8 +36,6 @@ async function atAttention(page: Page, delay = 0, slowmo = 10, prerender = false
 	return page.locator('footer a[href^="https://respite"]');
 }
 
-type Dive = { dive: { zeta: number; fill: number } | null };
-
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop-chrome', 'the flight itself is checked in one browser'));
 // Each flight is drawn in software here; one at a time keeps them on schedule.
 test.describe.configure({ mode: 'serial' });
@@ -48,7 +46,7 @@ test('a plain click flies in, then hands over to the app with the chapter and ti
 	await link.click({ noWaitAfter: true });
 	await expect(page.locator('html')).toHaveClass(/diving/);
 	await expect(page.locator('[aria-live="polite"]')).toHaveText('Opening Respite…');
-	await expect.poll(async () => ((await world(page)) as unknown as Dive | null)?.dive?.zeta ?? 1).toBeGreaterThan(0.2);
+	await expect.poll(async () => (await world(page))?.dive?.push ?? 0).toBeGreaterThan(0.2);
 	await page.waitForURL(/respite\.liveintently\.app/);
 	expect(page.url()).toBe(`${RESPITE}/#intently=v1.respite.attention.full`);
 });
@@ -76,7 +74,7 @@ test('going back flies out of the colour and lands where it left, on the link it
 });
 
 test('a link back from the app lands on its hour', async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await keepLive(page);
 	await page.goto('/#from=hisab.wealth');
 	expect(await waitForWorld(page)).toBe(true);
@@ -108,7 +106,7 @@ test('modified clicks are the browser\'s', async ({ page, context }) => {
 
 test('with reduced motion an app link is a plain link', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await skipSplash(page);
+	await noAnalytics(page);
 	await keepLive(page);
 	await stubApps(page);
 	await page.goto('/');
@@ -118,7 +116,7 @@ test('with reduced motion an app link is a plain link', async ({ page }) => {
 });
 
 test('with the dive switched off, app links are plain links', async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await keepLive(page);
 	await stubApps(page);
 	await page.goto('/?dive=0');

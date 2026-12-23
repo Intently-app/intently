@@ -6,7 +6,6 @@ import '@intently/ui/base.css';
 import '@intently/day/day.css';
 import '../styles/tokens.css';
 import { APPS, STUDIO } from '@intently/registry';
-import lottiePlayer from 'lottie-web/build/player/lottie_light.min.js?url';
 import Skies from '@intently/day/Skies.astro';
 import MarkSymbol from '../components/MarkSymbol.astro';
 import { CHAPTERS } from '../data/chapters.ts';
@@ -20,13 +19,11 @@ interface Props {
 	title: string;
 	description: string;
 	noindex?: boolean;
-	/** Play the logo splash (home page only; once per session, never with reduced motion). */
-	splash?: boolean;
 	/** The page happens under this sky (@intently/day/sky); its header floats over it. */
 	sky?: SkyKey;
 	/** Extra JSON-LD for this page, after the Organization. */
 	schema?: object[];
-	/** The page may run the live world: hold back the static landscapes until it decides. */
+	/** The page may become one walk over the live planet: give its scenes the room for it. */
 	world?: boolean;
 	/** The scene of the day used as this page's share image (public/og/<scene>.jpg, scripts/render-og.ts). */
 	ogScene?: SceneId;
@@ -35,8 +32,8 @@ interface Props {
 }
 
 const {
-	title, description, noindex = false, splash = false, sky, schema = [], world = false,
-	ogScene = 'prologue', ogAlt = 'A hand-drawn landscape from the Intently day, with the Intently mark walking through it.',
+	title, description, noindex = false, sky, schema = [], world = false,
+	ogScene = 'prologue', ogAlt = 'The Intently logo at night, holding a small planet as the dot on its head.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title === STUDIO.name ? title : `${title} · ${STUDIO.name}`;
@@ -101,7 +98,7 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 		<script is:inline define:vars={{ appColors, diveDefault: DIVE_DEFAULT }}>
 			// Coming back from an app's site after a dive (back button, or the app's link to us with
 			// #from=<app>.<chapter>): start in the app's colour, so the hub's first frame matches the app's
-			// last; the world flies out of it (src/scripts/world/dive-ui.ts), and without the world it fades.
+			// last; the planet flies out of it (src/scripts/world/dive-ui.ts), and without the planet it fades.
 			// Only where the dive is on (packages/world/src/flags.ts), never with reduced motion.
 			try {
 				var h = location.hostname, on = localStorage.getItem('intently:dive');
@@ -121,34 +118,12 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 		</script>
 		{world && (
 			<script is:inline>
-				// Where the live world will likely run, don't fetch the static landscapes it replaces.
-				// src/scripts/world/boot.ts clears this as soon as it runs or falls back.
+				// Where the walk will run (src/scripts/world/boot.ts decides the same way), the scenes get the
+				// room for it from the first paint on, so nothing moves when it starts.
 				try {
 					var c = navigator.connection;
 					if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(c && c.saveData) &&
-						new URLSearchParams(location.search).get('world') !== 'static' && 'WebGL2RenderingContext' in window) {
-						document.documentElement.classList.add('world-pending');
-						setTimeout(function () { document.documentElement.classList.remove('world-pending'); }, 10000);
-					}
-				} catch (e) {}
-			</script>
-		)}
-		{splash && (
-			<script is:inline define:vars={{ player: lottiePlayer, animation: '/art/intently-logo.json' }}>
-				// Decide before the first paint, so the page never flashes under the splash. Only a visit
-				// that will see the splash fetches its player and animation (high priority, so it plays
-				// on a cold first visit too).
-				try {
-					if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('introSeen')) {
-						document.documentElement.classList.add('splashing');
-						var head = document.head;
-						var a = document.createElement('link');
-						a.rel = 'preload'; a.as = 'fetch'; a.href = animation; a.crossOrigin = 'anonymous'; a.setAttribute('fetchpriority', 'high');
-						head.appendChild(a);
-						var p = document.createElement('script');
-						p.src = player; p.async = true; p.id = 'splash-player'; p.setAttribute('fetchpriority', 'high');
-						head.appendChild(p);
-					}
+						new URLSearchParams(location.search).get('world') !== 'static' && 'WebGL2RenderingContext' in window) document.documentElement.classList.add('walk');
 				} catch (e) {}
 			</script>
 		)}

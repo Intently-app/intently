@@ -1,7 +1,7 @@
 ---
 /**
- * Night again. The seven lights of the day sit on the Intently figure (the head is the last one,
- * faith); the visitor picks where to begin. Below, the app family: the day laid out from dawn to
+ * Night again, and the logo holds the day as its dot once more. The seven lights of the day sit on it
+ * (the dot is the last one, faith); the visitor picks where to begin. Below, the app family: the day laid out from dawn to
  * night, each app in its own hour's light (src/components/world/Hour.astro). A strip is one link, into
  * that hour, where the app is waiting.
  */
@@ -30,13 +30,13 @@ const SPOTS: Record<ChapterId, [number, number, 'left' | 'right' | 'top']> = {
 	attention: [44, 205, 'left'],
 	health: [88, 118, 'left'],
 	wealth: [176, 62, 'top'],
-	faith: [251, 51, 'top'],
+	faith: [251, 51, 'right'],
 	relationships: [322, 140, 'right'],
 	self: [356, 262, 'right'],
 };
 ---
 
-<Postcard id="finale" after={after} label="begin-title">
+<Postcard id="finale" after={after} label="begin-title" words="center" picture={false}>
 	<div class="begin">
 		<h2 id="begin-title" class="display">Where will you begin?</h2>
 		<p class="lede">You don't have to fix seven things. Choose one light and start there.</p>
@@ -146,9 +146,11 @@ const SPOTS: Record<ChapterId, [number, number, 'left' | 'right' | 'top']> = {
 		inset: 0;
 		width: 100%;
 		height: 100%;
-		--intently-light: color-mix(in srgb, var(--ink) 6%, transparent);
-		--intently-dark: color-mix(in srgb, var(--ink) 9%, transparent);
+		transition: opacity 700ms ease;
 	}
+
+	/* The planet pulls back to the logo in this very place (scripts/world/boot.ts). */
+	:global(html.world-live) .figure { opacity: 0; }
 
 	.lights {
 		list-style: none;

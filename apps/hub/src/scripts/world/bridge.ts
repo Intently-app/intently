@@ -6,9 +6,8 @@
  * motion, Save-Data or no WebGL2.
  */
 import { app as appOf } from '@intently/registry';
-import type { Hero } from '@intently/day/live/hero';
+import type { Hero } from '@intently/planet/hero';
 import { hexToRgb } from '@intently/day/lib/color';
-import { EYE_Y, project } from '@intently/day/live/depth';
 import { browserDiveEnabled } from '@intently/world/flags';
 import { diveTarget } from '@intently/world/links';
 import { encodeHandoff, type ChapterId, type Tier } from '@intently/world/handoff';
@@ -17,7 +16,7 @@ import { detectTier } from '@intently/world/capability';
 import { arrivalColor } from '@intently/world/arrival-color';
 import { speculate } from '@intently/world/speculate';
 import { rememberDive } from '@intently/world/reverse';
-import { diveTiming, fillAt, hubLogZoom, hubProgress } from '@intently/world/timing';
+import { diveAt, diveLength } from './dive.ts';
 
 const BLOOM_MS = 320;
 
@@ -66,14 +65,8 @@ export function attachBridge(ch: ChapterId, scene: () => Hero | null = () => nul
 				root.classList.remove('leaving');
 				hero.land();
 			};
-			const d = diveTiming(t.tier);
-			void hero.flyInto(hexToRgb(color), d.navAt, (from, focus, ms) => {
-				// On from where the eye is, at the dive's own rate, turning to the thing as it grows.
-				const zeta = 1 - (1 - from.zeta) * Math.exp(-hubLogZoom(ms, d));
-				const aim = Math.min(1, Math.sqrt(hubProgress(ms, d)) * 1.5);
-				const eye = { zeta: Math.min(zeta, 0.95), cx: from.cx + (focus[0] - from.cx) * aim, cy: from.cy + (focus[1] - EYE_Y - from.cy) * aim };
-				return { eye, fill: fillAt(ms, d), color: hexToRgb(color), focus: project(eye, 1, focus[0], focus[1]) };
-			}).then(() => go(t.url(t.tier)));
+			// On from where the camera is, into the thing the app came out of.
+			void hero.flyInto(diveLength(t.tier), (ms) => diveAt(t.tier, hexToRgb(color), ms)).then(() => go(t.url(t.tier)));
 			return;
 		}
 		const veil = document.createElement('div');

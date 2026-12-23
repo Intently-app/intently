@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Splash from '../components/Splash.astro';
 import Prologue from '../components/journey/Prologue.astro';
 import Moment from '../components/journey/Moment.astro';
 import DayRail from '../components/journey/DayRail.astro';
@@ -13,12 +12,11 @@ import { appList, website } from '../data/schema.ts';
 const groundAbove = [SKY.night, ...CHAPTERS.map((c) => SKY[c.sky])].map((s) => s.ground[3]);
 ---
 
-<Base splash world sky="night" title="Intently" schema={[website(), appList()]}
+<Base world sky="night" title="Intently" schema={[website(), appList()]}
 	description="Most days just happen. Intently makes calm, private apps for living them on purpose: your time, attention, health, money, people, self and faith.">
-	<Splash />
 	<DayRail />
-	{/* The storyteller: one short line beside the walker once the visitor pauses at an hour. Only the
-	    live world places it (src/scripts/world/boot.ts), and it points at the picture, so it is hidden
+	{/* The storyteller: one short line beside the creature once the visitor pauses at an hour. Only the
+	    live planet places it (src/scripts/world/boot.ts), and it points at the picture, so it is hidden
 	    from assistive tech. */}
 	<p class="storyteller voice" data-storyteller aria-hidden="true"></p>
 	<main class="journey">
@@ -28,48 +26,54 @@ const groundAbove = [SKY.night, ...CHAPTERS.map((c) => SKY[c.sky])].map((s) => s
 	</main>
 
 	<script>
-		// The live world (src/scripts/world) replaces the static landscapes where it can run.
-		// If its script never arrives (a dropped connection), they come back at once.
+		// The page is complete as it is. This turns it into one walk, and brings the planet (3D) in
+		// behind the pictures once everything above has loaded. If it never arrives, the page stays.
 		import('../scripts/world/boot.ts').then((m) => m.start()).catch((e) => {
-			document.documentElement.classList.remove('world-pending');
-			console.warn('The live world did not load, so the landscapes stay still:', e);
+			document.documentElement.classList.remove('walk', 'returning', 'diving');
+			console.warn('The live planet did not load, so the pictures stay still:', e);
 		});
 	</script>
 </Base>
 
 <style is:global>
-	/* The live world: one canvas behind the page; scenes get room to unfold and their words wait. */
+	/* The live planet: one canvas behind the page. */
 	canvas.world {
 		position: fixed;
 		inset: 0;
 		width: 100vw;
+		height: 100vh;
 		height: 100lvh;
 		z-index: 0;
 		pointer-events: none;
 	}
 
 	.journey,
-	html.world-live .site-footer {
+	html.world-near .site-footer {
 		position: relative;
 		z-index: 1;
 	}
 
-	html.world-live .site-footer { background: var(--soil); }
+	html.world-near .site-footer { background: var(--soil); }
 
-	/* The same heights while the world is still loading, so the page never grows under the visitor and
-	   the browser can put them back exactly where they were. */
-	html:is(.world-live, .world-pending) .postcard { min-height: 175svh; }
+	/* Where the walk will run, scenes have room to unfold from the first paint on: the page never grows
+	   under the visitor, and the browser can put them back exactly where they were. */
+	html.walk .postcard { min-height: 175svh; }
 
-	html:is(.world-live, .world-pending) .postcard .words {
+	html.walk .postcard .words {
 		position: sticky;
 		top: 0;
-		padding-bottom: 8svh;
+		--below: 8svh;
 		will-change: opacity;
 	}
 
-	html.world-live .constellation .figure { visibility: hidden; }
+	/* The planet can be held and turned: sideways is ours, up and down stays the browser's. */
+	html.world-live .journey { cursor: grab; touch-action: pan-y; }
 
-	/* The storyteller's line, on a soft piece of that hour's sky (or of its soil, below the walker). */
+	html.world-live .journey :is(h1, h2, p) { cursor: auto; }
+
+	html.world-live .journey.holding { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+
+	/* The storyteller's line, on a soft piece of that hour's sky. */
 	.storyteller { display: none; }
 
 	html.world-live .storyteller {
@@ -91,14 +95,8 @@ const groundAbove = [SKY.night, ...CHAPTERS.map((c) => SKY[c.sky])].map((s) => s
 		will-change: transform, opacity;
 	}
 
-	html.world-live .storyteller.below {
-		border-radius: 3px 14px 14px 14px;
-		background: color-mix(in srgb, var(--soil) 82%, transparent);
-		color: var(--soil-ink);
-	}
-
 	html.world-live .storyteller.on { opacity: 1; }
 
-	/* It steps aside with everything else when the world takes off. */
+	/* It steps aside with everything else when a flight starts. */
 	html.world-live.diving .storyteller.on { opacity: 0; transition-duration: 150ms; }
 </style>

@@ -5,10 +5,10 @@
 import { test, expect } from '@playwright/test';
 import { stores } from '../../src/data/apps.ts';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { collectErrors, expectNoHorizontalScroll, skipSplash } from './helpers.ts';
+import { collectErrors, expectNoHorizontalScroll, noAnalytics } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 

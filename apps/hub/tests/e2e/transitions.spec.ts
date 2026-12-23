@@ -1,7 +1,7 @@
 /** Page to page within the hub: the chosen hour grows into its chapter (src/scripts/transitions.ts). */
 import { test, expect } from '@playwright/test';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { keepLive, skipSplash } from './helpers.ts';
+import { keepLive, noAnalytics } from './helpers.ts';
 
 const PAGES = ['/', ...CHAPTERS.map((c) => c.path), '/about/'];
 
@@ -9,7 +9,7 @@ test('no page names more than one element for a transition', async ({ page }) =>
 	test.setTimeout(120_000);
 	// The names are the same with the live world or without it; without, the pages load quickly.
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await skipSplash(page);
+	await noAnalytics(page);
 	for (const path of PAGES) {
 		await page.goto(path);
 		const named = await page.evaluate(() => [...document.querySelectorAll('*')].map((el) => getComputedStyle(el).viewTransitionName).filter((n) => n && n !== 'none'));
@@ -24,7 +24,7 @@ test('the hour carries over from one chapter to the next, and the name is let go
 	// the naming is checked on the first transition that runs.
 	test.skip(info.project.name !== 'desktop-chrome', 'view transitions: Chromium');
 	test.setTimeout(150_000);
-	await skipSplash(page);
+	await noAnalytics(page);
 	await keepLive(page);
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await page.addInitScript(() => {
@@ -51,7 +51,7 @@ test('the hour carries over from one chapter to the next, and the name is let go
 
 test('with reduced motion there is no page transition', async ({ page }, info) => {
 	test.skip(info.project.name !== 'desktop-chrome', 'view transitions: Chromium');
-	await skipSplash(page);
+	await noAnalytics(page);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.addInitScript(() => addEventListener('pagereveal', (e) => {
 		(window as unknown as { __vt: boolean }).__vt = !!(e as Event & { viewTransition: unknown }).viewTransition;
