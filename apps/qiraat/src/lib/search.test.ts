@@ -29,6 +29,7 @@ test('common spellings open the right surah', () => {
 		'Surat Yasin': 36, 'Surah Yaseen': 36, 'ya sin': 36, 'al baqarah': 2, Ikhlaas: 112, Kahf: 18, Mulk: 67, Nur: 24, Nuh: 71, 'Al Imran': 3,
 		'Al-Layl': 92, Mariam: 19, Tauba: 9, Muddassir: 74, Duha: 93, Kauthar: 108, Kausar: 108, Lahab: 111, Inshirah: 94,
 		Anbia: 21, Ghashia: 88, Dahr: 76, 'Bani Israil': 17,
+		Fateha: 1, Bakara: 2, 'Al Bakara': 2, Qadar: 97, 'Surah Qadar': 97, Zilzal: 99, 'Az-Zilzal': 99, Takasur: 102, 'At Takasur': 102,
 		cow: 2, 'the cow': 2, 'The Jinn': 72, 'The Family of Imraan': 3, 'the family of imran': 3, 'The letter Saad': 38, 'The letter Qaaf': 50,
 		البقره: 2, الفاتحه: 1, الاعلي: 87, الفاتحة: 1, الملك: 67, يس: 36, 'سورة الكهف': 18, الاخلاص: 112,
 		'36': 36, '٣٦': 36, '৩৬': 36,
