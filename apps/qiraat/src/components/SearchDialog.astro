@@ -46,7 +46,7 @@ const popular = [1, 18, 36, 55, 56, 67, 112].map((n) => SURAHS[n - 1]);
 		const row = (e: Entry, ayah?: number) => {
 			const li = document.createElement('li');
 			const a = document.createElement('a');
-			a.href = `/surah/${e.slug}/${ayah && ayah <= opening ? `#ayah-${ayah}` : ''}`;
+			a.href = `/surah/${e.slug}/${ayah ? `#ayah-${ayah}` : ''}`;
 			const n = document.createElement('span');
 			n.className = 'n';
 			n.textContent = String(e.n);

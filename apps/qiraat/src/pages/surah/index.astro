@@ -81,10 +81,10 @@ const ld = {
 	function apply() {
 		const found = fold(input.value) ? find(entries, input.value) : undefined;
 		const hits = found && new Set(found.map((h) => String(h.entry.n)));
-		// A reference (2:255) opens at its ayah, when the page has it.
+		// A reference (2:255) opens at its ayah, or at the card that says where to read it.
 		const ayah = found?.[0]?.ayah;
 		for (const a of links.values()) a.hash = '';
-		if (ayah && ayah <= opening) links.get(String(found![0].entry.n))!.hash = `ayah-${ayah}`;
+		if (ayah) links.get(String(found![0].entry.n))!.hash = `ayah-${ayah}`;
 		const period = value('period');
 		const length = value('length');
 		let shown = 0;
