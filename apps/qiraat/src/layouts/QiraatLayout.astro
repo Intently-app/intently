@@ -8,6 +8,7 @@ import '@intently/ui/base.css';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/manrope';
 import '@fontsource/amiri-quran';
+import Count from '../components/Count.astro';
 import '../styles/qiraat.css';
 import AppMark from '@intently/ui/AppMark.astro';
 import SearchDialog from '../components/SearchDialog.astro';
@@ -176,6 +177,7 @@ const graph: object[] = [
 			</div>
 		</footer>
 		<SearchDialog />
+		<Count />
 		<script>
 			// After a dive from liveintently.app, the app's colour becomes mist and parts (packages/world
 			// worlds/mist.ts); links back to Intently carry the hour the visitor came from.

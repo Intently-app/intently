@@ -30,8 +30,18 @@ Screens in `src/assets/shots/` are the app's Roborazzi goldens (`shared/src/jvmT
 `styles/qiraat.css` holds two token sets, Night and Dawn. The "Aa" panel (`components/ReadingPanel.astro`)
 sets the theme (Auto follows the device) and the size of the ayahs and guides; `lib/reading.ts` keeps both
 in localStorage and applies them in `<head>`, before the first paint. Use the tokens, never a fixed colour.
-The last surah opened is kept the same way (`components/Continue.astro`). Nothing is sent anywhere, and the
+The last surah opened is kept the same way (`components/Continue.astro`). None of it is sent anywhere, and the
 privacy policy says so.
+
+## Counting visits
+
+`components/Count.astro` tells the site's Worker (`worker.ts`, only at `/hit`) that a page was opened or a store
+button pressed, and from which site the visitor came: no cookies, no IP address, no visitor id (`lib/count.ts`).
+The rows are in Workers Analytics Engine for three months. To see the last 28 days:
+
+```bash
+CLOUDFLARE_ANALYTICS_TOKEN=… pnpm --filter @intently/qiraat-site run stats
+```
 
 ## Download buttons
 

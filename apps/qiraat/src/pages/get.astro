@@ -18,7 +18,12 @@ const { appStore, play } = app('qiraat').stores;
 <script is:inline define:vars={{ appStore, play }}>
 	const os = document.documentElement.dataset.os;
 	const to = os === 'ios' ? appStore : os === 'android' ? play : undefined;
-	if (to) location.replace(to);
+	// After the page's own scripts, so the visit is counted (components/Count.astro).
+	if (to)
+		addEventListener('DOMContentLoaded', () => {
+			dispatchEvent(new CustomEvent('qiraat:store', { detail: os }));
+			location.replace(to);
+		});
 </script>
 
 <style>
