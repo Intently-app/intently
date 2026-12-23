@@ -8,7 +8,9 @@ import '@intently/ui/base.css';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/manrope';
 import '@fontsource/amiri-quran';
+import '../styles/tokens.css';
 import '../styles/qiraat.css';
+import tokens from '../data/tokens.json';
 import AppMark from '@intently/ui/AppMark.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import ReadingPanel from '../components/ReadingPanel.astro';
@@ -91,7 +93,7 @@ const graph: object[] = [
 		<link rel="canonical" href={canonical} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		<meta name="theme-color" content="#0a1036" />
+		<meta name="theme-color" content={tokens['sky-top'].night} />
 		<script is:inline set:html={HEAD_SCRIPT} />
 		{appleId && <meta name="apple-itunes-app" content={`app-id=${appleId}`} />}
 		<meta property="og:type" content={ogType} />
