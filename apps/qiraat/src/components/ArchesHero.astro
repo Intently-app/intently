@@ -126,7 +126,8 @@ const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H * 
 	function choose(): boolean {
 		if (!hero || !opening) return false;
 		root.classList.add('journey');
-		const fits = opening.offsetTop + opening.offsetHeight <= hero.querySelector<HTMLElement>('.view')!.clientHeight;
+		// With room for the scroll hint under them.
+		const fits = opening.offsetTop + opening.offsetHeight + 52 <= hero.querySelector<HTMLElement>('.view')!.clientHeight;
 		root.classList.toggle('journey', fits);
 		measure();
 		return fits;
@@ -321,6 +322,8 @@ const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H * 
 		bottom: 12%;
 		background: rgba(10, 16, 54, 0.92);
 		max-width: 560px;
+		/* They lie over the opening's store buttons while they are still unseen: a tap goes through them. */
+		pointer-events: none;
 	}
 
 	:global(html.journey) .beat-2 { opacity: var(--b2, 0); }
@@ -337,6 +340,7 @@ const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H * 
 		color: var(--text-2);
 		font-size: 0.85rem;
 		letter-spacing: 0.08em;
+		pointer-events: none;
 		opacity: clamp(0, calc(1 - var(--p) * 8), 1);
 	}
 
