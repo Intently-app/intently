@@ -1,15 +1,15 @@
 /**
  * The contact form's handler, kept free of Astro and Workers imports so node:test can run it.
  *
- * Mail goes out through Resend's REST API with a plain fetch. The `resend` SDK (6.x) pulls in
- * mailparser, whose CommonJS modules call require("stream"); in the Astro 7 server bundle that
- * becomes a dynamic require the Workers runtime refuses, so the route module threw on load and
- * every request to /api/contact answered 500 (Nov 2026).
+ * Mail goes out through Cloudflare Email Routing (the EMAIL binding in wrangler.json), as on the
+ * Respite site: no mail company in between and no key. Cloudflare only delivers to a verified
+ * address, so every message goes to the one inbox, and its subject names the app it is about.
  */
 import { APPS, STUDIO } from '@intently/registry';
 
-export const FROM = 'Intently contact form <noreply@liveintently.app>';
-export const RESEND_URL = 'https://api.resend.com/emails';
+/** The binding pins the same address (`destination_address` in wrangler.json): change both together. */
+export const DESTINATION = 'sadakatpc1@gmail.com';
+export const FROM = 'noreply@liveintently.app';
 
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
 	new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } });
@@ -20,7 +20,7 @@ export const notAllowed = () =>
 
 export async function handleContact(
 	request: Request,
-	{ apiKey, fetch: send = fetch }: { apiKey?: string; fetch?: typeof fetch },
+	send: (raw: string) => Promise<unknown>,
 ): Promise<Response> {
 	const form = await request.formData().catch(() => null);
 	if (!form) return json({ success: false, message: 'Invalid form submission.' }, 400);
@@ -45,30 +45,48 @@ export async function handleContact(
 	const to = app?.email ?? STUDIO.email;
 	const about = app?.name ?? 'General';
 
-	if (!apiKey) {
-		console.error('RESEND_API_KEY is not set');
-		return json({ success: false, message: `Sending is not set up. Please email ${to} directly.` }, 503);
-	}
-
-	let res: Response | undefined;
+	const text = `${message}\n\n---\nFrom: ${name} <${email}>\nAbout: ${about}\nSent from liveintently.app/contact`;
 	try {
-		res = await send(RESEND_URL, {
-			method: 'POST',
-			headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				from: FROM,
-				to: [to],
-				reply_to: email,
-				subject: `[${about}] Message from ${name}`,
-				text: `${message}\n\n---\nFrom: ${name} <${email}>\nAbout: ${about}\nSent from liveintently.app/contact`,
-			}),
-		});
+		await send(buildMessage({ replyTo: email, subject: `[${about}] Message from ${name}`, text }));
 	} catch (error) {
-		console.error('Resend request failed', error);
-	}
-	if (!res?.ok) {
-		if (res) console.error('Resend error', res.status, await res.text().catch(() => ''));
+		console.error('Contact form: sending failed', error);
 		return json({ success: false, message: `Sending failed. Please email ${to} directly.` }, 502);
 	}
 	return json({ success: true });
+}
+
+/** A plain-text MIME message. Email Routing requires From, To, Subject, Date and Message-ID. */
+export function buildMessage({ replyTo, subject, text }: { replyTo: string; subject: string; text: string }): string {
+	return [
+		`From: Intently contact form <${FROM}>`,
+		`To: ${DESTINATION}`,
+		// Only a plain address: anything else is still in the text, and could make the header invalid.
+		...(/^[\w.!#$%&'*+/=?^`{|}~-]+@[A-Za-z0-9.-]+$/.test(replyTo) ? [`Reply-To: ${replyTo}`] : []),
+		`Subject: ${encodeHeader(subject)}`,
+		`Date: ${new Date().toUTCString()}`,
+		`Message-ID: <${crypto.randomUUID()}@liveintently.app>`,
+		'MIME-Version: 1.0',
+		'Content-Type: text/plain; charset=utf-8',
+		'Content-Transfer-Encoding: base64',
+		'',
+		toBase64(text).replace(/.{76}/g, '$&\r\n'),
+	].join('\r\n');
+}
+
+/** A header value from what someone typed: no line breaks (they could add headers), and other scripts in encoded words of at most 75 characters. */
+function encodeHeader(value: string): string {
+	const line = [...value.replace(/[\x00-\x1f\x7f]+/g, ' ')].slice(0, 200).join('');
+	if (/^[\x20-\x7e]*$/.test(line)) return line;
+	const words = [''];
+	for (const char of line) {
+		if (new TextEncoder().encode(words[words.length - 1] + char).length > 45) words.push('');
+		words[words.length - 1] += char;
+	}
+	return words.map((w) => `=?utf-8?B?${toBase64(w)}?=`).join('\r\n ');
+}
+
+function toBase64(value: string): string {
+	let binary = '';
+	for (const byte of new TextEncoder().encode(value)) binary += String.fromCharCode(byte);
+	return btoa(binary);
 }
