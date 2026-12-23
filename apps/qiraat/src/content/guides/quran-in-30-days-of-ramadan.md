@@ -30,7 +30,7 @@ If that is too much for one sitting, share it out. An hour is about twelve minut
 - **Before iftar:** the last part, sitting down, following the meaning.
 - **At night:** if you fall asleep to it, set the sleep timer, so you find your place again the next day.
 
-Qira'at keeps your place. Stop anywhere, and the continue card on Home takes you back to the same ayah. To start a juz, open the Quran tab and type where it begins, such as **2:142** for juz 2.
+Qira'at keeps your place. Stop anywhere, and the continue card on Home takes you back to the same ayah. To start a juz, open the Quran tab and type where it begins, such as **2:142** for juz 2. The recitation stops at the end of each surah, so keep your phone near for the last juz: it has 37 short ones.
 
 ## Every juz, with its listening time
 
