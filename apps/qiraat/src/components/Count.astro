@@ -1,0 +1,30 @@
+---
+/** Counts this page's view and its store clicks, without cookies: see lib/count.ts. */
+---
+
+<script>
+	import { cameFrom, type Hit } from '../lib/count';
+
+	// A visitor who asks not to be tracked isn't counted, though nothing here could track them.
+	const asked = navigator.doNotTrack === '1' || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+	const from = cameFrom(location.search, document.referrer, location.host);
+	const count = (kind: Hit['kind']) => {
+		if (!asked) navigator.sendBeacon?.('/hit', JSON.stringify({ kind, page: location.pathname, from } satisfies Hit));
+	};
+
+	// liveintently.app may load this page before anyone opens it: it counts once it is opened.
+	const doc = document as Document & { prerendering?: boolean };
+	if (doc.prerendering) document.addEventListener('prerenderingchange', () => count('view'), { once: true });
+	else count('view');
+
+	const STORES: Record<string, Hit['kind']> = { 'apps.apple.com': 'ios', 'play.google.com': 'android' };
+	const clicked = (ev: MouseEvent) => {
+		const link = (ev.target as Element).closest?.<HTMLAnchorElement>('a[href]');
+		const store = link && STORES[link.host];
+		if (store && ev.button < 2) count(store);
+	};
+	addEventListener('click', clicked, { capture: true });
+	addEventListener('auxclick', clicked, { capture: true });
+	// /get/ sends a phone on to its store by itself.
+	addEventListener('qiraat:store', (ev) => count((ev as CustomEvent<Hit['kind']>).detail));
+</script>

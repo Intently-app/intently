@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy for Qira'at (iPhone, Android and Wear OS)
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 **Developer:** MD Sadakat Hussain Fahad, publishing as Intently ·
@@ -44,6 +44,12 @@ browser's own storage, so the site opens the way you left it. When you
 arrive from liveintently.app it also keeps, until you close the tab, which part of that page you came
 from, and if you switch the animated arrival off or on by its link, that choice. None of this is sent to
 us, and clearing the site's data in your browser removes it.
+
+The site counts how often each page is opened and how often its store buttons are pressed. Each count
+holds the page, the date and time, and the name of the site you came from (such as google.com) or of the
+link you followed. It holds no cookie, no IP address and nothing else about you or your device, so it can't
+tell whether two visits were yours. The counts are kept for three months with Cloudflare, which hosts the
+site. If your browser asks not to be tracked, your visit isn't counted.
 
 ## Permissions
 
