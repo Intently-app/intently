@@ -10,7 +10,8 @@
 		"test": "node --test 'src/**/*.test.ts'",
 		"check": "pnpm test && pnpm run build && tsc --noEmit && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy",
-		"import-quran": "node tools/import-quran.mjs"
+		"import-quran": "node tools/import-quran.mjs",
+		"import-tokens": "node tools/import-tokens.mjs"
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "3.7.8",

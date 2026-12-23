@@ -70,6 +70,17 @@ const ld = {
 			{others.length > 0 && <p class="muted small">Also written {others.join(', ')}.</p>}
 		</section>
 
+		{!whole && (
+			<section class="glass asked" data-asked data-surah-number={s.number} data-from={s.opening.length + 1} data-to={s.ayahs} tabindex="-1" aria-labelledby="asked-title" hidden>
+				<div>
+					<p class="eyebrow">The ayah you opened</p>
+					<h2 id="asked-title">{s.simpleName}, ayah <span data-asked-ayah></span></h2>
+					<p>This page has the surah's opening ayahs. Read and hear this one in the app: in the Quran tab, type <strong data-asked-ref></strong>.</p>
+				</div>
+				<StoreButton />
+			</section>
+		)}
+
 		<section class="opening">
 			<h2>{whole ? `The ${s.ayahs} ayahs of ${s.simpleName}` : `The opening ayahs of ${s.simpleName}`}</h2>
 			<p class="muted">Arabic (Uthmani script) with the Saheeh International translation. Open “words” for each word's meaning.</p>
@@ -114,6 +125,24 @@ const ld = {
 		</nav>
 	</main>
 </QiraatLayout>
+
+<script>
+	// A shared link names any ayah (#ayah-50). The opening ayahs are on the page, where the browser goes by
+	// itself; for a later one, say which it is and where to read it.
+	const asked = document.querySelector<HTMLElement>('[data-asked]');
+	const showAsked = () => {
+		if (!asked) return;
+		const ayah = Number(location.hash.match(/^#ayah-(\d{1,3})$/)?.[1]);
+		asked.hidden = !(ayah >= Number(asked.dataset.from) && ayah <= Number(asked.dataset.to));
+		if (asked.hidden) return;
+		asked.querySelector('[data-asked-ayah]')!.textContent = String(ayah);
+		asked.querySelector('[data-asked-ref]')!.textContent = `${asked.dataset.surahNumber}:${ayah}`;
+		asked.scrollIntoView({ block: 'center' });
+		asked.focus({ preventScroll: true });
+	};
+	showAsked();
+	addEventListener('hashchange', showAsked);
+</script>
 
 <script>
 	// For "Continue with …" on the home page and the list. It stays in this browser.
@@ -164,7 +193,7 @@ const ld = {
 
 	.opening { margin-top: 56px; }
 
-	.opening h2, .listen h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+	.opening h2, .listen h2, .asked h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
 
 	.ayahs { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 14px; }
 
@@ -210,7 +239,7 @@ const ld = {
 		color: var(--text);
 	}
 
-	.listen {
+	.listen, .asked {
 		margin-top: 40px;
 		padding: 32px;
 		display: grid;
@@ -219,10 +248,14 @@ const ld = {
 	}
 
 	@media (min-width: 860px) {
-		.listen { grid-template-columns: 1fr auto; }
+		.listen, .asked { grid-template-columns: 1fr auto; }
 	}
 
-	.listen p { color: var(--text-2); }
+	.listen p, .asked p:not(.eyebrow) { color: var(--text-2); }
+
+	.asked { border-color: var(--gold); outline: none; }
+
+	.asked[hidden] { display: none; }
 
 	.links a { font-weight: 600; }
 

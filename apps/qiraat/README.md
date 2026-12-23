@@ -8,7 +8,7 @@ Amiri Quran, the app's fonts). Static Astro, served as Worker assets.
 | `/` | Home. The hero (`components/ArchesHero.astro`) draws the app's arches in SVG for everyone; where the device can take it (WebGL2, motion allowed, no Save-Data, 4+ cores) it becomes a scroll walk through a corridor of arches in three.js (`scripts/arches.ts`, loaded after first paint). `?world=static` forces the still version. The sky stays night in both themes. |
 | `/get/` | Where the QR code points: a phone is sent on to its own store. Not indexed. |
 | `/search.json` | The surah index behind the search dialog (`components/SearchDialog.astro`, on every page). Rules and tests: `lib/search.ts`, `lib/search.test.ts`. |
-| `/surah/`, `/surah/<n>-<name>/` | All 114 surahs: names, meaning, period, ayah count, recitation length, the opening seven ayahs (Arabic, Saheeh International English, word by word). |
+| `/surah/`, `/surah/<n>-<name>/` | All 114 surahs: names, meaning, period, ayah count, recitation length, the opening seven ayahs (Arabic, Saheeh International English, word by word). The app shares an ayah as `#ayah-N`; one past the opening ayahs gets a card that names it and offers the app. |
 | `/features/<slug>/` | One page per feature (`data/features.ts`). Say only what the app does today. |
 | `/guides/<slug>/` | Markdown guides (`content/guides/`). |
 | `/support/`, `/privacy/`, `/terms/` | From `@intently/ui` and `@intently/legal`. |
@@ -27,7 +27,14 @@ Screens in `src/assets/shots/` are the app's Roborazzi goldens (`shared/src/jvmT
 
 ## Themes and reading size
 
-`styles/qiraat.css` holds two token sets, Night and Dawn. The "Aa" panel (`components/ReadingPanel.astro`)
+The colours are the app's, Night and Dawn: `tools/import-tokens.mjs` makes `styles/tokens.css` from its
+`design/tokens.json`. Run it again when they change there; colours only the web needs are in `styles/qiraat.css`.
+
+```bash
+pnpm --filter @intently/qiraat-site run import-tokens -- <qiraat>/design/tokens.json
+```
+
+The "Aa" panel (`components/ReadingPanel.astro`)
 sets the theme (Auto follows the device) and the size of the ayahs and guides; `lib/reading.ts` keeps both
 in localStorage and applies them in `<head>`, before the first paint. Use the tokens, never a fixed colour.
 The last surah opened is kept the same way (`components/Continue.astro`). Nothing is sent anywhere, and the
