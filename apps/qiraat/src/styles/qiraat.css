@@ -85,6 +85,16 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 
 a { color: var(--gold-bright); text-underline-offset: 3px; }
 
+/* The policy and the terms are drawn by @intently/legal, in colours each site names. */
+.legal {
+	--ds-text-primary: var(--text);
+	--ds-text-secondary: var(--text-2);
+	--ds-primary: var(--gold-bright);
+	--ds-primary-light: var(--line);
+	--ds-gray-200: var(--line);
+	--ds-bg-secondary: var(--surface-hover);
+}
+
 .ar {
 	font-family: var(--font-arabic);
 	color: var(--arabic);
