@@ -1,6 +1,6 @@
 ---
 title: Website Privacy Policy
-updated: 2026-11-12
+updated: 2026-12-23
 ---
 
 This policy covers the Intently website at **liveintently.app** only. Each app has its own policy
@@ -12,8 +12,8 @@ on its own site, for example [Respite for Android](https://respite.liveintently.
 ## What we collect
 
 - **Contact form:** your name, email address, the app you're asking about and your message. We
-  use them only to reply, and they're delivered to our inbox through **Resend**, an email
-  provider.
+  use them only to reply, and they're emailed to us through **Cloudflare** Email Routing. They
+  aren't stored on the website.
 - **Server logs:** the site runs on **Cloudflare**, which processes your IP address and basic
   request details to serve and protect the site.
 - **Visit statistics:** see below.

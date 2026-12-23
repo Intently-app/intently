@@ -83,15 +83,15 @@ Store (extension privacy) link to the apex today. `docs/legacy-urls.txt` lists e
 
 - [x] Phase 6 done 2026-10-02: app subdomains, apex → hub, redirect hosts. Production
   `verify-urls`: 123/123. Still open: Email Routing aliases (token lacks permission),
-  `RESEND_API_KEY` on intently-hub and pawse-site, deleting the old `intently` Worker after a
-  quiet week.
+  deleting the old `intently` Worker after a quiet week. (No `RESEND_API_KEY` is needed: since
+  2026-12-23 the hub's contact form sends through Email Routing, as Respite's does.)
 
 ## Cutover runbook (phase 6)
 Before:
 1. Owner: add Zone DNS:Read, Email Routing Rules:Edit, Email Routing Addresses:Read to the token.
 2. Email Routing: create pawse@, qandeel@, loop@, mirror@, paceshift@, twohearts@, hisab@
    forwarding to the owner's inbox; check support@, info@ and noreply@ still work.
-3. Owner: `pnpm exec wrangler secret put RESEND_API_KEY` in `apps/hub` and `apps/pawse`.
+3. (Was: `RESEND_API_KEY` on the hub and Pawse. Not needed: the hub's form uses Email Routing, and Pawse's site is retired.)
 4. `pnpm run build` and deploy every site; `node tools/verify-urls.mjs --preview` = 123/123.
 
 Switch (ask before each step):
