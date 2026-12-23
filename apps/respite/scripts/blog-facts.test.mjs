@@ -66,25 +66,56 @@ test('Refocus is a strict iPhone blocker: not on Android, not a reminder app', (
 	assert.deepEqual(wrong('Refocus', /Refocus[^.|]{0,80}(remind|nudge|\bon (your )?Android)|(iOS|iPhone),? (and|or|,)? ?Android \||Platforms?:?\**:? *(iOS|iPhone), Android(?!, Chrome)|time budgets?\b|mindful reminder/i), []);
 });
 
-const FOREST_ONLY_SESSIONS = /\bonly (works?|helps?|blocks?|runs?|active) (in|during|inside|while|when)\b|\bworks? (only )?(in|during|inside) (the )?(timed |focus )?sessions?\b|(does nothing|not watching|no help|can(no|')?'?t (help|step in|touch))[^.|]{0,60}(between|outside|rest of your day|autopilot|until)|between sessions[^.|]{0,30}(not watching|is not|does nothing)|doesn't intercept|is not part of your day|\| \**Forest\** \|[^\n]*\| (in|during|timed|only in) (timed |focus )*sessions( only)? \|/i;
-const FOREST_NOT_SOCIAL = /\| Forest \|[^\n]*\| No \|/;
+const FOREST_PAGES = /\/(respite-vs-forest|forest-app-alternatives)\.md:/;
+const FOREST_STALE = [
+	/\b(Forest|trees|it) (only|just) (works?|helps?)\b|\bForest works (only )?(in|during)\b/i,
+	/does ?n[o']t intervene outside|doesn't intercept[^.]{0,60}between sessions|can't (step in when|touch is the rest)/i,
+	/between sessions,? (Forest|it) is not (watching|part of)/i,
+	/no focus timer is running|then the timer ends|works in those hours/i,
+	/\*\*Free\*\*, with the timer/i,
+	/\| \**Forest\** \|[^\n]*\| (timed focus|in|during|timed) sessions? \|/i,
+	/\| \**Forest\** \|[^\n]*\| (iPhone|iOS), Android(, Chrome)? \|/,
+	/^\| Platforms \|[^\n]*\| (iPhone|iOS), Android(, Chrome)? \|$/,
+	/^\| Forest \| A virtual tree[^\n]*\| No \|/,
+];
+/** Old claims about Forest. A line that names Time Guard, or the schedule, has the correction in it. */
+const staleForest = (list) => list
+	.map((l) => ({ ...l, text: l.text.replaceAll("''", "'") }))
+	.filter((l) => FOREST_PAGES.test(l.at) || l.text.includes('Forest'))
+	.filter((l) => !/Time Guard|blocks on a schedule/.test(l.text) && FOREST_STALE.some((re) => re.test(l.text)))
+	.map((l) => l.at);
 
 test('Forest: Time Guard blocks at set hours, friends can plant together, and it is on Firefox', () => {
-	// Sentences the blog had before Intently-app/intently#64. The patterns have to know them.
-	for (const old of [
-		'Forest only helps during timed sessions, so the alternatives cover the rest of your day.',
-		'The limitation is that it only works during sessions you start.',
-		'Forest works during sessions you start.',
-		"It can't step in when you reach for an app on autopilot.",
-		"What it can't touch is the rest of your day.",
-		"But it doesn't intercept the impulsive app-checking between sessions.",
-		'Between sessions, Forest is not watching.',
-		'| **Forest** | Grows trees | In sessions | iPhone |',
-		'| **Forest** | Gamified timer | Timed focus sessions |',
-	]) assert.match(old.replaceAll("''", "'"), FOREST_ONLY_SESSIONS);
-	assert.ok(about('Forest').length > 40, 'there are lines to check');
-	const said = about('Forest').map((l) => ({ ...l, text: l.text.replaceAll("''", "'") }));
-	assert.deepEqual(said.filter((l) => FOREST_ONLY_SESSIONS.test(l.text)).map((l) => l.at), []);
-	assert.deepEqual(wrong('Forest', FOREST_NOT_SOCIAL), []);
-	assert.deepEqual(wrong('Forest', /Forest[^\n]*\| (iPhone|iOS), Android(, Chrome)? \|/), []);
+	// Lines the blog had before December 2026, on their own pages: each has to be read and caught.
+	const alt = 'forest-app-alternatives.md:1', vs = 'respite-vs-forest.md:1', other = 'another-post.md:1';
+	for (const [file, text] of [
+		[alt, "description: 'What it costs now, and what to use for the hours when no focus timer is running.'"],
+		[alt, "answer: 'Forest works during sessions you start. For the rest of the day you need something else.'"],
+		[alt, "The limitation is that it only works during sessions you start, so it can''t help outside focused work."],
+		[alt, 'They noticed that the trees only help while the timer is running.'],
+		[alt, '- **Free**, with the timer, group planting and app blocking during a session.'],
+		[alt, '| **Forest** | Grows trees while you focus | In sessions | iPhone, Android, Chrome, Firefox | Free |'],
+		[alt, 'Then the timer ends, and you pick up the phone thirty times before dinner.'],
+		[alt, 'Respite, which we make, works in those hours.'],
+		[vs, 'It does not intervene outside those sessions, and you have to remember to begin each one.'],
+		[vs, 'Forest only works when you start a session, though.'],
+		[vs, 'Between sessions it is not watching.'],
+		[vs, 'Between sessions, Forest is not part of your day.'],
+		[vs, '| Platforms | iPhone, Android, Chrome, Firefox | iOS, Android, Chrome |'],
+		[other, "Forest helps in sessions, but it can''t step in when you reach for an app on autopilot."],
+		[other, '| **Forest** | Gamified timer | Free + paid Plus | Timed focus sessions |'],
+		[other, '| **Forest** | Focus sessions | Free + paid Plus | Good | iOS, Android | Gamified timer |'],
+		[other, '| Forest | A virtual tree grows while you stay off the phone and dies if you leave | No |'],
+	]) assert.deepEqual(staleForest([{ at: `/${file}`, text }]), [`/${file}`], text);
+	// True sentences that look alike.
+	for (const text of [
+		"Forest's Deep Focus only blocks while a session runs.",
+		"Forest's browser extensions only work during a session.",
+		'In Forest, Plant Together works during sessions that you and your friends start.',
+		'Forest does nothing until you start a timer or set a Time Guard schedule.',
+		'| Forest | Free with ads; optional Plus | No |',
+		'| Forest | Grows trees | In sessions; blocks on a schedule | iPhone, Android, Chrome, Firefox |',
+	]) assert.deepEqual(staleForest([{ at: `/${vs}`, text }]), [], text);
+	assert.ok(lines.filter((l) => FOREST_PAGES.test(l.at)).length > 100, 'both Forest pages are read');
+	assert.deepEqual(staleForest(lines), []);
 });
