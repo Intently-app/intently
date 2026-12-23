@@ -196,7 +196,7 @@ export function frameAt({ u, visW, time, velocity, sprites, markRect }: Timeline
 	if (lake && wy < lake.level + 4 && wx > lake.a - 140 && wx < lake.b + 200) {
 		const ry = 2 * lake.level - wy;
 		const blur = Math.min(4, 0.6 + Math.abs(velocity) * 260);
-		out.push({ sprite: walker, x: wx, y: ry, scale: wScale, flipY: true, alpha: 0.45, tint: [...hexToRgb(mix(sky.horizon, sky.ground[2], 0.45)), 0.35 + dimAmt * 0.5], blur, front: true });
+		out.push({ sprite: walker, x: wx, y: ry, scale: wScale, flipY: true, alpha: 0.45, tint: [...hexToRgb(mix(sky.horizon, sky.ground[2], 0.45)), 0.35 + dimAmt * 0.5], blur, front: true, kind: 'reflection' });
 	}
 
 	// ——— Everything else, scene by scene ———

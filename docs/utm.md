@@ -107,6 +107,7 @@ URL). Reviewers and automated checks compare those literally.
 All events go to the GA4 web stream "Respite Website" (`G-40F2MVBEQE`), under Consent Mode v2 (no
 banner: analytics storage denied in the EEA, the UK and Switzerland, granted elsewhere; ads storage
 and Google signals off everywhere). The hub at liveintently.app sends to the same stream.
+Both load Google's script on their real host only: local servers, previews and tests send nothing.
 
 | Event | Parameters | Fired by |
 |---|---|---|

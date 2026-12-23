@@ -113,7 +113,6 @@ export class DiveDirector {
 
 	attach(): void {
 		document.addEventListener('click', (e) => this.onStep(e));
-		for (const ev of ['pointerover', 'focusin'] as const) document.addEventListener(ev, (e) => this.warm(e), { passive: true });
 		addEventListener('keydown', (e) => this.onKey(e), { capture: true });
 		addEventListener('pointerdown', () => this.skip(), { capture: true, passive: true });
 		addEventListener('wheel', () => this.skip(), { capture: true, passive: true });
@@ -152,17 +151,6 @@ export class DiveDirector {
 		this.step = { dir: 'in', ch, t0: clock(), fromU: this.hooks.u(), url: a.href, link: a, arrived: false, left: false };
 		document.documentElement.classList.add('stepping');
 		this.hooks.begin();
-	}
-
-	/** The hour's page is fetched while the visitor is still reaching for its door. */
-	private warm(e: Event): void {
-		const a = (e.target as Element | null)?.closest?.('a[data-step-inside]') as HTMLAnchorElement | null;
-		if (!a || a.dataset.warm !== undefined) return;
-		a.dataset.warm = '';
-		const l = document.createElement('link');
-		l.rel = 'prefetch';
-		l.href = a.href;
-		document.head.append(l);
 	}
 
 	/** After each frame is drawn, while its pixels can still be read: the step's last one goes along. */

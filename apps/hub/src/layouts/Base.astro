@@ -188,8 +188,9 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 		     Consent Mode v2, no banner: in the EEA, the UK and Switzerland analytics_storage stays
 		     denied, so GA4 sets no cookies there and sends cookieless pings only. Elsewhere it uses
 		     first-party cookies. Ads storage, ad user data and personalisation are denied everywhere,
-		     and Google signals is off. Disclosed at /legal/privacy/. Keep in step with the Respite
-		     site's BaseHead.astro. -->
+		     and Google signals is off. Disclosed at /legal/privacy/. Google's script is loaded on
+		     liveintently.app only, so local servers, previews and tests send nothing. Keep in step
+		     with the Respite site's BaseHead.astro. -->
 		<script is:inline>
 			window.dataLayer = window.dataLayer || [];
 			function gtag() { dataLayer.push(arguments); }
@@ -221,7 +222,14 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 				document.addEventListener('auxclick', onClick, true);
 			})();
 		</script>
-		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-40F2MVBEQE"></script>
+		<script is:inline>
+			if (location.hostname === 'liveintently.app') {
+				var ga = document.createElement('script');
+				ga.async = true;
+				ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-40F2MVBEQE';
+				document.head.appendChild(ga);
+			}
+		</script>
 	</head>
 	<body>
 		<MarkSymbol />
