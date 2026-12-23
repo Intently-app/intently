@@ -15,7 +15,7 @@ one app's site can never break another app's privacy page.
 Shared packages: `packages/registry` (one record per app), `packages/legal` (each app's policies
 and the component that renders them), `packages/ui` (base styles and the app-site layout,
 landing, support and account-deletion sections), `packages/world` (the hand-over between the hub and
-the app sites, `docs/world-dive.md`) `packages/planet` (the hub's day as one small 3D planet and its
+the app sites, `docs/world-dive.md`), `packages/planet` (the hub's day as one small 3D planet and its
 creatures, same doc) and `packages/day` (the Intently day itself: the seven hours, their skies, the drawn
 landscapes and live scene the app sites open in, and a small working piece of each app, shown on the
 hub and on the app's own site).
