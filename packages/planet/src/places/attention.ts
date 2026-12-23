@@ -118,11 +118,10 @@ export default function attention(s: Site): Place {
 			each.forEach((e, i) => {
 				const k = (e.at + t * 0.055) % 1;
 				start.set((e.x - 0.5) * (W - 1.6), 1.6 + e.y * (H - 2.6), 0.3).applyMatrix4(big.matrix);
-				// Out towards the visitor and over Joma, then down onto the sand.
+				// Out of the screen, over Joma, and down round it: beside it and above it, never over its face.
 				const side = i % 3;
-				const reach = tall ? 0.62 : 1;
-				s.at((side === 0 ? -2.9 : side === 1 ? -0.9 : 1.5) * reach + (e.r - 0.5) * 2 * reach, 0.6 + e.r * 1.9, 0);
-				end.copy(s.at((side === 0 ? -2.7 : side === 1 ? -1.1 : 1.9) * reach + (e.r - 0.5) * 1.9 * reach, 1.2 + e.x * 1.7, 0.3 + side * 0.25));
+				const x = side === 0 ? -2.5 - 1.5 * e.r : side === 1 ? -1.6 + 2.6 * e.r : 2.1 + 0.9 * e.r;
+				end.copy(s.at(tall && side !== 2 ? x * 0.66 : x, side === 1 ? -0.6 : 0.4 + 1.6 * e.x, side === 1 ? 3 + 1.1 * e.x : 0.3 + side * 0.3));
 				ctl.copy(start).lerp(end, 0.62);
 				ctl.y += 3.1 + 1.9 * e.y;
 				ctl.z += 1.1;

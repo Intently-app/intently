@@ -14,8 +14,9 @@ import Doors from '../components/Doors.astro';
 import Hour from '../components/world/Hour.astro';
 import Reflection from '../components/Reflection.astro';
 import Practice from '../components/Practice.astro';
-import { neighbours, type Chapter } from '../data/chapters.ts';
-import { figureSide } from '@intently/day/live/pose';
+import { CHAPTERS, neighbours, type Chapter } from '../data/chapters.ts';
+import { stillAt } from '@intently/planet/shots';
+import Still from '../components/world/Still.astro';
 import { STUDIO, appSchemaId } from '@intently/registry';
 import { WEBSITE_ID } from '../data/schema.ts';
 import '../styles/feel.css';
@@ -52,24 +53,20 @@ const schema = [
 ];
 const isFirst = c.id === 'time';
 const isLast = c.id === 'faith';
-// The figure stands on one side of the scene; the words take the other (@intently/day/live/pose).
-const words = figureSide(c.id) === 1 ? 'left' : 'right';
+const hour = CHAPTERS.indexOf(c) + 1;
 ---
 
 <Base title={c.meta.title} description={c.meta.description} sky={c.sky} schema={schema} ogScene={c.id}
-	ogAlt={`The ${c.name.toLowerCase()} hour of the Intently day: a hand-drawn ${c.sky} landscape.`}>
+	ogAlt={`The ${c.name.toLowerCase()} hour of the Intently day, as a small place on a planet.`}>
 	<main class="chapter" data-chapter={c.id} style={`--light:${c.light}`}>
 		<script is:inline>
 			// One pinned screen, most likely: lay it out that way from the first paint. scripts/world/hour.ts
 			// measures and decides; without it, or with reduced motion, the parts follow each other.
 			if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('stage-pending');
 		</script>
-		<section class:list={['stage', `words-${words}`]} data-stage-section data-sky={c.sky}>
+		<section class="stage" data-stage-section data-sky={c.sky}>
 			<div class="view hero" data-at="act">
-				<picture class="land" aria-hidden="true">
-					<source media="(max-aspect-ratio: 1/1)" srcset={`/world/${c.id}-tall.svg`} />
-					<img src={`/world/${c.id}-wide.svg`} alt="" width="2800" height="1000" decoding="async" fetchpriority="high" />
-				</picture>
+				<div class="land"><Still name={`${c.id}-act`} at={stillAt(hour, 'act')} eager /></div>
 				<div class="carried" aria-hidden="true"></div>
 				<div class="shade" aria-hidden="true"></div>
 
@@ -200,17 +197,10 @@ const words = figureSide(c.id) === 1 ? 'left' : 'right';
 
 	:global(html:not(.staged, .stage-pending)) .view > :global(:is(.land, .carried, .shade, canvas.hero-world)) { grid-area: 1 / 1 / 2 / 2; height: 100%; }
 
-	.land img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: 50% 100%;
-	}
+	/* The live scene is drawn behind the picture of it, which then fades. */
+	.land { transition: opacity 500ms ease; }
 
-	.view > :global(canvas.hero-world) { z-index: 1; }
-
-	:global(html.hero-live) .land { visibility: hidden; }
+	:global(html.hero-live) .land { opacity: 0; }
 
 	/* The last frame of the home page's flight, until the same scene is alive here (scripts/world/into.ts). */
 	.carried {
@@ -236,11 +226,11 @@ const words = figureSide(c.id) === 1 ? 'left' : 'right';
 		z-index: 3;
 		pointer-events: none;
 		--deep: color-mix(in srgb, var(--sky-top) 92%, transparent);
-		--soft: color-mix(in srgb, var(--sky-top) 58%, transparent);
-		background: linear-gradient(90deg, var(--deep) 0%, var(--soft) 34%, transparent 58%);
+		--soft: color-mix(in srgb, var(--sky-top) 66%, transparent);
+		background: linear-gradient(90deg, var(--deep) 0%, var(--soft) 35%, transparent 58%);
+		/* The land below the words keeps its own colours. */
+		mask-image: linear-gradient(#000 70%, rgb(0 0 0 / 0.2) 90%);
 	}
-
-	.words-right .shade { transform: scaleX(-1); }
 
 	.beat {
 		position: relative;
@@ -282,8 +272,6 @@ const words = figureSide(c.id) === 1 ? 'left' : 'right';
 		grid-template: "words scene" auto "do scene" 1fr / minmax(0, 29rem) minmax(0, 1fr);
 	}
 
-	.words-right .act .wrap { grid-template: "scene words" auto "scene do" 1fr / minmax(0, 1fr) minmax(0, 29rem); }
-
 	.act-words { grid-area: words; }
 	.act-scene { grid-area: scene; }
 	.act-do { grid-area: do; }
@@ -302,15 +290,11 @@ const words = figureSide(c.id) === 1 ? 'left' : 'right';
 
 	.skip { margin: 1.3rem 0 0; font-size: 0.95rem; }
 
-	.skip .step { font-weight: 550; color: var(--ink2); }
+	.skip .step { font-weight: 550; color: var(--ink); }
 
 	.app .wrap { grid-template-columns: minmax(0, 29rem) minmax(0, 27rem); align-items: center; justify-content: space-between; }
 
 	.app .thing { order: 2; }
-
-	.words-right .app .wrap { grid-template-columns: minmax(0, 27rem) minmax(0, 29rem); }
-
-	.words-right .app .thing { order: 0; }
 
 	.thing { display: grid; justify-items: center; }
 
@@ -351,17 +335,14 @@ const words = figureSide(c.id) === 1 ? 'left' : 'right';
 	@media (max-width: 820px) {
 		.act { padding-top: 74px; }
 		:global(html:not(.staged, .stage-pending)) .act { padding-bottom: 210px; }
-		.act .wrap,
-		.words-right .act .wrap { grid-template: "words" auto "scene" auto "do" auto / minmax(0, 1fr); }
+		.act .wrap { grid-template: "words" auto "scene" auto "do" auto / minmax(0, 1fr); }
 		.when { margin-bottom: 0.6rem; }
 		h1 { font-size: clamp(2.1rem, 9.4vw, 2.9rem); }
 		.ask { margin: 0.6rem 0 0.9rem; font-size: 1.02rem; line-height: 1.45; }
 		.skip { margin-top: 0.8rem; font-size: 0.9rem; }
-		.shade,
-		.words-right .shade { transform: none; background: linear-gradient(180deg, var(--deep) 0%, var(--soft) 46%, transparent 74%); }
+		.shade { --soft: color-mix(in srgb, var(--sky-top) 76%, transparent); mask-image: none; background: linear-gradient(180deg, var(--deep) 0%, var(--soft) 48%, transparent 68%); }
 		.app { padding: 18px 0 12px; }
-		.app .wrap,
-		.words-right .app .wrap { grid-template-columns: minmax(0, 1fr); row-gap: 12px; justify-items: stretch; }
+		.app .wrap { grid-template-columns: minmax(0, 1fr); row-gap: 12px; justify-items: stretch; }
 		.app .thing { order: 0; }
 		.thing :global(.piece) { max-width: 26rem; }
 		.turn { display: none; }
@@ -369,9 +350,7 @@ const words = figureSide(c.id) === 1 ? 'left' : 'right';
 		.brand :global(.mark) { --size: 32px !important; width: 32px; height: 32px; }
 		.app h2 { font-size: clamp(1.5rem, 6.4vw, 2rem); }
 		.line { margin: 0.4rem 0 0.8rem; font-size: 0.98rem; line-height: 1.42; }
-		:global(html.staged) .shade { background: linear-gradient(180deg, var(--deep) 0%, var(--soft) calc(46% + 40% * var(--turn, 0)), transparent calc(74% + 60% * var(--turn, 0))); }
-		/* The weeks are small lights between the words: don't dim them until the app is here. */
-		:global([data-chapter="time"]) .shade { opacity: calc(0.42 + 0.58 * var(--turn, 0)); }
+		:global(html.staged) .shade { background: linear-gradient(180deg, var(--deep) 0%, var(--soft) calc(48% + 38% * var(--turn, 0)), transparent calc(68% + 66% * var(--turn, 0))); }
 	}
 
 	/* ——— The hour's ground ——— */

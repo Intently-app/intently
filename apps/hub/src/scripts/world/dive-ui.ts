@@ -1,7 +1,7 @@
 /**
  * The home page's flights. Two of them stay on this site: the step inside an hour, when its door is
  * chosen, and the step back out (into.ts has the hand-over). The other two are the dive into an app's
- * own site, from a link to it, and the way back. boot.ts owns the world and asks this for each frame's
+ * own site, from a link to it, and the way back. boot.ts owns the planet and asks this for each frame's
  * camera (if a flight is on).
  *
  * Links stay plain <a href="https://<app>.liveintently.app"> in the HTML; only a plain click on one,
@@ -19,14 +19,14 @@ import { diveTiming, RETURN_MS } from '@intently/world/timing';
 import { forgetDive, readReturn, rememberDive, type Returning } from '@intently/world/reverse';
 import { CHAPTERS } from '../../data/chapters.ts';
 import { SCENES } from '@intently/day/world/scenes';
-import { hexToRgb } from '@intently/day/lib/color';
-import { diveAt, focusOf, returnAt, type DivePlan } from './dive.ts';
-import type { DiveDraw } from '@intently/day/live/renderer';
-import type { Frame } from '@intently/day/live/timeline';
-import { easeInOut, poseInto } from '@intently/day/live/pose';
+import { hexToRgb, type Rgb } from '@intently/day/lib/color';
+import type { View } from '@intently/planet/planet';
+import { diveAt, returnAt } from './dive.ts';
 import { arrivalColor } from '@intently/world/arrival-color';
 import { INTO_MS, leaveFrame, OUT_MS, snapshot } from './into.ts';
 
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const colorOf = (app: string): Rgb => hexToRgb(arrivalColor(appOf(app)));
 const sceneIndex = (ch: ChapterId) => SCENES.findIndex((s) => s.id === ch);
 
 /** Tests slow the flights down (window.__intentlyDiveSlowmo = 6) to watch them in a software-rendered browser. */
@@ -57,7 +57,6 @@ interface Flight {
 	t0: number;
 	/** The hour the flight happens at, when it isn't where the visitor has scrolled to. */
 	u: number | null;
-	plan: DivePlan | null;
 	url?: string;
 	link?: HTMLAnchorElement;
 	focus?: string;
@@ -76,6 +75,8 @@ export interface DiveHooks {
 	sceneY(ch: ChapterId): number | null;
 	/** Whether the hub's frames have been slow (budget.ts lowered or gave up). */
 	slow(): boolean;
+	/** The planet is on screen: a flight can start from what the visitor sees. */
+	ready(): boolean;
 }
 
 export class DiveDirector {
@@ -172,16 +173,28 @@ export class DiveDirector {
 		const { step, ...rest } = (history.state ?? {}) as { step?: { ch: ChapterId; y: number } };
 		if (!step) return false;
 		history.replaceState(rest, '');
-		if (!document.documentElement.classList.contains('returning') || !this.tier()) return false;
+		if (!document.documentElement.classList.contains('returning') || !this.tier(true)) return false;
 		this.hooks.restore(step.y);
 		const link = document.querySelector<HTMLAnchorElement>(`a[data-step-inside="${step.ch}"]`) ?? undefined;
 		this.step = { dir: 'out', ch: step.ch, t0: 0, fromU: this.hooks.u(), url: '', link, arrived: false, left: false };
 		document.documentElement.classList.add('stepping');
 		this.hooks.begin();
+		this.waitNoLonger();
 		return true;
 	}
 
-	private drawStep(s: Step, frame: Frame): DiveDraw | null {
+	/** The way back starts with the planet's first frame. If that takes too long, the page is simply here. */
+	private waitNoLonger(): void {
+		setTimeout(() => {
+			if (this.step && !this.step.t0) this.step = null;
+			else if (this.flight && !this.flight.t0) this.flight = null;
+			else return;
+			document.documentElement.classList.remove('stepping');
+			this.done();
+		}, 1500);
+	}
+
+	private viewStep(s: Step): Partial<View> | null {
 		s.t0 ||= clock();
 		const k = this.inside(s);
 		if (s.dir === 'in' && k >= 1) s.arrived = true;
@@ -196,7 +209,7 @@ export class DiveDirector {
 			s.link?.focus({ preventScroll: true });
 			return null;
 		}
-		return { eye: poseInto(frame, s.ch, k), fill: 0, color: [0, 0, 0], focus: [0, 0] };
+		return { inside: easeInOut(k) };
 	}
 
 	/** The world has stopped for good (too slow, or the context was lost). A trip under way ends the plain way. */
@@ -211,9 +224,10 @@ export class DiveDirector {
 		if (url) location.assign(url);
 	}
 
-	/** The tier for a dive now, or null when the browser should simply navigate. */
-	private tier(): Tier | null {
-		if (this.off) return null;
+	/** The tier for a flight now, or null when the browser should simply navigate. A way back may be
+	    asked for before the planet is there: it waits for its first frame. */
+	private tier(back = false): Tier | null {
+		if (this.off || !(back || this.hooks.ready())) return null;
 		const t = detectTier(this.hooks.slow());
 		return t === 'instant' ? null : t;
 	}
@@ -242,7 +256,7 @@ export class DiveDirector {
 		const idx = sceneIndex(ch);
 		const here = Math.abs(this.hooks.u() - idx) < 0.45;
 		this.flight = {
-			kind: 'dive', app: appId, ch, tier, t0: clock(), u: here ? null : idx, plan: null,
+			kind: 'dive', app: appId, ch, tier, t0: clock(), u: here ? null : idx,
 			url: this.urlFor(appId, ch, tier), link: a, focus: `footer a[href^="https://${appOf(appId).host}"]`,
 		};
 		this.live.textContent = `Opening ${appOf(appId).name}…`;
@@ -289,7 +303,7 @@ export class DiveDirector {
 
 	/** A return from an app: put the page back, then fly out of its colour. */
 	back(r: Returning): void {
-		const tier = this.tier();
+		const tier = this.tier(true);
 		const y = r.at?.y ?? this.hooks.sceneY(r.ch);
 		if (y !== null && y !== undefined) this.hooks.restore(y);
 		history.replaceState(forgetDive(history.state), '', location.pathname + location.search);
@@ -297,8 +311,9 @@ export class DiveDirector {
 			this.done();
 			return;
 		}
-		this.flight = { kind: 'return', app: r.app, ch: r.ch, tier, t0: clock(), u: null, plan: null, focus: r.at?.focus };
+		this.flight = { kind: 'return', app: r.app, ch: r.ch, tier, t0: 0, u: null, focus: r.at?.focus };
 		this.hooks.begin();
+		this.waitNoLonger();
 	}
 
 	/** On a fresh load: is this a return from an app? */
@@ -307,13 +322,13 @@ export class DiveDirector {
 		return readReturn(history.state, nav?.type ?? 'navigate', false, location.hash);
 	}
 
-	/** The dive to draw in this frame, if a flight is on. */
-	draw(frame: Frame, now: number): DiveDraw | null {
-		if (this.step) return this.drawStep(this.step, frame);
+	/** Where the camera is in this frame, if a flight is on. */
+	view(now: number): Partial<View> | null {
+		if (this.step) return this.viewStep(this.step);
 		const f = this.flight;
 		if (!f) return null;
-		f.plan ??= { tier: f.tier, focus: focusOf(frame, f.ch), color: hexToRgb(arrivalColor(appOf(f.app))), visW: frame.visW };
-		const t = now / slowmo() - f.t0;
+		f.t0 ||= clock();
+		const t = Math.max(0, now / slowmo() - f.t0);
 		if (f.kind === 'return') {
 			if (t >= RETURN_MS) {
 				const focus = f.focus;
@@ -321,11 +336,11 @@ export class DiveDirector {
 				this.done(focus);
 				return null;
 			}
-			return returnAt(f.plan, t);
+			return returnAt(f.tier, colorOf(f.app), t);
 		}
 		const d = diveTiming(f.tier);
 		if (t >= d.navAt && !f.navigated) this.navigate(f);
-		return diveAt(f.plan, Math.min(t, d.hubMs));
+		return diveAt(f.tier, colorOf(f.app), Math.min(t, d.hubMs));
 	}
 
 	private navigate(f: Flight): void {
@@ -346,8 +361,5 @@ export class DiveDirector {
 	}
 }
 
-/** For tests and tuning: the dive into `app` from chapter `ch`, t ms in, without going anywhere. */
-export function previewDive(frame: Frame, p: { app: string; ch: ChapterId; t: number; tier?: Tier; back?: boolean }): DiveDraw {
-	const plan: DivePlan = { tier: p.tier ?? 'full', focus: focusOf(frame, p.ch), color: hexToRgb(arrivalColor(appOf(p.app))), visW: frame.visW };
-	return p.back ? returnAt(plan, p.t) : diveAt(plan, p.t);
-}
+/** For tests and tuning: the dive into `app`, t ms in, without going anywhere. */
+export const previewDive = (p: { app: string; t: number; tier?: Tier; back?: boolean }): Partial<View> => (p.back ? returnAt : diveAt)(p.tier ?? 'full', colorOf(p.app), p.t);

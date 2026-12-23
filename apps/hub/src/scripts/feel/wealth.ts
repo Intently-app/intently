@@ -1,12 +1,11 @@
 /**
  * Wealth: pick something small you pay for most days, and ten years of it fill the pond. Each drop
- * from the spring is a day and each stone on the shore a year; things come to live in the water as it
+ * from the tap is a day and each stone on the shore a year; things come to live in the water as it
  * rises (@intently/day/world/pond). Then it is written down once, properly: Hisab's ledger.
  */
 import { setAside } from '@intently/day/lib/math';
 import { pondFill, pondStage } from '@intently/day/world/pond';
-import { drawPond } from '@intently/day/live/pond';
-import type { Feel } from '@intently/day/live/hero';
+import type { Feel } from '@intently/planet/hero';
 import { carry } from '@intently/day/pieces/carry';
 import { money } from '@intently/day/lib/money';
 import type { HourTools } from '../world/hour.ts';
@@ -41,6 +40,7 @@ export function mountWealth(doc: Document, tools: HourTools): Feel {
 	let base = +picked.dataset.leak!;
 	let target = 0;
 	let shown = 0;
+	let changed = 0;
 
 	const update = () => {
 		const scale = scaleOf();
@@ -58,6 +58,7 @@ export function mountWealth(doc: Document, tools: HourTools): Feel {
 		}
 		// The pond is sized in base units, so a taka pond and a dollar pond fill alike.
 		target = pondFill(total / scale);
+		changed = performance.now();
 		root.dataset.pond = String(pondStage(target));
 		note.textContent = pondNote(total / scale);
 		carry('hisab', { name: picked.dataset.name!, account: picked.dataset.account!, amount: perDay, currency: cur });
@@ -75,20 +76,11 @@ export function mountWealth(doc: Document, tools: HourTools): Feel {
 	shown = target * 0.25;
 
 	return {
-		busy: () => Math.abs(target - shown) > 0.003,
-		patch(frame, { dt, time, sprites }) {
+		busy: () => performance.now() - changed < 3000,
+		act: (dt) => {
 			shown += (target - shown) * Math.min(1, dt * 1.6);
-			if (!frame.pondSite) return;
 			// More drops, faster, for a larger daily amount.
-			drawPond(frame, sprites, frame.pondSite, {
-				fill: shown,
-				years: YEARS,
-				drops: 2 + Math.min(6, Math.round(Math.log2(1 + base))),
-				rate: 0.3 + Math.min(1.6, Math.log10(1 + base) * 0.9),
-				grown: 1,
-				wind: Math.sin(time * 0.23) * 0.25,
-			}, time);
+			return { fill: shown, stage: pondStage(shown), drip: 0.3 + Math.min(1.6, Math.log10(1 + base) * 0.9) };
 		},
-		source: (frame, { toScreen }) => (frame.pond ? toScreen(frame.pond[0], frame.pond[1]) : null),
 	};
 }

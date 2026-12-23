@@ -1,9 +1,8 @@
 /**
- * Self: the reflection in the lake is blurred while you move (the pointer, the page) and sharpens
- * when you hold still. Choose a word for who you see; each one becomes a light around the figure and
- * in its reflection. Then look closer, at the outside: Mirror.
+ * Self: the garden mirror is blurred while you move (the pointer, the page) and clears when you hold
+ * still. Choose a word for who you see; each one becomes a light beside Kuri, and it grows a little. Then look closer, at the outside: Mirror.
  */
-import type { Feel } from '@intently/day/live/hero';
+import type { Feel } from '@intently/planet/hero';
 import { carry } from '@intently/day/pieces/carry';
 import type { HourTools } from '../world/hour.ts';
 
@@ -25,7 +24,6 @@ export function mountSelf(doc: Document, tools: HourTools): Feel {
 	let movedAt = performance.now();
 	let stillness = 0;
 	let chosen: string[] = [];
-	const glow = new Map<string, number>();
 
 	const moved = () => (movedAt = performance.now());
 	addEventListener('pointermove', moved, { passive: true });
@@ -61,35 +59,7 @@ export function mountSelf(doc: Document, tools: HourTools): Feel {
 	requestAnimationFrame(step);
 
 	return {
-		busy: () => stillness < 1 || [...glow.values()].some((g) => g < 1),
-		patch(frame, { dt, time }) {
-			// The reflection: blurred while you move, sharp when you're still.
-			for (const d of frame.sprites) if (d.kind === 'walker' && d.flipY) d.blur = 0.2 + (1 - stillness) * 4.2;
-			for (const act of chosen) glow.set(act, Math.min(1, (glow.get(act) ?? 0) + dt * 1.5));
-			for (const [act, g] of glow) if (!chosen.includes(act)) glow.set(act, Math.max(0, g - dt * 2));
-			const lit = [...glow.entries()].filter(([, g]) => g > 0.01);
-			const walker = frame.sprites.find((d) => d.kind === 'walker' && !d.flipY);
-			if (!walker || lit.length === 0) {
-				frame.dots = null;
-				return;
-			}
-			// Each word a light on an arc around the figure, risen from it, and mirrored in the lake.
-			const level = frame.lake?.level;
-			const dots = new Float32Array(lit.length * 8);
-			lit.forEach(([, g], i) => {
-				const a = Math.PI * (0.15 + (0.7 * (i + 0.5)) / Math.max(lit.length, 4)) + Math.sin(time * 0.6 + i) * 0.03;
-				const r = 74 + 14 * (i % 2);
-				const x = walker.x - Math.cos(a) * r;
-				const y = walker.y - 42 - Math.sin(a) * r * g;
-				dots.set([x, y, 20, g], i * 8);
-				dots.set(level ? [x, 2 * level - y, 16, g * 0.4] : [0, 0, 0, 0], i * 8 + 4);
-			});
-			frame.dots = dots;
-			frame.dotColor = [0.85, 0.8, 1];
-		},
-		source(frame, { toScreen }) {
-			const w = frame.sprites.find((d) => d.kind === 'walker' && !d.flipY);
-			return w ? toScreen(w.x, w.y - 74) : null;
-		},
+		busy: () => true,
+		act: () => ({ still: stillness, words: chips.map((c) => (chosen.includes(c.dataset.act!) ? 1 : 0)) }),
 	};
 }

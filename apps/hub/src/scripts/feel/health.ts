@@ -3,13 +3,11 @@
  * over, and it was a run. (A pretend one, and the page says so by never giving it a distance.)
  * PaceShift takes it from there: it asks how the run felt.
  */
-import type { Feel } from '@intently/day/live/hero';
+import type { Feel } from '@intently/planet/hero';
 import { holdButton } from '@intently/day/feel/hold';
 import type { HourTools } from '../world/hour.ts';
 
 const SECONDS = 5;
-/** How far the run goes, in scenes: about a fifth of the way to the next hour. */
-const GROUND = 0.24;
 
 export const RUN_CUES = ['And off we go.', 'Easy. No one is timing you.', 'Nearly there.', 'There. Catch your breath.'] as const;
 
@@ -20,7 +18,6 @@ export function mountHealth(doc: Document, tools: HourTools): Feel {
 	const cue = root.querySelector<HTMLElement>('[data-cue]')!;
 	let say = '';
 	let done = false;
-	let legs = 0;
 
 	const run = holdButton(button, SECONDS, {
 		onFrame: (h) => {
@@ -38,22 +35,7 @@ export function mountHealth(doc: Document, tools: HourTools): Feel {
 	});
 
 	return {
-		busy: () => run.active || legs > 0.02,
-		ahead: () => run.level * GROUND,
-		patch(frame, { dt, time }) {
-			legs += ((run.active ? 1 : 0) - legs) * Math.min(1, dt * 7);
-			if (legs < 0.01) return;
-			// Three steps a second: a push off the ground, a lean into it, and the wind it makes.
-			const step = Math.abs(Math.sin(time * 9.4));
-			for (const d of frame.sprites) {
-				if (d.kind !== 'walker' || d.flipY) continue;
-				const squash = (1 - step) * 0.07 * legs;
-				d.scaleY = (d.scaleY ?? 1) * (1 - squash);
-				d.scale *= 1 + squash * 0.5;
-				d.y -= step * 7 * legs;
-				d.lean = (d.lean ?? 0) + 7 * legs;
-			}
-			frame.wind = Math.max(frame.wind ?? 0, 0.8 * legs);
-		},
+		busy: () => run.active || run.level < 1,
+		act: () => ({ run: run.level, legs: run.active ? 1 : 0 }),
 	};
 }

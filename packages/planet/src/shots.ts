@@ -1,5 +1,11 @@
-/** Where the camera stands at each hour: on the path (the home page), at the act and at the app (the hour's page). */
-import { clamp, mix } from './math.ts';
+/**
+ * Where the camera stands at each hour: on the path (the home page), at the act and at the app (the
+ * hour's page). Nothing is imported here: the page templates read it too, to line up the still
+ * pictures with the live view that takes over from them.
+ */
+
+const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export interface Shot {
 	/** How much of the world is in the picture, top to bottom, at the creature (which is about 3 tall). */
@@ -22,7 +28,7 @@ const WIDE: Record<Beat, Shot> = {
 	app: { h: 9.6, x: 0.6, y: 1.5, sx: 0.5, sy: 0.7, tilt: 0.15 },
 };
 const TALL: Record<Beat, Shot> = {
-	home: { h: 19, x: 0.35, y: 1, sx: 0.5, sy: 0.73, tilt: 0.2 },
+	home: { h: 19.6, x: 0.35, y: 1, sx: 0.5, sy: 0.86, tilt: 0.2 },
 	act: { h: 17, x: 0.6, y: 1, sx: 0.5, sy: 0.82, tilt: 0.17 },
 	app: { h: 15, x: -1.2, y: 1, sx: 0.5, sy: 0.9, tilt: 0.15 },
 };
@@ -31,7 +37,7 @@ const OWN: { wide: Own; tall: Own }[] = [
 	{ wide: { home: { h: 12.2 } }, tall: {} },
 	{ wide: { act: { y: 2.3, h: 11.6 } }, tall: {} },
 	{ wide: { home: { h: 13 }, act: { y: 2.4, h: 12.2 }, app: { h: 10 } }, tall: {} },
-	{ wide: { act: { x: 1.7, y: 2.6, h: 11.8 }, app: { x: 1.4, y: 3.2, h: 10.4, sy: 0.62 } }, tall: { home: { x: 0.9 }, act: { x: 1.1 }, app: { x: 0.4, y: 2 } } },
+	{ wide: { act: { x: 1.7, y: 2.6, h: 11.8 }, app: { x: 1.4, y: 3.2, h: 10.4, sy: 0.62 } }, tall: { home: { x: 1.5 }, act: { x: 1.5 }, app: { x: 0.8, y: 2 } } },
 	{ wide: { home: { h: 13, tilt: 0.25 }, act: { x: 2, y: 1.8, h: 11.4, tilt: 0.25 }, app: { x: 0.8, sy: 0.66, tilt: 0.22 } }, tall: { home: { x: 0.8 }, act: { x: 1 } } },
 	{ wide: { home: { tilt: 0.24 }, act: { x: 1.9, y: 1.9, h: 11.2, tilt: 0.24 }, app: { x: 0.9, h: 9.8 } }, tall: {} },
 	{ wide: { act: { x: 1.7, y: 2.2, h: 10.8 } }, tall: {} },
@@ -58,3 +64,20 @@ export function between(a: Shot, b: Shot, t: number): Shot {
 	const m = (k: keyof Shot) => mix(a[k], b[k], t);
 	return { h: a.h * (b.h / a.h) ** t, x: m('x'), y: m('y'), sx: m('sx'), sy: m('sy'), tilt: m('tilt') };
 }
+
+/** The shape of the still pictures (scripts/stills.mjs), width over height. */
+export const STILL = { wide: 16 / 9, tall: 390 / 844 };
+
+/** `object-position` for a still, so that whatever is cropped, the place stays where the live view has it. */
+export function stillAt(hour: number, beat: Beat): { wide: string; tall: string } {
+	const at = (s: Shot) => `${+(s.sx * 100).toFixed(1)}% ${+(s.sy * 100).toFixed(1)}%`;
+	return { wide: at(shot(hour, beat, STILL.wide)), tall: at(shot(hour, beat, STILL.tall)) };
+}
+
+/** Where the logo stands on screen when the planet is its dot: its middle, and its height as a share of the screen's. */
+export interface LogoAt {
+	x: number;
+	y: number;
+	h: number;
+}
+export const logoAt = (aspect: number): LogoAt => (isTall(aspect) ? { x: 0.5, y: 0.745, h: 0.33 * clamp(aspect / 0.462, 0.9, 1.5) } : { x: 0.72, y: 0.52, h: 0.62 * clamp(aspect / 1.5, 0.6, 1) });

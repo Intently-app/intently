@@ -49,8 +49,9 @@ export class Film {
 	private flat = new THREE.Scene();
 	private flatCamera = new THREE.OrthographicCamera();
 
-	constructor(canvas: HTMLCanvasElement) {
-		const gl = (this.gl = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }));
+	/** `anyway`: also where it can only be drawn without graphics hardware (tests); a visitor there keeps the still pictures. */
+	constructor(canvas: HTMLCanvasElement, anyway = false) {
+		const gl = (this.gl = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !anyway }));
 		gl.setPixelRatio(1);
 		gl.toneMapping = THREE.NoToneMapping;
 		gl.outputColorSpace = THREE.LinearSRGBColorSpace;

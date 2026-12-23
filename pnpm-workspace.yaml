@@ -11,5 +11,3 @@ engineStrict: false
 # (sharp for astro:assets) from where npm hoisted them. Files still
 # come from the shared pnpm store (copy-on-write clones), so worktrees still share the disk.
 nodeLinker: hoisted
-patchedDependencies:
-  lottie-web@5.13.0: patches/lottie-web@5.13.0.patch

@@ -125,7 +125,9 @@ const paint = <M extends THREE.MeshStandardMaterial>(m: M, p: Paint): M => {
 	m.onBeforeCompile = (s) => {
 		Object.assign(s.uniforms, p.uniforms);
 		s.vertexShader = s.vertexShader
-			.replace('#include <common>', '#include <common>\nattribute vec3 k; varying vec3 vK,vP; varying float vZ;')
+			.replace('#include <common>', '#include <common>\nattribute vec3 k; uniform float uFar; varying vec3 vK,vP; varying float vZ;')
+			// From far away the planet is the logo's dot: perfectly round.
+			.replace('#include <begin_vertex>', `#include <begin_vertex>\ntransformed=mix(transformed,normalize(position)*${R}.,uFar);`)
 			.replace('#include <project_vertex>', '#include <project_vertex>\nvK=k; vP=position; vZ=-mvPosition.z;');
 		s.fragmentShader = s.fragmentShader
 			.replace('#include <common>', `#include <common>\nvarying vec3 vK,vP; varying float vZ; uniform float uFar,uT,uPop; uniform vec3 uHaze; uniform vec2 uHazeAt;\n${NOISE}\n${p.head}`)
@@ -203,6 +205,20 @@ export function makeGround(U: Shared): Ground {
 		g.computeVertexNormals();
 		return g;
 	};
+	/** At a patch's rim the slope is taken from the ground itself, so that two of them meet without a line. */
+	const hem = (g: THREE.BufferGeometry, nu: number, nv: number, s0: number, s1: number, z0: number, z1: number) => {
+		const N = g.attributes.normal;
+		const at = (s: number, z: number) => spot(s, z);
+		for (let j = 0; j <= nv; j++) {
+			const z = mix(z0, z1, j / nv);
+			for (const i of [0, 1, nu - 1, nu]) {
+				const s = mix(s0, s1, i / nu);
+				const n = at(s, z + 0.1).sub(at(s, z - 0.1)).cross(at(s + 0.004, z).sub(at(s - 0.004, z))).normalize();
+				N.setXYZ(j * (nu + 1) + i, n.x, n.y, n.z);
+			}
+		}
+		return g;
+	};
 	const quarter = (PI / 2) * R;
 	const coarse = new THREE.Group();
 	// The whole land lies just under the fine patches, so nothing is missing while one is on its way.
@@ -214,7 +230,8 @@ export function makeGround(U: Shared): Ground {
 	return {
 		coarse,
 		patch(i) {
-			const o = new THREE.Mesh(grid(150, 180, i - 0.505, i + 0.505, -REACH, REACH, ground), land);
+			const box = [150, 180, i - 0.504, i + 0.504, -REACH, REACH] as const;
+			const o = new THREE.Mesh(hem(grid(...box, ground), ...box), land);
 			o.receiveShadow = true;
 			return o;
 		},

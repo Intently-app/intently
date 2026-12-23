@@ -3,7 +3,7 @@
  * warms, the stars come out more and the fireflies drift towards it; when it is full, the verse comes
  * out of it, on the phone and the watch Qira'at keeps in step. It doesn't fade when you let go.
  */
-import type { Feel } from '@intently/day/live/hero';
+import type { Feel } from '@intently/planet/hero';
 import { holdButton } from '@intently/day/feel/hold';
 import type { HourTools } from '../world/hour.ts';
 
@@ -31,30 +31,7 @@ export function mountFaith(doc: Document, tools: HourTools): Feel {
 
 	return {
 		busy: () => lamp.active,
-		patch(frame, { time, progress }) {
-			// Scrolling on lights it too: nobody reads the verse in the dark.
-			const L = Math.max(lamp.level, Math.min(1, progress * 1.4));
-			let lx = 0;
-			let ly = 0;
-			for (const l of frame.lights) {
-				if (l.kind !== 'lantern') continue;
-				l.strength = Math.min(1, l.strength * (0.35 + L * 1.15));
-				l.r *= 0.7 + L * 0.8;
-				lx = l.x;
-				ly = l.y;
-			}
-			frame.sky = { ...frame.sky, stars: Math.min(1.25, frame.sky.stars * (0.5 + L * 0.75)) };
-			// The fireflies come closer to the light as it grows.
-			for (const d of frame.sprites) {
-				if (d.kind !== 'firefly' || !lx) continue;
-				const pull = L * 0.55;
-				d.x += (lx + Math.sin(time * 0.7 + d.y) * 70 - d.x) * pull;
-				d.y += (ly - 40 + Math.cos(time * 0.5 + d.x) * 50 - d.y) * pull;
-			}
-		},
-		source(frame, { toScreen }) {
-			const l = frame.sprites.find((d) => d.kind === 'lantern');
-			return l ? toScreen(l.x, l.y - 12) : null;
-		},
+		// Scrolling on lights it too: nobody reads the verse in the dark.
+		act: () => ({ light: lamp.level }),
 	};
 }

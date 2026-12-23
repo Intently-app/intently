@@ -1,22 +1,25 @@
 /**
- * Starts the live world on the home page. It runs only when the visitor hasn't asked for reduced
- * motion or to save data, and WebGL2 works; otherwise the static landscapes stay. It waits for the
- * first-visit splash, then: builds the sprite atlas, puts one fixed canvas behind the page, and
- * draws the day from the scroll position every frame. If frames are too slow it lowers the
- * resolution, and if that isn't enough it steps back to the static landscapes.
+ * The home page's day. The page is finished without any of this: each scene has its words and a still
+ * picture of its place. This makes it one walk: the words come and go with the scroll, the rail says
+ * which hour it is, and the planet (@intently/planet) is fetched once the page is up, drawn from the
+ * same viewpoint as the picture on screen, and takes over from it. After that, places are fetched one
+ * hour ahead of the visitor. It runs only when they haven't asked for reduced motion or to save data,
+ * and WebGL2 works; otherwise the pictures stay.
  */
+import Lenis from 'lenis';
 import { SCENES } from '@intently/day/world/scenes';
-import { CHAPTERS } from '../../data/chapters.ts';
-import { buildAtlas } from '@intently/day/live/atlas';
-import { Renderer } from '@intently/day/live/renderer';
-import { canRun, markInner, pointCloud } from '@intently/day/live/setup';
-import { frameAt } from '@intently/day/live/timeline';
-import { pageBudget, patient } from '@intently/day/live/budget';
-import { DiveDirector, previewDive } from './dive-ui.ts';
 import type { ChapterId, Tier } from '@intently/world/handoff';
 import { parseReturn } from '@intently/world/handoff';
+import { canAnimate, deviceSignals } from '@intently/world/capability';
+import type { Running } from '@intently/planet/run';
+import { logoAt } from '@intently/planet/shots';
+import { CHAPTERS } from '../../data/chapters.ts';
+import { DiveDirector, previewDive } from './dive-ui.ts';
+import { attachGrab } from './grab.ts';
+import { LAST, nextHour, whereAt } from './walk.ts';
+import { afterFirstPaint } from './when.ts';
 
-/** Without the live world, a link back from an app (#from=) still lands on its hour. */
+/** Without the walk, a link back from an app (#from=) still lands on its hour. */
 function landOnReturn(): void {
 	const r = parseReturn(location.hash);
 	document.documentElement.classList.remove('returning', 'diving');
@@ -25,100 +28,78 @@ function landOnReturn(): void {
 	document.querySelector(`[data-scene="${r.ch}"]`)?.scrollIntoView({ block: 'center' });
 }
 
-function afterSplash(): Promise<void> {
-	if (!document.documentElement.classList.contains('splashing')) return Promise.resolve();
-	return new Promise((r) => document.addEventListener('intently:splash-done', () => r(), { once: true }));
-}
+const smooth = (a: number, b: number, x: number) => {
+	const t = Math.min(Math.max((x - a) / (b - a), 0), 1);
+	return t * t * (3 - 2 * t);
+};
 
-/** The static landscapes may load now: the world either runs or won't. */
-const decided = () => document.documentElement.classList.remove('world-pending');
-
-export async function start(): Promise<void> {
-	try {
-		await run();
-	} finally {
-		decided();
-	}
-}
-
-async function run(): Promise<void> {
-	if (!canRun()) {
-		landOnReturn();
-		return;
-	}
-	await afterSplash();
-
+export function start(): void {
 	const root = document.documentElement;
-	const scenes = SCENES.map((s) => document.querySelector<HTMLElement>(`[data-scene="${s.id}"]`));
-	if (scenes.some((s) => !s)) return;
-	const words = scenes.map((s) => s!.querySelector<HTMLElement>('.words'));
-	const family = document.querySelector<HTMLElement>('.family-wrap');
-	const constellation = document.querySelector<HTMLElement>('.constellation');
-	const rail = new Map(CHAPTERS.map((c) => [c.id, document.querySelector<HTMLElement>(`[data-rail="${c.id}"]`)]));
-	const teller = document.querySelector<HTMLElement>('[data-storyteller]');
-	const asides = scenes.map((s) => s!.dataset.aside ?? '');
-
-	const [{ canvas: atlas, sprites }, cloud] = await Promise.all([buildAtlas(markInner), pointCloud(markInner)]);
-
-	// Everything is fetched before the page is touched: if a file is missing, the still landscapes stay as they are.
-	const { default: Lenis } = await import('lenis');
-	const canvas = document.createElement('canvas');
-	canvas.className = 'world';
-	canvas.setAttribute('aria-hidden', 'true');
-	document.body.prepend(canvas);
-
-	let renderer: Renderer;
-	try {
-		renderer = new Renderer(canvas, atlas, cloud);
-	} catch (e) {
-		canvas.remove();
-		console.warn('[world] falling back to static landscapes:', e);
+	const scenes = SCENES.map((s) => document.querySelector<HTMLElement>(`[data-scene="${s.id}"]`)!);
+	if (!canAnimate(deviceSignals()) || scenes.some((s) => !s)) {
+		root.classList.remove('walk');
 		landOnReturn();
 		return;
 	}
+	// The scenes have room to unfold from the first paint on (Base.astro); make sure of it.
+	root.classList.add('walk');
 
-	// The world is soft (gradients, glows, grain), so it needn't render at full device resolution.
-	const coarse = matchMedia('(pointer: coarse)').matches;
-	let dprCap = coarse ? 1 : 1.5;
-	let onMeasure = () => {};
-	let centers: number[] = [];
+	const words = scenes.map((s) => s.querySelector<HTMLElement>('.words'));
+	const asides = scenes.map((s) => s.dataset.aside ?? '');
+	const family = document.querySelector<HTMLElement>('.family-wrap');
+	const figure = document.querySelector<HTMLElement>('.constellation .figure');
+	const teller = document.querySelector<HTMLElement>('[data-storyteller]');
+	const rail = new Map(CHAPTERS.map((c) => [c.id, document.querySelector<HTMLElement>(`[data-rail="${c.id}"]`)]));
+
+	// ——— Where the visitor is ———
 	let tops: number[] = [];
 	let heights: number[] = [];
-	const measure = () => {
-		const y = scrollY;
-		scenes.forEach((s, i) => {
-			const r = s!.getBoundingClientRect();
-			tops[i] = r.top + y;
-			heights[i] = r.height;
-			centers[i] = r.top + y + r.height / 2;
-		});
-		renderer.resize(canvas.clientWidth, canvas.clientHeight, Math.min(devicePixelRatio || 1, dprCap));
-		// Keep the smooth scroller's idea of the page height in step (WebKit doesn't tell it).
-		onMeasure();
-	};
-
-	const uAt = (y: number) => {
-		const vc = y + innerHeight / 2;
-		if (vc <= centers[0]) return 0;
-		for (let i = 0; i < centers.length - 1; i++) {
-			if (vc < centers[i + 1]) return i + (vc - centers[i]) / (centers[i + 1] - centers[i]);
-		}
-		return centers.length - 1;
-	};
-
-	// The page grows when the world takes over (scenes get room to unfold); lay it out first, so the
-	// smooth scroller below starts with the real height.
-	root.classList.add('world-live');
-	measure();
-
-	// Smooth scrolling for wheels and trackpads; touch scrolling stays native. Anchor jumps (Start at
-	// dawn, the day rail) are time-based, so they arrive on time even when frames are slow.
 	const lenis = new Lenis({ autoRaf: false, anchors: { duration: 1.2 }, lerp: 0.09 });
-	onMeasure = () => lenis.resize();
-	// The dive into an app's site, and the way back (dive-ui.ts).
-	let slowFrames = false;
+	const measure = () => {
+		scenes.forEach((s, i) => {
+			const r = s.getBoundingClientRect();
+			tops[i] = r.top + scrollY;
+			heights[i] = r.height;
+		});
+		lenis.resize();
+	};
+	/** The scroll position that puts scene i in the middle; the opening is simply the top of the page. */
+	const restAt = (i: number) => (i === 0 ? 0 : tops[i] + heights[i] / 2 - innerHeight / 2);
+	const uAt = (y: number) => {
+		if (y <= 0) return 0;
+		for (let i = 0; i < LAST; i++) {
+			const [a, b] = [restAt(i), restAt(i + 1)];
+			if (y < b) return i + (y - a) / (b - a);
+		}
+		return LAST;
+	};
+	measure();
+	new ResizeObserver(measure).observe(document.body);
+	addEventListener('resize', measure);
+	document.fonts?.ready.then(measure);
+
+	let u = uAt(scrollY);
+	let velocity = 0;
+	let heading = 1;
+	let current = '';
+	let moved = performance.now();
+
+	/** Read-only state for tests and debugging: what the page and the planet are doing right now. */
+	const state = {
+		u, scene: '', hour: 0, out: 1, frames: 0, resting: false, zenith: '',
+		/** The creature on screen, in CSS pixels. */
+		walker: { x: 0, y: 0, head: 0 },
+		/** Hours fetched so far. */
+		here: [] as number[],
+		dive: null as { push: number; fill: number } | null,
+		/** Draws that moment of a dive instead of the live one; nothing navigates. */
+		preview: null as { app: string; t: number; tier?: Tier; back?: boolean } | null,
+	};
+	(window as Window & { __intentlyWorld?: typeof state }).__intentlyWorld = state;
+
+	let live: Running | null = null;
 	const director = new DiveDirector({
-		u: () => lastU,
+		u: () => u,
 		begin: () => {
 			lenis.stop();
 			root.classList.add('diving');
@@ -129,182 +110,198 @@ async function run(): Promise<void> {
 		},
 		restore: (y) => {
 			lenis.scrollTo(y, { immediate: true, force: true });
-			lastU = uAt(y);
+			u = uAt(y);
 		},
-		sceneY: (ch) => {
+		sceneY: (ch: ChapterId) => {
 			const i = SCENES.findIndex((s) => s.id === ch);
-			return i < 0 ? null : centers[i] - innerHeight / 2;
+			return i < 0 ? null : restAt(i);
 		},
-		slow: () => slowFrames,
+		slow: () => !!live?.slow,
+		ready: () => root.classList.contains('world-live'),
 	});
-	const ro = new ResizeObserver(measure);
-	ro.observe(document.body);
-	addEventListener('resize', measure);
-	document.fonts?.ready.then(measure);
 
-	let running = true;
-	let lastU = uAt(scrollY);
-	director.attach();
-	const back = director.returning();
-	if (back) director.back(back);
-	else if (!director.stepOut()) root.classList.remove('returning', 'diving');
-	let velocity = 0;
-	let current = '';
-	const budget = pageBudget();
-	let lastDrawn = 0;
-	let drewLastTick = false;
-	let still = 0;
-	const t0 = performance.now();
-	let calmSince = t0;
+	// ——— The storyteller: one line above the creature once the visitor has paused at an hour ———
 	let told = -1;
 	let size = [0, 0];
-
-	// The storyteller's line appears beside the walker once the visitor has paused at an hour, and
-	// steps back the moment they move on. In the morning it goes below the feet: the air is full.
-	const tell = (now: number, i: number, moving: boolean, walker: { x: number; y: number } | null, scale: number) => {
-		if (!teller) return;
-		if (moving || i < 0 || !asides[i] || !walker) calmSince = now;
-		if (!walker || now - calmSince < 700) {
+	const tell = (now: number, i: number, logo: { x: number; y: number; h: number } | null) => {
+		if (!teller || !live) return;
+		if (i < 0 || !asides[i]) moved = now;
+		if (now - moved < 700 || director.active) {
 			teller.classList.remove('on');
 			return;
 		}
-		const below = SCENES[i].id === 'attention';
 		if (told !== i) {
 			told = i;
 			teller.textContent = asides[i];
 			teller.dataset.sky = SCENES[i].sky;
-			teller.classList.toggle('below', below);
-			// Measured once per line, not once per frame.
 			size = [teller.offsetWidth, teller.offsetHeight];
 		}
-		// Clear of the day rail on wide screens, and of the screen's edge on any.
-		const x = Math.min(Math.max(12, innerWidth / 2 + walker.x * scale - 18), innerWidth - size[0] - (innerWidth > 1180 ? 76 : 12));
-		const y = below ? walker.y * scale + 12 : (walker.y - 98) * scale - size[1];
-		teller.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-		teller.classList.add('on');
-	};
-
-	// Read-only state for tests and debugging: what the world is drawing right now.
-	// `hide` lets a test draw the scene without some sprites (to find exactly where they are), or without grain.
-	const state = { u: 0, scene: '', frames: 0, resting: false, zenith: '', walker: { x: 0, y: 0 }, scale: 1, hide: [] as string[], dive: null as { zeta: number; fill: number } | null,
-		// Draws that moment of a dive instead of the live one (tests, tuning); nothing navigates.
-		preview: null as { app: string; ch: ChapterId; t: number; tier?: Tier; back?: boolean } | null };
-	(window as Window & { __intentlyWorld?: typeof state }).__intentlyWorld = state;
-
-	const teardown = (why: string) => {
-		running = false;
-		director.abandon();
-		lenis.destroy();
-		ro.disconnect();
-		canvas.remove();
-		root.classList.remove('world-live');
-		words.forEach((w) => w && (w.style.opacity = ''));
-		teller?.classList.remove('on');
-		console.warn('[world] back to static landscapes:', why);
-	};
-
-	canvas.addEventListener('webglcontextlost', (e) => {
-		e.preventDefault();
-		teardown('context lost');
-	});
-
-	const tick = (now: number) => {
-		if (!running) return;
-		requestAnimationFrame(tick);
-		lenis.raf(now);
-		if (document.hidden) {
-			drewLastTick = false;
+		// Clear of the day rail on wide screens, and of the screen's edge on any; and never over the words.
+		if (logo) {
+			// At the opening there is only the logo: the line stands under it, and says how to begin.
+			const left = logo.x * innerWidth - size[0] / 2;
+			teller.style.transform = `translate(${Math.round(left)}px, ${Math.round(Math.min(innerHeight - size[1] - 14, (logo.y + logo.h / 2) * canvasHeight() + 18))}px)`;
+			teller.classList.add('on');
 			return;
 		}
+		const { x, head } = state.walker;
+		const right = innerWidth - size[0] - (innerWidth > 1180 ? 76 : 12);
+		const top = head - size[1] - 14;
+		const said = words[i]?.lastElementChild?.getBoundingClientRect();
+		const crowded = !!said && said.width > 0 && innerWidth < 821 && top < said.bottom + 8;
+		teller.style.transform = `translate(${Math.round(Math.min(Math.max(12, x - 18), right))}px, ${Math.round(top)}px)`;
+		teller.classList.toggle('on', !crowded);
+	};
 
-		const y = scrollY;
-		const u = uAt(y);
-		velocity += (u - lastU - velocity) * 0.2;
-		lastU = u;
-
+	// ——— The page, once a frame, with or without the planet ———
+	let reading = -1;
+	const page = (now: number) => {
+		lenis.raf(now);
+		const was = u;
+		u = uAt(scrollY);
+		velocity += (u - was - velocity) * 0.2;
+		if (Math.abs(u - was) > 1e-4) {
+			heading = Math.sign(u - was);
+			moved = now;
+		}
 		// Words fade in as their scene arrives and out as it leaves.
-		const vc = y + innerHeight / 2;
-		let reading = -1;
+		const middle = scrollY + innerHeight / 2;
+		reading = -1;
 		words.forEach((w, i) => {
 			if (!w) return;
-			const p = (vc - tops[i]) / heights[i];
-			const o = i === 0 ? 1 - smoothstep(0.62, 0.86, p) : smoothstep(0.08, 0.24, p) * (1 - smoothstep(0.66, 0.86, p));
-			// The scene whose words are fully there is the one the storyteller may speak in.
+			const p = (middle - tops[i]) / heights[i];
+			const o = i === 0 ? 1 - smooth(0.02, 0.13, u) : smooth(0.08, 0.24, p) * (i === LAST ? 1 : 1 - smooth(0.66, 0.86, p));
 			if (o > 0.92) reading = i;
 			const v = o.toFixed(3);
-			if (w.style.opacity !== v) w.style.opacity = v;
+			if (w.style.opacity !== v) {
+				w.style.opacity = v;
+				// Words that can't be seen can't be pressed either.
+				w.style.visibility = o < 0.02 ? 'hidden' : '';
+			}
 		});
-
-		// The day rail shows which hour it is.
-		const nearest = SCENES[Math.round(u)]?.id;
+		const nearest = SCENES[Math.round(u)]?.id ?? '';
 		if (nearest !== current) {
 			rail.forEach((a, id) => a && (id === nearest ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
 			current = nearest;
 		}
-
 		state.u = u;
-		state.scene = SCENES[Math.round(u)]?.id ?? '';
-
-		// Once the app family covers the screen, the world can rest (unless it's flying from there).
-		state.resting = !!family && family.getBoundingClientRect().top <= 0 && !director.active;
-		if (state.resting) {
-			drewLastTick = false;
-			tell(now, -1, true, null, 1);
-			return;
-		}
-
-		// When nothing moves, the clouds and stars can drift at half the frame rate.
-		still = Math.abs(velocity) < 2e-5 && !director.active && !state.preview ? still + 1 : 0;
-		if (still > 30 && still % 2 === 1) return;
-
-		const scale = innerHeight / 1000;
-		let markRect: [number, number, number, number] | null = null;
-		if (constellation) {
-			const r = constellation.getBoundingClientRect();
-			if (r.width > 0) markRect = [(r.left - innerWidth / 2) / scale, r.top / scale, r.width / scale, r.height / scale];
-		}
-		const cssH = canvas.clientHeight;
-		const visW = (canvas.clientWidth / cssH) * 1000;
-		const time = (now - t0) / 1000;
-		const fu = director.u ?? u;
-		const frame = frameAt({ u: fu, visW, time, velocity: director.active ? 0 : velocity, sprites, markRect: markRect && rescale(markRect, innerHeight, cssH) });
-		const w = frame.sprites.find((d) => d.kind === 'walker');
-		if (w) state.walker = { x: w.x, y: w.y };
-		state.scale = cssH / 1000;
-		tell(now, reading, Math.abs(velocity) > 2e-4, w ?? null, cssH / 1000);
-		if (state.hide.length) {
-			frame.sprites = frame.sprites.filter((d) => !state.hide.includes(d.kind ?? ''));
-			if (state.hide.includes('grain')) renderer.grainAmount = 0;
-		}
-		const dive = state.preview ? previewDive(frame, state.preview) : director.draw(frame, now);
-		renderer.render(frame, time, dive);
-		director.drawn(canvas, time);
-		state.dive = dive ? { zeta: dive.eye.zeta, fill: dive.fill } : null;
-		// The page's own colour layer (Base.astro) steps aside once the world draws the way back.
-		if (dive && root.classList.contains('returning')) requestAnimationFrame(() => root.classList.remove('returning'));
-		state.frames++;
-		state.zenith = frame.sky.zenith;
-
-		// Frame budget: decided early and once (see budget.ts).
-		const decision = budget.frame(now - lastDrawn, drewLastTick && still <= 30, now - t0);
-		lastDrawn = now;
-		drewLastTick = true;
-		if (decision === 'lower') {
-			slowFrames = !patient();
-			dprCap = Math.max(0.6, dprCap * 0.75);
-			measure();
-		} else if (decision === 'static') teardown('too slow');
+		state.scene = nearest;
 	};
-	requestAnimationFrame(tick);
-}
+	let own = true;
+	const alone = (now: number) => {
+		if (!own) return;
+		page(now);
+		requestAnimationFrame(alone);
+	};
+	requestAnimationFrame(alone);
 
-/** The constellation is measured in viewport units; the canvas may be taller (100lvh). */
-function rescale(r: [number, number, number, number], vh: number, ch: number): [number, number, number, number] {
-	const k = vh / ch;
-	return [r[0] * k, r[1] * k, r[2] * k, r[3] * k];
-}
+	director.attach();
+	const back = director.returning();
+	if (back) director.back(back);
+	else if (!director.stepOut()) root.classList.remove('returning', 'diving');
 
-function smoothstep(a: number, b: number, x: number) {
-	const t = Math.min(Math.max((x - a) / (b - a), 0), 1);
-	return t * t * (3 - 2 * t);
+	const still = (why: string) => {
+		live = null;
+		director.abandon();
+		root.classList.remove('world-live', 'world-near', 'returning', 'diving');
+		teller?.classList.remove('on');
+		if (!own) {
+			own = true;
+			requestAnimationFrame(alone);
+		}
+		console.warn('[world] the pictures stay still:', why);
+	};
+
+	// ——— The planet ———
+	void (async () => {
+		// Coming back out of an hour or an app, the flight is waiting for it.
+		await afterFirstPaint(director.active || scrollY > innerHeight * 0.4);
+		const { run } = await import('@intently/planet/run');
+		const where = () => {
+			const at = director.u ?? u;
+			return whereAt(at);
+		};
+		let wanted = -1;
+		let since = 0;
+		live = await run({
+			host: document.body,
+			className: 'world',
+			prepare: async (planet) => {
+				const w = where();
+				Object.assign(planet.view, w);
+				await Promise.all([planet.walker(), w.out > 0.2 ? planet.figure() : null, planet.need(w.hour)]);
+				planet.arrive();
+			},
+			frame: (planet, dt, now) => {
+				own = false;
+				page(now);
+				// Once the list of apps covers the screen, the planet can rest (unless a flight starts there).
+				state.resting = !!family && family.getBoundingClientRect().top <= 0 && !director.active;
+				if (state.resting) return false;
+				const w = where();
+				const flight = state.preview ? previewDive(state.preview) : director.view(now);
+				Object.assign(planet.view, { inside: 0, app: 0, push: 0, aim: 0, fill: 0 }, w, flight);
+				// The seven lights are the page's own: at the end the logo stands exactly behind them.
+				planet.view.logo = null;
+				if (w.hour > LAST / 2 && w.out > 0 && figure) {
+					const r = figure.getBoundingClientRect();
+					if (r.width > 0) planet.view.logo = { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height * 0.47) / canvasHeight(), h: (r.height * 0.94) / canvasHeight() };
+				}
+				state.dive = flight && 'push' in flight ? { push: flight.push!, fill: flight.fill! } : null;
+				// The page's own colour layer (Base.astro) steps aside once the planet draws the way back.
+				if (flight && root.classList.contains('returning')) requestAnimationFrame(() => root.classList.remove('returning'));
+
+				// This hour at once; the next one when things have been calm for a moment.
+				const i = Math.round(w.hour);
+				if (!planet.spots[i % 8]) void planet.need(i);
+				if (w.out > 0.05 || w.hour > LAST - 1.4) void planet.figure();
+				const next = nextHour(w, heading);
+				if (next !== wanted) {
+					wanted = next ?? -1;
+					since = 0;
+				}
+				since += dt;
+				if (next !== null && since > 0.5 && planet.spots[i % 8]) void planet.need(next);
+			},
+			drawn: (planet, canvas) => {
+				director.drawn(canvas, planet.time);
+				const at = planet.figureAt();
+				const h = canvas.clientHeight;
+				state.walker = { x: at.head[0] * innerWidth, y: at.feet[1] * h, head: at.head[1] * h };
+				state.frames++;
+				state.hour = planet.view.hour;
+				state.out = planet.view.out;
+				state.zenith = `#${planet.light.zenith.getHexString().toUpperCase()}`;
+				state.here = planet.spots.flatMap((s, k) => (s ? [k] : []));
+				const opening = planet.view.out > 0.995 && reading === 0;
+				tell(performance.now(), opening || planet.view.out < 0.05 ? reading : -1, opening ? logoAt(innerWidth / h) : null);
+			},
+			busy: () => Math.abs(velocity) > 2e-5 || director.active || !!state.preview || planet_busy(),
+			onLive: () => root.classList.add('world-near'),
+			onStop: still,
+		});
+		if (!live) return;
+		const { planet, canvas } = live;
+		// The still picture fades from over its double.
+		requestAnimationFrame(() => root.classList.add('world-live'));
+
+		const at = (e: PointerEvent): [number, number] => [e.clientX / canvas.clientWidth, e.clientY / canvas.clientHeight];
+		const journey = document.querySelector<HTMLElement>('.journey')!;
+		journey.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && planet.watch(at(e)), { passive: true });
+		attachGrab(journey, {
+			free: () => !!live && !director.active,
+			// A drag across most of the screen is one hour.
+			rate: () => (heights[1] / innerWidth) * 1.35,
+			scrollTo: (y, smoothly) => lenis.scrollTo(y, smoothly ? { duration: 1.1 } : { immediate: true }),
+			settle: (y) => restAt(Math.round(uAt(y))),
+			tap: (e) => {
+				planet.poke(...at(e));
+				poked = performance.now();
+			},
+		});
+	})().catch((e: unknown) => still(String(e)));
+
+	let poked = -1e4;
+	const planet_busy = () => performance.now() - poked < 2500;
+	const canvasHeight = () => live?.canvas.clientHeight || innerHeight;
 }

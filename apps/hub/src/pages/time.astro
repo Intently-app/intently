@@ -10,7 +10,6 @@ const c = chapter('time');
 
 <Chapter chapter={c}>
 	<TimeAct slot="act" />
-	<div slot="scene" class="weeks-stage" data-weeks-stage aria-hidden="true"></div>
 	<LoopWeek slot="piece" />
 	<LifeInWeeks slot="still" />
 </Chapter>
@@ -21,21 +20,3 @@ const c = chapter('time');
 
 	openHour('time', (tools) => mountTime(document, tools));
 </script>
-
-<style>
-	/* Where the world draws the weeks: the sky above the figure, or between the words and the slider. */
-	.weeks-stage { display: none; }
-
-	:global(html.hero-live) .weeks-stage,
-	:global(html.staged) .weeks-stage {
-		display: block;
-		width: min(100%, 58svh);
-		aspect-ratio: 80 / 52;
-		margin-left: auto;
-	}
-
-	@media (max-width: 820px) {
-		:global(html.hero-live) .weeks-stage,
-		:global(html.staged) .weeks-stage { width: min(100%, 40svh); margin: 0 auto 10px 0; }
-	}
-</style>

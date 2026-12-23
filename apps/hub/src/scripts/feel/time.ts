@@ -1,26 +1,25 @@
 /**
- * Time: your age fills a frame of weeks in the dawn sky. Opening "this week" lets the rest go dark,
- * and Loop's week grows out of the one light that is now.
+ * Time: every seed of the dandelion is a week, and the ones already lived have flown. Opening "this
+ * week" lets the rest go quiet, and Loop's week grows out of the one seed that is now.
  */
 import { lifeWeeks, weeksLived } from '@intently/day/lib/math';
-import type { Feel } from '@intently/day/live/hero';
+import type { Feel } from '@intently/planet/hero';
 import { carry } from '@intently/day/pieces/carry';
 import type { HourTools } from '../world/hour.ts';
 
-/** The life length the frame is drawn for: an assumption, said next to it. */
+/** The life length the weeks are counted for: an assumption, said next to it. */
 const LIFE = 80;
 const fmt = (n: number) => Math.round(n).toLocaleString('en');
 
 export function mountTime(doc: Document, tools: HourTools): Feel {
 	const root = doc.querySelector<HTMLElement>('[data-feel="time"]');
-	const stage = doc.querySelector<HTMLElement>('[data-weeks-stage]');
-	if (!root || !stage) return {};
+	if (!root) return {};
 	const age = root.querySelector<HTMLInputElement>('[data-age]')!;
 	const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
 
 	const total = lifeWeeks(LIFE);
 	let target = weeksLived(+age.value);
-	let shown = 0;
+	let changed = 0;
 
 	const update = () => {
 		const a = +age.value;
@@ -33,30 +32,16 @@ export function mountTime(doc: Document, tools: HourTools): Feel {
 		// The week the visitor is in goes with them into Loop.
 		carry('loop', { week: target + 1 });
 		redrawStill(doc, target, total);
+		changed = performance.now();
 	};
 	age.addEventListener('input', update);
 	root.querySelector('[data-open]')!.addEventListener('click', () => tools.done(0));
 	update();
 
-	/** Where this week's light is on screen. */
-	const now = (grid: [number, number, number, number]): [number, number] => {
-		const id = Math.min(target, total - 1);
-		return [grid[0] + (Math.floor(id / 52) / (LIFE - 1)) * grid[2], grid[1] + ((id % 52) / 51) * grid[3]];
-	};
-	let at: [number, number] = [0, 300];
-
 	return {
-		busy: () => Math.abs(shown - target) > 0.5,
-		patch(frame, { dt, toUnits, progress }) {
-			// The lived weeks fill in, quickly at first and gently at the end.
-			shown += (target - shown) * Math.min(1, dt * 3.2);
-			const grid = toUnits(stage.getBoundingClientRect());
-			at = now(grid);
-			// Turning to the app, every other week steps back.
-			const alpha = Math.max(0, 1 - progress * 2.4);
-			frame.points = { gridMix: 1, markMix: 0, alpha, grid, mark: grid, total, lived: Math.min(shown, total), livedOn: progress > 0.5 ? 0 : 1, front: true };
-		},
-		source: () => at,
+		// The seeds take a moment to leave.
+		busy: () => performance.now() - changed < 2500,
+		act: () => ({ lived: Math.min(target, total), total }),
 	};
 }
 

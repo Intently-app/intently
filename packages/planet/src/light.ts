@@ -145,10 +145,10 @@ export class Backdrop {
 		u.core.value.copy(l.core);
 		u.glow.value.copy(l.glow);
 		// The words have the left of a wide screen and the top of a tall one, so the sun and moon keep to the rest.
-		const x = (v: number) => (view.tall ? v : mix(0.42, 0.975, clamp((v - 0.12) / 0.74)));
-		const y = (v: number) => (view.tall ? 0.44 + v * 0.2 : v);
+		const x = (v: number) => (view.tall ? v : mix(0.56, 0.975, clamp((v - 0.12) / 0.74)));
+		const y = (v: number) => (view.tall ? 0.52 + v * 0.14 : v);
 		u.sun.value.set(x(l.sun[0]), y(l.sun[1]), l.sun[2] * (view.tall ? 0.62 : 1), l.sun[3]);
-		u.moon.value.set(x(l.moon[0]), view.tall ? 0.45 + 0.1 * l.moon[1] : l.moon[1], l.moon[2] * (view.tall ? 0.7 : 1), l.moon[3]);
+		u.moon.value.set(x(l.moon[0]), view.tall ? 0.5 + 0.08 * l.moon[1] : l.moon[1], l.moon[2] * (view.tall ? 0.7 : 1), l.moon[3]);
 		u.spread.value = l.spread;
 		u.stars.value = l.stars;
 		u.asp.value = view.aspect;

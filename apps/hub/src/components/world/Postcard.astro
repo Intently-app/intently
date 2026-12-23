@@ -1,10 +1,12 @@
 ---
 /**
- * A scene of the day as a full-screen landscape with words in its sky. The landscape is a static
- * SVG (packages/day/src/world/render-svg.ts); <picture> hands phones the tall composition. When the live world
- * runs (html.world-live), the picture steps aside and the shared canvas shows through.
+ * A scene of the day: a full screen of one place on the planet, with words in its sky. The picture is
+ * a still (Still.astro); when the live planet runs (html.world-live) it fades away, and the shared
+ * canvas behind the page shows through.
  */
-import { scene as getScene, type SceneId } from '@intently/day/world/scenes';
+import { scene as getScene, SCENES, type SceneId } from '@intently/day/world/scenes';
+import { STILL, logoAt, stillAt } from '@intently/planet/shots';
+import Still from './Still.astro';
 
 interface Props {
 	id: SceneId;
@@ -15,37 +17,45 @@ interface Props {
 	as?: 'section' | 'header';
 	label?: string;
 	class?: string;
-	/** The storyteller's line for this scene (the live world sets it beside the walker). */
+	/** The storyteller's line for this scene (shown beside the creature once the planet is live). */
 	aside?: string;
+	/** Words stand on the left, clear of the place; the end of the day has them in the middle. */
+	words?: 'left' | 'center';
+	/** Without a picture, only its sky. */
+	picture?: boolean;
 }
 
-const { id, eager = false, after, as: Tag = 'section', label, class: className, aside } = Astro.props;
+const { id, eager = false, after, as: Tag = 'section', label, class: className, aside, words = 'left', picture = true } = Astro.props;
 const scene = getScene(id);
+const hour = SCENES.indexOf(scene);
 const style = after ? `--after:${after}` : undefined;
+const middle = (aspect: number) => `${+(logoAt(aspect).x * 100).toFixed(1)}% ${+(logoAt(aspect).y * 100).toFixed(1)}%`;
+const at = id === 'prologue' ? { wide: middle(STILL.wide), tall: middle(STILL.tall) } : stillAt(hour, 'home');
 ---
 
-<Tag id={Tag === 'section' ? id : undefined} class:list={['postcard', `words-${scene.words}`, className]} data-scene={id} data-sky={scene.sky}
+<Tag id={Tag === 'section' ? id : undefined} class:list={['postcard', `words-${words}`, className]} data-scene={id} data-sky={scene.sky}
 	data-aside={aside} style={style} aria-labelledby={label}>
-	<picture class="land" aria-hidden="true">
-		<source media="(max-aspect-ratio: 1/1)" srcset={`/world/${id}-tall.svg`} />
-		<img src={`/world/${id}-wide.svg`} alt="" width="2800" height="1000" loading={eager ? 'eager' : 'lazy'}
-			decoding="async" fetchpriority={eager ? 'high' : undefined} />
-	</picture>
+	<div class="land">{picture && <Still name={id} at={at} eager={eager} />}</div>
 	<div class="wrap words sky-words">
 		<slot />
 	</div>
 </Tag>
 
 <style>
+	/* The picture holds still while the words pass over it, and so does the planet that replaces it. */
 	.postcard {
 		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		min-height: 100svh;
 		overflow: clip;
-		background: var(--sky-top);
+		background: linear-gradient(var(--sky-top), var(--sky-upper) 60%, var(--sky-horizon));
 		isolation: isolate;
 	}
 
-	/* Postcards stacked without the live world meet in a short fade from the ground above. */
+	.postcard > * { grid-area: 1 / 1; }
+
+	/* Postcards stacked without the live planet meet in a short fade from the ground above. */
 	.postcard[style*="--after"]::before {
 		content: "";
 		position: absolute;
@@ -57,42 +67,61 @@ const style = after ? `--after:${after}` : undefined;
 	}
 
 	.land {
-		position: absolute;
-		inset: 0;
+		position: sticky;
+		top: 0;
 		z-index: 0;
-	}
-
-	.land img {
 		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: 50% 100%;
-		display: block;
+		height: 100vh;
+		height: 100lvh;
+		transition: opacity 700ms ease;
 	}
 
-	/* display:none (not visibility) so lazy landscapes further down are never fetched. */
-	:global(html.world-live) .land,
+	/* The planet has drawn the same view behind it. Out of the page once it has faded, so pictures
+	   further down are never fetched. */
+	:global(html.world-live) .land { opacity: 0; }
+
+	:global(html.world-live) .land :global(.still) { animation: gone 700ms step-end forwards; }
+
 	:global(html.world-live) .postcard::before { display: none; }
 
 	:global(html.world-live) .postcard { background: none; }
 
-	/* While the live world is deciding, only the first landscape is fetched. */
-	:global(html.world-pending) .postcard:not(:first-child) .land { display: none; }
-
-	:global(html.world-pending) .postcard:first-child .land { bottom: auto; height: 100svh; }
+	@keyframes gone { to { display: none; } }
 
 	.words {
 		position: relative;
 		z-index: 2;
+		width: 100%;
+		align-self: start;
 		padding-top: max(96px, 13svh);
-		padding-bottom: 50svh;
+		--below: 50svh;
+		padding-bottom: var(--below);
+	}
+
+	/* Behind the words, a soft piece of the hour's upper sky, so they read over clouds and a low sun. It
+	   comes and goes with them. */
+	.words::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		left: calc(50% - 50vw);
+		width: 100vw;
+		height: calc(100% - var(--below) + 14svh);
+		pointer-events: none;
+		background: linear-gradient(90deg, color-mix(in srgb, var(--sky-top) 84%, transparent), color-mix(in srgb, var(--sky-top) 62%, transparent) 34%, transparent 58%);
+		mask-image: linear-gradient(#000 74%, transparent);
+	}
+
+	.words-center .words::before { content: none; }
+
+	@media (max-width: 820px) {
+		.words::before { background: color-mix(in srgb, var(--sky-top) 74%, transparent); }
 	}
 
 	.words-center .words { text-align: center; }
 
 	.words-center .words :global(.when) { justify-content: center; }
-
-	.words-right .words { display: flex; flex-direction: column; align-items: flex-end; text-align: left; }
 
 	.words > :global(*) { max-width: 34rem; }
 

@@ -14,7 +14,7 @@ import { Backdrop, Light } from './light.ts';
 import { V3 } from './kit.ts';
 import { C, clamp, ease, mix, ss } from './math.ts';
 import { site, type Act, type Place, type Site, type Tick } from './places/place.ts';
-import { between, isTall, shot, type Shot } from './shots.ts';
+import { between, isTall, logoAt, shot, type LogoAt } from './shots.ts';
 
 /** How big a creature is, and the logo that holds the planet as its dot. */
 const SMALL = 0.78;
@@ -36,9 +36,6 @@ const WHO: CreatureId[] = ['duar', 'niya', 'joma', 'gulp', 'hati', 'peek', 'kuri
 /** What they do now and then while someone is looking. */
 const ACTS = ['curious', 'happy', 'curious', 'silly'];
 
-/** Where the seven hours' lights sit on the giant at the end of the day (the logo's own 400 × 376 space). */
-const SPOTS: [number, number, string][] = [[62, 300, '#FFB077'], [44, 205, '#7FC8FF'], [88, 118, '#FFE58A'], [176, 62, '#FFCB6B'], [322, 140, '#FF8E8E'], [356, 262, '#C9B8FF'], [251, 51, '#F2B84B']];
-
 /** Everything about where the visitor is. The page sets it; the planet only draws it. */
 export interface View {
 	/** The hour on top, 0 (night) … 8 (night again). */
@@ -51,17 +48,23 @@ export interface View {
 	app: number;
 	/** Flying into the thing the app comes out of, 0 … 1 (never quite there). */
 	push: number;
+	/** How far that thing has come to the middle of the screen, 0 … 1. */
+	aim: number;
 	/** The app's colour blooming out of it. */
 	fill: number;
 	color: readonly [number, number, number];
+	/** Where the logo stands when all of it shows; the page may line it up with something of its own. */
+	logo: LogoAt | null;
 }
 
 interface Spot {
 	place: Place;
 	ground: THREE.Mesh;
 	who: Creature;
-	/** Its creature has arrived here before. */
+	/** Seconds its creature has been awake here this time. */
 	met: number;
+	/** How far it has come up out of the ground, 0 … 1. */
+	risen: number;
 }
 
 const wait = (ms = 0) => new Promise<void>((done) => setTimeout(done, ms));
@@ -72,15 +75,15 @@ export interface PlanetOptions {
 	only?: number;
 	/** The visitor asked for less motion: everything is where it ends up. */
 	calm?: boolean;
+	/** Draw even without graphics hardware (tests). */
+	anyway?: boolean;
 }
 
 export class Planet {
-	readonly view: View = { hour: 0, out: 1, inside: 0, app: 0, push: 0, fill: 0, color: [0, 0, 0] };
+	readonly view: View = { hour: 0, out: 1, inside: 0, app: 0, push: 0, aim: 0, fill: 0, color: [0, 0, 0], logo: null };
 	act: Act = {};
 	/** Seconds on the clock; carried from page to page so the clouds go on. */
 	time = 0;
-	/** Which of the seven lights is pointed at in the finale, or -1. */
-	lit = -1;
 	readonly film: Film;
 	readonly spots: (Spot | undefined)[] = [];
 	readonly light = new Light();
@@ -105,7 +108,7 @@ export class Planet {
 	private air: THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial>;
 	private slot = new THREE.Group();
 	private mark?: Creature;
-	private giant?: { c: Creature; o: THREE.Group; pool: THREE.Mesh; lights: (THREE.Sprite & { k?: number })[] };
+	private giant?: { c: Creature; o: THREE.Group; pool: THREE.Mesh };
 	private who?: Creature;
 	private phase = 0;
 	private facing = 1;
@@ -119,13 +122,12 @@ export class Planet {
 	private tall = false;
 	private only?: number;
 	private calm: boolean;
-	private now: Shot = shot(0, 'home', 1.6);
 	private busy = 0;
 
-	constructor(canvas: HTMLCanvasElement, { only, calm = false }: PlanetOptions = {}) {
+	constructor(canvas: HTMLCanvasElement, { only, calm = false, anyway = false }: PlanetOptions = {}) {
 		this.only = only;
 		this.calm = calm;
-		this.film = new Film(canvas);
+		this.film = new Film(canvas, anyway);
 		const s = this.scene;
 		s.add(this.sky.mesh, this.spin, this.slot);
 		this.env = this.film.environment(['#7fb2e6', '#bcd8ee', '#f3ead8'], '#8d8f86');
@@ -220,15 +222,8 @@ export class Planet {
 		pool.scale.set(26 * R, 2.6 * R, 1);
 		pool.position.set(-HEAD.x * GIANT, -HEAD.y * GIANT - 3, -3 * R);
 		pool.renderOrder = -50;
-		const star = paint(128, [[0, '#fff'], [0.2, '#fff'], [0.24, 'rgba(255,255,255,.5)'], [0.5, 'rgba(255,255,255,.14)'], [1, 'rgba(255,255,255,0)']]);
-		const lights = SPOTS.map(([x, y, color], i) => {
-			const l: THREE.Sprite & { k?: number } = new THREE.Sprite(new THREE.SpriteMaterial({ map: star, color: C(color).lerp(C('#fff'), 0.18).multiplyScalar(1.12), transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
-			l.position.set((x / 100 - 2 - HEAD.x) * GIANT, (3.76 - y / 100 - HEAD.y) * GIANT, i === 6 ? R * 1.4 : 0.75 * GIANT);
-			l.k = 1;
-			return l;
-		});
-		this.scene.add(o, pool, ...lights);
-		this.giant = { c, o, pool, lights };
+		this.scene.add(o, pool);
+		this.giant = { c, o, pool };
 	}
 
 	/** Bring an hour: its place, its creature and its ground, ready to be seen without a hitch. */
@@ -257,7 +252,7 @@ export class Planet {
 		place.fit(this.tall);
 		this.spin.add(land, place.group);
 		this.slot.add(who.root);
-		const spot: Spot = { place, ground: land, who, met: 0 };
+		const spot: Spot = { place, ground: land, who, met: 0, risen: 0 };
 		await this.compile(spot);
 		this.spots[i] = spot;
 		return spot;
@@ -337,7 +332,7 @@ export class Planet {
 			const p = V3(this.slot.position.x, this.slot.position.y + y, this.slot.position.z).project(this.camera);
 			return [p.x * 0.5 + 0.5, 0.5 - p.y * 0.5];
 		};
-		return { feet: at(0), head: at(3.05) };
+		return { feet: at(0), head: at(3.3) };
 	}
 
 	/** Did the hand land on the creature? Then it feels it. Hush is left in peace. */
@@ -366,10 +361,11 @@ export class Planet {
 		c.look.near = Math.hypot((at[0] - head[0]) * this.camera.aspect, at[1] - head[1]) < 0.34 ? 1 : 0;
 	}
 
-	/** No walking there: be where the view says, creature awake. */
+	/** No walking there: be where the view says, with everything standing and the creature awake. */
 	arrive(): void {
 		this.last = this.view.hour;
 		this.phase = 1;
+		for (const s of this.spots) if (s) s.risen = 1;
 	}
 
 	private tick(dt: number, i: number, near: number): Tick {
@@ -432,6 +428,10 @@ export class Planet {
 			spot.ground.visible = away < 1.4 && view.out < 0.75;
 			if (!on) return;
 			const near = away < 0.5 ? view.inside : 0;
+			spot.risen = this.calm ? 1 : mix(spot.risen, 1, ease(3.4, dt));
+			// It rises out of the ground as the planet comes near, and when it arrives late.
+			const under = 11 * (1 - Math.min(ss(0, 1, spot.risen), U.uPop.value));
+			spot.place.group.position.set(-Math.sin(i * STEP) * under, -Math.cos(i * STEP) * under, 0);
 			spot.place.tick(this.tick(dt, i, near));
 			if (away < 0.5) spot.place.before?.(this.film.gl, this.tick(dt, i, near));
 			const l = spot.place.lamp;
@@ -529,14 +529,6 @@ export class Planet {
 		const shown = view.out > 0.2;
 		giant.o.visible = giant.pool.visible = shown;
 		(giant.pool.material as THREE.MeshBasicMaterial).opacity = ss(0.4, 0.8, view.out);
-		const f = ss(0.72, 0.98, view.out) * ss(7.6, 8, view.hour);
-		giant.lights.forEach((l, i) => {
-			const on = f * ss(i * 0.05, 0.5 + i * 0.05, f);
-			l.k = mix(l.k ?? 1, this.lit === i ? 1.7 : this.lit >= 0 ? 0.8 : 1, this.calm ? 1 : ease(8, dt));
-			l.visible = on > 0.01;
-			l.material.opacity = on;
-			l.scale.setScalar(3 * R * l.k * (this.calm ? 1 : 1 + 0.06 * Math.sin(this.time * 1.6 + i * 1.3)));
-		});
 		if (!shown) return;
 		giant.c.sunV.copy(this.from).transformDirection(this.camera.matrixWorldInverse);
 		giant.c.U.uSunC?.value.copy(this.sun.color).multiplyScalar(this.sun.intensity * 0.3);
@@ -553,12 +545,13 @@ export class Planet {
 		const path = between(shot(i, 'home', a), shot(i + 1, 'home', a), step);
 		const hour = Math.round(view.hour);
 		const inside = view.inside > 0 ? between(shot(hour, 'act', a), shot(hour, 'app', a), view.app) : path;
-		const S = (this.now = view.inside > 0 ? between(path, inside, view.inside) : path);
+		const S = view.inside > 0 ? between(path, inside, view.inside) : path;
 
-		const wide = (this.tall ? Math.max(147 / (0.8 * a), 294) : 188) * (R / 10);
-		let h = S.h * (wide / S.h) ** Math.max(0, view.out);
-		const w = clamp((h - S.h) / (wide - S.h));
-		const target = V3(mix(S.x, -HEAD.x * GIANT * 0.98, w), mix(R + S.y, (1.72 - HEAD.y) * GIANT, w), 0);
+		const logo = view.logo ?? logoAt(a);
+		const all = (3.76 * GIANT) / logo.h;
+		let h = S.h * (all / S.h) ** Math.max(0, view.out);
+		const w = clamp((h - S.h) / (all - S.h));
+		const target = V3(mix(S.x, -HEAD.x * GIANT, w), mix(R + S.y, (1.88 - HEAD.y) * GIANT, w), 0);
 		if (view.push > 0) {
 			// Closer to one thing without it moving on screen: the picture grows around it.
 			const spot = this.spots[wrap(hour)];
@@ -577,13 +570,20 @@ export class Planet {
 		c.lookAt(target);
 		c.updateProjectionMatrix();
 		const away = ss(0.2, 1, view.out);
-		const sx = mix(S.sx, this.tall ? 0.5 : 0.66, away);
-		const sy = mix(S.sy, this.tall ? 0.62 : 0.5, away);
+		const sx = mix(S.sx, logo.x, away);
+		const sy = mix(S.sy, logo.y, away);
 		const e = c.projectionMatrix.elements;
 		e[8] = -(2 * sx - 1);
 		e[9] = 2 * sy - 1;
 		c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
 		c.updateMatrixWorld();
+		if (view.aim > 0) {
+			// The thing it flies into drifts to the middle.
+			const [x, y] = this.source();
+			e[8] += (2 * x - 1) * view.aim;
+			e[9] += (1 - 2 * y) * view.aim;
+			c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+		}
 
 		// Where the land ends: the furthest point of the round ground the camera can see.
 		const L = Math.hypot(c.position.y, c.position.z);
