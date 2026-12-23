@@ -188,3 +188,5 @@ a { color: var(--gold-bright); text-underline-offset: 3px; }
 
 /* Controls that only work with scripts (html[data-js], set by the layout's head script). */
 html:not([data-js]) [data-needs-js] { display: none !important; }
+
+html[data-js] [data-no-js] { display: none !important; }
