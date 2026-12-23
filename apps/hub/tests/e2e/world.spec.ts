@@ -203,7 +203,7 @@ test('there is no loading screen: the page is readable before any 3D has been as
 	const order = await page.evaluate(() => {
 		const t = performance.getEntriesByType('resource');
 		const first = (re: RegExp) => Math.min(...t.filter((e) => re.test(e.name)).map((e) => e.startTime));
-		return { picture: first(/prologue-(wide|tall)/), planet: first(/\/run\./) };
+		return { picture: first(/prologue-(wide|tall|short)/), planet: first(/\/run\./) };
 	});
 	expect(order.picture).toBeLessThan(order.planet);
 });

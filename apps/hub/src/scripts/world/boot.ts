@@ -125,7 +125,8 @@ export function start(): void {
 	let told = -1;
 	let size = [0, 0];
 	const tell = (now: number, i: number, logo: { x: number; y: number; h: number } | null) => {
-		if (!teller || !live) return;
+		// Not measured before it can be seen.
+		if (!teller || !root.classList.contains('world-live')) return;
 		if (i < 0 || !asides[i]) moved = now;
 		if (now - moved < 700 || director.active) {
 			teller.classList.remove('on');

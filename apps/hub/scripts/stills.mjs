@@ -1,9 +1,9 @@
 /**
- * The still pictures the pages open on (src/stills/<scene>[-act]-<wide|tall>.<avif|webp>), taken from
+ * The still pictures the pages open on (src/stills/<scene>[-act]-<wide|tall|short>.<avif|webp>), taken from
  * the live planet on the real pages, so that it can take over from them without anything moving.
  *
  *   pnpm --filter @intently/hub-site run dev          (in another terminal)
- *   node apps/hub/scripts/stills.mjs [http://localhost:4321] [scene …]
+ *   node apps/hub/scripts/stills.mjs [http://localhost:4321] [scene | shape …]
  *
  * Run it after changing how a place looks (packages/planet) and commit the pictures: they need a real
  * graphics card, so the build doesn't make them.
@@ -18,7 +18,7 @@ const base = args[0]?.startsWith('http') ? args.shift() : 'http://localhost:4321
 const out = path.join(import.meta.dirname, '../src/stills');
 const HOURS = ['time', 'attention', 'health', 'wealth', 'relationships', 'self', 'faith'];
 /** The same shapes as STILL in packages/planet/src/shots.ts. */
-const SHAPES = { wide: { width: 1920, height: 1080, k: 1 }, tall: { width: 390, height: 844, k: 2 } };
+const SHAPES = { wide: { width: 1920, height: 1080, k: 1 }, tall: { width: 390, height: 844, k: 2 }, short: { width: 390, height: 664, k: 2 } };
 // The words are read over it, so nobody looks for detail in the picture: it may be small.
 const TYPES = { avif: { quality: 50, effort: 5 }, webp: { quality: 68, effort: 5 } };
 
@@ -53,8 +53,10 @@ async function take(name, shape) {
 	await page.close();
 }
 
-const names = (args.length ? args : ['prologue', ...HOURS, ...HOURS.map((h) => `${h}-act`)]);
-const jobs = names.flatMap((n) => Object.keys(SHAPES).map((s) => [n, s]));
+const only = (all) => { const some = args.filter((a) => all.includes(a)); return some.length ? some : all; };
+const names = only(['prologue', ...HOURS, ...HOURS.map((h) => `${h}-act`)]);
+const shapes = only(Object.keys(SHAPES));
+const jobs = names.flatMap((n) => shapes.map((s) => [n, s]));
 await Promise.all(Array.from({ length: 3 }, async () => {
 	for (let job = jobs.shift(); job; job = jobs.shift()) await take(...job);
 }));

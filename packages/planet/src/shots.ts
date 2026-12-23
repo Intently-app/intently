@@ -6,6 +6,7 @@
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const ramp = (a: number, b: number, x: number) => clamp((x - a) / (b - a));
 
 export interface Shot {
 	/** How much of the world is in the picture, top to bottom, at the creature (which is about 3 tall). */
@@ -25,7 +26,8 @@ type Own = Partial<Record<Beat, Partial<Shot>>>;
 const WIDE: Record<Beat, Shot> = {
 	home: { h: 12.6, x: 0, y: 1, sx: 0.62, sy: 0.64, tilt: 0.2 },
 	act: { h: 10.6, x: 1.6, y: 1.8, sx: 0.71, sy: 0.62, tilt: 0.17 },
-	app: { h: 9.6, x: 0.6, y: 1.5, sx: 0.5, sy: 0.7, tilt: 0.15 },
+	/** The creature stands between the words and the app's piece. */
+	app: { h: 10.4, x: 0, y: 1.5, sx: 0.505, sy: 0.72, tilt: 0.15 },
 };
 const TALL: Record<Beat, Shot> = {
 	home: { h: 19.6, x: 0.35, y: 1, sx: 0.5, sy: 0.86, tilt: 0.2 },
@@ -36,16 +38,22 @@ const TALL: Record<Beat, Shot> = {
 const OWN: { wide: Own; tall: Own }[] = [
 	{ wide: { home: { h: 12.2 } }, tall: {} },
 	{ wide: { act: { y: 2.3, h: 11.6 } }, tall: {} },
-	{ wide: { home: { h: 13 }, act: { y: 2.4, h: 12.2 }, app: { h: 10 } }, tall: {} },
-	{ wide: { act: { x: 1.7, y: 2.6, h: 11.8 }, app: { x: 1.4, y: 3.2, h: 10.4, sy: 0.62 } }, tall: { home: { x: 1.5 }, act: { x: 1.5 }, app: { x: 0.8, y: 2 } } },
-	{ wide: { home: { h: 13, tilt: 0.25 }, act: { x: 2, y: 1.8, h: 11.4, tilt: 0.25 }, app: { x: 0.8, sy: 0.66, tilt: 0.22 } }, tall: { home: { x: 0.8 }, act: { x: 1 } } },
-	{ wide: { home: { tilt: 0.24 }, act: { x: 1.9, y: 1.9, h: 11.2, tilt: 0.24 }, app: { x: 0.9, h: 9.8 } }, tall: {} },
+	{ wide: { home: { h: 13 }, act: { y: 2.4, h: 12.2 }, app: { h: 10.6 } }, tall: {} },
+	{ wide: { act: { x: 1.7, y: 2.6, h: 11.8 }, app: { x: 0.1, y: 3.2, h: 11, sy: 0.62 } }, tall: { home: { x: 1.5 }, act: { x: 1.5 }, app: { x: 0.8, y: 2 } } },
+	{ wide: { home: { h: 13, tilt: 0.25 }, act: { x: 2, y: 1.8, h: 11.4, tilt: 0.25 }, app: { sy: 0.68, tilt: 0.22 } }, tall: { home: { x: 0.8 }, act: { x: 1 } } },
+	{ wide: { home: { tilt: 0.24 }, act: { x: 1.9, y: 1.9, h: 11.2, tilt: 0.24 }, app: { h: 10.6 } }, tall: {} },
 	{ wide: { act: { x: 1.7, y: 2.2, h: 10.8 } }, tall: {} },
-	{ wide: { home: { h: 11.8 }, act: { x: 1.9, y: 1.5, h: 9.8 }, app: { h: 9 } }, tall: {} },
+	{ wide: { home: { h: 11.8 }, act: { x: 1.9, y: 1.5, h: 9.8 }, app: { h: 9.8 } }, tall: {} },
 ];
 
 /** On a wide screen the words have the left side; on a tall one they have the top. */
 export const isTall = (aspect: number) => aspect < 0.9;
+
+/**
+ * 0 … 1 for a phone with its browser's bars showing (about 390 × 664): the words fill most of it, so
+ * everything stands lower and further away.
+ */
+const short = (aspect: number) => ramp(0.47, 0.5, aspect) * (1 - ramp(0.6, 0.7, aspect));
 
 export function shot(hour: number, beat: Beat, aspect: number): Shot {
 	const own = OWN[((hour % 8) + 8) % 8];
@@ -57,7 +65,7 @@ export function shot(hour: number, beat: Beat, aspect: number): Shot {
 	}
 	const s = { ...TALL[beat], ...own.tall[beat] };
 	// The width is what is scarce on a phone: always the same share of the place across it.
-	return { ...s, h: s.h * clamp(0.462 / aspect, 0.72, 1.06) };
+	return { ...s, h: s.h * mix(clamp(0.462 / aspect, 0.72, 1.06), 1.18, short(aspect)), sy: s.sy + 0.06 * short(aspect) * (beat === 'app' ? 0 : 1) };
 }
 
 export function between(a: Shot, b: Shot, t: number): Shot {
@@ -66,12 +74,16 @@ export function between(a: Shot, b: Shot, t: number): Shot {
 }
 
 /** The shape of the still pictures (scripts/stills.mjs), width over height. */
-export const STILL = { wide: 16 / 9, tall: 390 / 844 };
+export const STILL = { wide: 16 / 9, tall: 390 / 844, short: 390 / 664 };
+export type Shape = keyof typeof STILL;
+
+/** Which picture a window gets; the same lines are drawn in Still.astro. */
+export const stillFor = (aspect: number): Shape => (!isTall(aspect) ? 'wide' : aspect >= 0.485 && aspect <= 0.65 ? 'short' : 'tall');
 
 /** `object-position` for a still, so that whatever is cropped, the place stays where the live view has it. */
-export function stillAt(hour: number, beat: Beat): { wide: string; tall: string } {
+export function stillAt(hour: number, beat: Beat): Record<Shape, string> {
 	const at = (s: Shot) => `${+(s.sx * 100).toFixed(1)}% ${+(s.sy * 100).toFixed(1)}%`;
-	return { wide: at(shot(hour, beat, STILL.wide)), tall: at(shot(hour, beat, STILL.tall)) };
+	return { wide: at(shot(hour, beat, STILL.wide)), tall: at(shot(hour, beat, STILL.tall)), short: at(shot(hour, beat, STILL.short)) };
 }
 
 /** Where the logo stands on screen when the planet is its dot: its middle, and its height as a share of the screen's. */
@@ -80,4 +92,4 @@ export interface LogoAt {
 	y: number;
 	h: number;
 }
-export const logoAt = (aspect: number): LogoAt => (isTall(aspect) ? { x: 0.5, y: 0.745, h: 0.33 * clamp(aspect / 0.462, 0.9, 1.5) } : { x: 0.72, y: 0.52, h: 0.62 * clamp(aspect / 1.5, 0.6, 1) });
+export const logoAt = (aspect: number): LogoAt => (isTall(aspect) ? { x: 0.5, y: mix(0.745, 0.84, short(aspect)), h: mix(0.33 * clamp(aspect / 0.462, 0.9, 1.5), 0.26, short(aspect)) } : { x: 0.72, y: 0.52, h: 0.62 * clamp(aspect / 1.5, 0.6, 1) });

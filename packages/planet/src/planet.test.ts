@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { ARC, from, ground, R, STEP } from './ground.ts';
-import { between, shot, stillAt } from './shots.ts';
+import { STILL, between, shot, stillAt, stillFor } from './shots.ts';
 import { decodeMesh, decodeVolume } from './shapes.ts';
 
 test('one place at a time: the hours on either side are outside the picture', () => {
@@ -50,6 +50,25 @@ const shape = async (name: string) => {
 	const b = gunzipSync(await readFile(new URL(`./shapes/${name}.bin`, import.meta.url)));
 	return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
 };
+
+test('the live view takes over from the picture without a jump, on the phones people have', () => {
+	// Safari with and without its bars, Chrome on Android, an app's own web view, a small phone; a laptop and a big screen.
+	for (const [w, h] of [[390, 664], [390, 745], [412, 732], [412, 788], [390, 844], [360, 640], [1440, 900], [1920, 1080]]) {
+		const aspect = w / h;
+		const shape = stillFor(aspect);
+		for (let hour = 0; hour < 8; hour++) {
+			for (const beat of ['home', 'act'] as const) {
+				const live = shot(hour, beat, aspect);
+				const still = shot(hour, beat, STILL[shape]);
+				// The picture covers the window: how large one step of the world is in it, against the live view.
+				const size = Math.max(aspect / STILL[shape], 1) / still.h / (1 / live.h);
+				const where = `${beat} ${hour} at ${w}x${h} (${shape})`;
+				assert.ok(Math.abs(size - 1) < 0.08, `${where}: the picture is ${size.toFixed(2)} times the live size`);
+				assert.ok(Math.abs(live.sx - still.sx) < 0.03 && Math.abs(live.sy - still.sy) < 0.03, `${where}: the place moves`);
+			}
+		}
+	}
+});
 
 test('every creature unpacks to a whole body, the size of the logo', async () => {
 	for (const name of ['mark', 'niya', 'gulp', 'hati', 'peek', 'hush', 'duar']) {

@@ -41,7 +41,7 @@ for (const [path, first] of [['/', 90_000], ['/time/', 60_000], ['/attention/', 
 
 test('with the planet live, pictures further down are never downloaded', async ({ page }) => {
 	const pictures: string[] = [];
-	page.on('request', (r) => /-(wide|tall)\.[^/]+\.(avif|webp)$/.test(r.url()) && pictures.push(r.url()));
+	page.on('request', (r) => /-(wide|tall|short)\.[^/]+\.(avif|webp)$/.test(r.url()) && pictures.push(r.url()));
 	await page.goto('/');
 	expect(await waitForWorld(page)).toBe(true);
 	await page.waitForTimeout(1000);

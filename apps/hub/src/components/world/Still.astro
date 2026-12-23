@@ -1,4 +1,6 @@
 ---
+import type { Shape } from '@intently/planet/shots';
+
 /**
  * A still picture of one place on the planet (src/stills, taken from the live planet itself by
  * scripts/stills.mjs). It is what the page opens on, and all there is for visitors who asked for less
@@ -10,7 +12,7 @@
 interface Props {
 	/** `<scene>` on the path, `<scene>-act` inside the hour. */
 	name: string;
-	at: { wide: string; tall: string };
+	at: Record<Shape, string>;
 	/** The first picture on a page loads at once; the rest wait until they're near. */
 	eager?: boolean;
 	class?: string;
@@ -18,13 +20,16 @@ interface Props {
 
 const files = import.meta.glob<string>('/src/stills/*.{avif,webp}', { eager: true, query: '?url&no-inline', import: 'default' });
 const { name, at, eager = false, class: className } = Astro.props;
-const url = (shape: 'wide' | 'tall', type: 'avif' | 'webp') => files[`/src/stills/${name}-${shape}.${type}`];
-// The same line as isTall() in packages/planet/src/shots.ts.
+const url = (shape: Shape, type: 'avif' | 'webp') => files[`/src/stills/${name}-${shape}.${type}`];
+// The same lines as stillFor() in packages/planet/src/shots.ts.
+const SHORT = '(min-aspect-ratio: 485/1000) and (max-aspect-ratio: 65/100)';
 const TALL = '(max-aspect-ratio: 9/10)';
 ---
 
 {url('wide', 'webp') && (
-	<picture class:list={['still', className]} aria-hidden="true" style={`--wide:${at.wide};--tall:${at.tall}`}>
+	<picture class:list={['still', className]} aria-hidden="true" style={`--wide:${at.wide};--tall:${at.tall};--short:${at.short}`}>
+		<source media={SHORT} type="image/avif" srcset={url('short', 'avif')} width="780" height="1328" />
+		<source media={SHORT} srcset={url('short', 'webp')} width="780" height="1328" />
 		<source media={TALL} type="image/avif" srcset={url('tall', 'avif')} width="780" height="1688" />
 		<source media={TALL} srcset={url('tall', 'webp')} width="780" height="1688" />
 		<source type="image/avif" srcset={url('wide', 'avif')} />
@@ -47,5 +52,9 @@ const TALL = '(max-aspect-ratio: 9/10)';
 
 	@media (max-aspect-ratio: 9/10) {
 		img { object-position: var(--tall); }
+	}
+
+	@media (min-aspect-ratio: 485/1000) and (max-aspect-ratio: 65/100) {
+		img { object-position: var(--short); }
 	}
 </style>

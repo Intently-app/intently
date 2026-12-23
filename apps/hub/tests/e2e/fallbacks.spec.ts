@@ -5,9 +5,10 @@
 import { test, expect, type Page } from '@playwright/test';
 import { SCENES } from '@intently/day/world/scenes';
 import { CHAPTERS } from '../../src/data/chapters.ts';
+import { stillFor } from '@intently/planet/shots';
 import { collectErrors, expectNoHorizontalScroll, isMobile, keepLive, noAnalytics, scrollToScene, wordsOpacity } from './helpers.ts';
 
-async function expectStaticDay(page: Page, tall: boolean) {
+async function expectStaticDay(page: Page) {
 	await expect(page.locator('canvas.world')).toHaveCount(0);
 	await expect(page.locator('html')).not.toHaveClass(/world-live/);
 	for (const s of SCENES) {
@@ -20,7 +21,8 @@ async function expectStaticDay(page: Page, tall: boolean) {
 		await expect(img).toBeVisible();
 		await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { message: `${s.id} picture loads` }).toBe(true);
 		const src = await img.evaluate((i: HTMLImageElement) => i.currentSrc);
-		expect(src, `${s.id} picks the ${tall ? 'tall' : 'wide'} picture`).toMatch(tall ? /-tall\.[\w-]+\.(avif|webp)$/ : /-wide\.[\w-]+\.(avif|webp)$/);
+		const { width, height } = page.viewportSize()!;
+		expect(src, `${s.id} picks the picture for this window`).toContain(`-${stillFor(width / height)}.`);
 	}
 }
 
@@ -35,7 +37,7 @@ for (const [what, file] of [['the walk', 'boot'], ['a part of the walk', 'shots'
 		await page.goto('/');
 		await expect(page.locator('html')).not.toHaveClass(/\bwalk\b/, { timeout: 4000 });
 		test.skip(cut === 0, 'this browser never asks for it');
-		await expectStaticDay(page, await page.evaluate(() => innerWidth / innerHeight <= 0.9));
+		await expectStaticDay(page);
 		expect(errors).toEqual([]);
 	});
 }
@@ -64,7 +66,7 @@ test('reduced motion: the static day, every picture and every word', async ({ pa
 	await page.goto('/');
 	const tall = await page.evaluate(() => innerWidth / innerHeight <= 0.9);
 	expect(tall, 'phones and portrait tablets get the tall compositions').toBe(isMobile(info));
-	await expectStaticDay(page, tall);
+	await expectStaticDay(page);
 	await expectNoHorizontalScroll(page);
 	expect(errors).toEqual([]);
 });
@@ -74,7 +76,7 @@ test('?world=static keeps the static day even when motion is fine', async ({ pag
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await page.goto('/?world=static');
 	await page.waitForTimeout(1500);
-	await expectStaticDay(page, await page.evaluate(() => innerWidth / innerHeight <= 0.9));
+	await expectStaticDay(page);
 });
 
 test('without WebGL2 the page falls back quietly', async ({ page }) => {
@@ -90,7 +92,7 @@ test('without WebGL2 the page falls back quietly', async ({ page }) => {
 	const errors = collectErrors(page);
 	await page.goto('/');
 	await page.waitForTimeout(1500);
-	await expectStaticDay(page, await page.evaluate(() => innerWidth / innerHeight <= 0.9));
+	await expectStaticDay(page);
 	expect(errors).toEqual([]);
 });
 
