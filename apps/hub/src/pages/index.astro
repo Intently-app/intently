@@ -29,7 +29,11 @@ const groundAbove = [SKY.night, ...CHAPTERS.map((c) => SKY[c.sky])].map((s) => s
 
 	<script>
 		// The live world (src/scripts/world) replaces the static landscapes where it can run.
-		import('../scripts/world/boot.ts').then((m) => m.start());
+		// If its script never arrives (a dropped connection), they come back at once.
+		import('../scripts/world/boot.ts').then((m) => m.start()).catch((e) => {
+			document.documentElement.classList.remove('world-pending');
+			console.warn('The live world did not load, so the landscapes stay still:', e);
+		});
 	</script>
 </Base>
 

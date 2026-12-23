@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
-import sitemap from "@astrojs/sitemap";
+import sitemap, { ChangeFreqEnum } from "@astrojs/sitemap";
 
 import cloudflare from "@astrojs/cloudflare";
 import slashRedirects from "./scripts/slash-redirects.mjs";
@@ -21,6 +21,7 @@ const postDates = Object.fromEntries(
 		.filter((f) => /\.mdx?$/.test(f))
 		.map((f) => {
 			const fm = readFileSync(new URL(f, blogDir), "utf8").split("---")[1] ?? "";
+			/** @param {string} key */
 			const date = (key) => fm.match(new RegExp(`^${key}:\\s*['"]?([0-9-]+)`, "m"))?.[1];
 			return [f.replace(/\.mdx?$/, ""), date("updatedDate") ?? date("pubDate")];
 		})
@@ -35,7 +36,6 @@ export default defineConfig({
 	site: "https://respite.liveintently.app",
 	image: {
 		domains: ["respite.liveintently.app"],
-		formats: ["avif", "webp"],
 		service: {
 			entrypoint: "astro/assets/services/sharp",
 		},
@@ -45,7 +45,7 @@ export default defineConfig({
 		slashRedirects(),
 		reportCards(),
 		sitemap({
-			changefreq: 'weekly',
+			changefreq: ChangeFreqEnum.WEEKLY,
 			priority: 0.7,
 			// Noindex pages (account deletion, shared calculator results) and the 404 page don't belong in the sitemap.
 			filter: (page) => !/\/(delete-account|404|screen-time-calculator\/(r|back))(\/|$)/.test(new URL(page).pathname),
@@ -55,7 +55,7 @@ export default defineConfig({
 				// Higher priority for important pages
 				if (item.url === 'https://respite.liveintently.app/') {
 					item.priority = 1.0;
-					item.changefreq = 'daily';
+					item.changefreq = ChangeFreqEnum.DAILY;
 				} else if (
 					item.url.includes('/features') ||
 					item.url.includes('/download') ||
@@ -63,17 +63,17 @@ export default defineConfig({
 					item.url.includes('/compare')
 				) {
 					item.priority = 0.9;
-					item.changefreq = 'weekly';
+					item.changefreq = ChangeFreqEnum.WEEKLY;
 				} else if (item.url.includes('/blog/') || item.url.includes('/block/')) {
 					item.priority = 0.8;
-					item.changefreq = 'weekly';
+					item.changefreq = ChangeFreqEnum.WEEKLY;
 				} else if (
 					item.url.includes('/privacy') ||
 					item.url.includes('/terms') ||
 					item.url.includes('/about')
 				) {
 					item.priority = 0.7;
-					item.changefreq = 'monthly';
+					item.changefreq = ChangeFreqEnum.MONTHLY;
 				}
 				return item;
 			},

@@ -57,8 +57,8 @@ skip without them.
 Node 26 LTS (`.nvmrc`) and pnpm (the version in `package.json` `packageManager`; `npm install` is refused).
 pnpm only runs the install scripts approved in `allowBuilds` in `pnpm-workspace.yaml`; workerd, esbuild
 and sharp need theirs to fetch native binaries. `node_modules` uses npm's hoisted layout (`nodeLinker:
-hoisted`), and `.pnpmfile.cjs` keeps three Astro plugins on the Astro 5 they loaded under npm (hub and pawse
-still use them; respite is on the versions made for Astro 7).
+hoisted`). Every site is on the same Astro and the same versions of its plugins: raise them together, so that
+only one Astro is installed.
 
 ## Deploys (GitHub Actions)
 

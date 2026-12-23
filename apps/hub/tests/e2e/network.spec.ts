@@ -1,6 +1,6 @@
 /** What the pages ask the network for, beyond themselves: Google Analytics on the real site only, and no preloads that Cloudflare would refuse. */
 import { test, expect, type Page } from '@playwright/test';
-import { skipSplash } from './helpers.ts';
+import { keepLive, skipSplash, waitForWorld } from './helpers.ts';
 
 const GOOGLE = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com/;
 
@@ -43,14 +43,17 @@ test('pages bring their own, empty, speculation rules, so Cloudflare adds none',
 test('reaching for a door and going through it asks for the hour once', async ({ page }) => {
 	const asked: string[] = [];
 	page.on('request', (r) => new URL(r.url()).pathname === '/time/' && asked.push(r.resourceType()));
-	await page.goto('/?world=static');
+	await keepLive(page);
+	await page.goto('/');
+	test.skip(!(await waitForWorld(page)), 'no WebGL2 in this browser');
 	const door = page.locator('a[data-step-inside="time"]').first();
 	await door.scrollIntoViewIfNeeded();
 	await door.focus();
 	await door.dispatchEvent('pointerover', { bubbles: true });
 	await page.waitForTimeout(300);
 	expect(asked).toEqual([]);
+	await expect(page.locator('link[rel="prefetch"]')).toHaveCount(0);
 	await door.click();
-	await page.waitForURL('**/time/');
+	await page.waitForURL('**/time/', { timeout: 30_000 });
 	expect(asked).toEqual(['document']);
 });

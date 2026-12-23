@@ -20,9 +20,8 @@
 			"message": "No source file over 500 lines, and no file already over it may be added to the list. Split it: move markup into src/components/, logic into src/lib/, data into src/data/."
 		},
 		"astro-check": {
-			"count": 25,
+			"count": 19,
 			"files": [
-				"astro.config.mjs",
 				"src/components/Header.astro",
 				"src/pages/blog/index.astro",
 				"src/pages/delete-account.astro",
