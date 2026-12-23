@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { diveTarget, type ClickLike } from './links.ts';
+import { APPS } from '@intently/registry';
+import { ARRIVAL_APPS, diveTarget, type ClickLike } from './links.ts';
 
 const click: ClickLike = { button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, defaultPrevented: false };
 const link = (href: string, target = '', attrs: string[] = []) => ({ href, target, hasAttribute: (n: string) => attrs.includes(n) });
@@ -29,6 +30,7 @@ test('new windows, downloads, deep links and other sites never dive', () => {
 });
 
 test('every app dives, unless it is left out of the arrival set', () => {
-	assert.equal(diveTarget(click, link('https://loop.liveintently.app')), 'loop');
+	assert.deepEqual([...ARRIVAL_APPS].sort(), ['hisab', 'loop', 'mirror', 'paceshift', 'qiraat', 'respite', 'twohearts']);
+	for (const a of APPS) assert.equal(diveTarget(click, link(`https://${a.host}`)), a.id);
 	assert.equal(diveTarget(click, link('https://loop.liveintently.app'), new Set(['respite'])), null);
 });

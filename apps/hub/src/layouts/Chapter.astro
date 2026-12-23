@@ -62,10 +62,17 @@ const hour = CHAPTERS.indexOf(c) + 1;
 		<script is:inline>
 			// One pinned screen, most likely: lay it out that way from the first paint. scripts/world/hour.ts
 			// measures and decides; without it, or with reduced motion, the parts follow each other.
+			var root = document.documentElement;
 			if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-				document.documentElement.classList.add('stage-pending');
+				root.classList.add('stage-pending');
 				// If the script never comes (a dropped connection), so do they.
-				addEventListener('load', function () { setTimeout(function () { document.documentElement.classList.remove('stage-pending'); }, 4000); });
+				addEventListener('load', function () { setTimeout(function () { root.classList.remove('stage-pending'); }, 4000); });
+			}
+			// Back from the app's site: its colour stays until the scene is there to fly out of it (bridge.ts),
+			// or for a second; then it fades.
+			if (root.classList.contains('returning') && (window.__intentlyFrom || history.state && history.state.dive)) {
+				root.classList.add('flying-home');
+				setTimeout(function () { root.classList.remove('flying-home'); }, 1000);
 			}
 		</script>
 		<section class="stage" data-stage-section data-sky={c.sky}>
@@ -205,6 +212,9 @@ const hour = CHAPTERS.indexOf(c) + 1;
 	.land { transition: opacity 500ms ease; }
 
 	:global(html.hero-live) .land { opacity: 0; }
+
+	/* A flight that starts with the scene's first frame (the way back) is not seen through the picture. */
+	:global(html.leaving) .land { transition: none; }
 
 	/* The last frame of the home page's flight, until the same scene is alive here (scripts/world/into.ts). */
 	.carried {

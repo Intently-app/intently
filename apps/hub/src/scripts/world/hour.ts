@@ -113,7 +113,8 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 			still();
 			return null;
 		}
-		await afterFirstPaint(!!window.__intentlyInto);
+		// Stepped inside, or back from the app: the scene is carrying on from what is on screen.
+		await afterFirstPaint(!!window.__intentlyInto || root.classList.contains('flying-home'));
 		ahead(SCENES.findIndex((s) => s.id === id));
 		const { startHero } = await import('@intently/planet/hero');
 		return startHero({
@@ -155,11 +156,23 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		requestAnimationFrame(waiting);
 	};
 	requestAnimationFrame(waiting);
+	let hero: Hero | null = null;
 	void alive()
 		.catch((e: unknown) => {
 			console.warn('[world] the scene stays still:', e);
 			still();
 			return null;
 		})
-		.then((hero) => attachBridge(id, () => (hero && stage.pinned && root.classList.contains('hero-live') && stage.turn > 0.5 ? hero : null)));
+		.then((h) => (hero = h));
+	// The flights into the app and back only make sense in the scene while it can be seen.
+	const coming = () => {
+		if (!stage.pinned || root.classList.contains('stage-off')) return false;
+		const { top, bottom } = view.getBoundingClientRect();
+		return top < innerHeight / 2 && bottom > innerHeight / 2;
+	};
+	attachBridge(id, {
+		coming,
+		hero: () => (coming() && root.classList.contains('hero-live') && stage.turn > 0.5 ? hero : null),
+		turn: () => stage.go('app', 0),
+	});
 }

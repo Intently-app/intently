@@ -5,11 +5,8 @@
  */
 import { APPS } from '@intently/registry';
 
-/**
- * Apps whose sites can finish the flight: Respite and Hisab with worlds of their own, the rest with
- * the shared mist (packages/ui AppLayout). An app missing here gets a plain navigation.
- */
-export const ARRIVAL_APPS: ReadonlySet<string> = new Set(APPS.map((a) => a.id));
+/** Apps whose sites can finish the flight (the registry's `arrival`). An app without one gets a plain navigation. */
+export const ARRIVAL_APPS: ReadonlySet<string> = new Set(APPS.filter((a) => a.arrival).map((a) => a.id));
 
 export interface ClickLike {
 	button: number;

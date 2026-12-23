@@ -24,6 +24,7 @@ import type { View } from '@intently/planet/planet';
 import { diveAt, returnAt } from './dive.ts';
 import { arrivalColor } from '@intently/world/arrival-color';
 import { INTO_MS, leaveFrame, OUT_MS, snapshot } from './into.ts';
+import { onceSeen } from './when.ts';
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const colorOf = (app: string): Rgb => hexToRgb(arrivalColor(appOf(app)));
@@ -311,7 +312,7 @@ export class DiveDirector {
 			this.done();
 			return;
 		}
-		this.flight = { kind: 'return', app: r.app, ch: r.ch, tier, t0: 0, u: null, focus: r.at?.focus };
+		this.flight = { kind: 'return', app: r.app, ch: r.ch, tier, t0: 0, u: null, focus: r.at?.focus ?? `a[data-step-inside="${r.ch}"]` };
 		this.hooks.begin();
 		this.waitNoLonger();
 	}
@@ -348,9 +349,9 @@ export class DiveDirector {
 		history.replaceState(rememberDive(history.state, { app: f.app, ch: f.ch, y: scrollY, u: f.u ?? this.hooks.u(), focus: f.focus }), '');
 		location.assign(f.url!);
 		// If the app's page never comes (offline, blocked), give the hub back.
-		setTimeout(() => {
-			if (this.flight === f && document.visibilityState === 'visible') this.cancel();
-		}, 6000);
+		setTimeout(() => onceSeen(() => {
+			if (this.flight === f) this.cancel();
+		}), 6000);
 	}
 
 	private done(focus?: string): void {

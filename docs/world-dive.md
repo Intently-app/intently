@@ -165,6 +165,9 @@ The hub writes `{app, chapter, scroll, u}` into its own history entry before it 
 bfcache restore) flies out of the app's colour to that spot. An app's links to Intently gain
 `#from=<app>.<chapter>` at click time and land on that hour, on the home page or on the hour's own page.
 
+An hour's page does the same with its own scene (`apps/hub/src/scripts/world/bridge.ts`, `leave.ts`): the app's
+colour stays over the page until the scene draws it, for a second at most, and then opens up.
+
 Respite, Hisab and Qira'at show whoever came from the hub a small "Back to the Intently day" (`WayBack.astro`),
 and name their hour in the footer for everyone. The four sites that open in their hour name it above the
 title and end with the whole day.
@@ -190,6 +193,8 @@ just navigate, and so does a page that takes too long to first paint.
 - `world.spec.ts` checks the walk, turning the planet by hand, and that hours arrive one ahead;
   `performance.spec.ts` what is fetched when, and that nothing moves while the page loads; `fallbacks.spec.ts`
   the page without the planet, WebGL or JavaScript.
+- `leaving.spec.ts` checks the same from an hour's page: the announcement, Esc, skipping, the way back frame by
+  frame, and that a click is counted once. `transitions.spec.ts` walks the hub's pages and checks the names.
 - `journey.spec.ts` checks the one door, the step inside and back, and the stage; `interactives.spec.ts` the
   acts and the pieces; `sites.spec.ts` the app sites that open in their hour, and the ways back.
 - Headless browsers draw the world in software at a few frames a second, so the specs set
@@ -206,7 +211,9 @@ just navigate, and so does a page that takes too long to first paint.
   something is said.
 - Only plain primary clicks on an app's root link dive (`links.ts`); modified clicks, new tabs and
   downloads are the browser's.
-- Any click, key or wheel input skips ahead; Esc cancels the hub's flight before it navigates.
+- Any click, key or wheel input skips ahead; Esc cancels the hub's flight before it navigates. Every flight
+  is announced ("Opening Loop…"), and whichever way it ends on the hub, the keyboard is back on the link it
+  began with. This holds on the home page (`dive-ui.ts`) and on the hours' pages (`leave.ts`).
 - One three.js version across the repo (`tools/check-three.mjs`, run by the hub's `check`).
 
 ## To settle before launch (Phase 0 spikes)
