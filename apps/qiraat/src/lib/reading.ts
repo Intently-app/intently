@@ -1,3 +1,8 @@
+import tokens from '../data/tokens.json';
+
+/** The top of the sky: the colour of the browser's own bar. */
+const SKY = tokens['sky-top'];
+
 /** The visitor's text size and theme: kept in localStorage, applied to <html>. */
 export interface Reading {
 	size: string;
@@ -44,10 +49,10 @@ export function applyReading(change: Partial<Reading>): void {
 	const dawn = now.theme === 'dawn' || (now.theme === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
 	root.dataset.theme = dawn ? 'dawn' : 'night';
 	root.style.setProperty('--read', now.size);
-	document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dawn ? '#f7edd9' : '#0a1036');
+	document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dawn ? SKY.dawn : SKY.night);
 	window.dispatchEvent(new Event('reading-change'));
 }
 
 /** Runs in <head> before the first paint, so there is no flash. Also notes the phone's own store,
  * and that scripts run: [data-needs-js] controls stay hidden without them (styles/qiraat.css). */
-export const HEAD_SCRIPT = `(function(){var r=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('${KEYS.theme}'),s=g('${KEYS.size}'),u=navigator.userAgent,d=t==='dawn'||(t!=='night'&&matchMedia('(prefers-color-scheme: light)').matches);r.dataset.js='';r.dataset.theme=d?'dawn':'night';if(${JSON.stringify(SIZES)}.indexOf(s)>=0)r.style.setProperty('--read',s);var m=document.querySelector('meta[name="theme-color"]');if(m&&d)m.content='#f7edd9';if(/iPhone|iPad|iPod/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1))r.dataset.os='ios';else if(/Android/.test(u))r.dataset.os='android'})()`;
+export const HEAD_SCRIPT = `(function(){var r=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('${KEYS.theme}'),s=g('${KEYS.size}'),u=navigator.userAgent,d=t==='dawn'||(t!=='night'&&matchMedia('(prefers-color-scheme: light)').matches);r.dataset.js='';r.dataset.theme=d?'dawn':'night';if(${JSON.stringify(SIZES)}.indexOf(s)>=0)r.style.setProperty('--read',s);var m=document.querySelector('meta[name="theme-color"]');if(m&&d)m.content='${SKY.dawn}';if(/iPhone|iPad|iPod/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1))r.dataset.os='ios';else if(/Android/.test(u))r.dataset.os='android'})()`;

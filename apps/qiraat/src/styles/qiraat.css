@@ -10,63 +10,38 @@
 	--font-display: 'Fraunces Variable', Georgia, serif;
 	--font-ui: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--font-arabic: 'Amiri Quran', 'Amiri', 'Scheherazade New', serif;
-	--on-gold: #1a1405;
-	--button: linear-gradient(180deg, #f2d08a, #e3bc6a);
 }
 
-/* Night, and any part that stays night in both themes (the home page's sky: class "night"). */
+/*
+ * What only the web has; everything else is the app's, in tokens.css. The app has no hover, page
+ * background, footer or outlined text field, and its sky is drawn, not a gradient of three stops.
+ */
 :root, .night {
-	--sky-top: #0a1036;
+	--button: linear-gradient(180deg, var(--button-top), var(--button-bottom));
+	--header: color-mix(in srgb, var(--sky-top) 90%, transparent);
+	--accent: var(--gold);
+	--focus: var(--gold-bright);
 	--sky-mid: #0b1a35;
-	--sky-bottom: #07251f;
 	--sky-glow: rgba(91, 107, 224, 0.16);
 	--bg: #0a1330;
-	--surface: rgba(255, 255, 255, 0.06);
 	--surface-hover: rgba(255, 255, 255, 0.1);
-	--surface-strong: rgba(18, 26, 51, 0.94);
 	--panel: #141d3f;
-	--header: rgba(10, 16, 54, 0.88);
 	--footer: rgba(4, 12, 14, 0.35);
-	--text: #f4ecdd;
-	--text-2: #c6bfb1;
-	--text-3: #a8a293;
-	--line: rgba(255, 255, 255, 0.12);
 	--control: rgba(255, 255, 255, 0.42);
 	--edge: rgba(242, 208, 138, 0.45);
-	--gold: #e3bc6a;
-	--gold-bright: #f2d08a;
-	--gold-wash: rgba(227, 188, 106, 0.14);
-	--accent: #e3bc6a;
-	--focus: #f2d08a;
-	--arabic: #f7eedb;
 	color-scheme: dark;
 }
 
-/* Dawn: the app's other sky, first light on parchment. Gold as text is darkened to stay readable. */
+/* Dawn: the app's other sky, first light on parchment. */
 :root[data-theme='dawn'] {
-	--sky-top: #f7edd9;
-	--sky-mid: #f5ead6;
-	--sky-bottom: #ece7d6;
+	--sky-mid: #eee2cd;
 	--sky-glow: rgba(233, 172, 110, 0.28);
-	--bg: #f7edd9;
-	--surface: rgba(255, 253, 246, 0.72);
+	--bg: var(--sky-top);
 	--surface-hover: rgba(122, 84, 16, 0.12);
-	--surface-strong: #fffaf0;
-	--panel: #fffaf0;
-	--header: rgba(249, 241, 225, 0.93);
+	--panel: var(--surface);
 	--footer: rgba(122, 84, 16, 0.07);
-	--text: #2b2314;
-	--text-2: #574b36;
-	--text-3: #665a44;
-	--line: rgba(74, 52, 14, 0.18);
-	--control: rgba(74, 52, 14, 0.58);
+	--control: rgba(74, 52, 14, 0.66);
 	--edge: rgba(122, 84, 16, 0.5);
-	--gold: #7a5410;
-	--gold-bright: #6b4809;
-	--gold-wash: rgba(176, 124, 30, 0.16);
-	--accent: #7a5410;
-	--focus: #6b4809;
-	--arabic: #2b1d05;
 	color-scheme: light;
 }
 
