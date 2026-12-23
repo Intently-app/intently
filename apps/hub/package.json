@@ -21,6 +21,7 @@
 		"@fontsource/amiri-quran": "^5.3.0",
 		"@intently/day": "workspace:*",
 		"@intently/legal": "workspace:*",
+		"@intently/planet": "workspace:*",
 		"@intently/registry": "workspace:*",
 		"@intently/ui": "workspace:*",
 		"@intently/world": "workspace:*",

@@ -1,0 +1,20 @@
+{
+	"name": "@intently/planet",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "The Intently planet: one day as one small world in three.js, its seven places and the creatures the logo becomes",
+	"exports": {
+		"./*": "./src/*.ts"
+	},
+	"scripts": {
+		"test": "node --test 'src/**/*.test.ts'"
+	},
+	"dependencies": {
+		"@intently/day": "workspace:*",
+		"three": "0.187.0"
+	},
+	"devDependencies": {
+		"@types/three": "^0.187.0"
+	}
+}

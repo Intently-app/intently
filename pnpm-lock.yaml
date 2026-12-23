@@ -245,6 +245,9 @@ importers:
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
+      '@intently/planet':
+        specifier: workspace:*
+        version: link:../../packages/planet
       '@intently/registry':
         specifier: workspace:*
         version: link:../../packages/registry
@@ -641,6 +644,19 @@ importers:
       '@intently/registry':
         specifier: workspace:*
         version: link:../registry
+
+  packages/planet:
+    dependencies:
+      '@intently/day':
+        specifier: workspace:*
+        version: link:../day
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
 
   packages/registry: {}
 

@@ -1,0 +1,60 @@
+/** Where the camera stands at each hour: on the path (the home page), at the act and at the app (the hour's page). */
+import { clamp, mix } from './math.ts';
+
+export interface Shot {
+	/** How much of the world is in the picture, top to bottom, at the creature (which is about 3 tall). */
+	h: number;
+	/** What it looks at, from the creature's feet: along the path, and up. */
+	x: number;
+	y: number;
+	/** Where on screen that is, 0 … 1 across and down. */
+	sx: number;
+	sy: number;
+	/** How far it looks down, in radians. */
+	tilt: number;
+}
+export type Beat = 'home' | 'act' | 'app';
+type Own = Partial<Record<Beat, Partial<Shot>>>;
+
+const WIDE: Record<Beat, Shot> = {
+	home: { h: 12.6, x: 0, y: 1, sx: 0.62, sy: 0.64, tilt: 0.2 },
+	act: { h: 10.6, x: 1.6, y: 1.8, sx: 0.71, sy: 0.62, tilt: 0.17 },
+	app: { h: 9.6, x: 0.6, y: 1.5, sx: 0.5, sy: 0.7, tilt: 0.15 },
+};
+const TALL: Record<Beat, Shot> = {
+	home: { h: 19, x: 0.35, y: 1, sx: 0.5, sy: 0.73, tilt: 0.2 },
+	act: { h: 17, x: 0.6, y: 1, sx: 0.5, sy: 0.82, tilt: 0.17 },
+	app: { h: 15, x: -1.2, y: 1, sx: 0.5, sy: 0.9, tilt: 0.15 },
+};
+/** By hour, 0 … 7: camp, time, attention, health, wealth, relationships, self, faith. */
+const OWN: { wide: Own; tall: Own }[] = [
+	{ wide: { home: { h: 12.2 } }, tall: {} },
+	{ wide: { act: { y: 2.3, h: 11.6 } }, tall: {} },
+	{ wide: { home: { h: 13 }, act: { y: 2.4, h: 12.2 }, app: { h: 10 } }, tall: {} },
+	{ wide: { act: { x: 1.7, y: 2.6, h: 11.8 }, app: { x: 1.4, y: 3.2, h: 10.4, sy: 0.62 } }, tall: { home: { x: 0.9 }, act: { x: 1.1 }, app: { x: 0.4, y: 2 } } },
+	{ wide: { home: { h: 13, tilt: 0.25 }, act: { x: 2, y: 1.8, h: 11.4, tilt: 0.25 }, app: { x: 0.8, sy: 0.66, tilt: 0.22 } }, tall: { home: { x: 0.8 }, act: { x: 1 } } },
+	{ wide: { home: { tilt: 0.24 }, act: { x: 1.9, y: 1.9, h: 11.2, tilt: 0.24 }, app: { x: 0.9, h: 9.8 } }, tall: {} },
+	{ wide: { act: { x: 1.7, y: 2.2, h: 10.8 } }, tall: {} },
+	{ wide: { home: { h: 11.8 }, act: { x: 1.9, y: 1.5, h: 9.8 }, app: { h: 9 } }, tall: {} },
+];
+
+/** On a wide screen the words have the left side; on a tall one they have the top. */
+export const isTall = (aspect: number) => aspect < 0.9;
+
+export function shot(hour: number, beat: Beat, aspect: number): Shot {
+	const own = OWN[((hour % 8) + 8) % 8];
+	if (!isTall(aspect)) {
+		const s = { ...WIDE[beat], ...own.wide[beat] };
+		// Between a phone and a laptop there is less room beside the words: step back a little.
+		const narrow = clamp((1.5 - aspect) / 0.6);
+		return { ...s, h: s.h * (1 + 0.28 * narrow), sx: mix(s.sx, Math.min(0.66, s.sx + 0.02), narrow) };
+	}
+	const s = { ...TALL[beat], ...own.tall[beat] };
+	// The width is what is scarce on a phone: always the same share of the place across it.
+	return { ...s, h: s.h * clamp(0.462 / aspect, 0.72, 1.06) };
+}
+
+export function between(a: Shot, b: Shot, t: number): Shot {
+	const m = (k: keyof Shot) => mix(a[k], b[k], t);
+	return { h: a.h * (b.h / a.h) ** t, x: m('x'), y: m('y'), sx: m('sx'), sy: m('sy'), tilt: m('tilt') };
+}
