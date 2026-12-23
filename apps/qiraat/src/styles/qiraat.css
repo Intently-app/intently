@@ -158,6 +158,16 @@ a { color: var(--gold-bright); text-underline-offset: 3px; }
 
 .prose strong { color: var(--text); }
 
+.prose table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: calc(0.95rem * var(--read)); font-variant-numeric: tabular-nums; }
+
+.prose th { color: var(--gold); font-size: 0.8em; vertical-align: bottom; }
+
+.prose :is(th, td) { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+
+.prose :is(th, td):first-child { padding-left: 0; }
+
+.prose th:not([align]), .prose td:not([align]) { text-align: left; }
+
 .phone {
 	border-radius: 34px;
 	padding: 8px;
