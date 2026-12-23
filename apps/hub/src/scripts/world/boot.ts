@@ -184,7 +184,7 @@ async function run(): Promise<void> {
 	};
 
 	// Read-only state for tests and debugging: what the world is drawing right now.
-	// `hide` lets a test draw the scene without some sprites (to find exactly where they are).
+	// `hide` lets a test draw the scene without some sprites (to find exactly where they are), or without grain.
 	const state = { u: 0, scene: '', frames: 0, resting: false, zenith: '', walker: { x: 0, y: 0 }, scale: 1, hide: [] as string[], dive: null as { zeta: number; fill: number } | null,
 		// Draws that moment of a dive instead of the live one (tests, tuning); nothing navigates.
 		preview: null as { app: string; ch: ChapterId; t: number; tier?: Tier; back?: boolean } | null };
@@ -271,7 +271,10 @@ async function run(): Promise<void> {
 		if (w) state.walker = { x: w.x, y: w.y };
 		state.scale = cssH / 1000;
 		tell(now, reading, Math.abs(velocity) > 2e-4, w ?? null, cssH / 1000);
-		if (state.hide.length) frame.sprites = frame.sprites.filter((d) => !state.hide.includes(d.kind ?? ''));
+		if (state.hide.length) {
+			frame.sprites = frame.sprites.filter((d) => !state.hide.includes(d.kind ?? ''));
+			if (state.hide.includes('grain')) renderer.grainAmount = 0;
+		}
 		const dive = state.preview ? previewDive(frame, state.preview) : director.draw(frame, now);
 		renderer.render(frame, time, dive);
 		director.drawn(canvas, time);

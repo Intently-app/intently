@@ -71,6 +71,8 @@ export class Renderer {
 	private sprite: ReturnType<typeof compile>;
 	private pts: ReturnType<typeof compile>;
 	private grain: ReturnType<typeof compile>;
+	/** Film grain over the picture; a test sets 0 to measure what is under it. */
+	grainAmount = 0.07;
 	private dots: ReturnType<typeof compile>;
 	private fill: ReturnType<typeof compile>;
 	private dotsVao: WebGLVertexArrayObject;
@@ -294,7 +296,7 @@ export class Renderer {
 		// Grain, multiplied in at 2x.
 		gl.useProgram(this.grain.prog);
 		gl.uniform1f(this.grain.u.uTime, time);
-		gl.uniform1f(this.grain.u.uAmount, 0.07);
+		gl.uniform1f(this.grain.u.uAmount, this.grainAmount);
 		gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR);
 		gl.bindVertexArray(this.quad);
 		gl.drawArrays(gl.TRIANGLES, 0, 3);

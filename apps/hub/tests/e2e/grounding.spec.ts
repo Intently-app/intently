@@ -2,8 +2,8 @@
  * The walker's feet touch the ground, measured in the rendered pixels on each device: the scene
  * is drawn with and without the walker, the lowest row where they differ is the feet, and the
  * strongest edge in that column of the empty scene is the ground (or the boardwalk). They must meet.
- * Each picture is the average of a few frames: film grain and moving water change from frame to frame,
- * and in a single one they can look stronger than the ground's own edge.
+ * Both are drawn without film grain, which can look stronger than a faint ground, and without the
+ * reflection in the lake, which can be taken for the feet.
  */
 import { test, expect, type Page } from '@playwright/test';
 import { SCENES } from '@intently/day/world/scenes';
@@ -34,20 +34,6 @@ async function grab(page: Page, clip: { x: number; y: number; width: number; hei
 	}, png.toString('base64'));
 }
 
-/** The average of `n` frames, drawn without the sprites of these kinds. */
-async function average(page: Page, clip: Parameters<typeof grab>[1], hide: string[], n = 6): Promise<Shot> {
-	await setHidden(page, hide);
-	await frames(page, 2);
-	const first = await grab(page, clip);
-	for (let k = 1; k < n; k++) {
-		await frames(page, 1);
-		const next = await grab(page, clip);
-		for (let i = 0; i < first.data.length; i++) first.data[i] += next.data[i];
-	}
-	first.data = first.data.map((v) => v / n);
-	return first;
-}
-
 const px = (s: Shot, x: number, y: number) => {
 	const i = (y * s.w + x) * 4;
 	return [s.data[i], s.data[i + 1], s.data[i + 2]];
@@ -61,7 +47,7 @@ const setHidden = (page: Page, kinds: string[]) =>
 
 async function frames(page: Page, n: number) {
 	const start = (await world(page))!.frames;
-	await expect.poll(async () => (await world(page))!.frames - start).toBeGreaterThanOrEqual(n);
+	await page.waitForFunction((until) => (window as unknown as { __intentlyWorld: { frames: number } }).__intentlyWorld.frames >= until, start + n);
 }
 
 test.beforeEach(async ({ page }) => {
@@ -90,9 +76,12 @@ test('the walker stands on the ground at every hour', async ({ page }) => {
 			width: Math.round(2 * half + 12),
 			height: Math.round(110 * st.scale),
 		};
-		// The reflection in the lake is left out of both, so it can't be taken for the feet.
-		const withWalker = await average(page, clip, ['reflection']);
-		const without = await average(page, clip, ['reflection', 'walker']);
+		await setHidden(page, ['grain', 'reflection']);
+		await frames(page, 2);
+		const withWalker = await grab(page, clip);
+		await setHidden(page, ['grain', 'reflection', 'walker']);
+		await frames(page, 2);
+		const without = await grab(page, clip);
 		await setHidden(page, []);
 
 		// The feet: the lowest differing row (no lower than the feet line plus a margin), and the column
@@ -113,7 +102,7 @@ test('the walker stands on the ground at every hour', async ({ page }) => {
 		expect(feetRow, `${id}: the walker is drawn`).toBeGreaterThan(0);
 
 		// The ground: the strongest brightness step in that column of the empty scene, averaged over
-		// a few columns and rows so film grain doesn't count.
+		// a few columns and rows.
 		const avg = (y0: number, y1: number) => {
 			let sum = 0;
 			let n = 0;
@@ -130,7 +119,7 @@ test('the walker stands on the ground at every hour', async ({ page }) => {
 		}
 		const best = Math.max(...steps.map(([, v]) => v));
 		expect(best, `${id}: the ground has an edge under the walker`).toBeGreaterThan(3);
-		// The nearest clear edge to the feet (lantern glow and grain make 'the strongest' unreliable).
+		// The nearest clear edge to the feet (lantern glow makes 'the strongest' unreliable).
 		const strong = steps.filter(([, v]) => v >= Math.max(3, best * 0.45));
 		const edge = strong.reduce((a, b) => (Math.abs(b[0] - feetRow - 1) < Math.abs(a[0] - feetRow - 1) ? b : a))[0];
 		// On the boardwalk either face of the plank (5 units thick) is the surface.
