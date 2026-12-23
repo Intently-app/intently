@@ -2,10 +2,19 @@
  * End-to-end tests for the hub, against the built Worker (wrangler dev serves the real _redirects
  * and static assets). Run: pnpm --filter @intently/hub-site run test:e2e
  * Devices: desktop Chrome and Safari, an Android phone, an iPhone and an iPad.
+ *
+ * E2E_GPU=1 (on a Mac) draws the planet on the graphics chip in the Chrome projects: minutes instead of
+ * more than half an hour, and the flights at their real speed. It needs the full Chromium
+ * (`pnpm exec playwright install chromium`), not only the headless shell.
  */
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 8790;
+
+// WebGL on machines without a GPU (CI) needs SwiftShader allowed explicitly.
+const chrome = process.env.E2E_GPU
+	? { channel: 'chromium', launchOptions: { args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] } }
+	: { launchOptions: { args: ['--enable-unsafe-swiftshader'] } };
 
 export default defineConfig({
 	testDir: './tests/e2e',
@@ -32,12 +41,11 @@ export default defineConfig({
 			use: {
 				...devices['Desktop Chrome'],
 				viewport: { width: 1440, height: 900 },
-				// WebGL on machines without a GPU (CI) needs SwiftShader allowed explicitly.
-				launchOptions: { args: ['--enable-unsafe-swiftshader'] },
+				...chrome,
 			},
 		},
 		{ name: 'desktop-safari', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } } },
-		{ name: 'android', use: { ...devices['Pixel 7'], launchOptions: { args: ['--enable-unsafe-swiftshader'] } } },
+		{ name: 'android', use: { ...devices['Pixel 7'], ...chrome } },
 		{ name: 'iphone', use: { ...devices['iPhone 14'] } },
 		{ name: 'ipad', use: { ...devices['iPad (gen 7)'] } },
 	],

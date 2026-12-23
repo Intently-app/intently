@@ -201,6 +201,8 @@ just navigate, and so does a page that takes too long to first paint.
   `window.__intentlyDiveSlowmo` to watch the flight in slow motion, and `window.__intentlyPatience` to keep a
   scene that a visitor's slow device would swap for the still page (`packages/day/src/live/budget.ts`).
   `window.__intentlyScale` draws it smaller, and `window.__intentlyWorld` says where the visitor is.
+- On a Mac, `E2E_GPU=1` draws the planet on the graphics chip in the Chrome projects: the suite takes minutes, and
+  the flights run at their real speed. It needs the full Chromium (`pnpm exec playwright install chromium`).
 - `DIVE_LOOK=<dir> pnpm exec playwright test dive-look --project=desktop-chrome` saves frames of a dive.
 - Try it in a browser: on `localhost` and `*.workers.dev` the dive is on; elsewhere add `?dive=1`
   (`?dive=0` turns it off again).
