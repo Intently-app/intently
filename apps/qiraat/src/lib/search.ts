@@ -66,7 +66,8 @@ const join = (folded: string): string => once(folded.replace(/ /g, ''));
 
 // Common names that no folding reaches.
 const ALSO: Record<number, string[]> = {
-	17: ['Bani Israil'], 62: ['Juma'], 74: ['Al-Muddassir'], 76: ['Ad-Dahr'], 94: ['Al-Inshirah'], 108: ['Al-Kausar'], 111: ['Al-Lahab'],
+	1: ['Al-Fateha'], 2: ['Al-Bakara'], 17: ['Bani Israil'], 62: ['Juma'], 74: ['Al-Muddassir'], 76: ['Ad-Dahr'], 94: ['Al-Inshirah'],
+	97: ['Al-Qadar'], 99: ['Az-Zilzala'], 102: ['At-Takasur'], 108: ['Al-Kausar'], 111: ['Al-Lahab'],
 };
 
 /** What is no surah's name but folds into one: a letter held down (zzz), and Allah, which would open Al-A'la. */
