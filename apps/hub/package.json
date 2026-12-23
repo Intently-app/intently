@@ -7,10 +7,10 @@
 		"dev": "astro dev",
 		"prebuild": "node scripts/render-og.ts",
 		"build": "astro build",
-		"check": "astro check && pnpm run build && tsc --noEmit && pnpm test && node ../../tools/check-three.mjs && tsc --noEmit -p ../../packages/world && tsc --noEmit -p ../../packages/day && wrangler deploy --dry-run",
+		"check": "astro check && pnpm run build && tsc --noEmit && pnpm test && node ../../tools/check-three.mjs && tsc --noEmit -p ../../packages/world && tsc --noEmit -p ../../packages/day && tsc --noEmit -p ../../packages/planet && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy",
 		"cf-typegen": "wrangler types",
-		"test": "node --test 'src/**/*.test.ts' '../../packages/world/src/**/*.test.ts' '../../packages/day/src/**/*.test.ts'",
+		"test": "node --test 'src/**/*.test.ts' '../../packages/world/src/**/*.test.ts' '../../packages/day/src/**/*.test.ts' '../../packages/planet/src/**/*.test.ts'",
 		"test:e2e": "playwright test"
 	},
 	"dependencies": {

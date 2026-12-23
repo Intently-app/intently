@@ -143,12 +143,25 @@ const G1 = ['#d8976a', '#8ea653', '#f0c27a', '#6fae4a', '#9fb050', '#5f8a5a', '#
 const G2 = ['#c67f58', '#b3bd62', '#e2a95f', '#8cc257', '#bcbc62', '#47705a', '#b5bb7d', '#2f4a73'];
 
 export interface Ground {
+	/** The whole planet; there once `ready`. */
 	coarse: THREE.Group;
+	ready: Promise<void>;
 	/** The fine ground under place `i`, made when somebody comes near it. */
-	patch(i: number): THREE.Mesh;
+	patch(i: number): Promise<THREE.Mesh>;
 }
 
-export function makeGround(U: Shared): Ground {
+/** Shaping the land takes a while on a phone, so it is done in turns of a few milliseconds: the page stays quick. */
+const turns = () => {
+	let t = performance.now();
+	return async () => {
+		if (performance.now() - t < 7) return;
+		await new Promise((done) => setTimeout(done));
+		t = performance.now();
+	};
+};
+
+/** `only`: the page of one hour never sees the far side. */
+export function makeGround(U: Shared, only?: number): Ground {
 	const colors = (l: string[]) => ({ value: l.map((c) => C(c)) });
 	const shared = U as unknown as Record<string, THREE.IUniform>;
 	const land = paint(new THREE.MeshStandardMaterial({ roughness: 0.95 }), {
@@ -174,12 +187,14 @@ export function makeGround(U: Shared): Ground {
 	});
 
 	/** A grid over part of the planet; heights come from `height`. */
-	const grid = (nu: number, nv: number, s0: number, s1: number, z0: number, z1: number, height: (s: number, z: number) => number) => {
+	const grid = async (nu: number, nv: number, s0: number, s1: number, z0: number, z1: number, height: (s: number, z: number) => number) => {
 		const P = new Float32Array((nu + 1) * (nv + 1) * 3);
 		const K = new Float32Array(P.length);
 		const I: number[] = [];
+		const turn = turns();
 		let k = 0;
 		for (let j = 0; j <= nv; j++) {
+			await turn();
 			const b = mix(z0, z1, j / nv) / R;
 			for (let i = 0; i <= nu; i++, k += 3) {
 				const s = mix(s0, s1, i / nu);
@@ -206,10 +221,12 @@ export function makeGround(U: Shared): Ground {
 		return g;
 	};
 	/** At a patch's rim the slope is taken from the ground itself, so that two of them meet without a line. */
-	const hem = (g: THREE.BufferGeometry, nu: number, nv: number, s0: number, s1: number, z0: number, z1: number) => {
+	const hem = async (g: THREE.BufferGeometry, nu: number, nv: number, s0: number, s1: number, z0: number, z1: number) => {
 		const N = g.attributes.normal;
 		const at = (s: number, z: number) => spot(s, z);
+		const turn = turns();
 		for (let j = 0; j <= nv; j++) {
+			await turn();
 			const z = mix(z0, z1, j / nv);
 			for (const i of [0, 1, nu - 1, nu]) {
 				const s = mix(s0, s1, i / nu);
@@ -223,15 +240,19 @@ export function makeGround(U: Shared): Ground {
 	const coarse = new THREE.Group();
 	// The whole land lies just under the fine patches, so nothing is missing while one is on its way.
 	const below = (s: number, z: number) => ground(s, z) - 0.3 * ss(REACH + 1, REACH - 1.5, abs(z));
-	const all = new THREE.Mesh(grid(320, 150, 0, 8, -quarter, quarter, below), land);
-	const water = new THREE.Mesh(grid(256, 128, 0, 8, -quarter, quarter, () => 0), sea);
-	all.receiveShadow = water.receiveShadow = true;
-	coarse.add(all, water);
+	const [part, from, to] = only === undefined ? [1, 0, 8] : [0.5, only - 2, only + 2];
+	const shape = async () => {
+		const all = new THREE.Mesh(await grid(320 * part, 150, from, to, -quarter, quarter, below), land);
+		const water = new THREE.Mesh(await grid(256 * part, 128, from, to, -quarter, quarter, () => 0), sea);
+		all.receiveShadow = water.receiveShadow = true;
+		coarse.add(all, water);
+	};
 	return {
 		coarse,
-		patch(i) {
+		ready: shape(),
+		async patch(i) {
 			const box = [150, 180, i - 0.504, i + 0.504, -REACH, REACH] as const;
-			const o = new THREE.Mesh(hem(grid(...box, ground), ...box), land);
+			const o = new THREE.Mesh(await hem(await grid(...box, ground), ...box), land);
 			o.receiveShadow = true;
 			return o;
 		},

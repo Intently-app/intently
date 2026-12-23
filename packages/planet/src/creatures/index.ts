@@ -3,20 +3,13 @@
  * file and its own shape, fetched only when it is needed. All of them at rest are exactly the logo.
  */
 import { BufferAttribute, BufferGeometry, Data3DTexture, DataTexture, DataUtils, HalfFloatType, LinearFilter, RedFormat, type Color, type Group, type Mesh, type Raycaster, type Texture, type Vector3 } from 'three';
+import { SHAPES, unpack, type CreatureId } from '../ahead.ts';
 import { clamp } from '../math.ts';
-import { decodeMesh, decodeVolume, unpack } from '../shapes.ts';
+import { decodeMesh, decodeVolume } from '../shapes.ts';
 import { SoftBody } from './body.js';
 import { Liquid } from './liquid.js';
-import mark from '../shapes/mark.bin?url';
-import niya from '../shapes/niya.bin?url';
-import gulp from '../shapes/gulp.bin?url';
-import hati from '../shapes/hati.bin?url';
-import peek from '../shapes/peek.bin?url';
-import hush from '../shapes/hush.bin?url';
-import duar from '../shapes/duar.bin?url';
-import liquid from '../shapes/liquid.bin?url';
 
-export type CreatureId = 'mark' | 'niya' | 'joma' | 'gulp' | 'hati' | 'peek' | 'kuri' | 'hush' | 'duar';
+export type { CreatureId };
 
 /** What the planet needs to know about a creature; the acting itself is in the creature's own file. */
 export interface Creature {
@@ -68,7 +61,6 @@ const SPECS: Record<CreatureId, () => Promise<{ default: any }>> = {
 	hush: () => import('./hush.js'),
 	duar: () => import('./duar.js'),
 };
-const SHAPES: Partial<Record<CreatureId, string>> = { mark, niya, gulp, hati, peek, hush, duar };
 
 const once = <T>(make: (key: string) => Promise<T>) => {
 	const kept = new Map<string, Promise<T>>();
@@ -129,7 +121,7 @@ const volume = once(async (url) => {
 });
 
 /** Fetch a creature's code and shape without building it. */
-export const fetchCreature = (id: CreatureId) => Promise.all([SPECS[id](), SHAPES[id] ? shape(SHAPES[id]) : volume(liquid)]);
+export const fetchCreature = (id: CreatureId) => Promise.all([SPECS[id](), id === 'joma' || id === 'kuri' ? volume(SHAPES[id]) : shape(SHAPES[id])]);
 
 export async function make(id: CreatureId, env: Texture): Promise<Creature> {
 	const [{ default: spec }, body] = await fetchCreature(id);

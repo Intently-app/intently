@@ -7,7 +7,8 @@
  * hour ahead of the visitor, in small pieces (`need`), with their shaders ready before they're seen.
  */
 import * as THREE from 'three';
-import { HEAD, HR, make, type Creature, type CreatureId } from './creatures/index.ts';
+import { WHO } from './ahead.ts';
+import { HEAD, HR, make, type Creature } from './creatures/index.ts';
 import { Film } from './film.ts';
 import { ARC, from, ground, makeGround, R, STEP, type Ground, type Shared } from './ground.ts';
 import { Backdrop, Light } from './light.ts';
@@ -32,7 +33,6 @@ const PLACES: (() => Promise<{ default: Build }>)[] = [
 	() => import('./places/self.ts'),
 	() => import('./places/faith.ts'),
 ];
-const WHO: CreatureId[] = ['duar', 'niya', 'joma', 'gulp', 'hati', 'peek', 'kuri', 'hush'];
 /** What they do now and then while someone is looking. */
 const ACTS = ['curious', 'happy', 'curious', 'silly'];
 
@@ -146,7 +146,7 @@ export class Planet {
 		this.rim.target.position.set(0, R, 0);
 		s.add(sun, sun.target, this.hemi, this.rim, this.rim.target, this.lamp);
 
-		this.land = makeGround(this.U);
+		this.land = makeGround(this.U, only);
 		this.spin.add(this.land.coarse);
 		this.air = new THREE.Mesh(
 			new THREE.SphereGeometry(R * 1.1, 96, 64),
@@ -243,7 +243,8 @@ export class Planet {
 		const place = build(site(i, this.U, this.env));
 		place.group.visible = false;
 		await wait();
-		const land = this.land.patch(i);
+		const land = await this.land.patch(i);
+		await this.land.ready;
 		land.visible = false;
 		await wait();
 		who.amb = C('#cfe0ff');

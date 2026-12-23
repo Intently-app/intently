@@ -2,13 +2,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { skipSplash } from './helpers.ts';
+import { noAnalytics } from './helpers.ts';
 
 const PAGES = ['/', ...CHAPTERS.map((c) => c.path), '/about/', '/contact/'];
 
 test.beforeEach(async ({ page }, info) => {
 	test.skip(!['desktop-chrome', 'iphone'].includes(info.project.name), 'one desktop and one phone layout is enough');
-	await skipSplash(page);
+	await noAnalytics(page);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 

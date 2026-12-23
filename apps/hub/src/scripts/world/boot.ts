@@ -11,6 +11,7 @@ import { SCENES } from '@intently/day/world/scenes';
 import type { ChapterId, Tier } from '@intently/world/handoff';
 import { parseReturn } from '@intently/world/handoff';
 import { canAnimate, deviceSignals } from '@intently/world/capability';
+import { ahead } from '@intently/planet/ahead';
 import type { Running } from '@intently/planet/run';
 import { logoAt } from '@intently/planet/shots';
 import { CHAPTERS } from '../../data/chapters.ts';
@@ -216,11 +217,9 @@ export function start(): void {
 	void (async () => {
 		// Coming back out of an hour or an app, the flight is waiting for it.
 		await afterFirstPaint(director.active || scrollY > innerHeight * 0.4);
+		const where = () => whereAt(director.u ?? u);
+		ahead(where().hour, true);
 		const { run } = await import('@intently/planet/run');
-		const where = () => {
-			const at = director.u ?? u;
-			return whereAt(at);
-		};
 		let wanted = -1;
 		let since = 0;
 		live = await run({

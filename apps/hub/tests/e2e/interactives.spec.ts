@@ -9,7 +9,7 @@ import { pondFill, pondStage } from '@intently/day/world/pond';
 import { POND_NOTES, YEARS } from '../../src/scripts/feel/wealth.ts';
 import { RUN_CUES } from '../../src/scripts/feel/health.ts';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { collectErrors, hourLive, isChromium, keepLive, skipSplash } from './helpers.ts';
+import { collectErrors, hourLive, isChromium, keepLive, noAnalytics } from './helpers.ts';
 
 const fmt = (n: number) => Math.floor(n).toLocaleString('en');
 const desktops = ['desktop-chrome', 'desktop-safari'];
@@ -36,7 +36,7 @@ const level = (page: Page, id: string, key: string) => async () => +((await page
 const cue = (page: Page, id: string) => page.locator(`[data-feel="${id}"] [data-cue]`);
 
 test.beforeEach(async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await keepLive(page);
 	// The acts work the same with or without the scene behind them; without it they are quick to check.
 	await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -263,8 +263,8 @@ test.describe('self', () => {
 		expect(errors).toEqual([]);
 	});
 
-	test('holding still sharpens the reflection', async ({ page }, info) => {
-		test.skip(!isChromium(info), 'the reflection is in the live scene');
+	test('holding still clears the mirror', async ({ page }, info) => {
+		test.skip(!isChromium(info), 'the mirror is in the live scene');
 		await page.emulateMedia({ reducedMotion: 'no-preference' });
 		await page.goto('/self/');
 		expect(await hourLive(page)).toBe(true);

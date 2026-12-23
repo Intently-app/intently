@@ -26,7 +26,7 @@ export function whereAt(u: number): Where {
 	if (u <= 0) return { hour: 0, out: 1 };
 	if (u >= LAST) return { hour: LAST, out: 1 };
 	// The words of the opening have gone before the logo grows past them.
-	if (u < 1) return { hour: smooth(0.6, 1 - HOLD * 0.6, u), out: 1 - smooth(0.07, 0.6, u) };
+	if (u < 1) return { hour: smooth(0.56, 1 - HOLD * 0.6, u), out: 1 - smooth(0.07, 0.6, u) };
 	const i = Math.floor(u);
 	const f = u - i;
 	if (i === LAST - 1) return { hour: i + smooth(HOLD, 0.55, f), out: smooth(0.42, 0.95, f) };

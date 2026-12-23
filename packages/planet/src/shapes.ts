@@ -5,7 +5,7 @@
  * already seen, so its position is close to the parallelogram's far corner and only the small
  * difference is kept. Normals are the triangles' own, plus an 8-bit correction towards the sculpt's.
  * The liquid shape is a grid of distances, each predicted from its seven neighbours. Everything is
- * then gzipped; the browser unpacks that natively.
+ * then gzipped; the browser unpacks that natively (ahead.ts).
  */
 export interface MeshData {
 	position: Float32Array;
@@ -28,12 +28,6 @@ export interface VolumeData {
 const unzig = (v: number) => (v & 1 ? -((v + 1) >> 1) : v >> 1);
 /** Positions are 13-bit steps over -4 … 4. */
 const STEP = 8 / 8191;
-
-export async function unpack(url: string): Promise<ArrayBuffer> {
-	const res = await fetch(url);
-	if (!res.ok || !res.body) throw new Error(`${url}: ${res.status}`);
-	return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-}
 
 export function decodeMesh(buf: ArrayBuffer): MeshData {
 	const [n, nt, codes] = new Uint32Array(buf, 0, 3);

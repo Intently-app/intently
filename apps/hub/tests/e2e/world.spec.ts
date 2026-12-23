@@ -1,22 +1,21 @@
 /**
- * The live world on the home page: it starts, follows the scroll through the whole day, and keeps
- * working when the visitor scrolls back up (a regression: the frame budget used to swap it out for
- * the static landscapes mid-journey). Runs on every device project.
+ * The live planet on the home page: it takes over from the picture, follows the scroll through the
+ * whole day, and keeps working when the visitor scrolls back up. Runs on every device project.
  */
 import { test, expect } from '@playwright/test';
 import { SCENES } from '@intently/day/world/scenes';
 import { SKY } from '@intently/day/sky';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { collectErrors, gesture, isChromium, keepLive, noAnalytics, scrollToScene, skipSplash, waitForWorld, wordsOpacity, world } from './helpers.ts';
+import { collectErrors, gesture, isChromium, isMobile, keepLive, noAnalytics, scrollToScene, waitForWorld, wordsOpacity, world } from './helpers.ts';
 
 test.use({ reducedMotion: 'no-preference' });
 
 test.beforeEach(async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	await keepLive(page);
 });
 
-test('the live world starts, or the static landscapes stand in cleanly', async ({ page }, info) => {
+test('the planet takes over from the picture, or the pictures stay', async ({ page }, info) => {
 	const errors = collectErrors(page);
 	await page.goto('/');
 	const live = await waitForWorld(page);
@@ -24,8 +23,9 @@ test('the live world starts, or the static landscapes stand in cleanly', async (
 	if (live) {
 		await expect(page.locator('html')).toHaveClass(/world-live/);
 		await expect(page.locator('canvas.world')).toHaveCount(1);
-		// The still landscapes step aside (and further ones are never fetched).
-		await expect(page.locator('[data-scene="time"] .land')).toBeHidden();
+		// The pictures fade, and then they are gone (so further ones are never fetched).
+		await expect(page.locator('[data-scene="time"] .still')).toBeHidden();
+		await expect(page.locator('[data-scene="prologue"] .still')).toBeHidden();
 	} else {
 		await expect(page.locator('canvas.world')).toHaveCount(0);
 		await expect(page.locator('[data-scene="prologue"] .land img')).toBeVisible();
@@ -44,6 +44,7 @@ test('walks through the whole day and back, with the right light and words at ev
 		await scrollToScene(page, i);
 		await expect.poll(async () => (await world(page))?.scene, { message: `scene ${SCENES[i].id}` }).toBe(SCENES[i].id);
 		await expect.poll(async () => (await world(page))?.zenith, { message: `light at ${SCENES[i].id}` }).toBe(SKY[SCENES[i].sky].zenith);
+		await expect.poll(async () => { const w = (await world(page))!; return i === 0 || i === 8 ? w.out : w.out + Math.abs(w.hour - i); }, { message: `standing at ${SCENES[i].id}` }).toBe(i === 0 || i === 8 ? 1 : 0);
 		await expect.poll(() => wordsOpacity(page, i), { message: `words of ${SCENES[i].id}` }).toBeGreaterThan(0.9);
 		const heading = page.locator(`[data-scene="${SCENES[i].id}"] .words :is(h1, h2)`).first();
 		const box = (await heading.boundingBox())!;
@@ -92,7 +93,7 @@ test('real scrolling to the end and back up keeps the world alive (wheel, or tou
 	expect(errors).toEqual([]);
 });
 
-test('the storyteller speaks beside the walker when the visitor pauses, and steps back when they move on', async ({ page }) => {
+test('the storyteller says how to begin, then speaks beside each creature when the visitor pauses', async ({ page }) => {
 	test.setTimeout(180_000);
 	const errors = collectErrors(page);
 	await page.goto('/');
@@ -101,23 +102,58 @@ test('the storyteller speaks beside the walker when the visitor pauses, and step
 	await expect(teller).toHaveAttribute('aria-hidden', 'true');
 	await expect(teller).toHaveClass(/\bon\b/, { timeout: 30_000 });
 	await expect(teller).toHaveText('Scroll, and the day starts walking.');
-
-	// It stands above the walker's head, inside the screen.
-	const st = (await world(page))!;
 	const vp = page.viewportSize()!;
-	const box = (await teller.boundingBox())!;
-	expect(box.x).toBeGreaterThanOrEqual(0);
-	expect(box.x + box.width).toBeLessThanOrEqual(vp.width);
-	expect(box.y + box.height, 'above the walker').toBeLessThan(st.walker.y * st.scale - 60 * st.scale);
+	const inside = async () => {
+		const box = (await teller.boundingBox())!;
+		expect(box.x).toBeGreaterThanOrEqual(0);
+		expect(box.x + box.width).toBeLessThanOrEqual(vp.width);
+		expect(box.y).toBeGreaterThanOrEqual(0);
+		expect(box.y + box.height).toBeLessThanOrEqual(vp.height);
+		return box;
+	};
+	await inside();
 
-	// Moving on, it steps back at once; at the next hour it says that hour's line.
+	// Moving on, it steps back at once; at the next hour it says that hour's line, above the creature's head.
 	const wealth = SCENES.findIndex((s) => s.id === 'wealth');
 	await scrollToScene(page, wealth);
 	await expect(teller).not.toHaveClass(/\bon\b/);
 	await expect(teller).toHaveClass(/\bon\b/, { timeout: 90_000 });
 	await expect(teller).toHaveText(CHAPTERS.find((c) => c.id === 'wealth')!.aside);
 	await expect(teller).toHaveAttribute('data-sky', 'afternoon');
+	const box = await inside();
+	expect(box.y + box.height, 'above the creature').toBeLessThan((await world(page))!.walker.head + 2);
 	expect(errors).toEqual([]);
+});
+
+test('hours arrive one ahead of the visitor, not all at once', async ({ page }) => {
+	test.setTimeout(120_000);
+	await page.goto('/');
+	test.skip(!(await waitForWorld(page)), 'no WebGL2 in this browser');
+	await expect.poll(async () => (await world(page))!.here, { timeout: 30_000 }).toEqual([0, 1]);
+	await page.waitForTimeout(1500);
+	expect((await world(page))!.here, 'nothing more until they move on').toEqual([0, 1]);
+	await scrollToScene(page, 3);
+	await expect.poll(async () => (await world(page))!.here, { timeout: 30_000 }).toEqual([0, 1, 3, 4]);
+});
+
+test('the planet can be turned by hand, and comes to rest at an hour', async ({ page }, info) => {
+	test.skip(isMobile(info), 'the mouse: touch drags are the same code');
+	test.setTimeout(90_000);
+	await page.goto('/');
+	test.skip(!(await waitForWorld(page)), 'no WebGL2 in this browser');
+	await scrollToScene(page, 3);
+	await expect.poll(async () => (await world(page))!.scene).toBe('health');
+	const vp = page.viewportSize()!;
+	await page.mouse.move(vp.width * 0.9, vp.height * 0.85);
+	await page.mouse.down();
+	await page.mouse.move(vp.width * 0.5, vp.height * 0.85, { steps: 6 });
+	await expect(page.locator('.journey')).toHaveClass(/holding/);
+	expect((await page.evaluate(() => getSelection()!.toString())), 'nothing gets selected').toBe('');
+	await page.mouse.move(vp.width * 0.2, vp.height * 0.85, { steps: 6 });
+	await page.waitForTimeout(200);
+	await page.mouse.up();
+	await expect(page.locator('.journey')).not.toHaveClass(/holding/);
+	await expect.poll(async () => (await world(page))!.u, { timeout: 20_000 }).toBeCloseTo(4, 1);
 });
 
 test('"Start at dawn" goes to the first chapter', async ({ page }) => {
@@ -156,20 +192,18 @@ test('the day rail marks the current hour and travels to it', async ({ page }, i
 	await expect(page.locator('[data-rail="faith"]')).toHaveAttribute('aria-current', 'step');
 });
 
-test('the first visit plays the splash, then the world takes over', async ({ browser }, info) => {
-	const context = await browser.newContext({ ...info.project.use, reducedMotion: 'no-preference' });
-	await noAnalytics(context);
-	await keepLive(context);
-	const page = await context.newPage();
-	const errors = collectErrors(page);
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveClass(/splashing/);
-	await expect(page.locator('html')).not.toHaveClass(/splashing/, { timeout: 10_000 });
-	await expect(page.locator('[data-splash-target]')).toBeVisible();
-	if (isChromium(info)) expect(await waitForWorld(page)).toBe(true);
-	// A second visit in the same session skips it.
-	await page.reload();
-	await expect(page.locator('html')).not.toHaveClass(/splashing/);
-	expect(errors).toEqual([]);
-	await context.close();
+test('there is no loading screen: the page is readable before any 3D has been asked for', async ({ page }) => {
+	const asked: string[] = [];
+	page.on('request', (r) => /\/_astro\/(run\.|.*\.bin)/.test(r.url()) && asked.push(r.url()));
+	await page.goto('/', { waitUntil: 'commit' });
+	await expect(page.getByRole('heading', { level: 1, name: 'Most days just happen.' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Start at dawn' })).toBeVisible();
+	const picture = page.locator('[data-scene="prologue"] .land img');
+	await expect.poll(() => picture.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+	const order = await page.evaluate(() => {
+		const t = performance.getEntriesByType('resource');
+		const first = (re: RegExp) => Math.min(...t.filter((e) => re.test(e.name)).map((e) => e.startTime));
+		return { picture: first(/prologue-(wide|tall)/), planet: first(/\/run\./) };
+	});
+	expect(order.picture).toBeLessThan(order.planet);
 });

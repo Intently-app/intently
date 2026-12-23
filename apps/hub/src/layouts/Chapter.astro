@@ -62,7 +62,11 @@ const hour = CHAPTERS.indexOf(c) + 1;
 		<script is:inline>
 			// One pinned screen, most likely: lay it out that way from the first paint. scripts/world/hour.ts
 			// measures and decides; without it, or with reduced motion, the parts follow each other.
-			if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('stage-pending');
+			if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				document.documentElement.classList.add('stage-pending');
+				// If the script never comes (a dropped connection), so do they.
+				addEventListener('load', function () { setTimeout(function () { document.documentElement.classList.remove('stage-pending'); }, 4000); });
+			}
 		</script>
 		<section class="stage" data-stage-section data-sky={c.sky}>
 			<div class="view hero" data-at="act">
@@ -163,15 +167,15 @@ const hour = CHAPTERS.indexOf(c) + 1;
 	}
 
 	/* One screen, held still for two and a half: the act, the turn, the app. */
-	:global(html.staged) .stage { height: 260svh; }
+	:global(html:is(.staged, .stage-pending)) .stage { height: 260svh; }
 
-	:global(html.staged) .view {
+	:global(html:is(.staged, .stage-pending)) .view {
 		position: sticky;
 		top: 0;
 		height: 100svh;
 	}
 
-	:global(html.staged) .beat {
+	:global(html:is(.staged, .stage-pending)) .beat {
 		position: absolute;
 		inset: 0;
 	}
@@ -244,13 +248,13 @@ const hour = CHAPTERS.indexOf(c) + 1;
 	.app { align-items: center; padding: 76px 0 28px; }
 
 	/* Following the act down the page, the app has the hour's evening-out of sky to itself. */
-	:global(html:not(.staged)) .app {
+	:global(html:not(.staged, .stage-pending)) .app {
 		background: linear-gradient(var(--sky-top), var(--sky-upper));
 		min-height: 0;
 		padding: clamp(56px, 9vw, 110px) 0;
 	}
 
-	:global(html.staged) [data-at="act"] .app,
+	:global(html:is(.staged, .stage-pending)) [data-at="act"] .app,
 	:global(html.staged) [data-at="app"] .act { pointer-events: none; }
 
 	/* On the way into the app's own site (scripts/world/bridge.ts) the words step aside, and only the
@@ -260,7 +264,7 @@ const hour = CHAPTERS.indexOf(c) + 1;
 	:global(html.leaving .site-header) { opacity: 0; transition: opacity 260ms ease-out; }
 
 	/* Until the stage has been placed once, the app waits out of sight. */
-	:global(html.staged) .app :is(.thing, .app-words) { opacity: 0; will-change: transform, opacity; }
+	:global(html:is(.staged, .stage-pending)) .app :is(.thing, .app-words) { opacity: 0; will-change: transform, opacity; }
 
 	.beat .wrap {
 		width: 100%;
@@ -350,7 +354,7 @@ const hour = CHAPTERS.indexOf(c) + 1;
 		.brand :global(.mark) { --size: 32px !important; width: 32px; height: 32px; }
 		.app h2 { font-size: clamp(1.5rem, 6.4vw, 2rem); }
 		.line { margin: 0.4rem 0 0.8rem; font-size: 0.98rem; line-height: 1.42; }
-		:global(html.staged) .shade { background: linear-gradient(180deg, var(--deep) 0%, var(--soft) calc(48% + 38% * var(--turn, 0)), transparent calc(68% + 66% * var(--turn, 0))); }
+		:global(html:is(.staged, .stage-pending)) .shade { background: linear-gradient(180deg, var(--deep) 0%, var(--soft) calc(48% + 38% * var(--turn, 0)), transparent calc(68% + 66% * var(--turn, 0))); }
 	}
 
 	/* ——— The hour's ground ——— */

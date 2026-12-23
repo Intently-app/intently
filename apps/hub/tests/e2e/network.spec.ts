@@ -1,6 +1,6 @@
 /** What the pages ask the network for, beyond themselves: Google Analytics on the real site only, and no preloads that Cloudflare would refuse. */
 import { test, expect, type Page } from '@playwright/test';
-import { keepLive, skipSplash, waitForWorld } from './helpers.ts';
+import { keepLive, noAnalytics, waitForWorld } from './helpers.ts';
 
 const GOOGLE = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com/;
 
@@ -11,7 +11,7 @@ function googleRequests(page: Page): string[] {
 }
 
 test.beforeEach(async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 });
 
 test('nothing is sent to Google from a local server or a preview', async ({ page }) => {

@@ -1,10 +1,10 @@
 /** Hour pages: something to do, the app it turns into, then the thought, questions, a practice and the next hour. */
 import { test, expect } from '@playwright/test';
 import { CHAPTERS, neighbours } from '../../src/data/chapters.ts';
-import { collectErrors, expectNoHorizontalScroll, skipSplash } from './helpers.ts';
+import { collectErrors, expectNoHorizontalScroll, noAnalytics } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
-	await skipSplash(page);
+	await noAnalytics(page);
 	// What the page says; the live scene has its own checks (journey.spec.ts).
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 });
