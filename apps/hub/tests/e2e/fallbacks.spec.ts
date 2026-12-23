@@ -22,6 +22,22 @@ async function expectStaticDay(page: Page, tall: boolean) {
 	}
 }
 
+for (const [what, file] of [['the live world', 'boot'], ['a part of the live world', 'lenis']]) {
+	test(`the script for ${what} never arrives: the landscapes are there at once`, async ({ page }) => {
+		await skipSplash(page);
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		const errors: string[] = [];
+		page.on('pageerror', (e) => errors.push(e.message));
+		let cut = 0;
+		await page.route(new RegExp(`/_astro/${file}\\.[^/]+\\.js`), (r) => (cut++, r.abort()));
+		await page.goto('/');
+		await expect(page.locator('html')).not.toHaveClass(/world-pending/, { timeout: 4000 });
+		test.skip(cut === 0, 'this browser never asks for it');
+		await expectStaticDay(page, await page.evaluate(() => innerWidth / innerHeight <= 1));
+		expect(errors).toEqual([]);
+	});
+}
+
 test('reduced motion: the static day, every landscape and every word', async ({ page }, info) => {
 	await skipSplash(page);
 	await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -60,6 +60,8 @@ async function run(): Promise<void> {
 
 	const [{ canvas: atlas, sprites }, cloud] = await Promise.all([buildAtlas(markInner), pointCloud(markInner)]);
 
+	// Everything is fetched before the page is touched: if a file is missing, the still landscapes stay as they are.
+	const { default: Lenis } = await import('lenis');
 	const canvas = document.createElement('canvas');
 	canvas.className = 'world';
 	canvas.setAttribute('aria-hidden', 'true');
@@ -104,7 +106,6 @@ async function run(): Promise<void> {
 		return centers.length - 1;
 	};
 
-	const { default: Lenis } = await import('lenis');
 	// The page grows when the world takes over (scenes get room to unfold); lay it out first, so the
 	// smooth scroller below starts with the real height.
 	root.classList.add('world-live');

@@ -56,7 +56,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('the walker stands on the ground at every hour', async ({ page }) => {
-	test.setTimeout(120_000);
+	test.setTimeout(240_000); // desktop Chromium draws the scene in software: about 50 s on a quiet machine
 	await page.goto('/');
 	test.skip(!(await waitForWorld(page)), 'no WebGL2 in this browser');
 
