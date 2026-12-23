@@ -85,6 +85,7 @@ const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H * 
 	 */
 	const hero = document.querySelector<HTMLElement>('[data-hero]');
 	const canvas = hero?.querySelector<HTMLCanvasElement>('canvas.live');
+	const opening = hero?.querySelector<HTMLElement>('.beat-1');
 	const root = document.documentElement;
 
 	function webgl2(): boolean {
@@ -117,16 +118,37 @@ const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H * 
 		hero.style.setProperty('--p', progress.toFixed(4));
 		hero.style.setProperty('--b2', near(0.4).toFixed(3));
 		hero.style.setProperty('--b3', near(0.82).toFixed(3));
+		// Faded out (at a quarter of the way, see .beat-1), its links are out of the keyboard's way too.
+		if (opening) opening.inert = root.classList.contains('journey') && progress >= 0.25;
+	}
+
+	/** The journey's view is one screen tall and cuts off what is taller, so a screen too short for the opening lines and their buttons scrolls like any page. */
+	function choose(): boolean {
+		if (!hero || !opening) return false;
+		root.classList.add('journey');
+		const fits = opening.offsetTop + opening.offsetHeight <= hero.querySelector<HTMLElement>('.view')!.clientHeight;
+		root.classList.toggle('journey', fits);
+		measure();
+		return fits;
 	}
 
 	async function start() {
 		if (!hero || !canvas) return;
 		const t = tier();
 		if (t === 'still') return;
-		root.classList.add('journey');
-		measure();
+		await document.fonts?.ready;
+		// Chosen again only when the width changes (a phone turned): a browser's bars change the height mid-scroll.
+		let width = innerWidth;
+		const turned = () => (innerWidth === width ? measure() : ((width = innerWidth), void walk()));
 		window.addEventListener('scroll', measure, { passive: true });
-		window.addEventListener('resize', measure, { passive: true });
+		window.addEventListener('resize', turned, { passive: true });
+		await walk(t);
+	}
+
+	let walking = false;
+	async function walk(t = tier()) {
+		if (!canvas || !choose() || walking || t === 'still') return;
+		walking = true;
 		try {
 			const { startArches } = await import('../scripts/arches');
 			await startArches(canvas, { progress: () => progress, lite: t === 'lite' });
@@ -318,7 +340,7 @@ const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H * 
 		opacity: clamp(0, calc(1 - var(--p) * 8), 1);
 	}
 
-	:global(html.arches-live) .live { opacity: 1; }
+	:global(html.journey.arches-live) .live { opacity: 1; }
 
-	:global(html.arches-live) .still { opacity: 0; }
+	:global(html.journey.arches-live) .still { opacity: 0; }
 </style>

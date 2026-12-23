@@ -27,7 +27,9 @@ test('common spellings open the right surah', () => {
 		'An-Nas': 114, 'An Nas': 114, nas: 114, 'As-Saff': 61, saff: 61, Taha: 20, 'Ta Ha': 20,
 		Baqarah: 2, Fatihah: 1, Maidah: 5, Waqiah: 56, Sajdah: 32, Qiyamah: 75, Jumuah: 62, Jumma: 62, Rehman: 55,
 		'Surat Yasin': 36, 'Surah Yaseen': 36, 'ya sin': 36, 'al baqarah': 2, Ikhlaas: 112, Kahf: 18, Mulk: 67, Nur: 24, Nuh: 71, 'Al Imran': 3,
-		cow: 2, 'the cow': 2,
+		'Al-Layl': 92, Mariam: 19, Tauba: 9, Muddassir: 74, Duha: 93, Kauthar: 108, Kausar: 108, Lahab: 111, Inshirah: 94,
+		Anbia: 21, Ghashia: 88, Dahr: 76, 'Bani Israil': 17,
+		cow: 2, 'the cow': 2, 'The Jinn': 72, 'The Family of Imraan': 3, 'the family of imran': 3, 'The letter Saad': 38, 'The letter Qaaf': 50,
 		البقره: 2, الفاتحه: 1, الاعلي: 87, الفاتحة: 1, الملك: 67, يس: 36, 'سورة الكهف': 18, الاخلاص: 112,
 		'36': 36, '٣٦': 36, '৩৬': 36,
 	};
@@ -41,7 +43,12 @@ test('a reference carries its ayah, and one past the end finds nothing', () => {
 	assert.deepEqual(find(entries, '115'), []);
 });
 
+test('every meaning, typed whole, finds its surah first or beside another of the same meaning', () => {
+	const wrong = rows.filter((s) => find(entries, s.meaning)[0]?.entry.meaning !== s.meaning).map((s) => s.meaning);
+	assert.deepEqual(wrong, []);
+});
+
 test('the word surah alone asks for nothing yet, and nonsense finds nothing', () => {
 	for (const q of ['', '  ', 'surah', 'Surah ', 'سورة']) assert.equal(fold(q), '');
-	assert.deepEqual(find(entries, 'xyz'), []);
+	for (const q of ['xyz', 'zzz', 'Allah', 'allah ']) assert.deepEqual(find(entries, q), [], q);
 });

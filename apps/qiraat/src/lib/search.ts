@@ -29,7 +29,10 @@ export const westernDigits = (s: string): string =>
 
 const once = (s: string): string => s.replace(/([a-z])\1+/g, '$1');
 
-/** One spelling for all: marks and apostrophes gone, long vowels and doubled letters once, no final h. */
+/**
+ * One spelling for all: marks and apostrophes gone, long vowels and doubled letters once, no final h, and
+ * the sounds people write two ways made one (Layl and Lail, Tauba and Tawba, Mariam and Maryam, Duha and Dhuha).
+ */
 export const fold = (s: string): string =>
 	once(
 		westernDigits(s)
@@ -46,13 +49,24 @@ export const fold = (s: string): string =>
 			.replace(/ee/g, 'i')
 			.replace(/oo/g, 'u')
 			.replace(/eh/g, 'ah'),
-	).replace(/([aeiou])h(?= |$)/g, '$1');
+	)
+		.replace(/([aeiou])h(?= |$)/g, '$1')
+		.replace(/dh/g, 'd')
+		.replace(/ay(?![aeiou])/g, 'ai')
+		.replace(/au/g, 'aw')
+		.replace(/iy(?=[aeiou])/g, 'i')
+		.replace(/([^aeiou ])y(?=[aeiou])/g, '$1i');
 
 const bare = (folded: string): string => folded.replace(/^(al|an|ar|as|ash|ad|adh|at|ath|az) (?=.)/, '').replace(/^ال(?=.)/, '');
 const join = (folded: string): string => once(folded.replace(/ /g, ''));
 
 // Common names that no folding reaches.
-const ALSO: Record<number, string[]> = { 62: ['Juma'] };
+const ALSO: Record<number, string[]> = {
+	17: ['Bani Israil'], 62: ['Juma'], 74: ['Al-Muddassir'], 76: ['Ad-Dahr'], 94: ['Al-Inshirah'], 108: ['Al-Kausar'], 111: ['Al-Lahab'],
+};
+
+/** What is no surah's name but folds into one: a letter held down (zzz), and Allah, which would open Al-A'la. */
+const NO_NAME = /^(([a-z])\2+|allah)$/i;
 
 export function entry(s: Omit<Entry, 'names' | 'key'>, spellings: string[]): Entry {
 	const names = [...spellings, s.name, s.arabic, ...(ALSO[s.n] ?? [])].map(fold);
@@ -72,7 +86,7 @@ export interface Hit {
 /** Best match first: the whole name, a whole word, the start of a name or word, then anywhere. */
 export function find(entries: Entry[], query: string): Hit[] {
 	const q = fold(query);
-	if (!q) return [];
+	if (!q || NO_NAME.test(query.trim())) return [];
 	const ref = q.match(/^(\d{1,3})(?:\s*[:.]\s*(\d{0,3}))?$/);
 	if (ref) {
 		const entry = entries.find((e) => e.n === Number(ref[1]));
@@ -83,11 +97,12 @@ export function find(entries: Entry[], query: string): Hit[] {
 	const whole = join(q);
 	const stem = join(bare(q));
 	const rank = (e: Entry): number => {
-		if (e.names.includes(whole)) return 0;
+		const meaning = fold(e.meaning);
+		if (e.names.includes(whole) || meaning === q) return 0;
 		if (e.names.includes(stem)) return 1;
 		const words = e.key.split(' ');
 		if (words.includes(q)) return 2;
-		if (e.names.some((n) => n.startsWith(whole) || n.startsWith(stem)) || words.some((w) => w.startsWith(q))) return 3;
+		if (e.names.some((n) => n.startsWith(whole) || n.startsWith(stem)) || meaning.startsWith(q) || words.some((w) => w.startsWith(q))) return 3;
 		return e.key.includes(q) || e.names.some((n) => n.includes(stem)) ? 4 : 9;
 	};
 	return entries
