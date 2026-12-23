@@ -7,12 +7,13 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
+import { env } from 'cloudflare:workers';
 
 const DESTINATION_EMAIL = 'pawse@liveintently.app';
 const FROM_EMAIL = 'noreply@liveintently.app';
 const FROM_NAME = 'Pawse Contact Form';
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   try {
     const formData = await request.formData();
 
@@ -48,7 +49,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
 
     // Cloudflare runtime env (from .dev.vars locally, wrangler secret in production)
-    const apiKey = locals.runtime.env.RESEND_API_KEY;
+    const apiKey = env.RESEND_API_KEY;
     const resend = new Resend(apiKey);
 
     const { data, error } = await resend.emails.send({

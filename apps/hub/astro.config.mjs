@@ -9,5 +9,8 @@ export default defineConfig({
 	// The page CSS is small (~7 KiB compressed): putting it in the HTML saves a render-blocking
 	// round trip on every first paint (PageSpeed "Render-blocking requests").
 	build: { inlineStylesheets: "always" },
-	adapter: cloudflare({ platformProxy: { enabled: true } }),
+	// As on the Respite site: no Astro sessions (false stops the adapter adding a KV namespace), images made
+	// at build time, and pages prerendered in Node, since they read files.
+	session: false,
+	adapter: cloudflare({ imageService: "compile", prerenderEnvironment: "node" }),
 });

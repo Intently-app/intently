@@ -8,7 +8,7 @@ allowBuilds:
   workerd: true
 engineStrict: false
 # npm's flat node_modules layout (hoisted), not pnpm's isolated one: the sites load packages they do not declare
-# (sharp for astro:assets, Astro 5 for the root plugins in .pnpmfile.cjs) from where npm hoisted them. Files still
+# (sharp for astro:assets) from where npm hoisted them. Files still
 # come from the shared pnpm store (copy-on-write clones), so worktrees still share the disk.
 nodeLinker: hoisted
 patchedDependencies:

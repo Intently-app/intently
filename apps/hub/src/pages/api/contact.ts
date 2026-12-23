@@ -5,10 +5,10 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { handleContact, notAllowed } from '../../lib/contact';
 
-export const POST: APIRoute = ({ request, locals }) =>
-	handleContact(request, { apiKey: locals.runtime?.env?.RESEND_API_KEY });
+export const POST: APIRoute = ({ request }) => handleContact(request, { apiKey: env.RESEND_API_KEY });
 
 // The endpoint only takes the form's POST; crawlers that find the URL get 405, not a 500 or 404.
 export const GET: APIRoute = () => notAllowed();
