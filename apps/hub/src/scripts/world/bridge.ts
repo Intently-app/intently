@@ -27,6 +27,8 @@ declare global {
 	interface Window {
 		/** The #from=<app>.<chapter> this page was opened with (layouts/Base.astro takes it out of the address). */
 		__intentlyFrom?: string;
+		/** The visitor already did something here while the scripts were on their way (layouts/Chapter.astro). */
+		__intentlyMoved?: boolean;
 	}
 }
 
@@ -52,7 +54,9 @@ export function attachBridge(ch: ChapterId, scene: Scene): void {
 		const link = document.querySelector<HTMLElement>(back.at?.focus ?? doorOf(back.app));
 		const tier = detectTier();
 		const flies = tier === 'full' || tier === 'lite';
-		if (!back.at && flies && scene.coming()) scene.turn();
+		// By the app's link the page opens at its top. It goes to the app's door under the colour, or not at all.
+		const turned = !back.at && root.classList.contains('flying-home') && scene.coming() && !trip.moved;
+		if (turned) scene.turn();
 		const arrive = () => {
 			// While the app's colour covers the whole page, the flight can take over from it: its first frame is that colour.
 			if (flies && root.classList.contains('flying-home') && scene.coming()) {
@@ -62,8 +66,7 @@ export function attachBridge(ch: ChapterId, scene: Scene): void {
 			}
 			// No flight, or too late for one: the colour fades by itself (tokens.css).
 			root.classList.remove('flying-home');
-			// By the app's link, without the stage: the page opens at its top, like any other.
-			if (back.at || scene.coming()) trip.focusBack(link);
+			if (back.at || turned) trip.focusBack(link);
 		};
 		arrive();
 	}

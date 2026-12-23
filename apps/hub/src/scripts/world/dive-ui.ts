@@ -298,6 +298,8 @@ export class DiveDirector {
 		// returnAt(t) shows the dive at navAt·(1 − ease(t)); start where we are.
 		const t = RETURN_MS * (1 - Math.cbrt(td / d.navAt));
 		this.flight = { ...f, kind: 'return', t0: clock() - t };
+		// The app never came: coming back here later is not a way back from it.
+		if (f.navigated) history.replaceState(forgetDive(history.state), '');
 		cancelSpeculation();
 		this.live.textContent = '';
 	}

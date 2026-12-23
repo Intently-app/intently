@@ -240,3 +240,91 @@ test('from the footer the colour blooms from the link, and Esc takes it back', a
 	await expect(link).toBeFocused();
 	await expect(link).toBeInViewport();
 });
+
+test('a scene that stops on the way doesn\'t keep the hour', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 5);
+	let asked = 0;
+	await page.route('https://loop.liveintently.app/**', (r) => (asked++, r.fulfill({ status: 204 })));
+	await door(page).click({ noWaitAfter: true });
+	await expect.poll(() => fill(page), { timeout: 20_000 }).toBe(1);
+	await expect.poll(() => asked).toBe(1);
+	// The graphics are taken away while the app is on its way; no frame is drawn after this.
+	await page.evaluate(() => document.querySelector<HTMLCanvasElement>('canvas.hero-world')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
+	await expect(html(page)).toHaveClass(/stage-off/);
+	await expect(html(page)).not.toHaveClass(/leaving/, { timeout: 20_000 });
+	await expect(door(page)).toBeFocused();
+	await expect(door(page)).toBeInViewport({ ratio: 1 });
+	// And the door still opens.
+	await door(page).click({ noWaitAfter: true });
+	await expect.poll(() => asked, { timeout: 20_000 }).toBe(2);
+});
+
+for (const moves of [false, true]) {
+	test(`the app's link back on a slow line leaves ${moves ? 'someone who has scrolled' : 'a page that can already be read'} alone`, async ({ page }) => {
+		test.setTimeout(180_000);
+		await prepare(page, 1);
+		let come = () => {};
+		const held = new Promise<void>((done) => (come = done));
+		await page.route(/\/_astro\/.*\.js/, async (r) => {
+			await held;
+			await r.continue();
+		});
+		await page.goto('/time/#from=loop.time', { waitUntil: 'commit' });
+		await expect(html(page)).toHaveClass(/flying-home/);
+		if (moves) {
+			await page.mouse.move(400, 300);
+			await page.mouse.wheel(0, 200);
+			// The scripts come while the colour still covers the page.
+			await expect.poll(() => scrolled(page)).toBe(200);
+		} else await expect(html(page)).not.toHaveClass(/returning/, { timeout: 20_000 });
+		come();
+		expect(await hourLive(page)).toBe(true);
+		await page.waitForTimeout(1500);
+		expect(await scrolled(page)).toBe(moves ? 200 : 0);
+		await expect(door(page)).not.toBeFocused();
+	});
+}
+
+test('a press while the colour covers the page goes to nothing under it', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	const link = page.locator('footer a[href^="https://loop"]');
+	await page.mouse.move(400, 300);
+	await page.mouse.wheel(0, 20_000);
+	await expect(link).toBeInViewport();
+	const contact = page.locator('footer a[href="/contact/"]').first();
+	await expect(contact).toBeInViewport();
+	const box = (await contact.boundingBox())!;
+	const asked: string[] = [];
+	page.on('request', (r) => r.isNavigationRequest() && asked.push(new URL(r.url()).host + new URL(r.url()).pathname));
+	let come = () => {};
+	const held = new Promise<void>((done) => (come = done));
+	await page.route('https://loop.liveintently.app/**', async (r) => {
+		await held;
+		await r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>App</title><h1>App</h1>' });
+	});
+	await link.click({ noWaitAfter: true });
+	await expect.poll(() => asked.length, { timeout: 20_000 }).toBe(1);
+	await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+	await page.waitForTimeout(500);
+	come();
+	await expect(page).toHaveURL(/^https:\/\/loop\.liveintently\.app\//, { timeout: 20_000 });
+	expect(asked).toEqual(['loop.liveintently.app/']);
+});
+
+test('Back on a small phone shows the link it left by', async ({ page }) => {
+	test.setTimeout(180_000);
+	await page.setViewportSize({ width: 320, height: 658 });
+	await prepare(page, 1);
+	await page.goto('/time/');
+	expect(await hourLive(page)).toBe(true);
+	await door(page).scrollIntoViewIfNeeded();
+	await door(page).click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	await page.goBack();
+	expect(await hourLive(page)).toBe(true);
+	await page.waitForTimeout(1500);
+	await expect(door(page)).toBeFocused();
+	await expect(door(page)).toBeInViewport({ ratio: 1 });
+});

@@ -73,6 +73,10 @@ const hour = CHAPTERS.indexOf(c) + 1;
 			if (root.classList.contains('returning') && (window.__intentlyFrom || history.state && history.state.dive)) {
 				root.classList.add('flying-home');
 				setTimeout(function () { root.classList.remove('flying-home'); }, 1000);
+				// Whoever does something before the scripts are here is left where they are.
+				['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (e) {
+					addEventListener(e, function () { window.__intentlyMoved = true; }, { capture: true, passive: true, once: true });
+				});
 			}
 		</script>
 		<section class="stage" data-stage-section data-sky={c.sky}>

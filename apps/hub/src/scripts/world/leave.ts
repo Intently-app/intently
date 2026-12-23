@@ -3,7 +3,8 @@
  * and the flight itself in both directions. bridge.ts decides which clicks start one. The home page's
  * flights (dive-ui.ts) follow the same rules:
  *
- * - it is announced; any key, press or scroll goes straight to its end;
+ * - it is announced; any key, press or scroll goes straight to its end, and does nothing else: what it
+ *   would hit is under the colour;
  * - Esc, before the hand-over, flies back;
  * - Back from the app, or an app that never comes, flies out of its colour;
  * - whichever way it ends here, the keyboard is on the link it began with, and the page is where the
@@ -114,8 +115,8 @@ const MOVES = new Set(['Tab', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRi
 export class Trip {
 	private now: { way: Way; link: HTMLElement | null; gone: boolean; returning: boolean } | null = null;
 	private live: HTMLElement;
-	/** The visitor has gone on to something else on this page since it loaded, or since they left by a link. */
-	private moved = false;
+	/** The visitor has gone on to something else on this page since it loaded (Chapter.astro listens before this does), or since they left by a link. */
+	moved = !!window.__intentlyMoved;
 
 	constructor() {
 		this.live = document.createElement('p');
@@ -131,6 +132,11 @@ export class Trip {
 			this.moved = true;
 			this.hurry();
 		}, { capture: true, passive: true });
+		for (const e of ['click', 'auxclick']) addEventListener(e, (ev) => {
+			if (!this.now && !document.documentElement.classList.contains('flying-home')) return;
+			ev.preventDefault();
+			ev.stopImmediatePropagation();
+		}, { capture: true });
 		// Back restores the page as it was left (the bfcache), covered in the app's colour.
 		addEventListener('pageshow', (e) => {
 			if (e.persisted) void this.home();
@@ -178,7 +184,11 @@ export class Trip {
 	/** The keyboard goes back to the link, which brings the stage to it too; not for someone who has moved on. */
 	focusBack(link: HTMLElement | null): void {
 		const at = document.activeElement;
-		if (!this.moved && (!at || at === document.body || at === link)) link?.focus({ preventScroll: true });
+		if (!link || this.moved || (at && at !== document.body && at !== link)) return;
+		link.focus({ preventScroll: true });
+		// The page may be laid out differently now: the scene has stopped, or the browser put it back too early.
+		const { top, bottom } = link.getBoundingClientRect();
+		if (top < 0 || bottom > innerHeight) link.scrollIntoView({ block: 'center', behavior: 'instant' });
 	}
 
 	private key(e: KeyboardEvent): void {

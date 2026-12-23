@@ -26,8 +26,9 @@ export interface App {
 	/** Brand colour for cards and the app's site theme. */
 	color: string;
 	/**
-	 * How the app's site finishes the flight from liveintently.app (packages/world): in its `own` way, or
-	 * with the shared `mist` in its colour. Absent: links to it are plain links.
+	 * How the app's site finishes the flight from liveintently.app (packages/world): with the shared `mist`
+	 * in its colour, or with something of its `own` (Respite's 3D phone after the mist, Hisab's ledger).
+	 * Absent: links to it are plain links.
 	 */
 	arrival?: 'own' | 'mist';
 	/** Square icon in the hub's public/icons/, or a monogram in the brand colour when absent. */
