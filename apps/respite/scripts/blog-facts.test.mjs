@@ -66,6 +66,25 @@ test('Refocus is a strict iPhone blocker: not on Android, not a reminder app', (
 	assert.deepEqual(wrong('Refocus', /Refocus[^.|]{0,80}(remind|nudge|\bon (your )?Android)|(iOS|iPhone),? (and|or|,)? ?Android \||Platforms?:?\**:? *(iOS|iPhone), Android(?!, Chrome)|time budgets?\b|mindful reminder/i), []);
 });
 
-test('Forest is not said to work only in sessions: Time Guard blocks at set hours, free for one app', () => {
-	assert.deepEqual(hits(/Forest[^.|]{0,40}\b(only (works|helps)|does nothing|does nothing until|is not part of your day)\b|(does nothing|is not watching) between sessions|Between sessions it is not watching|Between sessions, Forest is not/i), []);
+const FOREST_ONLY_SESSIONS = /\bonly (works?|helps?|blocks?|runs?|active) (in|during|inside|while|when)\b|\bworks? (only )?(in|during|inside) (the )?(timed |focus )?sessions?\b|(does nothing|not watching|no help|can(no|')?'?t (help|step in|touch))[^.|]{0,60}(between|outside|rest of your day|autopilot|until)|between sessions[^.|]{0,30}(not watching|is not|does nothing)|doesn't intercept|is not part of your day|\| \**Forest\** \|[^\n]*\| (in|during|timed|only in) (timed |focus )*sessions( only)? \|/i;
+const FOREST_NOT_SOCIAL = /\| Forest \|[^\n]*\| No \|/;
+
+test('Forest: Time Guard blocks at set hours, friends can plant together, and it is on Firefox', () => {
+	// Sentences the blog had before Intently-app/intently#64. The patterns have to know them.
+	for (const old of [
+		'Forest only helps during timed sessions, so the alternatives cover the rest of your day.',
+		'The limitation is that it only works during sessions you start.',
+		'Forest works during sessions you start.',
+		"It can't step in when you reach for an app on autopilot.",
+		"What it can't touch is the rest of your day.",
+		"But it doesn't intercept the impulsive app-checking between sessions.",
+		'Between sessions, Forest is not watching.',
+		'| **Forest** | Grows trees | In sessions | iPhone |',
+		'| **Forest** | Gamified timer | Timed focus sessions |',
+	]) assert.match(old.replaceAll("''", "'"), FOREST_ONLY_SESSIONS);
+	assert.ok(about('Forest').length > 40, 'there are lines to check');
+	const said = about('Forest').map((l) => ({ ...l, text: l.text.replaceAll("''", "'") }));
+	assert.deepEqual(said.filter((l) => FOREST_ONLY_SESSIONS.test(l.text)).map((l) => l.at), []);
+	assert.deepEqual(wrong('Forest', FOREST_NOT_SOCIAL), []);
+	assert.deepEqual(wrong('Forest', /Forest[^\n]*\| (iPhone|iOS), Android(, Chrome)? \|/), []);
 });

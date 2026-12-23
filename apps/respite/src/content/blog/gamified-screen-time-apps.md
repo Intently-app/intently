@@ -81,7 +81,7 @@ From their store listings and review pages, checked November 2026. We have not t
 | App | The game mechanic | Social? |
 |---|---|---|
 | Respite | Acorns, daily quests, streak milestones, streak freezes, a shop, weekly leagues; free | Optional friends and leagues |
-| Forest | A virtual tree grows while you stay off the phone and dies if you leave | No |
+| Forest | A virtual tree grows while you stay off the phone and dies if you leave | Group planting with friends |
 | Opal | Gems, streaks and a focus score | Friends leaderboard |
 | BePresent | Daily quests and streaks | Not confirmed |
 | Zenera | Focus-session tokens and leaderboards | Leaderboards |
