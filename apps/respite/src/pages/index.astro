@@ -26,6 +26,7 @@ import RespiteAppSchema from '../components/SEO/RespiteAppSchema.astro';
 import { getPublishedPosts } from '../lib/posts';
 import { ctaForHref } from '../lib/analytics-core';
 import { app } from '@intently/registry';
+import WayBack from '@intently/world/WayBack.astro';
 
 const r = app('respite');
 
@@ -111,6 +112,7 @@ const latestPosts = (await getPublishedPosts())
 		<FAQSchema faqs={homeFaqs} />
 	</head>
 	<body class="m-page">
+		<WayBack app={r} floating />
 		<Header />
 
 		<main class="m">

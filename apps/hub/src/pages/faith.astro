@@ -1,20 +1,20 @@
 ---
 import Chapter from '../layouts/Chapter.astro';
-import LanternVerse from '../components/feel/LanternVerse.astro';
-import FaithLive from '../components/feel/live/FaithLive.astro';
+import FaithAct from '../components/act/FaithAct.astro';
+import QiraatVerse from '@intently/day/pieces/QiraatVerse.astro';
 import { chapter } from '../data/chapters.ts';
 
 const c = chapter('faith');
 ---
 
 <Chapter chapter={c}>
-	<FaithLive slot="live" intro={c.feel.intro} verse={c.verse!} />
-	<LanternVerse slot="feel" caption={c.feel.example} verse={c.verse!} />
+	<FaithAct slot="act" />
+	<QiraatVerse slot="piece" verse={c.verse!} />
 </Chapter>
 
 <script>
-	import { startChapter } from '../scripts/world/chapter.ts';
+	import { openHour } from '../scripts/world/hour.ts';
 	import { mountFaith } from '../scripts/feel/faith.ts';
 
-	startChapter('faith', mountFaith(document));
+	openHour('faith', (tools) => mountFaith(document, tools));
 </script>

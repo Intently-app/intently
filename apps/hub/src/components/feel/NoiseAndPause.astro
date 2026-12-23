@@ -2,19 +2,18 @@
 /** Attention: what a daily phone habit adds up to over a year. */
 import FeelFrame from './FeelFrame.astro';
 import Tally from '../Tally.astro';
-import { hoursPerYear, wakingDays } from '../../scripts/lib/math.ts';
+import { hoursPerYear, wakingDays } from '@intently/day/lib/math';
 
 interface Props {
-	caption: string;
 	perDay?: number;
 }
 
-const { caption, perDay = 4 } = Astro.props;
+const { perDay = 4 } = Astro.props;
 const year = hoursPerYear(perDay);
 const fmt = (n: number) => Math.floor(n).toLocaleString('en');
 ---
 
-<FeelFrame caption={caption}>
+<FeelFrame>
 	<Tally lines={[
 		{ key: 'perDay', value: String(perDay), unit: 'hours a day' },
 		{ key: 'year', value: fmt(year), unit: 'hours a year' },

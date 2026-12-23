@@ -4,15 +4,16 @@
  * the static landscapes mid-journey). Runs on every device project.
  */
 import { test, expect } from '@playwright/test';
-import { SCENES } from '../../src/world/scenes.ts';
-import { SKY } from '../../src/data/sky.ts';
+import { SCENES } from '@intently/day/world/scenes';
+import { SKY } from '@intently/day/sky';
 import { CHAPTERS } from '../../src/data/chapters.ts';
-import { collectErrors, gesture, isChromium, scrollToScene, skipSplash, waitForWorld, world, wordsOpacity } from './helpers.ts';
+import { collectErrors, gesture, isChromium, keepLive, noAnalytics, scrollToScene, skipSplash, waitForWorld, wordsOpacity, world } from './helpers.ts';
 
 test.use({ reducedMotion: 'no-preference' });
 
 test.beforeEach(async ({ page }) => {
 	await skipSplash(page);
+	await keepLive(page);
 });
 
 test('the live world starts, or the static landscapes stand in cleanly', async ({ page }, info) => {
@@ -157,6 +158,8 @@ test('the day rail marks the current hour and travels to it', async ({ page }, i
 
 test('the first visit plays the splash, then the world takes over', async ({ browser }, info) => {
 	const context = await browser.newContext({ ...info.project.use, reducedMotion: 'no-preference' });
+	await noAnalytics(context);
+	await keepLive(context);
 	const page = await context.newPage();
 	const errors = collectErrors(page);
 	await page.goto('/');

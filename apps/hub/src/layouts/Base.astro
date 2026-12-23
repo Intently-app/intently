@@ -3,16 +3,18 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/fraunces/soft.css';
 import '@fontsource-variable/fraunces/soft-italic.css';
 import '@intently/ui/base.css';
+import '@intently/day/day.css';
 import '../styles/tokens.css';
 import { APPS, STUDIO } from '@intently/registry';
 import lottiePlayer from 'lottie-web/build/player/lottie_light.min.js?url';
-import SkyStyles from '../components/SkyStyles.astro';
+import Skies from '@intently/day/Skies.astro';
 import MarkSymbol from '../components/MarkSymbol.astro';
 import { CHAPTERS } from '../data/chapters.ts';
-import { SKY, type SkyKey } from '../data/sky.ts';
-import type { SceneId } from '../world/scenes.ts';
+import { SKY, type SkyKey } from '@intently/day/sky';
+import type { SceneId } from '@intently/day/world/scenes';
 import { organization } from '../data/schema.ts';
 import { DIVE_DEFAULT } from '@intently/world/flags';
+import { arrivalColor } from '@intently/world/arrival-color';
 
 interface Props {
 	title: string;
@@ -20,7 +22,7 @@ interface Props {
 	noindex?: boolean;
 	/** Play the logo splash (home page only; once per session, never with reduced motion). */
 	splash?: boolean;
-	/** The page happens under this sky (src/data/sky.ts); its header floats over it. */
+	/** The page happens under this sky (@intently/day/sky); its header floats over it. */
 	sky?: SkyKey;
 	/** Extra JSON-LD for this page, after the Organization. */
 	schema?: object[];
@@ -41,7 +43,7 @@ const fullTitle = title === STUDIO.name ? title : `${title} · ${STUDIO.name}`;
 const year = new Date().getFullYear();
 const listed = APPS.filter((a) => a.status !== 'soon');
 const ogImage = new URL(`/og/${ogScene}.jpg`, Astro.site).href;
-const appColors = Object.fromEntries(APPS.map((a) => [a.id, a.color]));
+const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 ---
 
 <!doctype html>
@@ -56,16 +58,45 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, a.color]));
 			// come before deferred scripts run.
 			addEventListener('pagereveal', function (e) {
 				if (!e.viewTransition) return;
+				// Stepped inside from the home page, or back out: the other page's last frame is already here (below).
+				if (/\b(into|returning)\b/.test(document.documentElement.className)) { e.viewTransition.ready.catch(function () {}); e.viewTransition.skipTransition(); return; }
 				var C = /^\/(time|attention|health|wealth|relationships|self|faith)\/$/;
 				var here = C.exec(location.pathname);
 				var from = window.navigation && navigation.activation && navigation.activation.from;
 				var id = here ? here[1] : from && (C.exec(new URL(from.url).pathname) || [])[1];
 				if (!id) return;
-				var el = here ? document.querySelector('main[data-chapter="' + id + '"] .hero') : document.querySelector('[data-moment="' + id + '"] .when .light');
+				var el = here ? document.querySelector('main[data-chapter="' + id + '"] .view') : document.querySelector('[data-moment="' + id + '"] .when .light');
 				if (!el) return;
 				el.style.viewTransitionName = 'chapter-hour';
 				e.viewTransition.finished.finally(function () { el.style.viewTransitionName = ''; });
 			});
+		</script>
+		<script is:inline>
+			// Stepping from the home page into an hour (src/scripts/world/into.ts): the last frame of its
+			// flight comes along, and is this page's first paint, until the same scene is alive here. It is
+			// used once on the way in, and once more on the way back out (Back, without the bfcache).
+			try {
+				var raw = sessionStorage.getItem('intently:into');
+				if (raw) {
+					var into = JSON.parse(raw), root = document.documentElement;
+					var good = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(into.frame), st = history.state;
+					var back = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
+					if (location.pathname === '/' && back && good && st && st.step && st.step.ch === into.ch) {
+						// Back out of the hour: the same frame again, and the camera steps back from it.
+						// ("diving" keeps the words back until it has.)
+						root.classList.add('returning', 'diving');
+						root.style.setProperty('--returning', 'url(' + into.frame + ') center bottom / 100% 100%');
+						setTimeout(function () { root.classList.remove('returning'); if (!root.classList.contains('stepping')) root.classList.remove('diving'); }, 1600);
+					} else if (location.pathname === '/' + into.ch + '/' && !into.used && Date.now() - into.at < 8000 && good) {
+						into.used = true;
+						sessionStorage.setItem('intently:into', JSON.stringify(into));
+						window.__intentlyInto = { ch: into.ch, time: +into.time || 0 };
+						root.classList.add('into');
+						root.style.setProperty('--into', 'url(' + into.frame + ')');
+						setTimeout(function () { root.classList.remove('into'); }, 5000);
+					}
+				}
+			} catch (e) {}
 		</script>
 		<script is:inline define:vars={{ appColors, diveDefault: DIVE_DEFAULT }}>
 			// Coming back from an app's site after a dive (back button, or the app's link to us with
@@ -84,6 +115,8 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, a.color]));
 					d.style.setProperty('--returning', appColors[id]);
 					setTimeout(function () { d.classList.remove('returning'); }, 1600);
 				}
+				// The home page reads the fragment itself (dive-ui.ts); an hour's page only needs the colour.
+				if (m && location.pathname !== '/') history.replaceState(history.state, '', location.pathname + location.search);
 			} catch (e) {}
 		</script>
 		{world && (
@@ -148,7 +181,7 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, a.color]));
 		{noindex && <meta name="robots" content="noindex" />}
 		<script type="application/ld+json" set:html={JSON.stringify(organization())} />
 		{schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
-		<SkyStyles />
+		<Skies />
 		<!-- Google Analytics 4: the same web stream as respite.liveintently.app ("Respite Website",
 		     G-40F2MVBEQE) on purpose. Both sit under liveintently.app, so the first-party cookie is
 		     shared and hub → Respite stays one session; never put UTMs on hub links to Respite.

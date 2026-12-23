@@ -1,0 +1,90 @@
+---
+/**
+ * The way into an app: its stores when it is out (the visitor's own store first), its site when it
+ * isn't yet, and always the site for the whole story. One big door; the rest are small.
+ */
+import type { App } from '@intently/registry';
+import { ctaFor, siteUrl, statusLabel, stores } from '../data/apps.ts';
+
+interface Props {
+	app: App;
+}
+
+const { app } = Astro.props;
+const links = stores(app);
+const status = statusLabel(app);
+---
+
+<div class="doors" data-doors data-placement="app_card">
+	{links.length > 0
+		? <p class="stores">{links.map((l) => <a class="button" href={l.href} data-store={l.on} data-cta={ctaFor(app)}><span class="how">{l.how}</span> {l.where}</a>)}</p>
+		: <p class="stores"><a class="button" href={siteUrl(app)} data-cta={ctaFor(app)}>Step into {app.name}</a></p>}
+	<p class="more">
+		{links.length > 0 && <a class="step" href={siteUrl(app)} data-cta={ctaFor(app)}>See all of {app.name}</a>}
+		{status && <span class="voice">{status}</span>}
+		<span class="platforms"><span class="visually-hidden">for </span>{app.platforms.join(', ')}</span>
+	</p>
+</div>
+
+<script>
+	// The store for the device in the visitor's hand goes first.
+	const ua = navigator.userAgent;
+	const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+	const mine = /iPhone|iPad|iPod/.test(ua) || touchMac ? 'appStore' : /Android/.test(ua) ? 'play' : /Firefox\//.test(ua) ? 'firefox' : /Chrome\//.test(ua) ? 'chrome' : 'appStore';
+	for (const box of document.querySelectorAll<HTMLElement>('[data-doors] .stores')) {
+		const best = box.querySelector(`[data-store="${mine}"]`);
+		if (best) box.prepend(best);
+	}
+</script>
+
+<style>
+	p { margin: 0; }
+
+	.doors { display: grid; gap: 12px; }
+
+	.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+
+	.stores .button { min-height: 50px; padding: 12px 24px; }
+
+	/* After the first, a store is a small choice, not a second shout. */
+	.stores .button:nth-child(n + 2) {
+		min-height: 40px;
+		padding: 7px 15px;
+		font-size: 0.92rem;
+		background: transparent;
+		color: inherit;
+		border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+	}
+
+	.stores .button { gap: 0.3em; }
+
+	.stores .button:nth-child(n + 2) .how {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 0.98rem; }
+
+	.platforms { color: var(--ink2); font-size: 0.92rem; }
+
+	/* A phone or a tablet can't use a computer's browser add-on; the app's site has those links. */
+	@media (hover: none) and (pointer: coarse) {
+		.stores:has([data-store="appStore"], [data-store="play"]) :is([data-store="chrome"], [data-store="firefox"]) { display: none; }
+	}
+
+	@media (max-width: 820px) {
+		.doors { gap: 9px; }
+		.stores { gap: 7px; }
+		.stores .button { min-height: 46px; padding: 10px 20px; }
+		.stores .button:nth-child(n + 2) { min-height: 40px; padding: 6px 13px; font-size: 0.88rem; }
+		.more { font-size: 0.94rem; }
+		/* One under the other: the figure stands to the right of these. */
+		.more:has(.voice) { flex-direction: column; gap: 0; }
+		/* The stores above have already said which devices. */
+		.stores:has([data-store]) + .more .platforms { display: none; }
+	}
+</style>

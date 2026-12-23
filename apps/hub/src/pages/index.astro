@@ -6,7 +6,7 @@ import Moment from '../components/journey/Moment.astro';
 import DayRail from '../components/journey/DayRail.astro';
 import Finale from '../components/journey/Finale.astro';
 import { CHAPTERS } from '../data/chapters.ts';
-import { SKY } from '../data/sky.ts';
+import { SKY } from '@intently/day/sky';
 import { appList, website } from '../data/schema.ts';
 
 // Each scene's ground meets the next scene's sky.
@@ -52,9 +52,11 @@ const groundAbove = [SKY.night, ...CHAPTERS.map((c) => SKY[c.sky])].map((s) => s
 
 	html.world-live .site-footer { background: var(--soil); }
 
-	html.world-live .postcard { min-height: 175svh; }
+	/* The same heights while the world is still loading, so the page never grows under the visitor and
+	   the browser can put them back exactly where they were. */
+	html:is(.world-live, .world-pending) .postcard { min-height: 175svh; }
 
-	html.world-live .postcard .words {
+	html:is(.world-live, .world-pending) .postcard .words {
 		position: sticky;
 		top: 0;
 		padding-bottom: 8svh;
@@ -92,4 +94,7 @@ const groundAbove = [SKY.night, ...CHAPTERS.map((c) => SKY[c.sky])].map((s) => s
 	}
 
 	html.world-live .storyteller.on { opacity: 1; }
+
+	/* It steps aside with everything else when the world takes off. */
+	html.world-live.diving .storyteller.on { opacity: 0; transition-duration: 150ms; }
 </style>

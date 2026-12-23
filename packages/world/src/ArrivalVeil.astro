@@ -4,6 +4,7 @@
  * It costs one small inline script and style on every page view; without a handoff it does nothing.
  */
 import type { App } from '@intently/registry';
+import { arrivalColor } from './arrival-color.ts';
 import { veilCss, veilScript } from './veil.ts';
 
 interface Props {
@@ -14,4 +15,4 @@ const { app } = Astro.props;
 ---
 
 <script is:inline set:html={veilScript(app.id)} />
-<style is:inline set:html={veilCss(app.color)} />
+<style is:inline set:html={veilCss(arrivalColor(app))} />

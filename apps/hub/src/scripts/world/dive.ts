@@ -7,10 +7,10 @@
  */
 import { RETURN_MS, diveTiming, fillAt, hubLogZoom, hubProgress, type DiveTiming } from '@intently/world/timing';
 import type { ChapterId, Tier } from '@intently/world/handoff';
-import { clampEye, project, EYE_Y } from './depth.ts';
-import type { DiveDraw } from './renderer.ts';
-import type { Frame } from './timeline.ts';
-import type { Rgb } from '../lib/color.ts';
+import { clampEye, project, EYE_Y } from '@intently/day/live/depth';
+import type { DiveDraw } from '@intently/day/live/renderer';
+import type { Frame } from '@intently/day/live/timeline';
+import type { Rgb } from '@intently/day/lib/color';
 
 /** What each chapter's dive flies into. */
 export const FOCUS: Record<ChapterId, string> = {

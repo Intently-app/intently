@@ -1,0 +1,21 @@
+---
+/** Time: your age, and the week you're in (src/scripts/feel/time.ts). The weeks themselves are drawn in the sky: WeeksStage. */
+import { lifeWeeks, weeksLived } from '@intently/day/lib/math';
+
+const AGE = 30;
+const LIFE = 80;
+const fmt = (n: number) => n.toLocaleString('en');
+---
+
+<div class="act-controls needs-js" data-feel="time">
+	<label class="field">
+		<span>Your age <output data-out="age">{AGE}</output></span>
+		<input type="range" min="1" max="99" step="1" value={AGE} data-age />
+	</label>
+	<p class="readout" aria-live="polite">
+		<span><strong data-out="lived">{fmt(weeksLived(AGE))}</strong> weeks lived.</span>{' '}
+		<span data-ahead-line>About <strong data-out="ahead">{fmt(lifeWeeks(LIFE) - weeksLived(AGE))}</strong> ahead, if you live to eighty.</span>{' '}
+		<span data-past hidden>Past eighty, every week is a gift.</span>
+	</p>
+	<p class="go"><button type="button" class="button" data-open>Open this week</button></p>
+</div>

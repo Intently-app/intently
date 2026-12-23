@@ -1,6 +1,6 @@
 /** Weight budgets, so the world stays light on phones. */
 import { test, expect, type Page } from '@playwright/test';
-import { skipSplash } from './helpers.ts';
+import { keepLive, noAnalytics, skipSplash } from './helpers.ts';
 
 async function scriptBytes(page: Page, path: string): Promise<number> {
 	let total = 0;
@@ -28,6 +28,7 @@ test('chapter pages stay light', async ({ page }) => {
 });
 
 test('with the live world running, landscapes further down are never downloaded', async ({ page }) => {
+	await keepLive(page);
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	const svgs: string[] = [];
 	page.on('request', (r) => r.url().includes('/world/') && svgs.push(r.url()));
@@ -43,6 +44,7 @@ test('with the live world running, landscapes further down are never downloaded'
 
 test('the splash player is only downloaded by a visit that shows the splash', async ({ browser }, info) => {
 	const fresh = await browser.newContext({ ...info.project.use, reducedMotion: 'no-preference' });
+	await noAnalytics(fresh);
 	const page = await fresh.newPage();
 	const lottie: string[] = [];
 	page.on('request', (r) => /lottie|intently-logo\.json/.test(r.url()) && lottie.push(r.url()));
@@ -56,6 +58,7 @@ test('the splash player is only downloaded by a visit that shows the splash', as
 	await fresh.close();
 
 	const calm = await browser.newContext({ ...info.project.use, reducedMotion: 'reduce' });
+	await noAnalytics(calm);
 	const p2 = await calm.newPage();
 	p2.on('request', (r) => /lottie|intently-logo\.json/.test(r.url()) && lottie.push(r.url()));
 	await p2.goto('/');

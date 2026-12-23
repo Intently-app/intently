@@ -1,13 +1,19 @@
 ---
 import '@fontsource-variable/inter/wght.css';
 import AppLayout from '@intently/ui/AppLayout.astro';
-import Landing from '@intently/ui/Landing.astro';
+import HourLanding from '@intently/day/site/HourLanding.astro';
+import TwoHeartsQuestion from '@intently/day/pieces/TwoHeartsQuestion.astro';
+import { hourOf } from '@intently/day/hours';
+import { SKY } from '@intently/day/sky';
 import { app } from '@intently/registry';
 import { content } from '../content';
 
 const a = app('twohearts');
+const { sky } = hourOf(a.id);
 ---
 
-<AppLayout app={a} content={content} title={a.name} description={content.subhead}>
-	<Landing app={a} content={content} />
+<AppLayout app={a} content={content} title={a.name} description={content.subhead} sky={{ key: sky, color: SKY[sky].zenith }}>
+	<HourLanding app={a} content={content}>
+		<TwoHeartsQuestion slot="piece" />
+	</HourLanding>
 </AppLayout>

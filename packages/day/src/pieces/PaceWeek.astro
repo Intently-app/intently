@@ -1,0 +1,81 @@
+---
+/**
+ * PaceShift's idea in one question: how did today's run feel? The rest of the week moves to match
+ * (paceshift.ts). The kilometres are an example week.
+ */
+import './pieces.css';
+import { PLAN } from './paceshift.ts';
+
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MAX = 20;
+---
+
+<figure class="piece pace" data-piece="paceshift" style="--app:#1E88E5;--app-deep:#1565B8">
+	<div class="piece-head"><strong>How did today's run feel?</strong><span>an example week, in km</span></div>
+	<ol class="bars" aria-label="The week, in kilometres">
+		{PLAN.planned.km.map((km, i) => (
+			<li class:list={{ done: i < 3, today: i === 3, rest: km === 0 }} data-day={i} style={`--h:${km / MAX}`}>
+				<span class="bar" aria-hidden="true"></span>
+				<span class="km" data-km>{km || 'rest'}</span>
+				<span class="d">{DAYS[i]}</span>
+			</li>
+		))}
+	</ol>
+	<div class="piece-row piece-js" role="group" aria-label="How it felt">
+		<button type="button" data-felt="easy" aria-pressed="false">Easy</button>
+		<button type="button" data-felt="planned" aria-pressed="true">As planned</button>
+		<button type="button" data-felt="hard" aria-pressed="false">Hard</button>
+	</div>
+	<p data-say aria-live="polite">{PLAN.planned.say}</p>
+	<figcaption>A small piece of PaceShift. In the app, your runs come in from your watch and the plan adapts.</figcaption>
+</figure>
+
+<script>
+	import { mountPace } from './paceshift.ts';
+	document.querySelectorAll<HTMLElement>('[data-piece="paceshift"]').forEach(mountPace);
+</script>
+
+<style>
+	.pace { --paper: #f6fbff; --paper-ink: #0c2238; --paper-ink2: #46607a; }
+
+	.bars {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		gap: 6px;
+		height: clamp(116px, 20svh, 230px);
+	}
+
+	.bars li {
+		display: grid;
+		grid-template-rows: 1fr auto auto;
+		justify-items: center;
+		text-align: center;
+		font-size: 0.78rem;
+		line-height: 1.3;
+	}
+
+	.bar {
+		align-self: end;
+		width: 100%;
+		max-width: 34px;
+		height: max(6px, calc(var(--h) * 100%));
+		border-radius: 9px 9px 4px 4px;
+		background: color-mix(in srgb, var(--app) 38%, #ffffff);
+		transition: height 600ms cubic-bezier(.2, .8, .2, 1);
+	}
+
+	.done .bar { background: color-mix(in srgb, var(--app) 85%, #0c2238); }
+
+	.today .bar { background: linear-gradient(#ffb547, #ff8a3d); }
+
+	.rest .bar { background: color-mix(in srgb, var(--paper-ink) 14%, transparent); }
+
+	.km { font-weight: 680; font-variant-numeric: tabular-nums; }
+
+	.d { color: var(--paper-ink2); }
+
+	.moved .km { color: var(--app-deep); }
+</style>

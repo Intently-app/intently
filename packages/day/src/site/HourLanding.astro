@@ -1,0 +1,261 @@
+---
+/**
+ * The home page of an app that lives in an hour of the day (Loop at dawn, PaceShift at noon, TwoHearts
+ * at dusk, Mirror in the blue hour). It opens in that hour's own landscape, alive, with the figure in
+ * it and a working piece of the app beside it (slot "piece"): the same place, the same light and the
+ * same thing the visitor was holding a moment ago on liveintently.app. Then what the app does, plainly,
+ * on that hour's ground, and the whole day as the way back.
+ */
+import '@fontsource-variable/fraunces/soft.css';
+import '@fontsource-variable/fraunces/soft-italic.css';
+import '../day.css';
+import AppMark from '@intently/ui/AppMark.astro';
+import Skies from '../Skies.astro';
+import DayStrip from './DayStrip.astro';
+import { STUDIO, type App } from '@intently/registry';
+import type { SiteContent } from '@intently/ui/site';
+import { hourOf } from '../hours.ts';
+
+interface Props {
+	app: App;
+	content: SiteContent;
+}
+
+const { app, content } = Astro.props;
+const h = hourOf(app.id);
+const notify = `mailto:${app.email}?subject=${encodeURIComponent(`Tell me when ${app.name} launches`)}`;
+// The store the app is waiting on: Google Play for Android apps, the App Store for iOS-only ones.
+const waiting = app.status === 'review' ? `On ${app.platforms.includes('Android') ? 'Google Play' : 'the App Store'} soon` : 'In the workshop';
+const out = !!(app.stores.play || app.stores.appStore);
+---
+
+<Skies only={[h.sky]} />
+<main class="hour-site" style={`--light:${h.light}`}>
+	<section class="hero" data-hour-hero={h.id} data-sky={h.sky} aria-labelledby="hero-title">
+		<picture class="land" aria-hidden="true">
+			<source media="(max-aspect-ratio: 1/1)" srcset={`/world/${h.id}-tall.svg`} />
+			<img src={`/world/${h.id}-wide.svg`} alt="" width="2800" height="1000" decoding="async" fetchpriority="high" />
+		</picture>
+		<div class="shade" aria-hidden="true"></div>
+		<div class="wrap sky-words">
+			<div class="words">
+				<p class="when"><span class="light" aria-hidden="true"></span><a href={`${STUDIO.url}${h.path}`}>{h.clock} in the Intently day</a></p>
+				<h1 id="hero-title" class="display">{content.headline}</h1>
+				<p class="lead">{content.subhead}</p>
+				<p class="ctas">
+					{app.stores.play && <a class="button" href={app.stores.play}>Get it on Google Play</a>}
+					{app.stores.appStore && <a class="button" href={app.stores.appStore}>Download on the App Store</a>}
+					{!out && <a class="button" href={notify}>Tell me when it's out</a>}
+					<a class="step" href="#features">What it does</a>
+				</p>
+				<p class="where">{app.status !== 'live' && <span class="voice">{waiting}</span>} <span>{app.platforms.join(', ')}</span></p>
+			</div>
+			<div class="piece-spot"><slot name="piece" /></div>
+		</div>
+	</section>
+
+	<section id="features" class="wrap features" aria-labelledby="features-title">
+		<h2 id="features-title" class="display">What {app.name} does</h2>
+		<dl>
+			{content.features.map((f) => <div><dt class="display">{f.title}</dt><dd>{f.body}</dd></div>)}
+		</dl>
+	</section>
+
+	{content.faq.length > 0 && (
+		<section class="wrap faq" aria-labelledby="faq-title">
+			<h2 id="faq-title" class="display">Fair questions</h2>
+			<div>
+				{content.faq.map((f) => (
+					<details>
+						<summary>{f.q}</summary>
+						<p>{f.a}</p>
+					</details>
+				))}
+			</div>
+			<script type="application/ld+json" set:html={JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'FAQPage',
+				mainEntity: content.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+			})} />
+		</section>
+	)}
+
+	{!out && (
+		<section class="wrap last">
+			<AppMark app={app} size={64} />
+			<p class="display">Want to know when it's ready?</p>
+			<p><a class="button" href={notify}>Tell me when it's out</a></p>
+			<p class="fine">It opens an email to us. One reply on the day, nothing else.</p>
+		</section>
+	)}
+
+	<DayStrip here={app.id} />
+</main>
+
+<script>
+	import { startHero } from '../live/hero.ts';
+	import { poseInside } from '../live/pose.ts';
+	import type { ChapterId } from '@intently/world/handoff';
+
+	document.documentElement.classList.add('js');
+	const host = document.querySelector<HTMLElement>('[data-hour-hero]');
+	if (host) {
+		const id = host.dataset.hourHero as ChapterId;
+		// An arrival from the hub waits a moment for the scene, to part onto it (@intently/ui AppLayout).
+		const settled = () => {
+			host.dataset.sceneReady = '';
+			host.dispatchEvent(new Event('intently:scene'));
+		};
+		void startHero({
+			id,
+			host,
+			// Close to the figure, as the hub left it; a step closer as the page scrolls on.
+			pose: (frame) => poseInside(frame, id, 0.7 + 0.3 * Math.min(1, Math.max(0, -host.getBoundingClientRect().top / host.offsetHeight))),
+			// The weeks belong to the hub's story; over Loop's own week they go back to being stars.
+			feel: { patch: (frame) => { frame.points = { ...frame.points, gridMix: 0, alpha: frame.points.alpha * 0.5 }; } },
+			onLive: () => {
+				document.documentElement.classList.add('hero-live');
+				settled();
+			},
+			onStop: () => {
+				document.documentElement.classList.remove('hero-live');
+				settled();
+			},
+		});
+	}
+</script>
+
+<style>
+	.hero {
+		position: relative;
+		isolation: isolate;
+		min-height: 100svh;
+		display: grid;
+		align-items: center;
+		overflow: clip;
+		background: linear-gradient(var(--sky-top), var(--sky-upper));
+	}
+
+	.land,
+	.hero > :global(canvas.hero-world) {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+
+	.hero > :global(canvas.hero-world) { z-index: 1; }
+
+	.land img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+
+	:global(html.hero-live) .land { visibility: hidden; }
+
+	/* Behind the words, the hour's own sky, so they read over any part of the landscape. */
+	.shade {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		pointer-events: none;
+		--deep: color-mix(in srgb, var(--sky-top) 92%, transparent);
+		--soft: color-mix(in srgb, var(--sky-top) 58%, transparent);
+		background: linear-gradient(90deg, var(--deep), var(--soft) 36%, transparent 60%);
+	}
+
+	.hero .wrap {
+		position: relative;
+		z-index: 3;
+		width: 100%;
+		display: grid;
+		grid-template-columns: minmax(0, 30rem) minmax(0, 27rem);
+		justify-content: space-between;
+		align-items: center;
+		gap: 40px;
+		padding-block: 96px 40px;
+	}
+
+	.when { margin-bottom: 1rem; }
+
+	.when a { color: var(--ink2); text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+
+	.when a:hover { text-decoration-color: currentColor; }
+
+	h1 { font-size: clamp(2.4rem, 4.7vw, 4rem); margin: 0; }
+
+	.lead { margin: 1.1rem 0 1.6rem; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.55; text-wrap: pretty; }
+
+	.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 0 0 0.9rem; }
+
+	.ctas .button { min-height: 50px; padding: 12px 24px; }
+
+	.where { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 0; color: var(--ink2); font-size: 0.95rem; }
+
+	.where .voice { color: var(--ink); font-size: 1.08rem; }
+
+	.piece-spot { display: grid; justify-items: center; }
+
+	.features { padding-top: clamp(80px, 11vw, 140px); }
+
+	h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); margin: 0 0 1.4rem; }
+
+	/* Said like the hub says things: in the display face, on the ground, each with its small light. */
+	dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 6vw, 88px); }
+
+	dl > div { position: relative; padding: 26px 0 26px 30px; border-top: 1px solid var(--line); }
+
+	dl > div::before {
+		content: "";
+		position: absolute;
+		left: 2px;
+		top: 38px;
+		width: 11px;
+		height: 11px;
+		border-radius: 50%;
+		background: radial-gradient(circle, #ffffff 0 22%, var(--light) 58%);
+		box-shadow: 0 0 14px color-mix(in srgb, var(--light) 75%, transparent);
+	}
+
+	dt { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.2; }
+
+	dd { margin: 0.45rem 0 0; color: var(--text-2); text-wrap: pretty; }
+
+	.faq {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+		gap: 20px clamp(28px, 6vw, 88px);
+		padding-top: clamp(72px, 10vw, 120px);
+	}
+
+	.faq details { border-top: 1px solid var(--line); }
+
+	.faq details:last-child { border-bottom: 1px solid var(--line); }
+
+	.faq summary { cursor: pointer; padding: 18px 0; font-weight: 620; font-size: 1.05rem; }
+
+	.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+	.faq p { margin: 0 0 20px; color: var(--text-2); max-width: var(--measure); }
+
+	.last { padding-top: clamp(80px, 11vw, 130px); display: grid; justify-items: center; text-align: center; gap: 14px; }
+
+	.last p { margin: 0; }
+
+	.last .display { font-size: clamp(1.8rem, 3.6vw, 2.7rem); }
+
+	.fine { color: var(--text-2); font-size: 0.95rem; }
+
+	:global(.hour-site + .site-footer) { margin-top: 0; }
+
+	@media (max-width: 820px) {
+		.hero { align-items: start; }
+		/* Room under the piece for the figure to stand in. */
+		.hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 84px 200px; }
+		.shade { background: linear-gradient(var(--deep), var(--soft) 70%, transparent); }
+		h1 { font-size: clamp(2.1rem, 9vw, 2.9rem); }
+		.lead { margin: 0.8rem 0 1.2rem; }
+		dl, .faq { grid-template-columns: minmax(0, 1fr); }
+		/* The scene keeps to the first screen, whatever the piece adds below it. */
+		.land, .hero > :global(canvas.hero-world) { inset: auto 0 0; height: 100svh; }
+	}
+</style>

@@ -1,5 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
+import WayBack from '@intently/world/WayBack.astro';
+import { app } from '@intently/registry';
 import LedgerSheet from '../components/LedgerSheet.astro';
 import Waitlist from '../components/Waitlist.astro';
 import { BANKS, FAQ, SITE, STUDIO, WAYS_IN } from '../lib/site';
@@ -39,6 +41,7 @@ const schema = [
 ---
 
 <Site title={SITE.title} description={SITE.description} fullTitle schema={schema} hasWaitlist>
+	<WayBack app={app('hisab')} />
 	<div class="page open">
 		<div>
 			<h1>Say what you spent. Hisab keeps the books.</h1>

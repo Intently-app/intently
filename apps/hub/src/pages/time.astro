@@ -1,20 +1,41 @@
 ---
 import Chapter from '../layouts/Chapter.astro';
+import TimeAct from '../components/act/TimeAct.astro';
+import LoopWeek from '@intently/day/pieces/LoopWeek.astro';
 import LifeInWeeks from '../components/feel/LifeInWeeks.astro';
-import TimeLive from '../components/feel/live/TimeLive.astro';
 import { chapter } from '../data/chapters.ts';
 
 const c = chapter('time');
 ---
 
 <Chapter chapter={c}>
-	<TimeLive slot="live" intro={c.feel.intro} />
-	<LifeInWeeks slot="feel" caption={c.feel.example} />
+	<TimeAct slot="act" />
+	<div slot="scene" class="weeks-stage" data-weeks-stage aria-hidden="true"></div>
+	<LoopWeek slot="piece" />
+	<LifeInWeeks slot="still" />
 </Chapter>
 
 <script>
-	import { startChapter } from '../scripts/world/chapter.ts';
+	import { openHour } from '../scripts/world/hour.ts';
 	import { mountTime } from '../scripts/feel/time.ts';
 
-	startChapter('time', mountTime(document));
+	openHour('time', (tools) => mountTime(document, tools));
 </script>
+
+<style>
+	/* Where the world draws the weeks: the sky above the figure, or between the words and the slider. */
+	.weeks-stage { display: none; }
+
+	:global(html.hero-live) .weeks-stage,
+	:global(html.staged) .weeks-stage {
+		display: block;
+		width: min(100%, 58svh);
+		aspect-ratio: 80 / 52;
+		margin-left: auto;
+	}
+
+	@media (max-width: 820px) {
+		:global(html.hero-live) .weeks-stage,
+		:global(html.staged) .weeks-stage { width: min(100%, 40svh); margin: 0 auto 10px 0; }
+	}
+</style>

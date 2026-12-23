@@ -3,7 +3,7 @@
  * JavaScript at all each get the static landscapes and every word.
  */
 import { test, expect, type Page } from '@playwright/test';
-import { SCENES } from '../../src/world/scenes.ts';
+import { SCENES } from '@intently/day/world/scenes';
 import { CHAPTERS } from '../../src/data/chapters.ts';
 import { collectErrors, expectNoHorizontalScroll, isMobile, skipSplash } from './helpers.ts';
 
@@ -71,12 +71,36 @@ test.describe('without JavaScript', () => {
 		await expectNoHorizontalScroll(page);
 	});
 
-	test('chapter pages show their worked examples', async ({ page }) => {
+	test('hour pages show the worked example, the app and the thought', async ({ page }) => {
 		for (const c of CHAPTERS) {
 			await page.goto(c.path);
-			await expect(page.getByRole('heading', { level: 1, name: c.title })).toBeVisible();
-			await expect(page.locator('.feel figcaption').first()).toHaveText(c.feel.example);
+			await expect(page.getByRole('heading', { level: 1, name: c.deeper })).toBeVisible();
+			await expect(page.locator('.act-do .no-js-only')).toHaveText(c.feel.example);
+			await expect(page.locator(`[data-piece="${c.apps[0].id}"]`)).toBeVisible();
+			await expect(page.getByRole('heading', { level: 2, name: c.inside.title })).toBeVisible();
+			await expect(page.getByRole('heading', { level: 2, name: c.title })).toBeVisible();
 			for (const el of await page.locator('.needs-js').all()) await expect(el).toBeHidden();
 		}
 	});
 });
+
+// When the hour can't be one pinned screen, the act's scene is as tall as its words need, and leaves the
+// figure room below them: words never run over the figure, or past the end of the landscape.
+for (const size of [{ width: 375, height: 553 }, { width: 320, height: 568 }, { width: 667, height: 375 }]) {
+	test(`the words keep clear of the figure at ${size.width}×${size.height}`, async ({ page }, info) => {
+		test.skip(!['desktop-chrome', 'desktop-safari'].includes(info.project.name), 'the sizes are set here: one Chromium and one WebKit');
+		await page.setViewportSize(size);
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		for (const c of CHAPTERS) {
+			await page.goto(c.path);
+			const at = await page.evaluate(() => {
+				const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+				return { land: box('.view .land').bottom, act: box('.beat.act').bottom, words: box('.act-do').bottom, app: box('.beat.app').top, sideways: document.documentElement.scrollWidth - innerWidth };
+			});
+			expect(Math.abs(at.land - at.act), `${c.id}: the scene ends with its part`).toBeLessThan(2);
+			expect(at.app, `${c.id}: the app comes after it`).toBeGreaterThanOrEqual(at.act - 1);
+			expect(at.act - at.words, `${c.id}: room for the figure`).toBeGreaterThan(200);
+			expect(at.sideways, c.id).toBeLessThanOrEqual(0);
+		}
+	});
+}

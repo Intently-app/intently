@@ -20,6 +20,7 @@ const { lines } = Astro.props;
 	.tally {
 		margin: 0;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.2em;
 	}
 
@@ -27,7 +28,8 @@ const { lines } = Astro.props;
 		margin: 0;
 		font-family: var(--serif);
 		font-variation-settings: "SOFT" 100;
-		font-size: calc(1.2rem + var(--step) * 0.75rem);
+		/* The largest still fits its longest word on the narrowest phone. */
+		font-size: min(calc(1.2rem + var(--step) * 0.75rem), 13vw);
 		line-height: 1.15;
 		letter-spacing: -0.02em;
 	}

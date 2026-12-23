@@ -49,7 +49,14 @@ export function readReturn(state: HistoryState, navigationType: string, restored
 	return r ? { app: r.app, ch: r.ch } : null;
 }
 
-/** On an app site: links to the hub's home carry #from=<app>.<chapter> when clicked. */
+/**
+ * Shows WayBack.astro's strip (the element just before the script) to whoever came from the hub: by the
+ * dive, or by a plain link where the dive doesn't run. Inline, so the page never moves once it's drawn.
+ */
+export const wayBackScript = `(function(){var a=document.currentScript.previousElementSibling,r='';try{r=new URL(document.referrer).hostname}catch(e){}
+if(window.__intentlyArrival||r==='liveintently.app')a.hidden=false;})();`;
+
+/** On an app site: links to the hub's home, or to the app's own hour there, carry #from=<app>.<chapter> when clicked. */
 export function markHubLinks(root: ParentNode, appId: string, ch: ChapterId): void {
 	const hub = browserOrigin('hub');
 	const apex = new Set([hub, 'https://liveintently.app']);
@@ -62,7 +69,7 @@ export function markHubLinks(root: ParentNode, appId: string, ch: ChapterId): vo
 		} catch {
 			return;
 		}
-		if (!apex.has(url.origin) || (url.pathname !== '/' && url.pathname !== '') || url.hash) return;
-		a.href = `${hub}/${encodeReturn({ app: appId, ch })}`;
+		if (!apex.has(url.origin) || !['', '/', `/${ch}/`].includes(url.pathname) || url.hash) return;
+		a.href = `${hub}${url.pathname || '/'}${encodeReturn({ app: appId, ch })}`;
 	}, { capture: true });
 }

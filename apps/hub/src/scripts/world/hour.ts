@@ -1,0 +1,136 @@
+/**
+ * Runs an hour page: the live scene, the pinned stage over it, the act and the app's piece.
+ *
+ * The page works without any of this. The act, the app and its links are plain HTML in reading order;
+ * here they share one screen, the camera walks from one to the other, and the app's piece comes out
+ * of the thing in the scene it belongs to (the phone in the figure's hand, the pond, the lantern).
+ */
+import { startHero, type Feel } from '@intently/day/live/hero';
+import { canRun } from '@intently/day/live/setup';
+import { easeInOut, poseInside } from '@intently/day/live/pose';
+import { REST } from '@intently/day/live/depth';
+import type { ChapterId } from '@intently/world/handoff';
+import { attachBridge } from './bridge.ts';
+import { beats } from './stage-timing.ts';
+import { Stage } from './stage.ts';
+
+export interface HourTools {
+	/** The act is done: bring in the app (after `wait` ms, so the visitor sees what they did). */
+	done(wait?: number): void;
+	/** How far the scene has turned into the app, 0 … 1. */
+	turn(): number;
+}
+
+export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void {
+	const root = document.documentElement;
+	const section = document.querySelector<HTMLElement>('[data-stage-section]')!;
+	const view = section.querySelector<HTMLElement>('.view')!;
+	const act = section.querySelector<HTMLElement>('[data-beat="act"]')!;
+	const app = section.querySelector<HTMLElement>('[data-beat="app"]')!;
+	const words = app.querySelector<HTMLElement>('.app-words')!;
+	const thing = app.querySelector<HTMLElement>('.thing')!;
+	const stage = new Stage(section, view);
+
+	// Room for everything on one screen? On a very short window the two parts follow each other instead.
+	const fits = () => {
+		const h = view.clientHeight + 1;
+		return act.scrollHeight <= h && app.scrollHeight <= h;
+	};
+	const settle = () => {
+		root.classList.remove('stage-pending');
+		if (!canRun()) return;
+		const was = root.classList.contains('staged');
+		root.classList.add('staged');
+		const ok = !root.classList.contains('stage-off') && fits();
+		root.classList.toggle('staged', ok);
+		if (was !== ok) clear();
+	};
+	const clear = () => {
+		for (const el of [act, words, thing]) el.removeAttribute('style');
+	};
+	settle();
+	addEventListener('resize', settle);
+	document.fonts?.ready.then(settle);
+
+	let doneTimer = 0;
+	const feel = mount({
+		done: (wait = 900) => {
+			clearTimeout(doneTimer);
+			doneTimer = window.setTimeout(() => stage.go('app'), stage.pinned ? wait : 0);
+		},
+		turn: () => stage.turn,
+	});
+	// For whoever came for the app: straight to it, past the act.
+	section.querySelector('[data-skip]')?.addEventListener('click', (e) => {
+		if (!stage.pinned) return;
+		e.preventDefault();
+		stage.go('app', 1200);
+		app.querySelector<HTMLElement>('.doors a')?.focus({ preventScroll: true });
+	});
+	if (location.hash === `#${app.id}`) requestAnimationFrame(() => stage.go('app', 0));
+
+	let last = performance.now();
+	let drawn = -1;
+	const place = (source: [number, number]) => {
+		const q = stage.turn;
+		view.dataset.at = q > 0.5 ? 'app' : 'act';
+		view.style.setProperty('--turn', q.toFixed(3));
+		if (q === drawn && (q === 0 || q === 1)) return;
+		drawn = q;
+		const b = beats(q);
+		act.style.opacity = b.act.toFixed(3);
+		act.style.transform = q > 0 ? `translateY(${(-18 * (1 - b.act)).toFixed(1)}px)` : '';
+		words.style.opacity = b.words.toFixed(3);
+		words.style.transform = b.words < 1 ? `translateY(${(22 * (1 - b.words)).toFixed(1)}px)` : '';
+		if (b.thing >= 1) {
+			thing.style.transform = '';
+			thing.style.opacity = '1';
+			return;
+		}
+		// The piece grows out of its source: from a speck there to its own place and size.
+		const box = thing.getBoundingClientRect();
+		const m = new DOMMatrixReadOnly(getComputedStyle(thing).transform);
+		const at = view.getBoundingClientRect();
+		const cx = box.left + box.width / 2 - at.left - m.m41;
+		const cy = box.top + box.height / 2 - at.top - m.m42;
+		const e = b.thing;
+		const k = 0.04 + 0.96 * e;
+		thing.style.opacity = Math.min(1, b.thing * 5).toFixed(3);
+		thing.style.transform = `translate(${((source[0] - cx) * (1 - e)).toFixed(1)}px, ${((source[1] - cy) * (1 - e)).toFixed(1)}px) scale(${k.toFixed(4)})`;
+	};
+
+	// Following each other: where the words have a column of their own the figure keeps to the other side;
+	// on a narrow screen it stands below them, seen from the path.
+	const column = matchMedia('(min-width: 821px)');
+	const into = window.__intentlyInto;
+	void startHero({
+		id,
+		host: view,
+		feel,
+		time: into?.time,
+		progress: () => stage.turn,
+		pose: (frame) => {
+			if (!stage.pinned) return column.matches ? poseInside(frame, id, 0) : REST;
+			const now = performance.now();
+			stage.step(Math.min(0.1, (now - last) / 1000));
+			last = now;
+			return poseInside(frame, id, easeInOut(stage.turn));
+		},
+		busy: () => stage.moving,
+		onFrame: ({ source }) => {
+			if (stage.pinned) place(source);
+		},
+		onLive: () => {
+			root.classList.add('hero-live');
+			// Lines that only make sense with the scene have just appeared: does it all still fit?
+			settle();
+			// The picture carried over from the home page steps aside for the scene it was taken from.
+			requestAnimationFrame(() => root.classList.remove('into'));
+		},
+		onStop: () => {
+			root.classList.add('stage-off');
+			root.classList.remove('staged', 'hero-live', 'into');
+			clear();
+		},
+	}).then((hero) => attachBridge(id, () => (hero && stage.pinned && root.classList.contains('hero-live') && stage.turn > 0.5 ? hero : null)));
+}

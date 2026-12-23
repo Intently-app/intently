@@ -1,20 +1,22 @@
 ---
 import Chapter from '../layouts/Chapter.astro';
-import BreathPace from '../components/feel/BreathPace.astro';
-import HealthLive from '../components/feel/live/HealthLive.astro';
+import HealthAct from '../components/act/HealthAct.astro';
+import PaceWeek from '@intently/day/pieces/PaceWeek.astro';
+import StepsAddUp from '../components/feel/StepsAddUp.astro';
 import { chapter } from '../data/chapters.ts';
 
 const c = chapter('health');
 ---
 
 <Chapter chapter={c}>
-	<HealthLive slot="live" intro={c.feel.intro} />
-	<BreathPace slot="feel" caption={c.feel.example} />
+	<HealthAct slot="act" />
+	<PaceWeek slot="piece" />
+	<StepsAddUp slot="still" />
 </Chapter>
 
 <script>
-	import { startChapter } from '../scripts/world/chapter.ts';
+	import { openHour } from '../scripts/world/hour.ts';
 	import { mountHealth } from '../scripts/feel/health.ts';
 
-	startChapter('health', mountHealth(document));
+	openHour('health', (tools) => mountHealth(document, tools));
 </script>

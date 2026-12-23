@@ -1,0 +1,83 @@
+---
+/**
+ * Hisab: say it to your AI, and it lands in the ledger, both sides of it (hisab.ts). The small thing
+ * the visitor picked at the pond is what gets written down.
+ */
+import './pieces.css';
+---
+
+<figure class="piece hisab" data-piece="hisab" style="--app:#2E9E5B;--app-deep:#1F6E3F">
+	<div class="said">
+		<p class="who">You, in Claude</p>
+		<p class="bubble" data-said>Coffee, 4, paid in cash</p>
+	</div>
+	<table class="sheet">
+		<caption class="hidden">The entry in the ledger</caption>
+		<thead><tr><th scope="col">Account</th><th scope="col" class="n">Debit</th><th scope="col" class="n">Credit</th></tr></thead>
+		<tbody>
+			<tr><td data-to>Expenses:Coffee</td><td class="n" data-debit>4</td><td class="n"></td></tr>
+			<tr><td data-from>Assets:Cash</td><td class="n"></td><td class="n" data-credit>4</td></tr>
+		</tbody>
+		<tfoot><tr><td>Balanced</td><td class="n" data-debit>4</td><td class="n" data-credit>4</td></tr></tfoot>
+	</table>
+	<div class="piece-row piece-js" role="group" aria-label="Paid from">
+		<button type="button" data-paid="cash" aria-pressed="true">Cash</button>
+		<button type="button" data-paid="card" aria-pressed="false">Credit card</button>
+		<button type="button" data-paid="bank" aria-pressed="false">Bank</button>
+	</div>
+	<figcaption>A small piece of Hisab. You can undo what your AI logs.</figcaption>
+</figure>
+
+<script>
+	import { mountHisab } from './hisab.ts';
+	document.querySelectorAll<HTMLElement>('[data-piece="hisab"]').forEach(mountHisab);
+</script>
+
+<style>
+	.hisab {
+		--paper: #f1f7ee;
+		--paper-ink: #17301f;
+		--paper-ink2: #48614f;
+	}
+
+	.said { display: grid; justify-items: end; gap: 3px; }
+
+	.who { font-size: 0.8rem; color: var(--paper-ink2); }
+
+	.bubble {
+		padding: 8px 14px;
+		border-radius: 18px 18px 4px 18px;
+		background: #17301f;
+		color: #f3faf0;
+		font-weight: 550;
+	}
+
+	/* A ledger sheet: ruled green paper, red column rules, a double rule under the total. */
+	.sheet {
+		width: 100%;
+		border-collapse: collapse;
+		font-variant-numeric: tabular-nums lining-nums;
+		font-size: 0.93em;
+		background: repeating-linear-gradient(transparent 0 calc(2.1em - 1px), rgb(46 158 91 / 0.22) calc(2.1em - 1px) 2.1em);
+	}
+
+	.sheet th, .sheet td { height: 2.1em; padding: 0 8px; line-height: 1.2; text-align: left; white-space: nowrap; }
+
+	.sheet th { font-weight: 550; font-size: 0.86em; color: var(--paper-ink2); }
+
+	.sheet .n { width: 5.4em; text-align: right; border-left: 1px solid rgb(190 60 50 / 0.45); }
+
+	.sheet tbody tr:nth-child(2) td:first-child { padding-left: 24px; }
+
+	.sheet tfoot td { font-weight: 680; color: var(--app-deep); }
+
+	.sheet tfoot .n { border-bottom: 4px double #be3c32; }
+
+	.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+	.writing tbody td, .writing tfoot td { animation: ink 420ms both ease-out; }
+	.writing tbody tr:nth-child(2) td { animation-delay: 260ms; }
+	.writing tfoot td { animation-delay: 560ms; }
+
+	@keyframes ink { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+</style>

@@ -40,10 +40,10 @@ logo and the overlay fades. Click, tap or Esc skips it.
 The hub is one landscape walked through in a day (dawn to night), drawn two ways from the same data:
 
 - **Postcards:** static SVGs per scene, wide and tall (`/world/<scene>-<wide|tall>.svg`, built by
-  `apps/hub/src/world/render-svg.ts`). Shown without WebGL2, with reduced motion or Save-Data.
-- **The live world:** raw WebGL2 (`apps/hub/src/scripts/world/`). Terrain heights come from the same
-  functions (`src/world/terrain.ts`), props from the same SVG markup (`src/world/props.ts`), and the
-  hours from the same palettes (`src/data/sky.ts`, with a contrast test for every text colour).
+  `packages/day/src/world/render-svg.ts`). Shown without WebGL2, with reduced motion or Save-Data.
+- **The live world:** raw WebGL2 (`packages/day/src/live/`, run on the home page by `apps/hub/src/scripts/world/boot.ts`). Terrain heights come from the same
+  functions (`packages/day/src/world/terrain.ts`), props from the same SVG markup (`packages/day/src/world/props.ts`), and the
+  hours from the same palettes (`packages/day/src/sky.ts`, with a contrast test for every text colour).
 
 The Intently mark is the walker. Its colours come from `--intently-light` / `--intently-dark`, and
 it takes on the land's colour at night. Everything that stands on the land rests on the lowest

@@ -1,107 +1,59 @@
 /**
- * Health: breathe with the sun, a box breath of four counts in, hold, out, hold, and see what
- * everyday steps add up to: each marathon's worth a marker on the hills.
+ * Health: hold the button and the figure runs, the meadow going by, for a few seconds; then it's
+ * over, and it was a run. (A pretend one, and the page says so by never giving it a distance.)
+ * PaceShift takes it from there: it asks how the run felt.
  */
-import { kmPerYear, marathons, STRIDE_M } from '../lib/math.ts';
-import { groundAt } from '../world/columns.ts';
-import type { Feel } from '../world/chapter.ts';
+import type { Feel } from '@intently/day/live/hero';
+import { holdButton } from '@intently/day/feel/hold';
+import type { HourTools } from '../world/hour.ts';
 
-const PHASES = ['Breathe in', 'Hold', 'Breathe out', 'Hold'] as const;
-const COUNT = 4;
-const ROUNDS = 4;
-const MAX_MARKERS = 120;
+const SECONDS = 5;
+/** How far the run goes, in scenes: about a fifth of the way to the next hour. */
+const GROUND = 0.24;
 
-export function mountHealth(doc: Document): Feel {
+export const RUN_CUES = ['And off we go.', 'Easy. No one is timing you.', 'Nearly there.', 'There. Catch your breath.'] as const;
+
+export function mountHealth(doc: Document, tools: HourTools): Feel {
 	const root = doc.querySelector<HTMLElement>('[data-feel="health"]');
 	if (!root) return {};
-	const button = root.querySelector<HTMLButtonElement>('[data-pace]')!;
+	const button = root.querySelector<HTMLButtonElement>('[data-run]')!;
 	const cue = root.querySelector<HTMLElement>('[data-cue]')!;
-	const steps = root.querySelector<HTMLInputElement>('[data-steps]')!;
-	const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
-
-	let startedAt = 0;
-	let running = false;
-	let lungs = 0;
 	let say = '';
-	let marks = 0;
+	let done = false;
+	let legs = 0;
 
-	const stop = (finished: boolean) => {
-		running = false;
-		button.textContent = 'Breathe with the sun';
-		button.setAttribute('aria-pressed', 'false');
-		say = finished ? 'Four rounds. Notice how you feel.' : '';
-		cue.textContent = say;
-		root.dataset.breathing = 'false';
-	};
-	button.addEventListener('click', () => {
-		if (running) return stop(false);
-		running = true;
-		startedAt = performance.now();
-		button.textContent = 'Stop';
-		button.setAttribute('aria-pressed', 'true');
-		root.dataset.breathing = 'true';
+	const run = holdButton(button, SECONDS, {
+		onFrame: (h) => {
+			root.dataset.run = String(Math.round(h.level * 100));
+			button.style.setProperty('--done', h.level.toFixed(3));
+			const text = h.level >= 1 ? RUN_CUES[3]
+				: h.active ? RUN_CUES[Math.min(2, Math.floor(h.level * 3))]
+				: h.level > 0 ? 'A breather is fine. Hold to go on.' : '';
+			if (text !== say) cue.textContent = say = text;
+			if (h.level >= 1 && !done) {
+				done = true;
+				tools.done(1700);
+			}
+		},
 	});
 
-	const update = () => {
-		const s = +steps.value;
-		const km = kmPerYear(s);
-		marks = Math.round(marathons(km));
-		out('steps').textContent = s.toLocaleString('en');
-		out('day').textContent = ((s * STRIDE_M) / 1000).toLocaleString('en', { maximumFractionDigits: 1 });
-		out('year').textContent = Math.round(km).toLocaleString('en');
-		out('marathons').textContent = String(marks);
-		root.dataset.marathons = String(marks);
-		for (const [k, v] of [['steps', s.toLocaleString('en')], ['day', ((s * STRIDE_M) / 1000).toLocaleString('en', { maximumFractionDigits: 1 })], ['year', Math.round(km).toLocaleString('en')], ['marathons', String(marks)]]) {
-			const el = doc.querySelector<HTMLElement>(`.feel [data-tally="${k}"]`);
-			if (el) el.textContent = v;
-		}
-	};
-	steps.addEventListener('input', update);
-	update();
-
-	// The breath runs on its own clock (with or without the live world).
-	const step = (now: number) => {
-		if (running) {
-			const t = (now - startedAt) / 1000;
-			const phase = Math.floor(t / COUNT) % 4;
-			const left = COUNT - Math.floor(t % COUNT);
-			if (t >= COUNT * 4 * ROUNDS) stop(true);
-			else {
-				const text = `${PHASES[phase]}… ${left}`;
-				if (text !== say) cue.textContent = say = text;
-				root.dataset.phase = String(phase);
-				const k = (t % COUNT) / COUNT;
-				lungs = phase === 0 ? k : phase === 1 ? 1 : phase === 2 ? 1 - k : 0;
-			}
-		} else lungs += (0 - lungs) * 0.05;
-		requestAnimationFrame(step);
-	};
-	requestAnimationFrame(step);
-
 	return {
-		busy: () => running,
-		patch(frame, { time }) {
-			// The sun breathes with you.
-			const e = lungs * lungs * (3 - 2 * lungs);
-			frame.sky = { ...frame.sky, sun: { ...frame.sky.sun, r: frame.sky.sun.r * (1 + e * 0.35), spread: frame.sky.sun.spread * (1 + e * 0.45) } };
-			// A marker for each marathon's worth of walking, along the hills ahead.
-			const n = Math.min(MAX_MARKERS, marks);
-			if (n === 0) {
-				frame.dots = null;
-				return;
+		busy: () => run.active || legs > 0.02,
+		ahead: () => run.level * GROUND,
+		patch(frame, { dt, time }) {
+			legs += ((run.active ? 1 : 0) - legs) * Math.min(1, dt * 7);
+			if (legs < 0.01) return;
+			// Three steps a second: a push off the ground, a lean into it, and the wind it makes.
+			const step = Math.abs(Math.sin(time * 9.4));
+			for (const d of frame.sprites) {
+				if (d.kind !== 'walker' || d.flipY) continue;
+				const squash = (1 - step) * 0.07 * legs;
+				d.scaleY = (d.scaleY ?? 1) * (1 - squash);
+				d.scale *= 1 + squash * 0.5;
+				d.y -= step * 7 * legs;
+				d.lean = (d.lean ?? 0) + 7 * legs;
 			}
-			const dots = new Float32Array(n * 4);
-			const left = -frame.visW * 0.48;
-			const span = frame.visW * 0.96;
-			for (let k = 0; k < n; k++) {
-				const x = left + (span * (k + 0.5)) / n;
-				dots[k * 4] = x;
-				dots[k * 4 + 1] = groundAt(3, x, frame.cam, frame.lake) - 6;
-				dots[k * 4 + 2] = 7;
-				dots[k * 4 + 3] = 0.8 + 0.2 * Math.sin(time * 2 + k);
-			}
-			frame.dots = dots;
-			frame.dotColor = [1, 0.95, 0.7];
+			frame.wind = Math.max(frame.wind ?? 0, 0.8 * legs);
 		},
 	};
 }

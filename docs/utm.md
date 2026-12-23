@@ -125,7 +125,7 @@ inbound `utm_source`/`utm_medium`, or the referrer-derived values, or `respite_s
 visits: the same values the store links carry.
 
 `placement` is the nearest `data-placement` attribute (`hero`, `final_cta`, `inline_cta`, `rail_cta`,
-`result`, `index_cta`, `changelog`, `download_cards`, `download_hero`, `sticky_bar`, `platforms`, `app_card`, `apps_list`, `moment`,
+`result`, `index_cta`, `changelog`, `download_cards`, `download_hero`, `sticky_bar`, `platforms`, `app_card`,
 …), otherwise the landmark around the element: `nav`, `footer`, `hero`, `sidebar`, `article` or `body`.
 
 ### `data-cta` ids
@@ -142,7 +142,7 @@ visits: the same values the store links carry.
 | `features` | Buttons and feature cards to `/features/` |
 | `ai` | Buttons and cards to `/ai/` |
 | `compare` | The "Compare screen time apps" link in the blog index CTA |
-| `respite_card` | Hub only: links to the Respite site and stores from its app card, app lists and chapter hints |
+| `respite_card` | Hub only: Respite's store buttons and "See all of Respite" on the Attention hour (placement `app_card`). Until 2026-12 also the app list (`apps_list`) and the home page's hint (`moment`), which now open the hour instead |
 
 Plain navigation (header menu, footer lists) and links inside article text aren't tagged. To track a
 new button, add `data-cta="<id>"` (reuse an id above where it fits) and, if the landmark isn't enough,
