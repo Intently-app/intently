@@ -11,8 +11,12 @@ export interface Hit {
 }
 
 const PAGE = /^\/[a-z0-9\-/]{0,80}$/;
-const HOST = /^[a-z0-9.-]{3,80}$/;
-const SOURCE = /^[a-z0-9._-]{1,40}$/;
+/** A public site's name. An address in numbers, or a computer's name on someone's own network, says who they are. */
+const SITE = /^(?=.{4,80}$)([a-z0-9-]+\.)+[a-z]{2,}$/;
+const PRIVATE = /\.(local|localhost|lan|home|internal|intranet|corp|private|arpa|test|invalid|onion)$/;
+const isSite = (host: string): boolean => SITE.test(host) && !PRIVATE.test(host);
+/** A link's utm_source: a word such as newsletter, or a site's name. */
+const isSource = (text: string): boolean => /^[a-z][a-z0-9_-]{1,39}$/.test(text) || isSite(text);
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wget|python|http-client|facebookexternalhit/i;
 
 export const isBot = (userAgent: string | null): boolean => !userAgent || BOT.test(userAgent);
@@ -30,16 +34,16 @@ export function readHit(body: string, host: string): Hit | null {
 	if (kind !== 'view' && kind !== 'ios' && kind !== 'android') return null;
 	if (typeof page !== 'string' || !PAGE.test(page)) return null;
 	const source = typeof from === 'string' ? from.toLowerCase().replace(/^www\./, '') : '';
-	return { kind, page, from: source !== host && (HOST.test(source) || SOURCE.test(source)) ? source : '' };
+	return { kind, page, from: source !== host && isSource(source) ? source : '' };
 }
 
 /** Where a visitor came from: the link's utm_source, else the host of the page before, never its full address. */
 export function cameFrom(search: string, referrer: string, host: string): string {
 	const source = new URLSearchParams(search).get('utm_source')?.toLowerCase();
-	if (source && SOURCE.test(source)) return source;
+	if (source && isSource(source)) return source;
 	try {
-		const before = new URL(referrer).host;
-		return before === host ? '' : before;
+		const before = new URL(referrer);
+		return /^https?:$/.test(before.protocol) && before.host !== host && isSite(before.host) ? before.host : '';
 	} catch {
 		return '';
 	}
