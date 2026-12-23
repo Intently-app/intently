@@ -94,8 +94,8 @@ alternatives post says honestly where the competitor is better.
 
 ## Body
 
-- Keep depth. A refresh must not shrink a post: aim for 1,000–1,500 words for comparison and how-to
-  posts. Replace removed filler or invented claims with real substance (who it suits, setup steps,
+- Keep depth, not length: 1,000–1,500 words for comparison and how-to posts. A refresh may make a post
+  shorter (owner, 2026-12-23) when what goes is filler. Replace removed filler or invented claims with real substance (who it suits, setup steps,
   day-to-day scenarios, trade-offs), never with new numbers.
 
 - No `# ` H1 in the body; the layout renders the title.

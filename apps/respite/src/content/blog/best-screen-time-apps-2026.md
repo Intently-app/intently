@@ -2,7 +2,7 @@
 title: 'Best Screen Time Apps 2026: 9 Free and Paid Apps Compared'
 description: 'The 9 best apps to limit screen time on Android, iPhone, Chrome and Firefox in 2026, from gentle pauses to hard blockers and free built-ins, with prices.'
 pubDate: 2026-02-28
-updatedDate: 2026-11-17
+updatedDate: 2026-12-23
 author: 'Respite Team'
 answer: 'The best screen time app in 2026 depends on your approach. Respite is the top free pick for a mindful pause before distracting apps on iPhone, Android, Chrome and Firefox. One Sec is the research-backed paid pause, Freedom and Cold Turkey are the strongest blockers, and Apple Screen Time and Google Digital Wellbeing are the free built-in baselines.'
 keyTakeaways:
@@ -130,7 +130,7 @@ For people who need absolute enforcement during work hours, nothing else comes c
 
 Forest gamifies staying off your phone during timed sessions. You plant a virtual tree, and it grows as long as you don't leave the app. Use your phone and the tree dies. Real trees get planted through a partnership with Trees for the Future.
 
-It's charming and genuinely motivating for sustained focus periods. But it doesn't intercept the impulsive app-checking between sessions — it's a focus timer, not a habit intervention. Best used alongside a pause-based tool for comprehensive coverage.
+It's charming and genuinely motivating for sustained focus periods. Outside sessions, its Time Guard can block an app at hours you set, one for free. It won't ask you anything when you open an app at other times: it's a focus timer first. Best used alongside a pause-based tool for comprehensive coverage.
 
 **Rating: 3.5/5** — Excellent focus timer with real environmental impact. Solves a different problem than compulsive checking.
 
@@ -170,7 +170,7 @@ The main issue: the "one more minute" bypass completely undermines the time limi
 | **Opal** | Premium blocking | Pro ~$100/yr | Cloud-based | iPhone, Android, Mac | App blocking + sessions |
 | **Freedom** | Multi-device blocking | ~$40/yr | Cloud-based | All platforms | Site/app blocking |
 | **Cold Turkey** | Desktop enforcement | ~$40 once | Local | Windows, Mac | Hardcore blocking |
-| **Forest** | Focus sessions | Free + paid Plus | Good | iOS, Android | Gamified timer |
+| **Forest** | Focus sessions | Free + paid Plus | Good | iOS, Android, Chrome, Firefox | Gamified timer |
 | **Digital Wellbeing** | Android baseline | Free | Google | Android | Time limits |
 | **Screen Time** | iOS/family baseline | Free | Apple | iOS | Time limits |
 

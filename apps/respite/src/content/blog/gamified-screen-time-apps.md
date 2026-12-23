@@ -2,7 +2,7 @@
 title: 'Gamified Screen Time Apps: Do Streaks and Rewards Help?'
 description: 'Do gamified screen time apps work? What streaks, points and rewards can and cannot do for phone habits, and how to pick one that does not backfire.'
 pubDate: 2026-11-03
-updatedDate: 2026-11-03
+updatedDate: 2026-12-23
 author: 'Respite Team'
 answer: 'Gamified screen time apps can help, but only when the game rewards the behavior you actually want and does not become a second thing to be addicted to. Streaks and small rewards make a new habit easier to repeat; they work best as a thin layer over a real intervention such as a pause or a daily limit, not as the whole strategy.'
 keyTakeaways:
@@ -81,7 +81,7 @@ From their store listings and review pages, checked November 2026. We have not t
 | App | The game mechanic | Social? |
 |---|---|---|
 | Respite | Acorns, daily quests, streak milestones, streak freezes, a shop, weekly leagues; free | Optional friends and leagues |
-| Forest | A virtual tree grows while you stay off the phone and dies if you leave | No |
+| Forest | A virtual tree grows while you stay off the phone and dies if you leave | Group planting with friends |
 | Opal | Gems, streaks and a focus score | Friends leaderboard |
 | BePresent | Daily quests and streaks | Not confirmed |
 | Zenera | Focus-session tokens and leaderboards | Leaderboards |

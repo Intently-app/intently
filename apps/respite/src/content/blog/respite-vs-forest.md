@@ -35,7 +35,7 @@ Forest and Respite are easy to confuse because both help you use your phone more
 
 | | Respite | Forest |
 |---|---|---|
-| Platforms | iPhone, Android, Chrome, Firefox | iOS, Android, Chrome |
+| Platforms | iPhone, Android, Chrome, Firefox | iOS, Android, Chrome, Firefox |
 | Price model | Free; optional Plus for sync and extras | Free, with a paid Plus subscription |
 | Approach | Automatic pause before chosen apps and sites | Manual focus sessions with a growing virtual tree |
 | Account | Optional; sign in only for sync | Account used for features such as coins and friends |
