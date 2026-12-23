@@ -1,5 +1,6 @@
 /**
- * The creatures' shapes, as small as they go: scripts/pack-shapes.mjs writes them, this reads them.
+ * The creatures' shapes, as small as they go: scripts/sculpt.py makes them from the logo,
+ * scripts/pack-shapes.mjs packs them, this reads them.
  *
  * A mesh is a run of triangles in an order where each new vertex usually closes a triangle on an edge
  * already seen, so its position is close to the parallelogram's far corner and only the small

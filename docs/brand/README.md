@@ -13,8 +13,8 @@ below from one traced geometry. Don't edit the outputs; change the script and re
 | `art/intently-logo.json` | The same motion as Lottie (600x1000 canvas; the logo lands in the bottom-centre 400x400). |
 | `logo.svg`, `favicon.svg`, `logo.png`, `favicon.ico`, `apple-touch-icon.png` | Site icons and the Organization schema logo. |
 
-All logo files share one square frame (400 units, 6% padding), so they line up: the splash on
-liveintently.app flies the animation onto the hero's `<img>` without a jump.
+All logo files share one square frame (400 units, 6% padding), so they line up when one
+takes over from another.
 
 ## Regenerate
 
@@ -24,27 +24,16 @@ python3 -m venv /tmp/v
 /tmp/v/bin/python tools/trace-intently-logo.py     # needs npm install (for the Inter font)
 ```
 
-## The splash
-
-`apps/hub/src/components/Splash.astro` plays on the home page once per browser session (never
-with reduced motion or without JavaScript). The Lottie plays through lottie-web's SVG-only player
-(about 47 KB compressed). It is served from the site and preloaded at high priority in the page
-head with `art/intently-logo.json`, so it plays on a cold first visit too: from about 0.3 s on a
-normal connection, and about 1.4 s at 1.5 Mbps. The controller is inline script, so it doesn't
-wait for the page's bundle. If the player hasn't arrived within 3 s, the CSS-animated SVG plays
-the same motion. After the animation and the page load (6 s cap), the logo moves onto the hero
-logo and the overlay fades. Click, tap or Esc skips it.
-
 ## The world (liveintently.app)
 
-The hub is one landscape walked through in a day (dawn to night), drawn two ways from the same data:
+The hub is one day on a small planet, and the planet is the dot of the logo. The logo walks through it,
+and in each hour it becomes that hour's creature: another body with the same front view, sculpted from
+`brand/intently-logo.svg` by `packages/planet/scripts/sculpt.py`. At rest and from the front, every creature is
+the logo; in motion it is free. Its colours are the brand's two blues, lit by the hour.
 
-- **Postcards:** static SVGs per scene, wide and tall (`/world/<scene>-<wide|tall>.svg`, built by
-  `packages/day/src/world/render-svg.ts`). Shown without WebGL2, with reduced motion or Save-Data.
-- **The live world:** raw WebGL2 (`packages/day/src/live/`, run on the home page by `apps/hub/src/scripts/world/boot.ts`). Terrain heights come from the same
-  functions (`packages/day/src/world/terrain.ts`), props from the same SVG markup (`packages/day/src/world/props.ts`), and the
-  hours from the same palettes (`packages/day/src/sky.ts`, with a contrast test for every text colour).
+How it is built, and how to change a place, is in `docs/world-dive.md`.
 
-The Intently mark is the walker. Its colours come from `--intently-light` / `--intently-dark`, and
-it takes on the land's colour at night. Everything that stands on the land rests on the lowest
-ground under its base (tested in both renderers and in pixels on every device project).
+The earlier drawn landscapes are still made from code (`/world/<scene>-<wide|tall>.svg`, built by
+`packages/day/src/world/render-svg.ts`), and the app sites that open in their hour use them, still and live
+(`packages/day/src/live/`). Everything that stands on that land rests on the lowest ground under its base,
+which is tested.
