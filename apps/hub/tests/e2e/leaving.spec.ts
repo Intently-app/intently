@@ -440,11 +440,11 @@ test('Back on a small phone shows the link it left by', async ({ page }) => {
 	await expect(door(page)).toBeInViewport({ ratio: 1 });
 });
 
-// With the stand-in letters Time doesn't fit the two narrow ones and with its own it does; with Attention it is the other way round.
-for (const [hour, app, width, height] of [['time', 'loop', 320, 658], ['time', 'loop', 360, 560], ['time', 'loop', 740, 360], ['attention', 'respite', 320, 658], ['attention', 'respite', 360, 560]] as const) {
+// A mouse window and a touch screen are laid out a little differently, and each goes wrong in its own way without the fix.
+for (const [hour, app, width, height, touch] of [['time', 'loop', 320, 658, false], ['time', 'loop', 360, 560, false], ['time', 'loop', 740, 360, false], ['attention', 'respite', 320, 658, true], ['attention', 'respite', 360, 560, true]] as const) {
 	test(`Back to ${hour} on a small screen (${width}x${height}) shows the link at once, also when the letters come late`, async ({ browser }) => {
 		test.setTimeout(180_000);
-		const page = await browser.newPage({ viewport: { width, height }, isMobile: true, hasTouch: true });
+		const page = await browser.newPage({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
 		await prepare(page, 1);
 		await page.route(`https://${app}.liveintently.app/**`, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>App</title><h1>App</h1>' }));
 		const door = page.locator(`.doors a[href="https://${app}.liveintently.app"]`);
