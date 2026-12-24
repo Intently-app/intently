@@ -19,3 +19,9 @@ export function afterFirstPaint(now = false): Promise<void> {
 		else addEventListener('load', quiet, { once: true });
 	});
 }
+
+/** Now, or when the visitor looks at the page again. */
+export function onceSeen(then: () => void): void {
+	if (document.visibilityState === 'visible') then();
+	else document.addEventListener('visibilitychange', () => onceSeen(then), { once: true });
+}

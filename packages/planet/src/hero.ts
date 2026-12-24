@@ -48,7 +48,7 @@ export type Flight = Pick<View, 'push' | 'aim' | 'fill' | 'color'>;
 
 export interface Hero {
 	/** Fly on into the source while a colour blooms out of it; resolves when the colour covers the screen. */
-	flyInto(ms: number, at: (t: number) => Flight): Promise<void>;
+	flyInto(ms: number, at: (t: number) => Flight): Promise<void>; // at once when the scene has stopped
 	/** Take the flight back: the visitor is here again (Back, or the next page never came). */
 	land(): void;
 	stop(why: string): void;
@@ -65,6 +65,7 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 	let visible = true;
 	const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
 	io.observe(host);
+	let stopped = false;
 	let flight: { t0: number; ms: number; at: (t: number) => Flight; done: () => void } | null = null;
 	const say = (planet: Planet, dt: number) => {
 		const progress = o.progress?.() ?? 0;
@@ -110,6 +111,7 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 		},
 		onStop: (why) => {
 			io.disconnect();
+			stopped = true;
 			state.live = false;
 			flight?.done();
 			console.warn('[world] the scene stays still:', why);
@@ -131,6 +133,8 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 
 	return {
 		flyInto: (ms, fly) => new Promise((done) => {
+			// No frame will ever come: whoever waits for the flight has to get on.
+			if (stopped) return done();
 			flight = { t0: performance.now(), ms, at: fly, done };
 		}),
 		land: () => {

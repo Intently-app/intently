@@ -112,7 +112,8 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 					d.style.setProperty('--returning', appColors[id]);
 					setTimeout(function () { d.classList.remove('returning'); }, 1600);
 				}
-				// The home page reads the fragment itself (dive-ui.ts); an hour's page only needs the colour.
+				// The home page reads the fragment itself (dive-ui.ts); an hour's page finds it here (bridge.ts).
+				if (m) window.__intentlyFrom = m[0];
 				if (m && location.pathname !== '/') history.replaceState(history.state, '', location.pathname + location.search);
 			} catch (e) {}
 		</script>

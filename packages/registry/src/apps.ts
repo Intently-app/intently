@@ -25,6 +25,12 @@ export interface App {
 	stores: StoreLinks;
 	/** Brand colour for cards and the app's site theme. */
 	color: string;
+	/**
+	 * How the app's site finishes the flight from liveintently.app (packages/world): with the shared `mist`
+	 * in its colour, or with something of its `own` (Respite's 3D phone after the mist, Hisab's ledger).
+	 * Absent: links to it are plain links.
+	 */
+	arrival?: 'own' | 'mist';
 	/** Square icon in the hub's public/icons/, or a monogram in the brand colour when absent. */
 	icon?: string;
 	/** Three short, true statements for the app's showcase row. */
@@ -63,6 +69,7 @@ export const APPS: App[] = [
 			firefox: 'https://addons.mozilla.org/firefox/addon/respite-screen-time-control/',
 		},
 		color: '#2F6079',
+		arrival: 'own',
 		icon: '/icons/respite.svg',
 		schemaFragment: '#software',
 		highlights: [
@@ -88,6 +95,7 @@ export const APPS: App[] = [
 			play: 'https://play.google.com/store/apps/details?id=dev.sadakat.qandeel',
 		},
 		color: '#195039',
+		arrival: 'mist',
 		icon: '/icons/qiraat.svg',
 		highlights: [
 			'Recitations and translations, downloaded for offline listening',
@@ -107,6 +115,7 @@ export const APPS: App[] = [
 		platforms: ['Android'],
 		stores: {},
 		color: '#5B6CFF',
+		arrival: 'mist',
 		highlights: [
 			'Recurring tasks placed into your free time automatically',
 			'Reminders right when a task is due',
@@ -123,6 +132,7 @@ export const APPS: App[] = [
 		platforms: ['Android', 'iOS'],
 		stores: {},
 		color: '#C2185B',
+		arrival: 'mist',
 	},
 	{
 		id: 'paceshift',
@@ -134,6 +144,7 @@ export const APPS: App[] = [
 		platforms: ['Android', 'iOS'],
 		stores: {},
 		color: '#1E88E5',
+		arrival: 'mist',
 	},
 	{
 		id: 'twohearts',
@@ -145,6 +156,7 @@ export const APPS: App[] = [
 		platforms: ['Android', 'iOS'],
 		stores: {},
 		color: '#E53950',
+		arrival: 'mist',
 	},
 	{
 		id: 'hisab',
@@ -156,6 +168,7 @@ export const APPS: App[] = [
 		platforms: ['Web', 'Android'],
 		stores: {},
 		color: '#2E9E5B',
+		arrival: 'own',
 	},
 ];
 

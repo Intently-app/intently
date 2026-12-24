@@ -25,6 +25,9 @@ html.returning::after {
 
 html.returning.walk::after { animation-delay: 1100ms; }
 
+/* On an hour's page it stays whole while the scene may still come (Chapter.astro, bridge.ts). */
+html.returning.flying-home:not(.stage-off)::after { animation: none; }
+
 @keyframes intently-unveil { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
