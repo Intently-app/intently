@@ -5,7 +5,7 @@
  */
 import { test, expect, type Page } from '@playwright/test';
 import { lifeWeeks, setAside, visitsLeft, weeksLived } from '@intently/day/lib/math';
-import { pondFill, pondStage } from '@intently/day/world/pond';
+import { pondFill, pondStage } from '@intently/day/lib/pond';
 import { POND_NOTES, YEARS } from '../../src/scripts/feel/wealth.ts';
 import { RUN_CUES } from '../../src/scripts/feel/health.ts';
 import { CHAPTERS } from '../../src/data/chapters.ts';

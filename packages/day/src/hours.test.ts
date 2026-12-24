@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { APPS } from '@intently/registry';
 import { APP_CHAPTER, CHAPTER_IDS } from '@intently/world/handoff';
 import { HOURS, hourOf } from './hours.ts';
-import { scene } from './world/scenes.ts';
+import { scene } from './scenes.ts';
 
 test('seven hours in order, each with its scene\'s sky and one real app', () => {
 	assert.deepEqual(HOURS.map((h) => h.id), [...CHAPTER_IDS]);

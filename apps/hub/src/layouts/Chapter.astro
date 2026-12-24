@@ -16,7 +16,7 @@ import Reflection from '../components/Reflection.astro';
 import Practice from '../components/Practice.astro';
 import { CHAPTERS, neighbours, type Chapter } from '../data/chapters.ts';
 import { stillAt } from '@intently/planet/shots';
-import Still from '../components/world/Still.astro';
+import Still from '@intently/planet/Still.astro';
 import { STUDIO, appSchemaId } from '@intently/registry';
 import { WEBSITE_ID } from '../data/schema.ts';
 import '../styles/feel.css';
@@ -150,7 +150,7 @@ const hour = CHAPTERS.indexOf(c) + 1;
 
 		<nav class="onward" aria-label="The rest of the day">
 			<a class="next" href={next.path} data-hour={next.id}>
-				<Hour chapter={next} land={150} as="div">
+				<Hour chapter={next} as="div">
 					<div class="wrap door">
 						<span class="dir voice">{isLast ? 'And tomorrow, at dawn' : 'The day goes on'}</span>
 						<span class="when"><span class="light" aria-hidden="true" style={`--light:${next.light}`}></span><span>{next.clock}</span><strong>{next.name}</strong></span>
@@ -452,9 +452,9 @@ const hour = CHAPTERS.indexOf(c) + 1;
 
 	.next { display: block; text-decoration: none; }
 
-	.next :global(.orb) { transition: transform 700ms var(--ease-out); }
+	.next :global(.place) { transition: transform 700ms var(--ease-out); transform-origin: 70% 90%; }
 
-	.next:is(:hover, :focus-visible) :global(.orb) { transform: translateY(-14px) scale(1.12); }
+	.next:is(:hover, :focus-visible) :global(.place) { transform: scale(1.05); }
 
 	.next:is(:hover, :focus-visible) .title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
 
@@ -491,7 +491,7 @@ const hour = CHAPTERS.indexOf(c) + 1;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.next :global(.orb) { transition: none; }
-		.next:is(:hover, :focus-visible) :global(.orb) { transform: none; }
+		.next :global(.place) { transition: none; }
+		.next:is(:hover, :focus-visible) :global(.place) { transform: none; }
 	}
 </style>

@@ -13,10 +13,11 @@ import { Film } from './film.ts';
 import { ARC, from, ground, makeGround, R, STEP, type Ground, type Shared } from './ground.ts';
 import { Backdrop, Light } from './light.ts';
 import { V3 } from './kit.ts';
-import { C, clamp, ease, mix, ss } from './math.ts';
+import { C } from './color.ts';
+import { clamp, ease, mix, ss } from './math.ts';
 import { site, type Act, type Place, type Site, type Tick } from './places/place.ts';
+import { between, grown, isTall, logoAt, shot, STILL, stillFor, type Beat, type LogoAt } from './shots.ts';
 import { wait } from './turns.ts';
-import { between, isTall, logoAt, shot, type LogoAt } from './shots.ts';
 
 /** How big a creature is, and the logo that holds the planet as its dot. */
 const SMALL = 0.78;
@@ -45,8 +46,12 @@ export interface View {
 	out: number;
 	/** Stepped inside this hour: 0 on the path … 1 at its act. */
 	inside: number;
-	/** Inside: from the act (0) to the app (1). */
+	/** Inside: the view it is leaving, the one it is coming to, and how far it has come (0 … 1). */
+	from: Beat;
+	to: Beat;
 	app: number;
+	/** How much of the canvas, from its top, the picture is made for (a phone's bars may hide the rest). */
+	room: number;
 	/** Flying into the thing the app comes out of, 0 … 1 (never quite there). */
 	push: number;
 	/** How far that thing has come to the middle of the screen, 0 … 1. */
@@ -73,12 +78,14 @@ const wrap = (i: number) => ((i % 8) + 8) % 8;
 export interface PlanetOptions {
 	/** An hour's own page: only this hour exists, and there is no logo to walk from place to place. */
 	only?: number;
+	/** Stand the place's big thing close to its creature, as on a phone: an app's site has words on both sides. */
+	close?: boolean;
 	/** The visitor asked for less motion: everything is where it ends up. */
 	calm?: boolean;
 }
 
 export class Planet {
-	readonly view: View = { hour: 0, out: 1, inside: 0, app: 0, push: 0, aim: 0, fill: 0, color: [0, 0, 0], logo: null };
+	readonly view: View = { hour: 0, out: 1, inside: 0, from: 'act', to: 'app', app: 0, room: 1, push: 0, aim: 0, fill: 0, color: [0, 0, 0], logo: null };
 	act: Act = {};
 	/** Seconds on the clock; carried from page to page so the clouds go on. */
 	time = 0;
@@ -125,11 +132,14 @@ export class Planet {
 	private dist = 30;
 	private tall = false;
 	private only?: number;
+	private close: boolean;
 	private calm: boolean;
 	private busy = 0;
+	private settle = false;
 
-	constructor(film: Film, { only, calm = false }: PlanetOptions = {}) {
+	constructor(film: Film, { only, close = false, calm = false }: PlanetOptions = {}) {
 		this.only = only;
+		this.close = close;
 		this.calm = calm;
 		this.film = film;
 		const s = this.scene;
@@ -258,7 +268,7 @@ export class Planet {
 		who.amb = C('#cfe0ff');
 		if (this.calm) who.still = true;
 		who.root.visible = false;
-		place.fit(this.tall);
+		place.fit(this.close || this.tall);
 		this.spin.add(land, place.group);
 		this.slot.add(who.root);
 		const spot: Spot = { place, ground: land, who, met: 0, risen: 0 };
@@ -324,7 +334,7 @@ export class Planet {
 		const tall = isTall(w / h);
 		if (tall === this.tall) return;
 		this.tall = tall;
-		for (const s of this.spots) s?.place.fit(tall);
+		for (const s of this.spots) s?.place.fit(this.close || tall);
 	}
 
 	/** Where the thing the app comes out of is on screen, 0 … 1 across and down. */
@@ -353,6 +363,11 @@ export class Planet {
 	footing(): { ground: number; step: number } {
 		const [a, b] = [0, 1].map((up) => 0.5 - V3().copy(this.under).setLength(this.under.length() + up).project(this.camera).y * 0.5);
 		return { ground: a, step: a - b };
+	}
+
+	/** Something for the creature to do, once: `happy`, `wave` … */
+	play(move: string): void {
+		if (!this.calm && this.who && this.phase >= 1) this.who.play(move);
 	}
 
 	/** Did the hand land on the creature? Then it feels it. Hush is left in peace. */
@@ -386,6 +401,12 @@ export class Planet {
 		this.last = this.view.hour;
 		this.phase = 1;
 		for (const s of this.spots) if (s) s.risen = 1;
+		this.settle = true;
+	}
+
+	/** What the creature is doing, if anything in particular. */
+	get doing(): string {
+		return this.who?.action?.name ?? '';
 	}
 
 	private tick(dt: number, i: number, near: number): Tick {
@@ -501,7 +522,7 @@ export class Planet {
 			if (c.spec.id !== 'hush') {
 				c.wakeUp = Math.max(c.wakeUp, 1);
 				// Now and then it does something of its own; not while the visitor is doing theirs.
-				if (!this.calm && !this.alone && !c.action && !this.act.legs && (this.idle -= dt) < 0) {
+				if (!this.calm && !this.alone && !c.action && !this.act.legs && !this.act.rest && (this.idle -= dt) < 0) {
 					this.idle = 4 + Math.random() * 3;
 					c.play(ACTS[(this.turn = (this.turn + 1) % ACTS.length)]);
 				}
@@ -544,6 +565,11 @@ export class Planet {
 			c.scatter = 0;
 			for (let k = 0; k < 60; k++) c.update(0.05);
 		}
+		if (this.settle && c === this.who) {
+			// It has been here a while: past waking up and finding its shape.
+			this.settle = false;
+			for (let k = 0; k < 36; k++) c.update(0.05);
+		}
 		c.update(dt);
 		if (c.light) {
 			this.slot.updateMatrixWorld(true);
@@ -567,12 +593,14 @@ export class Planet {
 	/** One camera, from far enough to see who holds the planet down to a small person on top of it. */
 	private look(): void {
 		const { camera: c, view } = this;
-		const a = this.film.w / this.film.h || 1;
+		// The picture is made for the part of the canvas that can be seen; the rest only shows more ground.
+		const { room } = view;
+		const a = (this.film.w / this.film.h || 1) / room;
 		const i = Math.floor(view.hour);
 		const step = ss(0.25, 0.75, view.hour - i);
 		const path = between(shot(i, 'home', a), shot(i + 1, 'home', a), step);
 		const hour = Math.round(view.hour);
-		const inside = view.inside > 0 ? between(shot(hour, 'act', a), shot(hour, 'app', a), view.app) : path;
+		const inside = view.inside > 0 ? between(shot(hour, view.from, a), shot(hour, view.to, a), view.app) : path;
 		const S = view.inside > 0 ? between(path, inside, view.inside) : path;
 
 		const logo = view.logo ?? logoAt(a);
@@ -591,7 +619,8 @@ export class Planet {
 		const tilt = mix(S.tilt, 0, ss(0, 0.55, view.out));
 		const sway = this.calm ? 0 : 0.02 * Math.sin(this.time * 0.21) * (1 - view.out);
 		const dist = (this.dist = h / 2 / Math.tan((FOV * Math.PI) / 360));
-		c.aspect = a;
+		c.fov = (2 * Math.atan(Math.tan((FOV * Math.PI) / 360) / room) * 180) / Math.PI;
+		c.aspect = a * room;
 		c.near = Math.max(0.4, dist * 0.12);
 		c.far = dist * 2 + 200;
 		c.position.set(target.x + Math.sin(sway) * dist * Math.cos(tilt), target.y + Math.sin(tilt) * dist, target.z + Math.cos(sway) * Math.cos(tilt) * dist);
@@ -599,7 +628,7 @@ export class Planet {
 		c.updateProjectionMatrix();
 		const away = ss(0.2, 1, view.out);
 		const sx = mix(S.sx, logo.x, away);
-		const sy = mix(S.sy, logo.y, away);
+		const sy = mix(S.sy, logo.y, away) * room;
 		const e = c.projectionMatrix.elements;
 		e[8] = -(2 * sx - 1);
 		e[9] = 2 * sy - 1;
@@ -617,7 +646,19 @@ export class Planet {
 		const L = Math.hypot(c.position.y, c.position.z);
 		const edge = Math.atan2(c.position.z, c.position.y) - Math.acos(Math.min(1, (R + 0.4) / L));
 		const p = V3(c.position.x, Math.cos(edge) * R, Math.sin(edge) * R).project(c);
-		this.sky.set(this.light, { aspect: a, tall: this.tall, time: this.calm ? 0 : this.time, turn: view.hour * STEP * 0.5 + (this.calm ? 0 : this.time * 0.004), horizon: mix(0.5 - p.y * 0.5, 0.78, away) });
+		// The sky is on the still picture, which covers the window round the same spot. (Beside the card that
+		// picture has moved up with the page.)
+		const up = view.inside > 0 && view.to === 'card' ? shot(hour, view.from, a).sy - S.sy : 0;
+		const [picture, g] = [STILL[stillFor(a)], grown(a)];
+		const [kx, ky, ax, ay] = [a / (picture * g), 1 / g, sx, mix(S.sy + up, logo.y, away)];
+		this.sky.set(this.light, {
+			aspect: picture,
+			fit: [kx, ky / room, ax * (1 - kx), ay + (up - ay) * ky],
+			tall: this.tall,
+			time: this.calm ? 0 : this.time,
+			turn: view.hour * STEP * 0.5 + (this.calm ? 0 : this.time * 0.004),
+			horizon: mix(0.5 - p.y * 0.5, 0.78, away),
+		});
 	}
 
 	draw(): void {

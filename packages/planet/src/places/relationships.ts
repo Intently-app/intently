@@ -1,7 +1,8 @@
 /** Relationships: someone left the light on. Each lantern on the way to the house is a visit still ahead. */
 import * as THREE from 'three';
 import { ball, box, glow, group, halo, mat, mesh } from '../kit.ts';
-import { C, ease, mix, ss } from '../math.ts';
+import { C } from '../color.ts';
+import { ease, mix, ss } from '../math.ts';
 import type { Place, Site } from './place.ts';
 
 const MOST = 2000;
@@ -27,11 +28,17 @@ export default async function relationships(s: Site): Promise<Place> {
 	}
 	house.add(box(0.62, 1.5, 0.62, mat('#b06a55', { roughness: 0.9 }), 1.15, h + 1.65, -0.4));
 	const front = d / 2 + 0.02;
-	const windowAt = (x: number, y: number, ww: number, hh: number) => {
+	const windowAt = (x: number, y: number, ww: number, hh: number, pane: THREE.Material) => {
 		house.add(box(ww + 0.18, hh + 0.18, 0.08, wood, x, y, front), box(ww, hh, 0.1, pane, x, y, front + 0.02), box(0.06, hh, 0.13, wood, x, y, front + 0.03), box(ww, 0.06, 0.13, wood, x, y, front + 0.03));
 	};
-	windowAt(-1.25, 1.55, 0.85, 0.9);
-	windowAt(1.3, 1.55, 0.85, 0.9);
+	windowAt(-1.25, 1.55, 0.85, 0.9, pane);
+	// Two live here: this window is the other one's.
+	const other = glow('#ffc069', 1.7);
+	windowAt(1.3, 1.55, 0.85, 0.9, other);
+	const [dark, warm] = [C('#3a2f45'), other.color.clone()];
+	const shine = halo('#ffb45e', 3, 0);
+	shine.position.set(1.3, 1.55, front + 0.4);
+	house.add(shine);
 	const round = mesh(new THREE.CircleGeometry(0.34, 28), pane, 0, h + 0.8, front + 0.03, false);
 	const rim = mesh(new THREE.TorusGeometry(0.36, 0.06, 8, 32), wood, 0, h + 0.8, front + 0.03);
 	// The door stands open.
@@ -60,6 +67,7 @@ export default async function relationships(s: Site): Promise<Place> {
 	const spread = Array.from({ length: MOST }, () => [s.random(), s.random(), s.random()]);
 	let drawn = -1;
 	let shown = 64;
+	let lit2: number | undefined;
 	let tall = false;
 	const lay = (n: number) => {
 		const [hx, hz] = tall ? [1.8, -4.8] : [3.9, -4.6];
@@ -105,6 +113,10 @@ export default async function relationships(s: Site): Promise<Place> {
 			const n = Math.min(MOST, Math.round(shown));
 			if (n !== drawn) lay((drawn = n));
 			(lights.material as THREE.MeshBasicMaterial).color.set('#ffc878').multiplyScalar(1.3 + 0.8 * light.dark + 0.1 * Math.sin(t * 2.2));
+			const on = act.answered ?? 1;
+			lit2 = mix(lit2 ?? on, on, ease(3.2, dt));
+			other.color.lerpColors(dark, warm, lit2);
+			shine.material.opacity = act.answered === undefined ? 0 : 0.6 * lit2;
 			big.updateMatrix();
 			for (const { o, i } of smoke) {
 				const k = (t * 0.11 + i / smoke.length) % 1;

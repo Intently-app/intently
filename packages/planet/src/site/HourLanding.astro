@@ -1,0 +1,333 @@
+---
+/**
+ * The home page of an app that lives in an hour of the day (Loop at dawn, PaceShift at noon, TwoHearts
+ * at dusk, Mirror in the blue hour). It opens in that hour's own place on the planet, the one the
+ * visitor has just flown out of on liveintently.app, with its creature in it and a working piece of the
+ * app beside it (slot "piece"): what is pressed there happens in the place (answers.ts). Then what the
+ * app does, plainly, on that hour's ground; the place once more, where the creature waves; and the whole
+ * day as the way back.
+ *
+ * There is one place behind the page and two windows on it, each with a still picture of what the live
+ * view shows there (open.ts). Three layouts: beside each other on a wide screen; the words, then the
+ * card, next to the place on a narrower one; on a tall one the words, the place, and the card coming up
+ * under it.
+ */
+import '@fontsource-variable/fraunces/soft.css';
+import '@fontsource-variable/fraunces/soft-italic.css';
+import '@intently/day/day.css';
+import AppMark from '@intently/ui/AppMark.astro';
+import Skies from '@intently/day/Skies.astro';
+import Still from '../Still.astro';
+import DayStrip from './DayStrip.astro';
+import { SCENES } from '@intently/day/scenes';
+import { STUDIO, type App } from '@intently/registry';
+import type { SiteContent } from '@intently/ui/site';
+import { hourOf } from '@intently/day/hours';
+import { shot, STILL, stillAt } from '../shots.ts';
+
+interface Props {
+	app: App;
+	content: SiteContent;
+}
+
+const { app, content } = Astro.props;
+const h = hourOf(app.id);
+const hour = SCENES.findIndex((s) => s.id === h.id);
+const end = stillAt(hour, 'bye');
+// How far the place moves up with the page on a phone, before the card is under it.
+const lift = shot(hour, 'site', STILL.tall).sy - shot(hour, 'card', STILL.tall).sy;
+const notify = `mailto:${app.email}?subject=${encodeURIComponent(`Tell me when ${app.name} launches`)}`;
+// The store the app is waiting on: Google Play for Android apps, the App Store for iOS-only ones.
+const waiting = app.status === 'review' ? `On ${app.platforms.includes('Android') ? 'Google Play' : 'the App Store'} soon` : 'In the workshop';
+const out = !!(app.stores.play || app.stores.appStore);
+---
+
+<Skies only={[h.sky]} />
+<main class="hour-site" data-app={app.id} style={`--light:${h.light};--lift:${(lift * 100).toFixed(1)}svh`}>
+	<section class="window hero" data-hour-hero={h.id} data-sky={h.sky} aria-labelledby="hero-title">
+		<div class="land" aria-hidden="true"><div class="hold"><Still name={`${h.id}-site`} at={stillAt(hour, 'site')} narrow={{ name: `${h.id}-side`, at: end.wide }} eager /></div></div>
+		<div class="shade" aria-hidden="true"></div>
+		<div class="wrap">
+			<div class="words sky-words">
+				<p class="when"><span class="light" aria-hidden="true"></span><a href={`${STUDIO.url}${h.path}`}>{h.clock} in the Intently day</a></p>
+				<h1 id="hero-title" class="display">{content.headline}</h1>
+				<p class="lead">{content.subhead}</p>
+				<p class="ctas">
+					{app.stores.play && <a class="button" href={app.stores.play}>Get it on Google Play</a>}
+					{app.stores.appStore && <a class="button" href={app.stores.appStore}>Download on the App Store</a>}
+					{!out && <a class="button" href={notify}>Tell me when it's out</a>}
+					<a class="step" href="#features">What it does</a>
+				</p>
+				<p class="where">{app.status !== 'live' && <span class="voice">{waiting}</span>} <span>{app.platforms.join(', ')}</span></p>
+			</div>
+			<div class="piece-spot"><slot name="piece" /></div>
+		</div>
+	</section>
+
+	<div class="ground">
+		<section id="features" class="wrap features" aria-labelledby="features-title">
+			<h2 id="features-title" class="display">What {app.name} does</h2>
+			<dl>
+				{content.features.map((f) => <div><dt class="display">{f.title}</dt><dd>{f.body}</dd></div>)}
+			</dl>
+		</section>
+
+		{content.faq.length > 0 && (
+			<section class="wrap faq" aria-labelledby="faq-title">
+				<h2 id="faq-title" class="display">Fair questions</h2>
+				<div>
+					{content.faq.map((f) => (
+						<details>
+							<summary>{f.q}</summary>
+							<p>{f.a}</p>
+						</details>
+					))}
+				</div>
+				<script type="application/ld+json" set:html={JSON.stringify({
+					'@context': 'https://schema.org',
+					'@type': 'FAQPage',
+					mainEntity: content.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+				})} />
+			</section>
+		)}
+	</div>
+
+	{!out && (
+		<section class="window last" data-hour-end data-sky={h.sky}>
+			<div class="land" aria-hidden="true"><div class="hold"><Still name={`${h.id}-bye`} at={end} /></div></div>
+			<div class="shade" aria-hidden="true"></div>
+			<div class="wrap">
+				<div class="words sky-words">
+					<AppMark app={app} size={64} />
+					<p class="display">Want to know when it's ready?</p>
+					<p><a class="button" href={notify}>Tell me when it's out</a></p>
+					<p class="fine">It opens an email to us. One reply on the day, nothing else.</p>
+				</div>
+			</div>
+		</section>
+	)}
+
+	<div class="ground"><DayStrip here={app.id} /></div>
+</main>
+
+<script>
+	import { openSite } from './open.ts';
+
+	document.documentElement.classList.add('js');
+	const main = document.querySelector<HTMLElement>('.hour-site');
+	if (main) openSite(main);
+</script>
+
+<style>
+	.hour-site {
+		position: relative;
+		z-index: 0;
+	}
+
+	/* The live place: one canvas behind the page, seen through its windows. */
+	.hour-site > :global(canvas.hero-world) {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
+		width: 100vw;
+		height: 100vh;
+		height: 100lvh;
+		pointer-events: none;
+	}
+
+	.ground {
+		/* The space around what is on it is ground too. */
+		display: flow-root;
+		position: relative;
+		z-index: 2;
+		background: var(--bg);
+	}
+
+	.window {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		min-height: 100svh;
+		clip-path: inset(0);
+		overflow: clip;
+	}
+
+	.window > * { grid-area: 1 / 1; min-width: 0; }
+
+	/* Without the live place, its picture: it holds still behind its window as the page goes by, like the
+	   place does. (It is taller than its window, which cuts it off; the ground covers the rest.) */
+	.land {
+		position: absolute;
+		inset: 0 0 -100svh;
+		transition: opacity 500ms ease;
+		background: linear-gradient(var(--sky-top), var(--sky-upper) 40svh, var(--sky-horizon) 70svh, var(--soil) 100svh);
+	}
+
+	.last .land { inset: -100svh 0; background: none; }
+
+	.hold {
+		position: sticky;
+		top: 0;
+		height: 100svh;
+	}
+
+	:global(html.hero-live) .land { opacity: 0; }
+
+	:global(html.hero-live) .land :global(.still) { animation: gone 500ms step-end forwards; }
+
+	@keyframes gone { to { display: none; } }
+
+	/* Behind the words, the hour's own sky, so they read over any part of the place. */
+	.shade {
+		position: relative;
+		pointer-events: none;
+		--deep: color-mix(in srgb, var(--sky-top) 90%, transparent);
+		--soft: color-mix(in srgb, var(--sky-top) 72%, transparent);
+		background: linear-gradient(90deg, var(--deep), var(--soft) 32%, transparent 52%);
+	}
+
+	.window .wrap {
+		position: relative;
+		/* What is drawn behind the words stays in front of the picture. */
+		isolation: isolate;
+		display: grid;
+		width: 100%;
+	}
+
+	.hour-site, :global(.over-sky) { --max: 1480px; }
+
+	.hour-site .window .wrap, :global(.over-sky .wrap) { padding-inline: clamp(20px, 4vw, 64px); }
+
+	.ground { --max: 1080px; }
+
+	.hero .wrap {
+		grid-template-columns: minmax(0, 27rem) minmax(0, 24rem);
+		justify-content: space-between;
+		align-items: center;
+		gap: 40px;
+		padding-block: 88px 40px;
+	}
+
+	.when { margin-bottom: 1rem; }
+
+	.when a { color: var(--ink2); text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+
+	.when a:hover { text-decoration-color: currentColor; }
+
+	h1 { font-size: clamp(2.4rem, 3.9vw, 3.7rem); margin: 0; }
+
+	.lead { margin: 1.1rem 0 1.6rem; font-size: clamp(1.05rem, 1.3vw, 1.18rem); line-height: 1.55; text-wrap: pretty; }
+
+	.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 0 0 0.9rem; }
+
+	.ctas .button { min-height: 50px; padding: 12px 24px; }
+
+	.where { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 0; color: var(--ink2); font-size: 0.95rem; }
+
+	.where .voice { color: var(--ink); font-size: 1.08rem; }
+
+	.piece-spot { display: grid; justify-items: center; }
+
+	.features { padding-top: clamp(80px, 11vw, 140px); }
+
+	h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); margin: 0 0 1.4rem; }
+
+	/* Said like the hub says things: in the display face, on the ground, each with its small light. */
+	dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 6vw, 88px); }
+
+	dl > div { position: relative; padding: 26px 0 26px 30px; border-top: 1px solid var(--line); }
+
+	dl > div::before {
+		content: "";
+		position: absolute;
+		left: 2px;
+		top: 38px;
+		width: 11px;
+		height: 11px;
+		border-radius: 50%;
+		background: radial-gradient(circle, #ffffff 0 22%, var(--light) 58%);
+		box-shadow: 0 0 14px color-mix(in srgb, var(--light) 75%, transparent);
+	}
+
+	dt { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.2; }
+
+	dd { margin: 0.45rem 0 0; color: var(--text-2); text-wrap: pretty; }
+
+	.faq {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+		gap: 20px clamp(28px, 6vw, 88px);
+		padding-top: clamp(72px, 10vw, 120px);
+	}
+
+	.faq details { border-top: 1px solid var(--line); }
+
+	.faq details:last-child { border-bottom: 1px solid var(--line); }
+
+	.faq summary { cursor: pointer; padding: 18px 0; font-weight: 620; font-size: 1.05rem; }
+
+	.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+	.faq p { margin: 0 0 20px; color: var(--text-2); max-width: var(--measure); }
+
+	.features:last-child, .faq { padding-bottom: clamp(80px, 11vw, 130px); }
+
+	/* The place once more: the words on one side, whoever lives there waving on the other. */
+	.last .wrap { align-items: center; padding-block: 60px; }
+
+	.last .words { display: grid; justify-items: start; gap: 16px; max-width: 25rem; }
+
+	.last p { margin: 0; }
+
+	.last .display { font-size: clamp(2rem, 3.9vw, 3.2rem); }
+
+	.fine { color: var(--ink2); font-size: 0.95rem; text-wrap: pretty; }
+
+	/* The page's own ground, over the live place too. (Not `+`: the page's script stands between them; `body`
+	   so that it wins over the footer's own margin, whichever comes first.) */
+	:global(body .hour-site ~ .site-footer) { position: relative; z-index: 2; margin-top: 0; background: var(--bg); }
+
+	/* Not enough room for three things beside each other: the words, then the card, next to the place. */
+	@media (max-width: 1179.98px) {
+		.hero .wrap { grid-template-columns: minmax(0, min(24rem, 46%)); justify-content: start; align-items: start; gap: 0; padding-block: 0 9svh; }
+		.hero .words { display: grid; align-content: center; min-height: 100svh; padding-block: 76px 24px; }
+	}
+
+	/* A tall screen: the words, then the place right below them. The page takes the place up with it until
+	   the card has room underneath. */
+	@media (max-aspect-ratio: 9/10) {
+		.hero .wrap { grid-template: minmax(100svh, auto) auto / minmax(0, 30rem); justify-content: center; padding-block: 0 28px; }
+		.hero .words { align-self: start; min-height: 0; padding-block: 74px 0; }
+		.hero .hold { top: calc(-1 * var(--lift)); }
+		/* The land runs out into the page's own ground behind the card. */
+		.shade { background: none; }
+		.hero .shade { align-self: end; height: 46svh; background: linear-gradient(transparent, var(--bg) 88%); }
+		.words { position: relative; }
+		.words::before {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			/* As far down as the words go, however many lines they take, and then it fades. */
+			inset: -12svh -100vw -16svh;
+			background: linear-gradient(color-mix(in srgb, var(--sky-top) 40%, transparent), color-mix(in srgb, var(--sky-top) 78%, transparent) calc(100% - 17svh), color-mix(in srgb, var(--sky-top) 36%, transparent) calc(100% - 8svh), transparent);
+		}
+		h1 { font-size: clamp(2rem, 8.6vw, 3.2rem); }
+		.when { margin-bottom: 0.6rem; }
+		.lead { margin: 0.7rem 0 1rem; font-size: 1rem; line-height: 1.48; }
+		.ctas { gap: 10px 14px; margin-bottom: 0.5rem; }
+		.ctas .button { padding-inline: 16px; }
+		.last .wrap { align-items: start; justify-content: center; padding-block: 11svh 0; }
+		.last .words { justify-items: center; text-align: center; }
+	}
+
+	/* A tablet held upright: the last words stand beside the place, not over it. */
+	@media (max-aspect-ratio: 9/10) and (min-width: 700px) {
+		.last .wrap { justify-content: start; padding-block: 9svh 0; padding-inline: 7vw; }
+		.last .words { justify-items: start; text-align: start; max-width: 42vw; }
+		.last .words::before { right: -20vw; mask-image: linear-gradient(270deg, transparent, #000 24vw); }
+	}
+
+	@media (max-width: 820px) {
+		dl, .faq { grid-template-columns: minmax(0, 1fr); }
+	}
+</style>

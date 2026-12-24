@@ -20,9 +20,9 @@ for (const key of SKY_KEYS) {
 
 	test(`sky "${key}": text on the soil is readable`, () => {
 		const s = SKY[key];
-		check(s.soilInk, s.ground[3], 4.5, `${key} soilInk`);
-		check(s.soilInk2, s.ground[3], 4.5, `${key} soilInk2`);
-		check(s.soilAccent, s.ground[3], 3, `${key} soilAccent`);
+		check(s.soilInk, s.soil, 4.5, `${key} soilInk`);
+		check(s.soilInk2, s.soil, 4.5, `${key} soilInk2`);
+		check(s.soilAccent, s.soil, 3, `${key} soilAccent`);
 	});
 }
 

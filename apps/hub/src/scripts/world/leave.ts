@@ -19,7 +19,7 @@ import { forgetDive } from '@intently/world/reverse';
 import { cancelSpeculation } from '@intently/world/speculate';
 import { RETURN_MS } from '@intently/world/timing';
 import { diveAt, diveLength } from './dive.ts';
-import { onceSeen } from './when.ts';
+import { onceSeen } from '@intently/planet/when';
 
 const BLOOM_MS = 320;
 

@@ -33,6 +33,10 @@ const RENAMED = {
 	'/guides/screen-time-reduction': `${RESPITE}/blog#getting-started`,
 };
 
+// The drawn landscapes the hub had before the planet: each address now answers with a picture of the
+// same hour there (public/og, scripts/render-og.ts).
+const DRAWN = ['prologue', 'time', 'attention', 'health', 'wealth', 'relationships', 'self', 'faith', 'finale'];
+
 const paths = readFileSync(new URL('../docs/legacy-urls.txt', import.meta.url), 'utf8')
 	.split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split(' ')[1]);
 
@@ -48,6 +52,7 @@ const rule = (from, to) => {
 	lines.push(`${from}  ${to}  301`);
 	if (!from.includes('.') && from !== '/') lines.push(`${from}/  ${to}  301`);
 };
+for (const id of DRAWN) for (const shape of ['wide', 'tall']) lines.push(`/world/${id}-${shape}.svg  /og/${id}.jpg  301`);
 for (const [from, to] of Object.entries(RENAMED)) rule(from, to);
 for (const p of paths) {
 	if (KEEP.has(p) || DROP.has(p) || RENAMED[p] || p.startsWith('/blog')) continue;

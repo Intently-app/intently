@@ -3,7 +3,7 @@
  * on how fast that goes. The page has a still picture of the same view; `onLive` says when this has
  * drawn over it, `onStop` when it won't (any more).
  */
-import { pageBudget, patient } from '@intently/day/live/budget';
+import { pageBudget, patient } from './budget.ts';
 import { Film } from './film.ts';
 import { Planet } from './planet.ts';
 import { wait } from './turns.ts';
@@ -14,6 +14,8 @@ export interface RunOptions {
 	className: string;
 	/** An hour's own page. */
 	only?: number;
+	/** The place's big thing stands close to its creature (PlanetOptions). */
+	close?: boolean;
 	/** Seconds already on the clock. */
 	time?: number;
 	/** What must be there before the first frame. */
@@ -47,7 +49,7 @@ export async function run(o: RunOptions): Promise<Running | null> {
 	try {
 		const film = new Film(canvas, patient());
 		await wait();
-		planet = new Planet(film, { only: o.only });
+		planet = new Planet(film, { only: o.only, close: o.close });
 	} catch (e) {
 		o.onStop(`no webgl: ${e instanceof Error ? e.message : e}`);
 		return null;

@@ -7,7 +7,7 @@
  * and WebGL2 works; otherwise the pictures stay.
  */
 import Lenis from 'lenis';
-import { SCENES } from '@intently/day/world/scenes';
+import { SCENES } from '@intently/day/scenes';
 import type { ChapterId, Tier } from '@intently/world/handoff';
 import { parseReturn } from '@intently/world/handoff';
 import { canAnimate, deviceSignals } from '@intently/world/capability';
@@ -18,7 +18,7 @@ import { CHAPTERS } from '../../data/chapters.ts';
 import { DiveDirector, previewDive } from './dive-ui.ts';
 import { attachGrab } from './grab.ts';
 import { LAST, nextHour, whereAt } from './walk.ts';
-import { afterFirstPaint } from './when.ts';
+import { afterFirstPaint } from '@intently/planet/when';
 
 /** Without the walk, a link back from an app (#from=) still lands on its hour. */
 function landOnReturn(): void {

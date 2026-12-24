@@ -1,6 +1,7 @@
 // Bodies that are not a mesh at all: a distance field, traced per pixel. One gathers from drops, one grows from a seed.
 import * as THREE from 'three';
-import { clamp, ss, mix, C } from '../math.ts';
+import { C } from '../color.ts';
+import { clamp, ss, mix } from '../math.ts';
 import { Actor, HEAD, HR, maskTexture, NOISE } from './body.js';
 import { FACE_GLSL, faceUniforms } from './face.js';
 

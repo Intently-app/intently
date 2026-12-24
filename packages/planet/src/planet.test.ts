@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { ARC, from, ground, R, STEP } from './ground.ts';
-import { STILL, between, shot, stillAt, stillFor } from './shots.ts';
+import { STILL, between, logoAt, shot, stillAt, stillFor } from './shots.ts';
 import { decodeMesh, decodeVolume } from './shapes.ts';
 
 test('one place at a time: the hours on either side are outside the picture', () => {
 	/** How far a place reaches along the path from where its creature stands. */
 	const reach = 5;
-	for (const aspect of [16 / 9, 1.6, 1.33, 0.75, 0.462]) {
+	for (const aspect of [2, 16 / 9, 1.6, 1.33, 0.75, 0.462]) {
 		for (let hour = 0; hour < 8; hour++) {
-			for (const beat of ['home', 'act', 'app'] as const) {
+			for (const beat of ['home', 'act', 'app', 'site', 'card', 'bye'] as const) {
 				const s = shot(hour, beat, aspect);
 				const at = (x: number) => s.sx + (x - s.x) / (s.h * aspect);
 				const next = Math.sin(STEP) * R - reach;
@@ -51,21 +51,46 @@ const shape = async (name: string) => {
 	return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
 };
 
-test('the live view takes over from the picture without a jump, on the phones people have', () => {
-	// Safari with and without its bars, Chrome on Android, an app's own web view, a small phone; a laptop and a big screen.
-	for (const [w, h] of [[390, 664], [390, 745], [412, 732], [412, 788], [390, 844], [360, 640], [1440, 900], [1920, 1080]]) {
+/** Windows people have: phones with and without their browser's bars, foldables, tablets both ways, laptops, big and very wide screens. */
+const WINDOWS = [[390, 664], [390, 745], [412, 732], [412, 788], [390, 844], [360, 640], [360, 800], [800, 1280], [884, 1000], [768, 954], [768, 1024], [810, 1010], [820, 1106], [820, 1180], [912, 1368],
+	[1000, 950], [1024, 690], [1024, 768], [1180, 740], [1366, 625], [1366, 950], [1440, 790], [1440, 900], [1536, 703], [1920, 945], [1920, 1080], [2560, 1300], [3440, 1300]];
+
+test('the live view takes over from the picture without a jump, in the windows people have', () => {
+	for (const [w, h] of WINDOWS) {
 		const aspect = w / h;
 		const shape = stillFor(aspect);
+		// The picture covers the window (object-fit): how much larger it is than one that is as high as the window.
+		const cover = Math.max(aspect / STILL[shape], 1);
+		const same = (live: number, still: number, what: string) => assert.ok(Math.abs(live / still - 1) < 1e-6, `${what} at ${w}x${h} (${shape}): ${live.toFixed(3)} live, ${still.toFixed(3)} in the picture`);
 		for (let hour = 0; hour < 8; hour++) {
-			for (const beat of ['home', 'act'] as const) {
+			for (const beat of ['home', 'act', 'site', 'bye'] as const) {
 				const live = shot(hour, beat, aspect);
 				const still = shot(hour, beat, STILL[shape]);
-				// The picture covers the window: how large one step of the world is in it, against the live view.
-				const size = Math.max(aspect / STILL[shape], 1) / still.h / (1 / live.h);
-				const where = `${beat} ${hour} at ${w}x${h} (${shape})`;
-				assert.ok(Math.abs(size - 1) < 0.08, `${where}: the picture is ${size.toFixed(2)} times the live size`);
-				assert.ok(Math.abs(live.sx - still.sx) < 0.03 && Math.abs(live.sy - still.sy) < 0.03, `${where}: the place moves`);
+				same(1 / live.h, cover / still.h, `${beat} ${hour}, size`);
+				for (const k of ['x', 'y', 'sx', 'sy', 'tilt'] as const) same(live[k] + 1, still[k] + 1, `${beat} ${hour}, ${k}`);
 			}
+		}
+		const [live, still] = [logoAt(aspect), logoAt(STILL[shape])];
+		same(live.h, still.h * cover, 'the logo, size');
+		same(live.x, still.x, 'the logo, x');
+		same(live.y, still.y, 'the logo, y');
+	}
+});
+
+test('every window has its own picture, and the page asks for the same one', async () => {
+	const still = await readFile(new URL('./Still.astro', import.meta.url), 'utf8');
+	const lines = Object.fromEntries([...still.matchAll(/^const (SHORT|TABLET|TALL) = '(.+)';$/gm)].map(([, name, media]) => [name.toLowerCase(), media]));
+	const fits = (media: string, aspect: number) => [...media.matchAll(/\((min|max)-aspect-ratio: (\d+)\/(\d+)\)/g)].every(([, side, a, b]) => (side === 'min' ? aspect >= +a / +b : aspect <= +a / +b));
+	for (const [w, h] of WINDOWS) assert.equal(['short', 'tablet', 'tall'].find((name) => fits(lines[name], w / h)) ?? 'wide', stillFor(w / h), `${w}x${h}`);
+});
+
+test('on a phone the place goes up with the page, exactly as far whatever the phone', () => {
+	// HourLanding.astro lets the still picture stick that far up, from one number.
+	for (let hour = 0; hour < 8; hour++) {
+		for (const aspect of [STILL.tall, STILL.short, 412 / 732, 360 / 640, 0.75]) {
+			const [from, to] = [shot(hour, 'site', aspect), shot(hour, 'card', aspect)];
+			assert.ok(Math.abs(from.sy - to.sy - (shot(hour, 'site', STILL.tall).sy - shot(hour, 'card', STILL.tall).sy)) < 1e-9);
+			for (const k of ['h', 'x', 'y', 'sx', 'tilt'] as const) assert.equal(from[k], to[k], `${k}: it only moves up`);
 		}
 	}
 });

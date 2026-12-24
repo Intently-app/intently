@@ -5,7 +5,8 @@
  */
 import * as THREE from 'three';
 import { SKY, type Orb as SkyOrb, type Sky, type SkyKey } from '@intently/day/sky';
-import { C, clamp, mix, ss } from './math.ts';
+import { C } from './color.ts';
+import { clamp, mix, ss } from './math.ts';
 
 interface Key {
 	color: string;
@@ -112,7 +113,7 @@ export class Backdrop {
 	private u = {
 		z: { value: C('#000') }, u: { value: C('#000') }, h: { value: C('#000') }, core: { value: C('#fff') }, glow: { value: C('#fff') },
 		sun: { value: new THREE.Vector4() }, moon: { value: new THREE.Vector4() },
-		spread: { value: 0.4 }, stars: { value: 0 }, asp: { value: 1.6 }, t: { value: 0 }, turn: { value: 0 }, hs: { value: 0.7 },
+		spread: { value: 0.4 }, stars: { value: 0 }, asp: { value: 1.6 }, t: { value: 0 }, turn: { value: 0 }, hs: { value: 0.7 }, fit: { value: new THREE.Vector4(1, 1, 0, 0) },
 	};
 
 	constructor() {
@@ -120,11 +121,11 @@ export class Backdrop {
 			uniforms: this.u,
 			depthTest: false,
 			depthWrite: false,
-			vertexShader: 'varying vec2 v; void main(){ v=vec2(position.x*.5+.5,.5-position.y*.5); gl_Position=vec4(position.xy,1.,1.); }',
-			fragmentShader: /* glsl */ `varying vec2 v; uniform vec3 z,u,h,core,glow; uniform vec4 sun,moon; uniform float spread,stars,asp,t,turn,hs;
+			vertexShader: 'varying vec2 at; void main(){ at=vec2(position.x*.5+.5,.5-position.y*.5); gl_Position=vec4(position.xy,1.,1.); }',
+			fragmentShader: /* glsl */ `varying vec2 at; uniform vec3 z,u,h,core,glow; uniform vec4 sun,moon; uniform vec4 fit; uniform float spread,stars,asp,t,turn,hs;
 			float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 			void main(){
-				float y=v.y; vec3 c=mix(z,u,smoothstep(0.,.4,y)); c=mix(c,h,smoothstep(.34,hs,y)); vec2 A=vec2(asp,1.);
+				vec2 v=at*fit.xy+fit.zw; float y=v.y; vec3 c=mix(z,u,smoothstep(0.,.4,y)); c=mix(c,h,smoothstep(.34,hs,y)); vec2 A=vec2(asp,1.);
 				if(stars>.01){ vec2 p=(v-vec2(.66,1.15))*A; p=mat2(cos(turn),-sin(turn),sin(turn),cos(turn))*p*46.; vec2 i=floor(p),f=fract(p); float r=h2(i); vec2 o=vec2(h2(i+7.),h2(i+13.))*.7+.15; float s=step(.80,r)*smoothstep(.085*(.4+r*.8),.0,length(f-o))*(.55+.45*sin(t*(1.+r*2.)+r*60.)); c+=vec3(.85,.9,1.)*s*stars*1.5*smoothstep(.95,.35,y); }
 				vec2 q=(v-sun.xy)*A; float d=length(q); c=mix(c,glow,sun.w*.62*exp(-d*d/(spread*spread*.16))*(1.-smoothstep(spread*.2,spread,d))); c+=glow*sun.w*.16*exp(-d*7.); c=mix(c,core*1.25,sun.w*(1.-smoothstep(sun.z,sun.z+.004,d)));
 				vec2 m=(v-moon.xy)*A; float e=length(m); float cr=(1.-smoothstep(moon.z,moon.z+.0025,e))*smoothstep(moon.z*.88,moon.z*.88+.003,length(m-vec2(moon.z*.52,-moon.z*.22))); c+=vec3(.55,.62,.85)*moon.w*.30*exp(-e*e/.012); c=mix(c,vec3(1.,.95,.83)*1.12,cr*moon.w);
@@ -136,8 +137,12 @@ export class Backdrop {
 		this.mesh.renderOrder = -100;
 	}
 
-	/** `horizon` is where the land meets the sky on screen (0 top … 1 bottom): the glow sits just above it. */
-	set(l: Light, view: { aspect: number; tall: boolean; time: number; turn: number; horizon: number }): void {
+	/**
+	 * The sky is laid out on the still picture of this window's shape (`aspect` is the picture's), and
+	 * `fit` says which part of that picture the screen shows: times x and y, then plus x and y.
+	 * `horizon` is where the land meets the sky on screen (0 top … 1 bottom): the glow sits just above it.
+	 */
+	set(l: Light, view: { aspect: number; fit: readonly [number, number, number, number]; tall: boolean; time: number; turn: number; horizon: number }): void {
 		const { u } = this;
 		u.z.value.copy(l.zenith);
 		u.u.value.copy(l.upper);
@@ -145,15 +150,16 @@ export class Backdrop {
 		u.core.value.copy(l.core);
 		u.glow.value.copy(l.glow);
 		// The words have the left of a wide screen and the top of a tall one, so the sun and moon keep to the rest.
-		const x = (v: number) => (view.tall ? v : mix(0.56, 0.975, clamp((v - 0.12) / 0.74)));
+		const x = (v: number, right: number) => (view.tall ? v : mix(0.6, right, clamp((v - 0.12) / 0.74)));
 		const y = (v: number) => (view.tall ? 0.52 + v * 0.14 : v);
-		u.sun.value.set(x(l.sun[0]), y(l.sun[1]), l.sun[2] * (view.tall ? 0.62 : 1), l.sun[3]);
-		u.moon.value.set(x(l.moon[0]), view.tall ? 0.5 + 0.08 * l.moon[1] : l.moon[1], l.moon[2] * (view.tall ? 0.7 : 1), l.moon[3]);
+		u.sun.value.set(x(l.sun[0], 0.9), y(l.sun[1]), l.sun[2] * (view.tall ? 0.62 : 1), l.sun[3]);
+		u.moon.value.set(x(l.moon[0], 0.853), view.tall ? 0.5 + 0.08 * l.moon[1] : l.moon[1], l.moon[2] * (view.tall ? 0.7 : 1), l.moon[3]);
 		u.spread.value = l.spread;
 		u.stars.value = l.stars;
 		u.asp.value = view.aspect;
 		u.t.value = view.time;
 		u.turn.value = view.turn;
-		u.hs.value = clamp(view.horizon, 0.55, 0.9);
+		u.fit.value.set(...view.fit);
+		u.hs.value = clamp(view.horizon * view.fit[1] + view.fit[3], 0.55, 0.9);
 	}
 }
