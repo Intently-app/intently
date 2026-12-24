@@ -3,7 +3,7 @@
  * JavaScript at all each get a picture of every place and every word.
  */
 import { test, expect, type Page } from '@playwright/test';
-import { SCENES } from '@intently/day/world/scenes';
+import { SCENES } from '@intently/day/scenes';
 import { CHAPTERS } from '../../src/data/chapters.ts';
 import { stillFor } from '@intently/planet/shots';
 import { collectErrors, expectNoHorizontalScroll, isMobile, keepLive, noAnalytics, scrollToScene, wordsOpacity } from './helpers.ts';

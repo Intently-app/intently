@@ -5,7 +5,8 @@
  */
 import * as THREE from 'three';
 import { SKY, type Orb as SkyOrb, type Sky, type SkyKey } from '@intently/day/sky';
-import { C, clamp, mix, ss } from './math.ts';
+import { C } from './color.ts';
+import { clamp, mix, ss } from './math.ts';
 
 interface Key {
 	color: string;

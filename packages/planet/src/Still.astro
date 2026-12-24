@@ -1,0 +1,70 @@
+---
+import type { Shape } from './shots.ts';
+
+/**
+ * A still picture of one place on the planet (each site's own src/stills, taken from the live planet
+ * itself by scripts/stills.mjs). It is what the page opens on, and all there is for visitors who asked for less
+ * motion or whose browser can't draw the planet; where it can, the planet starts from this same view
+ * and the picture fades from over it.
+ *
+ * `at` keeps the place where the live view has it, whatever the window crops away.
+ */
+interface Props {
+	/** `<scene>` on the path, `<scene>-act` inside the hour; on an app's site `<scene>-site`, `-side` and `-bye`. */
+	name: string;
+	at: Record<Shape, string>;
+	/** Another picture where a wide window is too narrow for this one's layout (an app's first screen). */
+	narrow?: { name: string; at: string };
+	/** The first picture on a page loads at once; the rest wait until they're near. */
+	eager?: boolean;
+	class?: string;
+}
+
+const files = import.meta.glob<string>('/src/stills/*.{avif,webp}', { eager: true, query: '?url&no-inline', import: 'default' });
+const { name, at, narrow, eager = false, class: className } = Astro.props;
+const url = (shape: Shape, type: 'avif' | 'webp', of = name) => files[`/src/stills/${of}-${shape}.${type}`];
+// The same lines as stillFor() in packages/planet/src/shots.ts.
+const SHORT = '(min-aspect-ratio: 485/1000) and (max-aspect-ratio: 65/100)';
+const TALL = '(max-aspect-ratio: 9/10)';
+// The same line as in site/HourLanding.astro.
+const NARROW = '(max-width: 1179.98px)';
+---
+
+{url('wide', 'webp') && (
+	<picture class:list={['still', className]} aria-hidden="true" style={`--wide:${at.wide};--tall:${at.tall};--short:${at.short};--narrow:${narrow?.at ?? at.wide}`}>
+		<source media={SHORT} type="image/avif" srcset={url('short', 'avif')} width="780" height="1328" />
+		<source media={SHORT} srcset={url('short', 'webp')} width="780" height="1328" />
+		<source media={TALL} type="image/avif" srcset={url('tall', 'avif')} width="780" height="1688" />
+		<source media={TALL} srcset={url('tall', 'webp')} width="780" height="1688" />
+		{narrow && <source media={NARROW} type="image/avif" srcset={url('wide', 'avif', narrow.name)} />}
+		{narrow && <source media={NARROW} srcset={url('wide', 'webp', narrow.name)} />}
+		<source type="image/avif" srcset={url('wide', 'avif')} />
+		<img src={url('wide', 'webp')} alt="" width="1920" height="1080" loading={eager ? 'eager' : 'lazy'} decoding="async"
+			fetchpriority={eager ? 'high' : undefined} />
+	</picture>
+)}
+
+<style>
+	/* A hand on the page takes hold of the planet, not of its picture. */
+	.still { pointer-events: none; }
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: var(--wide);
+	}
+
+	@media (max-width: 1179.98px) {
+		img { object-position: var(--narrow); }
+	}
+
+	@media (max-aspect-ratio: 9/10) {
+		img { object-position: var(--tall); }
+	}
+
+	@media (min-aspect-ratio: 485/1000) and (max-aspect-ratio: 65/100) {
+		img { object-position: var(--short); }
+	}
+</style>

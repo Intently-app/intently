@@ -3,7 +3,7 @@
  * and the app that comes out of it (layouts/Chapter.astro, src/scripts/world/{hour,stage,into}.ts).
  */
 import { test, expect, type Page } from '@playwright/test';
-import { SCENES } from '@intently/day/world/scenes';
+import { SCENES } from '@intently/day/scenes';
 import { CHAPTERS } from '../../src/data/chapters.ts';
 import { collectErrors, expectNoHorizontalScroll, hourLive, isChromium, keepLive, scrollToScene, noAnalytics, toApp, waitForWorld, world } from './helpers.ts';
 

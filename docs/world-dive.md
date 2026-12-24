@@ -24,26 +24,28 @@ hour's sentence**, and one creature, which is the logo in another body:
 
 Hush has no eyes and doesn't play near the verse: at that hour there is only its light.
 
-The app sites that open in their hour (Loop, PaceShift, TwoHearts, Mirror) still use the earlier drawn
-landscapes and their WebGL2 renderer, `packages/day/src/live`.
+The app sites that open in their hour (Loop, PaceShift, TwoHearts, Mirror) stand in the same places (below).
+The drawn landscapes that came before the planet are gone; their addresses (`/world/<hour>-wide.svg`) lead to
+a picture of the hour.
 
 ## Words and a picture first, then 3D
 
 The page is finished before any 3D is asked for, and stays finished without it:
 
 1. **HTML**: every word, link and example, with structured data, as before. Nothing is said only in the scene.
-2. **A still picture** of the same view (`src/stills`, `components/world/Still.astro`; AVIF, 10 to 95 KB). A
+2. **A still picture** of the same view (each site's `src/stills`, `packages/planet/src/Still.astro`; AVIF, 10 to 95 KB). A
    window gets one of three shapes: wide, tall, or short (a phone with its browser's bars showing).
-3. **The planet**, after the page has loaded and painted (`when.ts`): three.js and the camera, the ground near
+3. **The planet**, after the page has loaded and painted (`packages/planet/src/when.ts`): three.js and the camera, the ground near
    the visitor, then that hour's place and creature. It draws its first frame behind the picture, from the
    same viewpoint, and the picture fades. After that, hours are fetched one ahead of the visitor. An hour's
    own page only ever loads its own place.
 
 The camera's viewpoints are in `packages/planet/src/shots.ts`, for wide and tall windows and for each hour
-(`home`, `act`, `app`). The stills are cropped by the same numbers, and `planet.test.ts` holds the two
+(`home`, `act`, `app`; on an app's own site `site`, `card`, `bye`). The stills are cropped by the same numbers, and `planet.test.ts` holds the two
 together. **After changing how a place looks or a viewpoint, take the pictures again**
-(`apps/hub/scripts/stills.mjs`; it needs a real graphics card, so CI can't) and then the share images
-(`scripts/render-og.ts`), and commit both.
+(`apps/hub/scripts/stills.mjs`, with `--app <id>` for an app's site; it needs a real graphics card, so CI
+can't), then cut the small ones out of them (`packages/planet/scripts/tiles.mjs`, shown wherever an hour is
+only named), and commit both.
 
 Classes on `<html>` say what is there: `walk` (the scenes have room to walk through), `world-near` (the planet
 is drawn), `world-live` (the pictures have faded); on an hour's page `stage-pending`, `staged`, `hero-live`.
@@ -64,6 +66,24 @@ The walk through the day goes round the planet. Everything else goes *in*:
 3. **Hour → app's site.** The camera goes on into the scene, the app's arrival colour fills the view, and
    the app's own site picks the flight up. Loop, PaceShift, TwoHearts and Mirror open in that same hour,
    with the same piece; Respite, Hisab and Qira'at have worlds of their own.
+
+## An app's own site in its hour (`packages/planet/src/site`)
+
+`HourLanding.astro` is the page of all four. There is one place behind it, and the page has two windows on
+it: the first screen, and the end, by "Want to know when it's ready?", where the creature waves. What the app
+does and the questions stand between them on plain ground.
+
+- **It answers the app.** The card says what was pressed (`tell()` in `packages/day/src/pieces/carry.ts`), and
+  `answers.ts` turns it into what the place knows (`Act`): a task put on a day brings a seed down from the
+  dandelion to that day's stone; an easy run takes Gulp a few steps up and a hard one sits it down; the second
+  window of the house lights up when both have answered; the reflection wears the hair that was picked.
+  Nothing pressed leaves the page.
+- **Three layouts** (the same lines in the CSS, in `Still.astro` and in `open.ts`). From 1180 px wide: words, place
+  and card beside each other. Narrower but still wider than tall: the words, then the card, next to the place.
+  Tall: the words, the place below them, and the card comes up under it as the page scrolls, the place moving up
+  with the page until the card has room (`site` to `card` in `shots.ts`).
+- **The still pictures hold still the same way** (`position: sticky`), so with less motion, without WebGL2 or
+  without JavaScript the page has the same shape, and the live view can take over at any scroll position.
 
 ## Stepping inside (`apps/hub/src/scripts/world/into.ts`, `dive-ui.ts`)
 
@@ -106,25 +126,13 @@ word they chose. It stays on the page; nothing is sent.
 pond, the lantern, the house. The app's colour blooms out of it. `packages/world/src/timing.ts` keeps the
 zoom rate the app's site picks up.
 
-## Depth on the app sites (`packages/day/src/live/depth.ts`)
-
-The landscapes of the app sites are four flat layers facing the viewer at parallax p = 0.12, 0.3, 0.58 and
-1, and the sky is at infinity. Read in 3D, layer p sits at distance D/p. An eye that moves forward by
-ζ·D and sideways by (cx, cy) sees a layer-p point that was at screen (x, y) at
-
-    x' = (x − p·cx) / (1 − p·ζ)        y' = 500 + (y − 500 − p·cy) / (1 − p·ζ)
-
-which is exactly a pinhole projection (`depth.test.ts` checks it). Sprites, dots and the pond's box
-use this map; the landscape and pond shaders use its inverse per layer, and so does every light. The
-sky never moves.
-
 ## Arrival worlds
 
 | Site | World | Drawn with |
 |---|---|---|
 | Respite | Mist (`worlds/mist.ts`) in #2F6079 that keeps the dive's speed and parts from the middle; on wide screens the 3D phone flies forward out of it into the hero (`phone-journey.ts` reads `arrival-intro.ts`) | A raw WebGL2 shader for the mist, so phones get it without the phone's three.js; three.js for the phone |
 | Hisab | Thin lines of light fly out of the green, sort into the debit and credit columns of the ledger sheet's rows and settle on its totals' double rule; then the sheet writes its first entry | A 2D canvas (160 lines for a second) |
-| Loop, Mirror, PaceShift, TwoHearts | The shared mist (`packages/world/src/worlds/mist.ts`, wired in `packages/ui` `AppLayout.astro`) in their hour's own sky (`arrival-color.ts`), parting onto the hour's live landscape. It waits for that landscape, so two scenes never start at once | The same WebGL2 shader as Respite's mist |
+| Loop, Mirror, PaceShift, TwoHearts | The shared mist (`packages/world/src/worlds/mist.ts`, wired in `packages/ui` `AppLayout.astro`) in their hour's own sky (`arrival-color.ts`), parting onto the hour's live place. It waits for that place, so two scenes never start at once | The same WebGL2 shader as Respite's mist |
 | Qira'at, and new sites from `templates/app` | The shared mist in the app's colour | The same |
 
 ## Why it is a handoff, not a view transition
@@ -196,10 +204,11 @@ just navigate, and so does a page that takes too long to first paint.
 - `leaving.spec.ts` checks the same from an hour's page: the announcement, Esc, skipping, the way back frame by
   frame, and that a click is counted once. `transitions.spec.ts` walks the hub's pages and checks the names.
 - `journey.spec.ts` checks the one door, the step inside and back, and the stage; `interactives.spec.ts` the
-  acts and the pieces; `sites.spec.ts` the app sites that open in their hour, and the ways back.
+  acts and the pieces; `sites.spec.ts` the app sites that open in their hour, what their places do with what is
+  pressed, and the ways back.
 - Headless browsers draw the world in software at a few frames a second, so the specs set
   `window.__intentlyDiveSlowmo` to watch the flight in slow motion, and `window.__intentlyPatience` to keep a
-  scene that a visitor's slow device would swap for the still page (`packages/day/src/live/budget.ts`).
+  scene that a visitor's slow device would swap for the still page (`packages/planet/src/budget.ts`).
   `window.__intentlyScale` draws it smaller, and `window.__intentlyWorld` says where the visitor is.
 - `node apps/hub/scripts/longest-step.mjs <base url>` says how long the page is held up in one go while the planet
   arrives (aim: under 100 ms with the processor slowed 4x). What takes long is made in turns (`packages/planet/src/turns.ts`).

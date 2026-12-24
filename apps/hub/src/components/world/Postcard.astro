@@ -4,9 +4,9 @@
  * a still (Still.astro); when the live planet runs (html.world-live) it fades away, and the shared
  * canvas behind the page shows through.
  */
-import { scene as getScene, SCENES, type SceneId } from '@intently/day/world/scenes';
+import { scene as getScene, SCENES, type SceneId } from '@intently/day/scenes';
 import { STILL, logoAt, stillAt } from '@intently/planet/shots';
-import Still from './Still.astro';
+import Still from '@intently/planet/Still.astro';
 
 interface Props {
 	id: SceneId;

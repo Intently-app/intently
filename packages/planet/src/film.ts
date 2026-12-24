@@ -3,7 +3,7 @@
  * grading, a little grain, and (when the visitor leaves for an app) that app's colour blooming out.
  */
 import * as THREE from 'three';
-import { C } from './math.ts';
+import { C } from './color.ts';
 
 export interface Look {
 	/** Distance that is sharp, and how far around it stays so. */

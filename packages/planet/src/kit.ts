@@ -1,6 +1,6 @@
 /** Simple forms and materials the places are built from. */
 import * as THREE from 'three';
-import { C } from './math.ts';
+import { C } from './color.ts';
 
 export type Mat = THREE.MeshPhysicalMaterial;
 export const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

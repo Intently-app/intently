@@ -1,7 +1,8 @@
 // The creatures' bodies. An Actor holds feelings, springs and touch; a SoftBody bends a sculpted mesh.
 import * as THREE from 'three';
 import { BAND } from './logo.js';
-import { clamp, ss, mix, C } from '../math.ts';
+import { C } from '../color.ts';
+import { clamp, ss, mix } from '../math.ts';
 import { stride } from './moves.js';
 import { FEEL, FACE_KEYS, FACE_GLSL, faceUniforms, Eye } from './face.js';
 
@@ -169,6 +170,7 @@ export class Actor {
 		if (!this.action) {
 			this.f = m.joy > 0.55 ? 'happy' : m.joy < -0.6 ? 'grumpy' : m.joy < -0.25 ? 'sad' : near ? 'curious' : 'neutral';
 			if (near && m.joy > 0.3) this.f = 'happy';
+			if ((this.rest ?? 0) > 0.5) this.f = 'sleepy';
 		}
 		if (this.stroked > 0 && !this.action) {
 			this.f = m.joy > 0.7 ? 'joy' : 'proud';

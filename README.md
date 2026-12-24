@@ -16,9 +16,9 @@ Shared packages: `packages/registry` (one record per app), `packages/legal` (eac
 and the component that renders them), `packages/ui` (base styles and the app-site layout,
 landing, support and account-deletion sections), `packages/world` (the hand-over between the hub and
 the app sites, `docs/world-dive.md`), `packages/planet` (the hub's day as one small 3D planet and its
-creatures, same doc) and `packages/day` (the Intently day itself: the seven hours, their skies, the drawn
-landscapes and live scene the app sites open in, and a small working piece of each app, shown on the
-hub and on the app's own site).
+creatures, and the page of the app sites that open in one of its places, same doc) and `packages/day`
+(the Intently day itself: the seven hours, their light, and a small working piece of each app, shown on
+the hub and on the app's own site).
 
 ## Adding an app
 
@@ -26,7 +26,8 @@ hub and on the app's own site).
 2. Write its policies in `packages/legal/policies/<id>/` from what the code actually does.
 3. `node tools/create-app.mjs <id> [--accounts]`, then write `apps/<id>/src/content.ts`.
    An app that lives in an hour of the day opens in it: in `src/pages/index.astro` use
-   `@intently/day/site/HourLanding.astro` with the app's piece, as `apps/loop` does.
+   `@intently/planet/site/HourLanding.astro` with the app's piece, as `apps/loop` does, and say in
+   `packages/planet/src/site/answers.ts` what its place does with what is pressed.
 4. `pnpm install`, build, deploy the preview, then add the custom domain and its email alias.
 
 More app sites arrive in later phases; see

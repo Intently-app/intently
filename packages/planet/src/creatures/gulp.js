@@ -72,6 +72,20 @@ export const gulp = {
 		T.sw0 = T.sw2 = -0.06 * T.wake;
 		T.sw1 = T.sw3 = 0.06 * T.wake;
 		T.tongue = c.mood.joy > 0.3 && T.wake ? 0.6 : 0;
+		// After a hard run: down on its belly, legs out, catching its breath.
+		const r = c.rest ?? 0;
+		if (r > 0.01) {
+			const b = sin(t * 3.4);
+			T.sq = mix(T.sq, 0.66 + 0.035 * b, r);
+			T.sw0 = T.sw2 = mix(T.sw0, -0.26, r);
+			T.sw1 = T.sw3 = mix(T.sw1, 0.26, r);
+			T.armL -= 0.28 * r;
+			T.armR += 0.26 * r;
+			T.hy = mix(T.hy, -0.2 + 0.05 * b, r);
+			T.breath = 0.9 * b * r;
+			T.tongue = max(T.tongue, 0.95 * r);
+			T.jaw = 0.05 * r * (1 + b);
+		}
 	},
 	purr(c, T, t) {
 		T.tongue = 0.9;

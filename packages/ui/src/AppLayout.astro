@@ -12,7 +12,7 @@ interface Props {
 	title: string;
 	description: string;
 	noindex?: boolean;
-	/** The page opens under an hour's sky (@intently/day site/HourLanding): its header floats over it, and the page stands on that hour's ground. */
+	/** The page opens under an hour's sky (@intently/planet site/HourLanding): its header floats over it, and the page stands on that hour's ground. */
 	sky?: { key: string; color: string };
 }
 
@@ -102,7 +102,7 @@ const ogAlt = `The ${app.name} mark on a field of its colour.`;
 			const root = document.documentElement;
 			const id = root.dataset.app ?? '';
 			if (window.__intentlyArrival && !window.__intentlyArrival.done) {
-				// A page that opens on a live landscape (@intently/day site/HourLanding) says when it is there.
+				// A page that opens on a live place (@intently/planet site/HourLanding) says when it is there.
 				const hero = document.querySelector<HTMLElement>('[data-hour-hero]:not([data-scene-ready])');
 				const under = hero ? new Promise((r) => hero.addEventListener('intently:scene', r, { once: true })) : undefined;
 				import('@intently/world/worlds/mist').then((m) => m.startMist(root.dataset.arrivalColor ?? '#000000', under));

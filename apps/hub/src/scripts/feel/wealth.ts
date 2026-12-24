@@ -1,10 +1,10 @@
 /**
  * Wealth: pick something small you pay for most days, and ten years of it fill the pond. Each drop
  * from the tap is a day and each stone on the shore a year; things come to live in the water as it
- * rises (@intently/day/world/pond). Then it is written down once, properly: Hisab's ledger.
+ * rises (@intently/day/lib/pond). Then it is written down once, properly: Hisab's ledger.
  */
 import { setAside } from '@intently/day/lib/math';
-import { pondFill, pondStage } from '@intently/day/world/pond';
+import { pondFill, pondStage } from '@intently/day/lib/pond';
 import type { Feel } from '@intently/planet/hero';
 import { carry } from '@intently/day/pieces/carry';
 import { money } from '@intently/day/lib/money';

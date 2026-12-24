@@ -1,7 +1,7 @@
 /** Where the day begins and ends: a tent, a small fire, and Duar, the old doorway. */
 import * as THREE from 'three';
 import { ball, glow, group, halo, mat, mesh, turned, V3 } from '../kit.ts';
-import { C } from '../math.ts';
+import { C } from '../color.ts';
 import type { Place, Site } from './place.ts';
 
 export default async function night(s: Site): Promise<Place> {

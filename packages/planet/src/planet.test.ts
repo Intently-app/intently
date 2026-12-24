@@ -11,7 +11,7 @@ test('one place at a time: the hours on either side are outside the picture', ()
 	const reach = 5;
 	for (const aspect of [16 / 9, 1.6, 1.33, 0.75, 0.462]) {
 		for (let hour = 0; hour < 8; hour++) {
-			for (const beat of ['home', 'act', 'app'] as const) {
+			for (const beat of ['home', 'act', 'app', 'site', 'card', 'bye'] as const) {
 				const s = shot(hour, beat, aspect);
 				const at = (x: number) => s.sx + (x - s.x) / (s.h * aspect);
 				const next = Math.sin(STEP) * R - reach;
@@ -57,7 +57,7 @@ test('the live view takes over from the picture without a jump, on the phones pe
 		const aspect = w / h;
 		const shape = stillFor(aspect);
 		for (let hour = 0; hour < 8; hour++) {
-			for (const beat of ['home', 'act'] as const) {
+			for (const beat of ['home', 'act', 'site', 'bye'] as const) {
 				const live = shot(hour, beat, aspect);
 				const still = shot(hour, beat, STILL[shape]);
 				// The picture covers the window: how large one step of the world is in it, against the live view.
@@ -66,6 +66,17 @@ test('the live view takes over from the picture without a jump, on the phones pe
 				assert.ok(Math.abs(size - 1) < 0.08, `${where}: the picture is ${size.toFixed(2)} times the live size`);
 				assert.ok(Math.abs(live.sx - still.sx) < 0.03 && Math.abs(live.sy - still.sy) < 0.03, `${where}: the place moves`);
 			}
+		}
+	}
+});
+
+test('on a phone the place goes up with the page, exactly as far whatever the phone', () => {
+	// HourLanding.astro lets the still picture stick that far up, from one number.
+	for (let hour = 0; hour < 8; hour++) {
+		for (const aspect of [STILL.tall, STILL.short, 412 / 732, 360 / 640, 0.75]) {
+			const [from, to] = [shot(hour, 'site', aspect), shot(hour, 'card', aspect)];
+			assert.ok(Math.abs(from.sy - to.sy - (shot(hour, 'site', STILL.tall).sy - shot(hour, 'card', STILL.tall).sy)) < 1e-9);
+			for (const k of ['h', 'x', 'y', 'sx', 'tilt'] as const) assert.equal(from[k], to[k], `${k}: it only moves up`);
 		}
 	}
 });

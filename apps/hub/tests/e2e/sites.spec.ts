@@ -1,5 +1,5 @@
 /**
- * The app sites that open inside their hour (@intently/day site/HourLanding), and the way back to the
+ * The app sites that open inside their hour (@intently/planet site/HourLanding), and the way back to the
  * day on the ones with a design of their own. The built sites are served here from apps/<app>/dist
  * under their real hosts; build them first, otherwise these skip.
  */
@@ -7,10 +7,61 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { app } from '@intently/registry';
 import { HOURS, hourOf } from '@intently/day/hours';
-import { collectErrors, expectNoHorizontalScroll, isBuilt, isChromium, keepLive, noAnalytics, serveSite } from './helpers.ts';
+import type { HeroState } from '@intently/planet/hero';
+import sharp from 'sharp';
+import { collectErrors, expectNoHorizontalScroll, hourLive, isBuilt, isChromium, isMobile, keepLive, noAnalytics, serveSite } from './helpers.ts';
 
 const IN_THE_HOUR = ['loop', 'paceshift', 'twohearts', 'mirror'];
 const OWN_DESIGN = ['respite', 'hisab', 'qiraat'];
+type Act = HeroState['act'];
+/** One thing to press on each card, and what it does in the place. */
+const PRESS: Record<string, { button: string; before(a: Act): void; after(a: Act): void }> = {
+	loop: { button: '[data-task="call"]', before: (a) => expect(a.week).toEqual([0, 0, 0, 0, 0, 0, 0]), after: (a) => expect(a.week![3]).toBe(1) },
+	paceshift: { button: '[data-felt="hard"]', before: (a) => expect(a.rest).toBe(false), after: (a) => expect(a.rest).toBe(true) },
+	twohearts: { button: '[data-mine-pick]', before: (a) => expect(a.answered).toBe(0), after: (a) => expect(a.answered).toBe(1) },
+	mirror: { button: '[data-style="long"]', before: (a) => expect(a.style).toBe('crop'), after: (a) => expect(a.style).toBe('long') },
+};
+const hero = (page: Page) => page.evaluate(() => {
+	const { act, frames, doing } = (window as unknown as { __intentlyHero: HeroState }).__intentlyHero;
+	return { act, frames, doing };
+});
+
+/** Each line of words against what is really behind it: the page photographed without its letters. */
+async function contrasts(page: Page, words: string): Promise<{ text: string; large: boolean; ratio: number }[]> {
+	const lines = await page.locator(words).evaluate((root) => {
+		const found: { text: string; ink: number[]; large: boolean; box: number[] }[] = [];
+		const dot = document.createElement('canvas').getContext('2d')!;
+		const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		while (walk.nextNode()) {
+			const text = walk.currentNode as Text;
+			const cs = getComputedStyle(text.parentElement!);
+			// The app's own mark is a picture of a letter.
+			if (!text.data.trim() || text.parentElement!.closest('svg, [aria-hidden="true"]')) continue;
+			dot.fillStyle = cs.color;
+			dot.fillRect(0, 0, 1, 1);
+			const size = parseFloat(cs.fontSize);
+			const range = document.createRange();
+			range.selectNodeContents(text);
+			for (const r of range.getClientRects()) if (r.width > 4 && r.top >= 0 && r.bottom <= innerHeight) found.push({ text: text.data.trim(), ink: [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3), large: size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700), box: [r.left, r.top, r.right, r.bottom].map(Math.round) });
+		}
+		return found;
+	});
+	const bare = await page.addStyleTag({ content: '* { color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important }' });
+	const { data, info } = await sharp(await page.screenshot({ scale: 'css' })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+	await bare.evaluate((e) => (e as Element).remove());
+	const light = (c: number[]) => c.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0);
+	return lines.map(({ text, ink, large, box: [x0, y0, x1, y1] }) => {
+		const all: number[] = [];
+		for (let y = y0; y < y1; y += 2) for (let x = Math.max(0, x0); x < Math.min(info.width, x1); x += 2) {
+			const k = (y * info.width + x) * 3;
+			const [a, b] = [light(ink), light([data[k], data[k + 1], data[k + 2]])];
+			all.push((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
+		}
+		// A star or a floating seed is a speck, not a background: the worst few in a hundred don't count.
+		return { text, large, ratio: +all.sort((a, b) => a - b)[Math.floor(all.length * 0.03)].toFixed(2) };
+	});
+}
+
 async function serve(page: Page, id: string) {
 	await serveSite(page, id);
 	// The studio's mark in the footer comes from the hub; nothing else leaves in tests.
@@ -35,8 +86,8 @@ for (const id of IN_THE_HOUR) {
 		await expect(page.locator('html')).toHaveAttribute('data-sky', h.sky);
 		await expect(page.locator('h1')).toHaveCount(1);
 		await expect(page.locator('h1')).toBeInViewport();
-		// The hour's landscape, and the same working piece the hub shows.
-		await expect.poll(() => page.locator('.land img').first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+		// The hour's place, and the same working piece the hub shows.
+		await expect.poll(() => page.locator('.hero .land img').first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
 		await expect(page.locator(`[data-piece="${id}"]`)).toBeVisible();
 		// The first button is on the first screen.
 		await expect(page.locator('.ctas .button').first()).toBeInViewport({ ratio: 1 });
@@ -69,9 +120,89 @@ for (const id of IN_THE_HOUR) {
 		await serve(page, id);
 		await page.goto(`https://${a.host}/`);
 		await expect(page.locator('html')).toHaveClass(/hero-live/, { timeout: 40_000 });
-		await expect(page.locator('[data-hour-hero] canvas')).toHaveCount(1);
-		await expect(page.locator('.land').first()).toBeHidden();
+		await expect(page.locator('.hour-site > canvas')).toHaveCount(1);
+		await expect(page.locator('.hero .still')).toBeHidden();
 		expect(errors).toEqual([]);
+	});
+
+	test(`${id}: what is pressed in the card happens in the place, and at the end it waves`, async ({ page }, info) => {
+		test.skip(!isChromium(info), 'the live scene needs WebGL2');
+		test.setTimeout(120_000);
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await keepLive(page);
+		await serve(page, id);
+		await page.goto(`https://${a.host}/`);
+		expect(await hourLive(page, 60_000)).toBe(true);
+		const before = await hero(page);
+		PRESS[id].before(before.act);
+		const press = page.locator(PRESS[id].button).first();
+		await press.scrollIntoViewIfNeeded();
+		await press.click();
+		await expect(async () => PRESS[id].after((await hero(page)).act)).toPass({ timeout: 60_000 });
+		// Nothing is drawn while neither window is in sight.
+		await page.locator('#features-title').evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 8, behavior: 'instant' }));
+		if (await page.evaluate(() => [...document.querySelectorAll('.window')].every((w) => { const r = w.getBoundingClientRect(); return r.bottom <= 0 || r.top >= innerHeight; }))) {
+			await page.waitForTimeout(500);
+			const { frames } = await hero(page);
+			await page.waitForTimeout(500);
+			expect((await hero(page)).frames - frames, 'it rests').toBeLessThanOrEqual(1);
+		}
+		await page.locator('[data-hour-end]').evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
+		await page.waitForFunction(() => (window as unknown as { __intentlyHero: HeroState }).__intentlyHero.doing === 'wave', null, { timeout: 30_000 });
+	});
+
+	test(`${id}: a small page first, the place after it`, async ({ page }, info) => {
+		test.skip(!isChromium(info), 'the live scene needs WebGL2');
+		test.setTimeout(90_000);
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await keepLive(page);
+		await serve(page, id);
+		const scripts: Promise<number>[] = [];
+		page.on('response', (r) => r.request().resourceType() === 'script' && r.url().includes(a.host) && scripts.push(r.body().then((b) => b.length)));
+		const sum = async () => (await Promise.all(scripts)).reduce((n, x) => n + x, 0) / 1024;
+		// What the page itself asks for, before anything is drawn (three.js alone is 400 KB).
+		await page.goto(`https://${a.host}/`, { waitUntil: 'domcontentloaded' });
+		expect(await sum(), 'KB of script, unpacked').toBeLessThan(60);
+		expect(await hourLive(page, 60_000)).toBe(true);
+		expect(await sum(), 'and the place came after it').toBeGreaterThan(300);
+	});
+
+	test(`${id}: the words, then the place, then the card`, async ({ page }, info) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await serve(page, id);
+		await page.goto(`https://${a.host}/`);
+		const box = (s: string) => page.locator(s).first().evaluate((e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; });
+		const [words, card, vw, vh] = [await box('.hero .words h1'), await box('.piece'), ...(await page.evaluate(() => [innerWidth, innerHeight]))];
+		if (vw >= 1180 && vw / vh > 0.9) {
+			// Beside each other, with room between them for the place.
+			expect(card.left - (await box('.hero .lead')).right).toBeGreaterThan(vw * 0.2);
+			expect(words.right).toBeLessThan(vw * 0.45);
+			expect(card.bottom).toBeLessThanOrEqual(vh);
+		} else {
+			expect(card.top, 'the card waits below the first screen').toBeGreaterThanOrEqual(vh - 1);
+			if (vw / vh < 0.9) expect((await box('.ctas')).bottom, 'the place has the rest of the screen').toBeLessThan(vh * 0.66);
+			// Bring the card up: the place is still there above it (or beside it), and not behind it.
+			await page.locator('.piece').evaluate((e) => scrollTo({ top: e.getBoundingClientRect().bottom + scrollY - innerHeight + 12, behavior: 'instant' }));
+			const [still, now] = [await box('.hero .hold'), await box('.piece')];
+			if (vw / vh < 0.9) expect(Math.min(now.top, still.bottom) - Math.max(0, still.top), 'what is seen of the place').toBeGreaterThan(vh * 0.2);
+			else expect(vw - now.right).toBeGreaterThan(vw * 0.4);
+		}
+		if (isMobile(info)) await expectNoHorizontalScroll(page);
+	});
+
+	test(`${id}: the words read over the picture behind them`, async ({ page }, info) => {
+		test.skip(info.project.name !== 'desktop-chrome', 'the sizes are set here');
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await serve(page, id);
+		for (const [width, height] of [[1440, 900], [1024, 768], [820, 1180], [390, 844], [390, 664], [360, 640]]) {
+			await page.setViewportSize({ width, height });
+			await page.goto(`https://${a.host}/`);
+			for (const part of ['[data-hour-hero]', '[data-hour-end]']) {
+				await page.locator(part).evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
+				await expect.poll(() => page.locator(`${part} .still img`).evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+				for (const w of await contrasts(page, `${part} .words`)) expect(w.ratio, `"${w.text}" at ${width}x${height}`).toBeGreaterThanOrEqual(w.large ? 3 : 4.5);
+			}
+		}
 	});
 
 	test(`${id}: a link back carries its hour`, async ({ page }, info) => {

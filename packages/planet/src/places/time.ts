@@ -4,7 +4,8 @@
  */
 import * as THREE from 'three';
 import { ball, group, halo, mat, mesh, V3 } from '../kit.ts';
-import { C, clamp, ease, mix, ss } from '../math.ts';
+import { C } from '../color.ts';
+import { clamp, ease, mix, ss } from '../math.ts';
 import type { Place, Site } from './place.ts';
 
 const WEEKS = 4160;
@@ -109,6 +110,24 @@ export default async function time(s: Site): Promise<Place> {
 	now.add(one, shine, core);
 	s.group.add(now);
 
+	// Loop's own site lays the week out at Niya's feet: seven stones, and a seed comes down to each day
+	// something is planned for.
+	const stone = ball(0.24, 18).scale(1, 0.86, 1);
+	const days = Array.from({ length: 7 }, (_, d) => {
+		const a = (d - 3) / 3;
+		const [x, z] = [1.95 * a, 2.5 - 0.95 * a * a];
+		const m = mat('#f4ead6', { roughness: 0.95, emissive: C('#ff8a2b'), emissiveIntensity: 0 });
+		const rock = s.put(mesh(stone, m), x, z, { lift: 0.2 });
+		const glint = halo('#ff9a3d', 1.15, 0);
+		const seed = group(new THREE.Mesh(one.geometry, one.material), glint, new THREE.Mesh(core.geometry, core.material));
+		seed.children[0].scale.setScalar(2.3);
+		seed.visible = false;
+		s.group.add(seed);
+		return { rock, m, seed, glint, from: V3(-0.5 + 0.25 * d, 0.45 - 0.3 * Math.abs(a), 0.95).normalize().multiplyScalar(HEAD + 0.1), to: s.at(x, z, 0.98) };
+	});
+	/** The seed in the air, for Niya to follow. */
+	let flying: THREE.Vector3 | undefined;
+
 	const petals = (() => {
 		const v: number[] = [];
 		for (let i = 0; i < 11; i++) {
@@ -129,6 +148,7 @@ export default async function time(s: Site): Promise<Place> {
 	let gone = 0.36;
 	const seat = V3();
 	const hand = V3();
+	const off = V3();
 	return {
 		who: 'niya',
 		group: s.group,
@@ -155,6 +175,38 @@ export default async function time(s: Site): Promise<Place> {
 			now.position.y += 0.9 * Math.sin(k * Math.PI) + 0.05 * Math.sin(t * 1.4);
 			now.rotation.set(0.5, 0, -0.35 + 0.1 * Math.sin(t));
 			shine.material.opacity = 0.85 + 0.15 * Math.sin(t * 1.8);
+
+			flying = undefined;
+			days.forEach((d, i) => {
+				const k = act.week?.[i] ?? 0;
+				d.rock.visible = !!act.week;
+				// A day with something in it glows a little.
+				d.m.emissiveIntensity = 0.75 * ss(0.85, 1, k);
+				d.seed.visible = k > 0.001;
+				if (!d.seed.visible) return;
+				// Loose from the clock, out on the wind, and down to its day.
+				off.copy(d.from);
+				off.y += TOP;
+				off.applyMatrix4(big.matrix);
+				const go = ss(0.04, 1, k);
+				const air = Math.sin(go * Math.PI);
+				d.seed.position.lerpVectors(off, d.to, go);
+				d.seed.position.x += air * (0.5 * Math.sin(k * 9 + i) - 0.4);
+				d.seed.position.y += air * 0.9 + 0.03 * Math.sin(t * 1.5 + i);
+				d.seed.position.z += air * 0.8;
+				d.seed.rotation.set(0.25 * air, 0, 0.4 * Math.sin(k * 11) * air + 0.06 * Math.sin(t * 1.2 + i));
+				d.seed.scale.setScalar(ss(0, 0.12, k));
+				d.glint.material.opacity = 0.75 + 0.15 * Math.sin(t * 2 + i);
+				if (k < 0.97) flying = d.seed.position;
+			});
+		},
+		mind(c, { eye }) {
+			if (!flying) return;
+			// Its eyes go along with the seed.
+			off.copy(flying).sub(s.at(0.1, 0, 2.6));
+			c.look.x = clamp(off.x / 2, -1, 1);
+			c.look.y = clamp(off.y / 2, -1, 1);
+			c.look.near = eye.z > 0 ? 1 : 0;
 		},
 	};
 }

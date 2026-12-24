@@ -1,5 +1,4 @@
-/** Small numbers used everywhere in the planet. */
-import { Color, type ColorRepresentation } from 'three';
+/** Small numbers used everywhere in the planet, and by the pages before it is there: nothing from three.js in here. */
 
 export const clamp = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
 /** A smooth step from 0 at `a` to 1 at `b` (either order). */
@@ -10,7 +9,6 @@ export const ss = (a: number, b: number, x: number): number => {
 export const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
 /** The share of the way to go in `dt` seconds, for easing at `rate` whatever the frame rate. */
 export const ease = (rate: number, dt: number): number => 1 - Math.exp(-rate * dt);
-export const C = (c: ColorRepresentation): Color => new Color(c);
 /** A small repeatable random stream, so every place is laid out the same way each time. */
 export const seeded = (seed: number) => {
 	let s = seed;

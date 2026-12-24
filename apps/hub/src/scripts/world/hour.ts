@@ -5,7 +5,7 @@
  * here they share one screen, the camera walks from one to the other, and the app's piece comes out
  * of the thing in the scene it belongs to (the phone in the figure's hand, the pond, the lantern).
  */
-import { SCENES } from '@intently/day/world/scenes';
+import { SCENES } from '@intently/day/scenes';
 import { ahead } from '@intently/planet/ahead';
 import type { Feel, Hero } from '@intently/planet/hero';
 import { canAnimate, deviceSignals } from '@intently/world/capability';
@@ -13,7 +13,7 @@ import type { ChapterId } from '@intently/world/handoff';
 import { attachBridge } from './bridge.ts';
 import { beats } from './stage-timing.ts';
 import { Stage } from './stage.ts';
-import { afterFirstPaint } from './when.ts';
+import { afterFirstPaint } from '@intently/planet/when';
 
 const canRun = () => canAnimate(deviceSignals());
 

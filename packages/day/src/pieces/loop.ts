@@ -1,4 +1,4 @@
-import { calm, onCarry } from './carry.ts';
+import { calm, onCarry, tell } from './carry.ts';
 
 /** Tap a task and it flies to the gap Loop found for it; tap again to take it back out. */
 export function mountLoop(el: HTMLElement): void {
@@ -19,6 +19,7 @@ export function mountLoop(el: HTMLElement): void {
 		b.addEventListener('click', () => {
 			const on = b.getAttribute('aria-pressed') !== 'true';
 			set(b, on);
+			tell('loop', el, { day: Number(b.dataset.day), placed: on });
 			const placed = tasks.filter((t) => t.getAttribute('aria-pressed') === 'true').length;
 			const name = b.querySelector('span')!.textContent;
 			say.textContent = placed === tasks.length ? 'Room for all three, around what was already there.'

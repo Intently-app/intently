@@ -9,7 +9,7 @@ import { SKY } from '@intently/day/sky';
 import { appList, website } from '../data/schema.ts';
 
 // Each scene's ground meets the next scene's sky.
-const groundAbove = [SKY.night, ...CHAPTERS.map((c) => SKY[c.sky])].map((s) => s.ground[3]);
+const groundAbove = [SKY.night, ...CHAPTERS.map((c) => SKY[c.sky])].map((s) => s.soil);
 ---
 
 <Base world sky="night" title="Intently" schema={[website(), appList()]}

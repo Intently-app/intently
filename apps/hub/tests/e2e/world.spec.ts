@@ -3,7 +3,7 @@
  * whole day, and keeps working when the visitor scrolls back up. Runs on every device project.
  */
 import { test, expect } from '@playwright/test';
-import { SCENES } from '@intently/day/world/scenes';
+import { SCENES } from '@intently/day/scenes';
 import { SKY } from '@intently/day/sky';
 import { CHAPTERS } from '../../src/data/chapters.ts';
 import { collectErrors, gesture, isChromium, isMobile, keepLive, noAnalytics, scrollToScene, waitForWorld, wordsOpacity, world } from './helpers.ts';

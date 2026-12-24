@@ -1,7 +1,8 @@
 /**
  * Where the camera stands at each hour: on the path (the home page), at the act and at the app (the
- * hour's page). Nothing is imported here: the page templates read it too, to line up the still
- * pictures with the live view that takes over from them.
+ * hour's page); and on the site of the app that lives there, on its first screen, beside its card on a
+ * phone, and at the end of the page. Nothing is imported here: the page templates read it too, to line
+ * up the still pictures with the live view that takes over from them.
  */
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -20,7 +21,7 @@ export interface Shot {
 	/** How far it looks down, in radians. */
 	tilt: number;
 }
-export type Beat = 'home' | 'act' | 'app';
+export type Beat = 'home' | 'act' | 'app' | 'site' | 'card' | 'bye';
 type Own = Partial<Record<Beat, Partial<Shot>>>;
 
 const WIDE: Record<Beat, Shot> = {
@@ -28,11 +29,19 @@ const WIDE: Record<Beat, Shot> = {
 	act: { h: 10.6, x: 1.6, y: 1.8, sx: 0.71, sy: 0.62, tilt: 0.17 },
 	/** The creature stands between the words and the app's piece. */
 	app: { h: 10.4, x: 0, y: 1.5, sx: 0.505, sy: 0.72, tilt: 0.15 },
+	/** The place has the middle, between the words and the card. */
+	site: { h: 11.4, x: 1.05, y: 1.5, sx: 0.51, sy: 0.7, tilt: 0.17 },
+	card: { h: 11.4, x: 1.05, y: 1.5, sx: 0.51, sy: 0.7, tilt: 0.17 },
+	bye: { h: 9.6, x: 0.8, y: 1.6, sx: 0.66, sy: 0.68, tilt: 0.15 },
 };
 const TALL: Record<Beat, Shot> = {
 	home: { h: 19.6, x: 0.35, y: 1, sx: 0.5, sy: 0.86, tilt: 0.2 },
 	act: { h: 17, x: 0.6, y: 1, sx: 0.5, sy: 0.82, tilt: 0.17 },
 	app: { h: 15, x: -1.2, y: 1, sx: 0.5, sy: 0.9, tilt: 0.15 },
+	site: { h: 17, x: 0.9, y: 1, sx: 0.5, sy: 0.85, tilt: 0.17 },
+	/** The card has the lower half; the place moves up with the page and stands over it. */
+	card: { h: 17, x: 0.9, y: 1, sx: 0.5, sy: 0.36, tilt: 0.17 },
+	bye: { h: 14, x: 0.7, y: 1, sx: 0.5, sy: 0.8, tilt: 0.15 },
 };
 /** By hour, 0 … 7: camp, time, attention, health, wealth, relationships, self, faith. */
 const OWN: { wide: Own; tall: Own }[] = [

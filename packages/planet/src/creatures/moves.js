@@ -83,6 +83,33 @@ const SHARED = {
 		c.g = [-0.8, 0.1];
 		return t < 2.7;
 	},
+	/** Hello, or see you: an arm up, side to side. */
+	wave(c, T, t) {
+		const k = env(t, 0.4, 3.1, 0.45),
+			w = sin((t - 0.4) * 9.5) * env(t - 0.3, 0.25, 2.6, 0.3);
+		c.f = t < 2.6 ? 'joy' : 'happy';
+		T.armR = -0.95 * k + 0.32 * w;
+		T.strR = 0.1 * k;
+		T.armL = 0.12 * k;
+		T.leanX = -0.05 * k + 0.02 * w;
+		T.hroll = 0.16 * k + 0.06 * w;
+		T.y = hop(t, 0.3, 0.42, 0.22);
+		T.sq = kf(t, 0, 1, 0.24, 0.86, 0.4, 1.06, 0.74, 0.94, 1, 1);
+		c.once('down', 0.72, () => {
+			c.thud = 0.35;
+		});
+		return t < 3.2;
+	},
+	/** Turning a little this way and that, pleased with what it sees. */
+	proud(c, T, t) {
+		const k = env(t, 0.3, 2.5, 0.5);
+		c.f = 'happy';
+		T.hyaw = 0.5 * sin(t * 2.6) * k;
+		T.hroll = 0.14 * sin(t * 2.6 + 0.6) * k;
+		T.hy = 0.05 * k;
+		T.leanX = 0.05 * sin(t * 2.6) * k;
+		return t < 2.6;
+	},
 	giggle(c, T, t) {
 		const k = env(t, 0.15, 2.1, 0.5);
 		c.f = 'joy';

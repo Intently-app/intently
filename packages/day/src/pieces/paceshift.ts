@@ -1,3 +1,5 @@
+import { tell } from './carry.ts';
+
 /** One example week. Today is Thursday; only the days ahead can move. */
 export const PLAN = {
 	planned: { km: [0, 6, 0, 8, 0, 5, 16], say: 'Right on plan. The week stays as it is.' },
@@ -24,6 +26,7 @@ export function mountPace(el: HTMLElement): void {
 			});
 			say.textContent = plan.say;
 			el.dataset.felt = b.dataset.felt;
+			tell('paceshift', el, { felt: b.dataset.felt as keyof typeof PLAN });
 		});
 	}
 }
