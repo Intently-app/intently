@@ -111,6 +111,13 @@ export function bloom(app: string, x: number, y: number): Way {
 /** Keys that would move the page, or the keyboard, under a flight. */
 const MOVES = new Set(['Tab', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End']);
 
+/** The page has loaded, and the first frame after that has been drawn: the scroll is where Back wants it. */
+const loaded = new Promise<void>((done) => {
+	const drawn = () => requestAnimationFrame(() => requestAnimationFrame(() => done()));
+	if (document.readyState === 'complete') drawn();
+	else addEventListener('load', drawn, { once: true });
+});
+
 /** One trip at a time: the visitor's say in it, the hand-over, and the way home. */
 export class Trip {
 	private now: { way: Way; link: HTMLElement | null; gone: boolean; returning: boolean } | null = null;
@@ -133,7 +140,8 @@ export class Trip {
 			this.hurry();
 		}, { capture: true, passive: true });
 		for (const e of ['click', 'auxclick']) addEventListener(e, (ev) => {
-			if (!this.now && !document.documentElement.classList.contains('flying-home')) return;
+			// Before a flight takes over from the page's own cover, Chapter.astro does the same.
+			if (!this.now) return;
 			ev.preventDefault();
 			ev.stopImmediatePropagation();
 		}, { capture: true });
@@ -157,10 +165,17 @@ export class Trip {
 		if (this.now !== trip || trip.returning) return;
 		trip.gone = true;
 		location.assign(url);
+		// Stopped on the way out: there is no colour to wait in.
+		if (document.documentElement.classList.contains('stage-off')) this.stopped();
 		// If the app's page never comes (offline, or Stop), give the hour back.
 		setTimeout(() => onceSeen(() => {
 			if (this.now === trip) void this.home();
 		}), 6000);
+	}
+
+	/** The scene has stopped. If it was what covered the hour, the hour is there again while the app is on its way. */
+	stopped(): void {
+		if (this.now?.gone && document.documentElement.classList.contains('leaving')) void this.home();
 	}
 
 	/** Loaded again by Back: out of the app's colour, to the link that was followed. */
@@ -178,11 +193,14 @@ export class Trip {
 		history.replaceState(forgetDive(history.state), '');
 		await trip.way.back();
 		if (this.now === trip) this.now = null;
-		this.focusBack(trip.link);
+		void this.focusBack(trip.link);
 	}
 
 	/** The keyboard goes back to the link, which brings the stage to it too; not for someone who has moved on. */
-	focusBack(link: HTMLElement | null): void {
+	async focusBack(link: HTMLElement | null): Promise<void> {
+		// While the page loads, the browser is still putting the scroll back; a focus in the middle of that sends it astray.
+		await loaded;
+		if (this.now) return;
 		const at = document.activeElement;
 		if (!link || this.moved || (at && at !== document.body && at !== link)) return;
 		link.focus({ preventScroll: true });

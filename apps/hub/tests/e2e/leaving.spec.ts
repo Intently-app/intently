@@ -252,7 +252,8 @@ test('a scene that stops on the way doesn\'t keep the hour', async ({ page }) =>
 	// The graphics are taken away while the app is on its way; no frame is drawn after this.
 	await page.evaluate(() => document.querySelector<HTMLCanvasElement>('canvas.hero-world')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
 	await expect(html(page)).toHaveClass(/stage-off/);
-	await expect(html(page)).not.toHaveClass(/leaving/, { timeout: 20_000 });
+	// Its colour went with it, so the hour is there at once, not when the app has had its time (6 s).
+	await expect(html(page)).not.toHaveClass(/leaving/, { timeout: 3000 });
 	await expect(door(page)).toBeFocused();
 	await expect(door(page)).toBeInViewport({ ratio: 1 });
 	// And the door still opens.
@@ -311,6 +312,42 @@ test('a press while the colour covers the page goes to nothing under it', async 
 	come();
 	await expect(page).toHaveURL(/^https:\/\/loop\.liveintently\.app\//, { timeout: 20_000 });
 	expect(asked).toEqual(['loop.liveintently.app/']);
+});
+
+test('a press on the colour before the scripts are here goes to nothing under it either', async ({ page }) => {
+	await prepare(page, 1);
+	await page.route(/\/_astro\/.*\.js/, () => {});
+	await page.goto('/time/#from=loop.time', { waitUntil: 'commit' });
+	const about = page.locator('.site-header a[href="/about/"]').first();
+	const box = (await about.boundingBox())!;
+	const press = () => page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(html(page)).toHaveClass(/flying-home/);
+	await press();
+	await expect(html(page)).not.toHaveClass(/returning/);
+	expect(new URL(page.url()).pathname).toBe('/time/');
+	// The colour has gone: the link is a link again.
+	await press();
+	await expect(page).toHaveURL(/\/about\/$/);
+});
+
+test('Back to the footer shows the link it left by, also when the page is still settling', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	const link = page.locator('footer a[href^="https://loop"]');
+	await page.mouse.move(400, 300);
+	await page.mouse.wheel(0, 20_000);
+	await expect(link).toBeInViewport();
+	await link.click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	// The letters come late, and the page gets shorter with them after it has been scrolled back.
+	await page.route(/\.woff2/, async (r) => {
+		await new Promise((done) => setTimeout(done, 600));
+		await r.continue();
+	});
+	await page.goBack();
+	await expect(link).toBeFocused();
+	await page.waitForTimeout(500);
+	await expect(link).toBeInViewport({ ratio: 1 });
 });
 
 test('Back on a small phone shows the link it left by', async ({ page }) => {

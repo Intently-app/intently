@@ -77,6 +77,14 @@ const hour = CHAPTERS.indexOf(c) + 1;
 				['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (e) {
 					addEventListener(e, function () { window.__intentlyMoved = true; }, { capture: true, passive: true, once: true });
 				});
+				// A press meets nothing it can't see: the colour is still whole.
+				['click', 'auxclick'].forEach(function (e) {
+					addEventListener(e, function (ev) {
+						if (!root.classList.contains('flying-home') || root.classList.contains('stage-off')) return;
+						ev.preventDefault();
+						ev.stopImmediatePropagation();
+					}, true);
+				});
 			}
 		</script>
 		<section class="stage" data-stage-section data-sky={c.sky}>

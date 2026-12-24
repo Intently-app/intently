@@ -42,12 +42,13 @@ export interface Scene {
 	turn(): void;
 }
 
-export function attachBridge(ch: ChapterId, scene: Scene): void {
+/** The trips from this hour, for whoever runs its scene; null where there are none. */
+export function attachBridge(ch: ChapterId, scene: Scene): Trip | null {
 	const root = document.documentElement;
 	const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
 	const back = readReturn(history.state, nav?.type ?? 'navigate', false, window.__intentlyFrom ?? '');
 	if (back) history.replaceState(forgetDive(history.state), '');
-	if (!browserDiveEnabled()) return;
+	if (!browserDiveEnabled()) return null;
 	const trip = new Trip();
 
 	if (back?.ch === ch) {
@@ -66,7 +67,7 @@ export function attachBridge(ch: ChapterId, scene: Scene): void {
 			}
 			// No flight, or too late for one: the colour fades by itself (tokens.css).
 			root.classList.remove('flying-home');
-			if (back.at || turned) trip.focusBack(link);
+			if (back.at || turned) void trip.focusBack(link);
 		};
 		arrive();
 	}
@@ -96,4 +97,5 @@ export function attachBridge(ch: ChapterId, scene: Scene): void {
 		const way = hero ? flight(hero, t.id, t.tier) : bloom(t.id, x, y);
 		void trip.leave(a, appOf(t.id).name, t.url(t.tier), way);
 	});
+	return trip;
 }

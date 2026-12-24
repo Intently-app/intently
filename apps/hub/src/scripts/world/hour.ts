@@ -140,7 +140,10 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 				// The picture carried over from the home page steps aside for the scene it was taken from.
 				requestAnimationFrame(() => root.classList.remove('into'));
 			},
-			onStop: still,
+			onStop: () => {
+				still();
+				trip?.stopped();
+			},
 		});
 	};
 	// Until the scene is there (or if it never comes) the stage still turns with the scroll.
@@ -170,7 +173,7 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		const { top, bottom } = view.getBoundingClientRect();
 		return top < innerHeight / 2 && bottom > innerHeight / 2;
 	};
-	attachBridge(id, {
+	const trip = attachBridge(id, {
 		coming,
 		hero: () => (coming() && root.classList.contains('hero-live') && stage.turn > 0.5 ? hero : null),
 		turn: () => stage.go('app', 0),
