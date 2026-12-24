@@ -6,6 +6,7 @@ import { BufferAttribute, BufferGeometry, Data3DTexture, DataTexture, DataUtils,
 import { SHAPES, unpack, type CreatureId } from '../ahead.ts';
 import { clamp } from '../math.ts';
 import { decodeMesh, decodeVolume } from '../shapes.ts';
+import { turns, wait } from '../turns.ts';
 import { SoftBody } from './body.js';
 import { Liquid } from './liquid.js';
 
@@ -77,7 +78,9 @@ const once = <T>(make: (key: string) => Promise<T>) => {
 };
 
 const shape = once(async (url) => {
-	const m = decodeMesh(await unpack(url));
+	const packed = await unpack(url);
+	await wait();
+	const m = decodeMesh(packed);
 	const g = new BufferGeometry();
 	g.setAttribute('position', new BufferAttribute(m.position, 3));
 	g.setAttribute('normal', new BufferAttribute(m.normal, 3));
@@ -91,9 +94,17 @@ const shape = once(async (url) => {
 const LOW = [-1.85, -0.25, 0];
 const SIZE = [3.7, 3.7, 1.05];
 const volume = once(async (url) => {
-	const { dim, distance, geo } = decodeVolume(await unpack(url));
+	const packed = await unpack(url);
+	await wait();
+	const { dim, distance, geo } = decodeVolume(packed);
 	const [nx, ny] = dim;
-	const t = new Data3DTexture(Uint16Array.from(distance, (x) => DataUtils.toHalfFloat(x)), ...dim);
+	const half = new Uint16Array(distance.length);
+	const turn = turns();
+	for (let i = 0; i < half.length; i++) {
+		if (i % 4096 === 0) await turn();
+		half[i] = DataUtils.toHalfFloat(distance[i]);
+	}
+	const t = new Data3DTexture(half, ...dim);
 	const g = new DataTexture(geo, 128, 128, RedFormat);
 	t.format = RedFormat;
 	t.type = HalfFloatType;
@@ -125,6 +136,7 @@ export const fetchCreature = (id: CreatureId) => Promise.all([SPECS[id](), id ==
 
 export async function make(id: CreatureId, env: Texture): Promise<Creature> {
 	const [{ default: spec }, body] = await fetchCreature(id);
+	await wait();
 	const c = spec.liquid ? new Liquid(spec, body, env) : new SoftBody(spec, body, env);
 	if (spec.liquid) c.head.visible = !!(c as { hasHead?: boolean }).hasHead;
 	return c as unknown as Creature;

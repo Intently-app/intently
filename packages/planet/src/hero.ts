@@ -42,6 +42,10 @@ export interface HeroState {
 	fill: number;
 	source: [number, number];
 	act: Act;
+	/** Set by a test: draw only the creature. */
+	alone: boolean;
+	/** Where the ground under it is on screen, 0 … 1 down, and how tall one step of the world is there. */
+	footing: { ground: number; step: number };
 }
 
 export type Flight = Pick<View, 'push' | 'aim' | 'fill' | 'color'>;
@@ -59,7 +63,7 @@ const REST: Flight = { push: 0, aim: 0, fill: 0, color: [0, 0, 0] };
 export async function startHero(o: HeroOptions): Promise<Hero | null> {
 	const { host, feel = {} } = o;
 	const hour = SCENES.findIndex((s) => s.id === o.id);
-	const state: HeroState = { frames: 0, live: false, push: 0, fill: 0, source: [0, 0], act: {} };
+	const state: HeroState = { frames: 0, live: false, push: 0, fill: 0, source: [0, 0], act: {}, alone: false, footing: { ground: 0, step: 0 } };
 	(window as Window & { __intentlyHero?: HeroState }).__intentlyHero = state;
 
 	let visible = true;
@@ -72,6 +76,7 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 		planet.act = { ...feel.act?.(dt, progress), progress };
 		Object.assign(planet.view, REST, { hour, out: 0, inside: 1, app: progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2 });
 		state.act = planet.act;
+		planet.alone = state.alone;
 	};
 
 	const running = await run({
@@ -100,6 +105,7 @@ export async function startHero(o: HeroOptions): Promise<Hero | null> {
 			state.frames++;
 			state.push = planet.view.push;
 			state.fill = planet.view.fill;
+			if (state.alone) state.footing = planet.footing();
 			if (!box) return;
 			state.source = [x * box.width, y * box.height];
 			o.onFrame?.({ source: state.source });

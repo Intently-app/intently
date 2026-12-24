@@ -217,7 +217,7 @@ export function start(): void {
 	// ——— The planet ———
 	void (async () => {
 		// Coming back out of an hour or an app, the flight is waiting for it.
-		await afterFirstPaint(director.active || scrollY > innerHeight * 0.4);
+		await afterFirstPaint(director.active ? 'now' : scrollY > innerHeight * 0.4 && 'soon');
 		const where = () => whereAt(director.u ?? u);
 		ahead(where().hour, true);
 		const { run } = await import('@intently/planet/run');

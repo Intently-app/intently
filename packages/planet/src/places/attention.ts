@@ -33,7 +33,7 @@ void main(){
 	gl_FragColor=vec4(mix(n*mix(1.,.35,uCalm),s,open),1.);
 }`;
 
-export default function attention(s: Site): Place {
+export default async function attention(s: Site): Promise<Place> {
 	const phone = group();
 	const shell = mesh(slab(roundRect(W, H, 0.62), 0.5, 0.09, 16), mat('#20283f', { metalness: 0.65, roughness: 0.3, clearcoat: 0.6 }), 0, H / 2 - 0.35, 0);
 	const Su = { uT: s.U.uT, uCalm: { value: 0 }, uZ: { value: C('#5c9dd6') }, uU: { value: C('#97c5e8') }, uH: { value: C('#f8e7c7') }, uGlow: { value: C('#ffe7a3') } };

@@ -7,7 +7,7 @@ import type { Place, Site } from './place.ts';
 
 const STEPS = 17;
 
-export default function health(s: Site): Place {
+export default async function health(s: Site): Promise<Place> {
 	const stone = mat('#fff', { roughness: 0.9 });
 	const tread = slab(roundRect(2.5, 0.62, 0.16), 0.3, 0.05, 6).rotateX(-Math.PI / 2);
 	const steps = new THREE.InstancedMesh(tread, stone, STEPS);
@@ -52,15 +52,10 @@ export default function health(s: Site): Place {
 	lunch.add(basket, apple, bread);
 	s.hero(lunch, [-2.75, 0.9, 0.35], [-1.75, 1.7, 0.35, 0.78]);
 
-	const trodden = (x: number, z: number) => {
-		if (Math.hypot(x + 2.4, z - 1.1) < 1.6) return true;
-		for (let u = 0; u <= 1; u += 0.05) {
-			const p = trail(u);
-			if (Math.hypot(x - p.x, z - p.z) < 1.25) return true;
-		}
-		return false;
-	};
-	s.meadow(17000, [['#5a9c41', '#98d25e'], ['#63a646', '#abda6b'], ['#549542', '#86c95a']], 0.3, trodden);
+	const path: { x: number; z: number }[] = [];
+	for (let u = 0; u <= 1; u += 0.05) path.push(trail(u));
+	const trodden = (x: number, z: number) => Math.hypot(x + 2.4, z - 1.1) < 1.6 || path.some((p) => Math.hypot(x - p.x, z - p.z) < 1.25);
+	await s.meadow(17000, [['#5a9c41', '#98d25e'], ['#63a646', '#abda6b'], ['#549542', '#86c95a']], 0.3, trodden);
 	const dots = Array.from({ length: 40 }, () => ({ x: (s.random() - 0.5) * 17, z: 5 - s.random() * 12, y: 0.26, s: 0.05 + s.random() * 0.03, c: ['#ffffff', '#ffe27a', '#ffb0bd'][(s.random() * 3) | 0] })).filter((d) => !trodden(d.x, d.z));
 	s.sown(ball(1, 8), mat('#fff'), dots);
 	s.fit(false);

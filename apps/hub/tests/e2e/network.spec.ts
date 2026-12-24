@@ -32,6 +32,8 @@ test('liveintently.app itself loads the Google tag', async ({ page, baseURL }) =
 	const seen = googleRequests(page);
 	await page.goto('https://liveintently.app/about/');
 	await expect.poll(() => seen).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-40F2MVBEQE']);
+	// The favicon may still be on its way: nobody is waiting for it.
+	await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
 test('pages bring their own, empty, speculation rules, so Cloudflare adds none', async ({ request }) => {

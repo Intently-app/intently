@@ -30,7 +30,7 @@ void main(){
 	gl_FragColor=vec4(c,1.);
 }`;
 
-export default function self(s: Site): Place {
+export default async function self(s: Site): Promise<Place> {
 	const gold = mat('#c9a15c', { metalness: 0.75, roughness: 0.34, clearcoat: 0.4 });
 	const outline = arch(W + 0.62, H + 0.36);
 	const hole = new THREE.Path();
@@ -113,7 +113,7 @@ export default function self(s: Site): Place {
 	// The garden on this side is only just coming up.
 	const sprouts = Array.from({ length: 26 }, () => ({ x: (s.random() - 0.5) * 15, z: 5 - s.random() * 11, y: 0.2 + s.random() * 0.1, s: 0.075 + s.random() * 0.03, sy: 0.12, c: ['#d9ccff', '#ffd3df', '#fff3d0'][(s.random() * 3) | 0] })).filter((p) => Math.abs(p.z) > 0.9 && Math.hypot(p.x - 3.2, p.z + 1.7) > 1.8);
 	s.sown(ball(1, 12), mat('#fff', { roughness: 0.6 }), sprouts);
-	s.meadow(16000, [['#6f8a5c', '#97ae7c'], ['#789460', '#a9ba86'], ['#698357', '#8aa376']], 0.3, (x, z) => Math.hypot((x - 3.1) * 0.7, z + 1.7) < 0.9);
+	await s.meadow(16000, [['#6f8a5c', '#97ae7c'], ['#789460', '#a9ba86'], ['#698357', '#8aa376']], 0.3, (x, z) => Math.hypot((x - 3.1) * 0.7, z + 1.7) < 0.9);
 	s.fit(false);
 
 	let still = 1;

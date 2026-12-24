@@ -8,13 +8,14 @@
  */
 import * as THREE from 'three';
 import { WHO } from './ahead.ts';
-import { HEAD, HR, make, type Creature } from './creatures/index.ts';
+import { fetchCreature, HEAD, HR, make, type Creature } from './creatures/index.ts';
 import { Film } from './film.ts';
 import { ARC, from, ground, makeGround, R, STEP, type Ground, type Shared } from './ground.ts';
 import { Backdrop, Light } from './light.ts';
 import { V3 } from './kit.ts';
 import { C, clamp, ease, mix, ss } from './math.ts';
 import { site, type Act, type Place, type Site, type Tick } from './places/place.ts';
+import { wait } from './turns.ts';
 import { between, isTall, logoAt, shot, type LogoAt } from './shots.ts';
 
 /** How big a creature is, and the logo that holds the planet as its dot. */
@@ -22,7 +23,7 @@ const SMALL = 0.78;
 const GIANT = R / HR;
 const FOV = 26;
 
-type Build = (s: Site) => Place;
+type Build = (s: Site) => Promise<Place>;
 const PLACES: (() => Promise<{ default: Build }>)[] = [
 	() => import('./places/night.ts'),
 	() => import('./places/time.ts'),
@@ -67,7 +68,6 @@ interface Spot {
 	risen: number;
 }
 
-const wait = (ms = 0) => new Promise<void>((done) => setTimeout(done, ms));
 const wrap = (i: number) => ((i % 8) + 8) % 8;
 
 export interface PlanetOptions {
@@ -75,8 +75,6 @@ export interface PlanetOptions {
 	only?: number;
 	/** The visitor asked for less motion: everything is where it ends up. */
 	calm?: boolean;
-	/** Draw even without graphics hardware (tests). */
-	anyway?: boolean;
 }
 
 export class Planet {
@@ -87,12 +85,16 @@ export class Planet {
 	readonly film: Film;
 	readonly spots: (Spot | undefined)[] = [];
 	readonly light = new Light();
+	/** Tests look at the creature with nothing around it: do its feet touch the ground? */
+	alone = false;
+	private posed = false;
 
 	private coming: (Promise<Spot | null> | undefined)[] = [];
 	private scene = new THREE.Scene();
 	private camera = new THREE.PerspectiveCamera(FOV, 1, 1, 2000);
 	private sky = new Backdrop();
-	private env: THREE.Texture;
+	/** The light around, for reflections. Drawn on its own turn: opening the canvas is enough for one. */
+	private env: Promise<THREE.Texture>;
 	private U: Shared = {
 		uFar: { value: 1 }, uT: { value: 0 }, uPop: { value: 1 }, uSun: { value: V3(0, 1, 0) }, uSunC: { value: C('#fff') }, uAmb: { value: C('#fff') },
 		uHaze: { value: C('#fff') }, uHazeAt: { value: new THREE.Vector2(30, 50) },
@@ -118,20 +120,25 @@ export class Planet {
 	private turn = 0;
 	private last = 0;
 	private from = V3(0, 1, 0);
+	/** The ground under the creature. */
+	private under = V3();
 	private dist = 30;
 	private tall = false;
 	private only?: number;
 	private calm: boolean;
 	private busy = 0;
 
-	constructor(canvas: HTMLCanvasElement, { only, calm = false, anyway = false }: PlanetOptions = {}) {
+	constructor(film: Film, { only, calm = false }: PlanetOptions = {}) {
 		this.only = only;
 		this.calm = calm;
-		this.film = new Film(canvas, anyway);
+		this.film = film;
 		const s = this.scene;
 		s.add(this.sky.mesh, this.spin, this.slot);
-		this.env = this.film.environment(['#7fb2e6', '#bcd8ee', '#f3ead8'], '#8d8f86');
-		s.environment = this.env;
+		this.env = wait().then(async () => {
+			const light = (s.environment = film.environment(['#7fb2e6', '#bcd8ee', '#f3ead8'], '#8d8f86'));
+			await wait();
+			return light;
+		});
 
 		const { sun } = this;
 		sun.castShadow = true;
@@ -187,7 +194,7 @@ export class Planet {
 
 	/** The logo that walks (home page). */
 	async walker(): Promise<void> {
-		const m = (this.mark ??= await make('mark', this.env));
+		const m = (this.mark ??= await make('mark', await this.env));
 		m.amb = C('#cfe0ff');
 		if (this.calm) m.still = true;
 		this.slot.add(m.root);
@@ -196,7 +203,7 @@ export class Planet {
 	/** The big one, who holds the whole day as its head. */
 	async figure(): Promise<void> {
 		if (this.giant) return;
-		const c = await make('mark', this.env);
+		const c = await make('mark', await this.env);
 		c.amb = C('#cfe0ff');
 		c.still = this.calm;
 		const o = new THREE.Group();
@@ -238,9 +245,10 @@ export class Planet {
 	}
 
 	private async build(i: number): Promise<Spot> {
-		const [{ default: build }, who] = await Promise.all([PLACES[i](), make(WHO[i], this.env)]);
+		const [{ default: build }, env] = await Promise.all([PLACES[i](), this.env, fetchCreature(WHO[i])]);
+		const who = await make(WHO[i], env);
 		await wait();
-		const place = build(site(i, this.U, this.env));
+		const place = await build(site(i, this.U, env));
 		place.group.visible = false;
 		await wait();
 		const land = await this.land.patch(i);
@@ -271,8 +279,13 @@ export class Planet {
 			shadows.add(copy);
 		});
 		gl.setRenderTarget(main);
-		const jobs = [gl.compileAsync(this.scene, this.camera), gl.compileAsync(shadows, this.camera, this.scene)];
+		const jobs: (Promise<unknown> | undefined)[] = [gl.compileAsync(this.scene, this.camera)];
 		gl.setRenderTarget(null);
+		await wait();
+		gl.setRenderTarget(main);
+		jobs.push(gl.compileAsync(shadows, this.camera, this.scene));
+		gl.setRenderTarget(null);
+		await wait();
 		await Promise.allSettled([...jobs, place.compile?.(gl)]);
 		await wait();
 		const shown = [place.group, land, who.root];
@@ -334,6 +347,12 @@ export class Planet {
 			return [p.x * 0.5 + 0.5, 0.5 - p.y * 0.5];
 		};
 		return { feet: at(0), head: at(3.3) };
+	}
+
+	/** The ground under the creature on screen (0 … 1 down), and how much of the screen one step of the world is there. */
+	footing(): { ground: number; step: number } {
+		const [a, b] = [0, 1].map((up) => 0.5 - V3().copy(this.under).setLength(this.under.length() + up).project(this.camera).y * 0.5);
+		return { ground: a, step: a - b };
 	}
 
 	/** Did the hand land on the creature? Then it feels it. Hush is left in peace. */
@@ -482,7 +501,7 @@ export class Planet {
 			if (c.spec.id !== 'hush') {
 				c.wakeUp = Math.max(c.wakeUp, 1);
 				// Now and then it does something of its own; not while the visitor is doing theirs.
-				if (!this.calm && !c.action && !this.act.legs && (this.idle -= dt) < 0) {
+				if (!this.calm && !this.alone && !c.action && !this.act.legs && (this.idle -= dt) < 0) {
 					this.idle = 4 + Math.random() * 3;
 					c.play(ACTS[(this.turn = (this.turn + 1) % ACTS.length)]);
 				}
@@ -507,6 +526,7 @@ export class Planet {
 		const r = R + ground(s, z) + (st?.y ?? 0) - 0.02;
 		const a = x / R;
 		this.slot.position.set(Math.sin(a) * Math.cos(z / R) * r, Math.cos(a) * Math.cos(z / R) * r, Math.sin(z / R) * r);
+		this.under.copy(this.slot.position).setLength(R + ground(s, z));
 		this.slot.rotation.set(0, this.yaw + (st?.turn ?? 0) * (view.inside > 0 ? 1 : 0), -a);
 		this.slot.visible = view.out < 0.42;
 		this.slot.scale.setScalar(SMALL * (1 - ss(0.2, 0.4, view.out)) + 0.001);
@@ -517,6 +537,13 @@ export class Planet {
 		if (c.U.uSunC) c.U.uSunC.value.copy(key);
 		if (c.U.uEnvI) c.U.uEnvI.value = this.scene.environmentIntensity * 1.1;
 		c.amb?.copy(this.light.above).multiplyScalar(0.35 + 0.65 * this.light.fill);
+		if (this.alone && !this.posed) {
+			// Measured, it stands as it does when it rests: no hop, no breath.
+			this.posed = c.still = true;
+			c.action = null;
+			c.scatter = 0;
+			for (let k = 0; k < 60; k++) c.update(0.05);
+		}
 		c.update(dt);
 		if (c.light) {
 			this.slot.updateMatrixWorld(true);
@@ -596,6 +623,7 @@ export class Planet {
 	draw(): void {
 		const { film, view, light } = this;
 		if (!film.w) return;
+		if (this.alone) this.spin.visible = this.sky.mesh.visible = this.air.visible = false;
 		const n = light.dark;
 		const out = ss(0.2, 0.8, view.out);
 		film.render(this.scene, this.camera, {
