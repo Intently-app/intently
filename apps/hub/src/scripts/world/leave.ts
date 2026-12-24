@@ -118,6 +118,9 @@ const loaded = new Promise<void>((done) => {
 	else addEventListener('load', drawn, { once: true });
 });
 
+/** How long the keyboard waits for `loaded` (ms): a picture that never comes doesn't keep it from the link. */
+const PATIENCE = 3000;
+
 /** One trip at a time: the visitor's say in it, the hand-over, and the way home. */
 export class Trip {
 	private now: { way: Way; link: HTMLElement | null; gone: boolean; returning: boolean } | null = null;
@@ -132,15 +135,15 @@ export class Trip {
 		document.body.append(this.live);
 		addEventListener('keydown', (e) => this.key(e), { capture: true });
 		addEventListener('pointerdown', () => {
-			if (!this.now) this.moved = true;
+			if (!this.now) this.moveOn();
 			this.hurry();
 		}, { capture: true, passive: true });
 		for (const e of ['wheel', 'touchmove']) addEventListener(e, () => {
-			this.moved = true;
+			this.moveOn();
 			this.hurry();
 		}, { capture: true, passive: true });
 		for (const e of ['click', 'auxclick']) addEventListener(e, (ev) => {
-			// Before a flight takes over from the page's own cover, Chapter.astro does the same.
+			// Before a flight takes over from the page's own colour, Chapter.astro does the same.
 			if (!this.now) return;
 			ev.preventDefault();
 			ev.stopImmediatePropagation();
@@ -170,12 +173,13 @@ export class Trip {
 		// If the app's page never comes (offline, or Stop), give the hour back.
 		setTimeout(() => onceSeen(() => {
 			if (this.now === trip) void this.home();
+			else if (!this.now) this.forget();
 		}), 6000);
 	}
 
-	/** The scene has stopped. If it was what covered the hour, the hour is there again while the app is on its way. */
+	/** The scene has stopped. If it was what covered the hour, the hour is there again while the app is still on its way. */
 	stopped(): void {
-		if (this.now?.gone && document.documentElement.classList.contains('leaving')) void this.home();
+		if (this.now?.gone && document.documentElement.classList.contains('leaving')) void this.home(true);
 	}
 
 	/** Loaded again by Back: out of the app's colour, to the link that was followed. */
@@ -184,35 +188,54 @@ export class Trip {
 		return this.home();
 	}
 
-	private async home(): Promise<void> {
+	/** `coming`: the app may still open, and then Back is a way back from it, unless the visitor has moved on here. */
+	private async home(coming = false): Promise<void> {
 		const trip = this.now;
 		if (!trip || trip.returning) return;
 		trip.returning = true;
 		this.live.textContent = '';
-		// Told once: coming back here later, from anywhere else, is not a way back from the app.
-		history.replaceState(forgetDive(history.state), '');
+		if (!coming) this.forget();
 		await trip.way.back();
 		if (this.now === trip) this.now = null;
 		void this.focusBack(trip.link);
 	}
 
+	/** Told once: coming back here later, from anywhere else, is not a way back from the app. */
+	private forget(): void {
+		if (history.state?.dive) history.replaceState(forgetDive(history.state), '');
+	}
+
+	private moveOn(): void {
+		this.moved = true;
+		if (!this.now) this.forget();
+	}
+
 	/** The keyboard goes back to the link, which brings the stage to it too; not for someone who has moved on. */
 	async focusBack(link: HTMLElement | null): Promise<void> {
-		// While the page loads, the browser is still putting the scroll back; a focus in the middle of that sends it astray.
-		await loaded;
-		if (this.now) return;
-		const at = document.activeElement;
-		if (!link || this.moved || (at && at !== document.body && at !== link)) return;
-		link.focus({ preventScroll: true });
+		if (!link) return;
+		const alone = () => {
+			const at = document.activeElement;
+			return this.now || this.moved || (at && at !== document.body && at !== link);
+		};
 		// The page may be laid out differently now: the scene has stopped, or the browser put it back too early.
-		const { top, bottom } = link.getBoundingClientRect();
-		if (top < 0 || bottom > innerHeight) link.scrollIntoView({ block: 'center', behavior: 'instant' });
+		const show = () => {
+			const { top, bottom } = link.getBoundingClientRect();
+			if (!alone() && (top < 0 || bottom > innerHeight)) link.scrollIntoView({ block: 'center', behavior: 'instant' });
+		};
+		show();
+		// While the page loads, the browser is still putting the scroll back; a focus in the middle of that sends it astray.
+		await Promise.race([loaded, new Promise((done) => setTimeout(done, PATIENCE))]);
+		if (alone()) return;
+		link.focus({ preventScroll: true });
+		show();
+		await loaded;
+		show();
 	}
 
 	private key(e: KeyboardEvent): void {
 		const trip = this.now;
 		if (!trip) {
-			this.moved = true;
+			this.moveOn();
 			return;
 		}
 		if (MOVES.has(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault();
