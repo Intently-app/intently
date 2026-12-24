@@ -546,6 +546,28 @@ test('a page that finishes loading after the keyboard is back stays where it is'
 	expect(await page.evaluate(() => history.scrollRestoration)).toBe('auto');
 });
 
+test('a link to another place on the page, before it has loaded, leaves the scroll to the browser', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	await door(page).click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	await page.route(/\.(avif|webp)/, () => {});
+	await page.goBack({ waitUntil: 'commit' });
+	await expect(door(page)).toBeFocused({ timeout: 15_000 });
+	expect(await page.evaluate(() => history.scrollRestoration)).toBe('manual');
+	await page.evaluate(() => {
+		const a = document.createElement('a');
+		a.href = '#feel-title';
+		document.body.append(a);
+		a.click();
+	});
+	await expect(page).toHaveURL(/#feel-title$/);
+	// Not page.goBack(): it would wait for a `load` that never comes.
+	await page.evaluate(() => history.back());
+	await expect(page).not.toHaveURL(/#/);
+	expect(await page.evaluate(() => history.scrollRestoration)).toBe('auto');
+});
+
 test('Back flies home also when the scene had stopped before the app came', async ({ page }) => {
 	test.setTimeout(180_000);
 	await atLoop(page, 1);
