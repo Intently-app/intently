@@ -56,6 +56,20 @@ body {
 	min-height: 100vh;
 }
 
+/* Bangla: the device's own letters (no font to download), more room between lines, and no spaced-out letters. */
+:root:lang(bn) {
+	--font-display: 'Noto Serif Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Nirmala UI', 'Noto Sans Bengali', serif;
+	--font-ui: 'Manrope Variable', 'Noto Sans Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Nirmala UI', system-ui, sans-serif;
+}
+
+:root:lang(bn) body { line-height: 1.75; }
+
+:root:lang(bn) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
+
+:root:lang(bn) .big { line-height: 1.5; }
+
+:root:lang(bn) :is(.eyebrow, .foot-title) { letter-spacing: 0; font-size: 0.95rem; }
+
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
 
 a { color: var(--gold-bright); text-underline-offset: 3px; }

@@ -12,6 +12,8 @@ export interface Entry {
 	arabic: string;
 	meaning: string;
 	ayahs: number;
+	/** the usual name in Bangla */
+	bangla?: string;
 	/** the folded names without spaces, with and without the article */
 	names: string[];
 	/** every folded word of the names and the meaning */
@@ -32,6 +34,28 @@ export const westernDigits = (s: string): string =>
 const once = (s: string): string => s.replace(/([a-z])\1+/g, '$1');
 
 /**
+ * Bangla writes the Arabic sounds in several ways: ইয়াসীন and ইয়াসিন, বাকারা and বাক্বারাহ, যিলযাল and জিলজাল. One
+ * spelling for all: short vowels, i for e and u for o, one s, one j, one n, one t, and no য়, doubled letters, joins or final h.
+ */
+const bengali = (word: string): string =>
+	word
+		.normalize('NFC')
+		.replace(/\u09af\u09bc/g, '')
+		.replace(/[\u09bc\u0981\u0983]/g, '')
+		.replace(/্[বয]/g, '')
+		.replace(/[ীে]/g, 'ি')
+		.replace(/[ূো]/g, 'ু')
+		.replace(/[ঈএ]/g, 'ই')
+		.replace(/[ঊও]/g, 'উ')
+		.replace(/[শষছ]/g, 'স')
+		.replace(/[যঝ]/g, 'জ')
+		.replace(/ণ/g, 'ন')
+		.replace(/ৎ/g, 'ত')
+		.replace(/্/g, '')
+		.replace(/([ক-হ])\1+/g, '$1')
+		.replace(/(?<=.)হ$/, '');
+
+/**
  * One spelling for all: marks and apostrophes gone, long vowels and doubled letters once, no final h, and
  * the sounds people write two ways made one (Layl and Lail, Tauba and Tawba, Mariam and Maryam, Duha and Dhuha).
  */
@@ -47,6 +71,8 @@ export const fold = (s: string): string =>
 			.replace(/ک/g, 'ك')
 			.replace(/[-\s]+/g, ' ')
 			.trim()
+			.replace(/^\s*স[ূু]রা(\s+|$)/, '')
+			.replace(/[\u0980-\u09ff]+/g, bengali)
 			.replace(/^(sura[ht]?|سوره)( +|$)/, '')
 			.replace(/ee/g, 'i')
 			.replace(/oo/g, 'u')
@@ -61,8 +87,8 @@ export const fold = (s: string): string =>
 
 const letters = (s: string): string => s.toLowerCase().replace(/[^a-z]/g, '');
 
-const bare = (folded: string): string => folded.replace(/^(al|an|ar|as|ash|ad|adh|at|ath|az) (?=.)/, '').replace(/^ال(?=.)/, '');
-const join = (folded: string): string => once(folded.replace(/ /g, ''));
+const bare = (folded: string): string => folded.replace(/^(al|an|ar|as|ash|ad|adh|at|ath|az) (?=.)/, '').replace(/^ال(?=.)/, '').replace(/^(আল|আন|আর|আস|আত|আজ|আদ) (?=.)/, '');
+const join = (folded: string): string => once(folded.replace(/ /g, '')).replace(/([ক-হ])\1+/g, '$1');
 
 // Common names that no folding reaches.
 const ALSO: Record<number, string[]> = {

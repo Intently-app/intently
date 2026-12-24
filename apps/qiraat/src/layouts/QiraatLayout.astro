@@ -19,6 +19,8 @@ import ArrivalVeil from '@intently/world/ArrivalVeil.astro';
 import { STUDIO, appSchemaId, app } from '@intently/registry';
 import { content } from '../content';
 import surahs from '../data/quran.json';
+import { BANGLA_NAMES } from '../data/surah-bn';
+import { WORDS, pair, type Lang } from '../lib/words';
 
 interface Crumb {
 	name: string;
@@ -33,26 +35,27 @@ interface Props {
 	jsonLd?: object[];
 	crumbs?: Crumb[];
 	ogType?: 'website' | 'article';
+	lang?: Lang;
+	/** The whole <title>, for a page whose name says it all. */
+	fullTitle?: string;
 }
 
 const a = app('qiraat');
-const { title, description, noindex = false, jsonLd = [], crumbs, ogType = 'website' } = Astro.props;
+const { title, description, noindex = false, jsonLd = [], crumbs, ogType = 'website', lang = 'en' } = Astro.props;
+const t = WORDS[lang];
+const both = pair(Astro.url.pathname);
+const other = lang === 'bn' ? { lang: 'en', name: 'English', href: both?.en ?? '/' } : both && { lang: 'bn', name: 'বাংলা', href: both.bn };
 const origin = `https://${a.host}`;
 const canonical = new URL(Astro.url.pathname, origin);
-const fullTitle = title === a.name ? `${a.name}: listen to the Quran ayah by ayah, with English and Bangla` : `${title} · ${a.name}`;
+const fullTitle = Astro.props.fullTitle ?? (title === a.name ? `${a.name}: listen to the Quran ayah by ayah, with English and Bangla` : `${title} · ${a.name}`);
 const ogImage = `${origin}/og.jpg`;
 const year = new Date().getFullYear();
 const popular = [1, 18, 36, 55, 56, 67, 112].map((n) => surahs[n - 1]);
 
 const stores = [a.stores.appStore, a.stores.play].filter((u): u is string => !!u);
 const appleId = a.stores.appStore?.match(/id(\d+)/)?.[1];
-const nav = [
-	{ href: '/surah/', name: 'Surahs' },
-	{ href: '/features/', name: 'Features' },
-	{ href: '/guides/', name: 'Guides' },
-	{ href: '/support/', name: 'Support' },
-];
-const current = (href: string) => (Astro.url.pathname.startsWith(href) ? ('page' as const) : undefined);
+const nav = t.nav;
+const current = (href: string) => ((href === '/bn/' ? Astro.url.pathname === href : Astro.url.pathname.startsWith(href)) ? ('page' as const) : undefined);
 
 const graph: object[] = [
 	{
@@ -83,7 +86,7 @@ const graph: object[] = [
 ---
 
 <!doctype html>
-<html lang="en" data-theme="night" data-app={a.id} data-app-color={a.color}>
+<html lang={lang} data-theme="night" data-app={a.id} data-app-color={a.color}>
 	<head>
 		<meta charset="utf-8" />
 		<ArrivalVeil app={a} />
@@ -91,12 +94,20 @@ const graph: object[] = [
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
+		{both && (
+			<>
+				<link rel="alternate" hreflang="en" href={new URL(both.en, origin)} />
+				<link rel="alternate" hreflang="bn" href={new URL(both.bn, origin)} />
+				<link rel="alternate" hreflang="x-default" href={new URL(both.en, origin)} />
+			</>
+		)}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="theme-color" content={tokens['sky-top'].night} />
 		<script is:inline set:html={HEAD_SCRIPT} />
 		{appleId && <meta name="apple-itunes-app" content={`app-id=${appleId}`} />}
 		<meta property="og:type" content={ogType} />
+		{lang === 'bn' && <meta property="og:locale" content="bn_BD" />}
 		<meta property="og:site_name" content={a.name} />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
@@ -114,30 +125,32 @@ const graph: object[] = [
 		<slot name="head" />
 	</head>
 	<body>
-		<a class="skip" href="#main">Skip to content</a>
+		<a class="skip" href="#main">{t.skip}</a>
 		<header class="site-header">
 			<div class="wrap bar">
-				<a href="/" class="brand"><AppMark app={a} size={30} /> <span>{a.name}</span></a>
+				<a href={t.home} class="brand"><AppMark app={a} size={30} /> <span>{a.name}</span></a>
 				<div class="tools">
-					<nav aria-label="Main" class="wide">
+					<nav aria-label={t.main} class="wide">
 						{nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.name}</a>)}
+						{other && <a href={other.href} lang={other.lang} hreflang={other.lang}>{other.name}</a>}
 					</nav>
-					<a class="find" href="/surah/" data-search aria-label="Find a surah">
+					<a class="find" href="/surah/" data-search aria-label={t.find}>
 						<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm5-1.5L20 20" /></svg>
-						<span class="find-text">Find a surah</span>
+						<span class="find-text">{t.find}</span>
 					</a>
-					<ReadingPanel />
+					<ReadingPanel lang={lang} />
 				</div>
 			</div>
 		</header>
 		{/* On a phone the links stay visible, on their own row that scrolls away. */}
-		<nav aria-label="Main" class="narrow wrap">
+		<nav aria-label={t.main} class="narrow wrap">
 			{nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.name}</a>)}
+			{other && <a href={other.href} lang={other.lang} hreflang={other.lang}>{other.name}</a>}
 		</nav>
 
 		<div id="main">
 			{crumbs && (
-				<nav class="wrap breadcrumbs" aria-label="Breadcrumb">
+				<nav class="wrap breadcrumbs" aria-label={t.breadcrumb}>
 					{crumbs.map((c, i) => (
 						<>
 							{i > 0 && <span aria-hidden="true"> / </span>}
@@ -153,31 +166,43 @@ const graph: object[] = [
 			<div class="wrap foot">
 				<div class="foot-cols">
 					<div>
-						<p class="foot-title">Popular surahs</p>
+						<p class="foot-title">{t.foot.popular}</p>
 						<ul>
-							{popular.map((s) => <li><a href={`/surah/${s.slug}/`}>Surah {s.simpleName}</a></li>)}
-							<li><a href="/surah/">All 114 surahs</a></li>
+							{popular.map((s) => <li><a href={`/surah/${s.slug}/`}>{lang === 'bn' ? `সূরা ${BANGLA_NAMES[s.number - 1][0]}` : `Surah ${s.simpleName}`}</a></li>)}
+							<li><a href="/surah/">{t.foot.all}</a></li>
 						</ul>
 					</div>
 					<div>
 						<p class="foot-title">Qira'at</p>
 						<ul>
-							<li><a href="/features/">Features</a></li>
-							<li><a href="/guides/">Guides</a></li>
-							<li><a href="/support/">Support</a></li>
-							<li><a href="/privacy/">Privacy policy</a></li>
-							<li><a href="/terms/">Terms</a></li>
+							{lang === 'bn' ? (
+								<>
+									<li><a href="/features/">সব সুবিধা (ইংরেজিতে)</a></li>
+									<li><a href="/support/">সাহায্য (ইংরেজিতে)</a></li>
+									<li><a href="/privacy/">গোপনীয়তা নীতি (ইংরেজিতে)</a></li>
+									<li><a href="/terms/">শর্তাবলি (ইংরেজিতে)</a></li>
+								</>
+							) : (
+								<>
+									<li><a href="/features/">Features</a></li>
+									<li><a href="/guides/">Guides</a></li>
+									<li><a href="/support/">Support</a></li>
+									<li><a href="/privacy/">Privacy policy</a></li>
+									<li><a href="/terms/">Terms</a></li>
+									<li><a href="/bn/" lang="bn" hreflang="bn">বাংলা</a></li>
+								</>
+							)}
 							<li><a href={`mailto:${a.email}`}>{a.email}</a></li>
 						</ul>
 					</div>
 				</div>
-				<p class="made"><a href={STUDIO.url}><img src={`${STUDIO.url}/brand/intently-logo.svg`} alt="" width="20" height="20" /> {a.name} is made by Intently</a> <span>It lives at 10:30 pm in <a href={`${STUDIO.url}/faith/`}>the Intently day</a>.</span></p>
+				<p class="made"><a href={STUDIO.url}><img src={`${STUDIO.url}/brand/intently-logo.svg`} alt="" width="20" height="20" /> {lang === 'bn' ? `${a.name} তৈরি করেছে Intently` : `${a.name} is made by Intently`}</a> {lang === 'en' && <span>It lives at 10:30 pm in <a href={`${STUDIO.url}/faith/`}>the Intently day</a>.</span>}</p>
 				<p class="small muted">
-					Arabic text: Tanzil Uthmani. English: Saheeh International. Bangla: Muhiuddin Khan. &copy; {year} {STUDIO.owner}
+					{lang === 'bn' ? 'আরবি: Tanzil (উসমানি)। ইংরেজি: Saheeh International। বাংলা: মুহিউদ্দীন খান।' : 'Arabic text: Tanzil Uthmani. English: Saheeh International. Bangla: Muhiuddin Khan.'} &copy; {year} {STUDIO.owner}
 				</p>
 			</div>
 		</footer>
-		<SearchDialog />
+		<SearchDialog lang={lang} />
 		<script>
 			// After a dive from liveintently.app, the app's colour becomes mist and parts (packages/world
 			// worlds/mist.ts); links back to Intently carry the hour the visitor came from.
@@ -279,6 +304,10 @@ const graph: object[] = [
 		}
 
 		.narrow a { display: grid; place-items: center; min-height: 44px; font-size: 0.95rem; }
+	}
+
+	@media (max-width: 350px) {
+		.narrow a { font-size: 0.82rem; }
 	}
 
 	@media (max-width: 400px) {

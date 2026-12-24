@@ -1,12 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { BANGLA_NAMES } from '../data/surah-bn.ts';
 import { entry, find, fold } from './search.ts';
 
 interface Row { number: number; slug: string; name: string; simpleName: string; arabic: string; meaning: string; ayahs: number }
 const rows: Row[] = JSON.parse(readFileSync(new URL('../data/quran.json', import.meta.url), 'utf8'));
 const entries = rows.map((s) =>
-	entry({ n: s.number, slug: s.slug, name: s.simpleName, arabic: s.arabic.replace(/^سُورَةُ\s*/, ''), meaning: s.meaning, ayahs: s.ayahs }, [s.name]),
+	entry({ n: s.number, slug: s.slug, name: s.simpleName, arabic: s.arabic.replace(/^سُورَةُ\s*/, ''), meaning: s.meaning, ayahs: s.ayahs }, [s.name, ...BANGLA_NAMES[s.number - 1]]),
 );
 const first = (q: string) => find(entries, q)[0]?.entry.n;
 
@@ -65,4 +66,28 @@ test('a name or a meaning finds its surah at every letter while it is typed', ()
 test('the word surah alone asks for nothing yet, and nonsense finds nothing', () => {
 	for (const q of ['', '  ', 'surah', 'Surah ', 'سورة']) assert.equal(fold(q), '');
 	for (const q of ['xyz', 'zzz', 'Allah', 'allah ']) assert.deepEqual(find(entries, q), [], q);
+});
+
+test('every surah comes first for its Bangla names, however they are written', () => {
+	assert.equal(BANGLA_NAMES.length, 114);
+	const wrong: string[] = [];
+	BANGLA_NAMES.forEach((names, i) => {
+		for (const name of names) {
+			const short = name.replace(/ী/g, 'ি').replace(/ূ/g, 'ু');
+			for (const q of [name, short, name.replace(/-/g, ' '), name.replace(/-/g, ''), name.replace(/^আ[লনরসতযদশ]-/, ''), `সূরা ${name}`, `সুরা ${name}`, name.normalize('NFD'), name.normalize('NFC')]) {
+				if (first(q) !== i + 1) wrong.push(`${q}: ${first(q)}, not ${i + 1}`);
+			}
+		}
+	});
+	assert.deepEqual(wrong, []);
+});
+
+test('common Bangla spellings open the right surah', () => {
+	const expected: Record<string, number> = {
+		ফাতেহা: 1, বাকারাহ: 2, বাক্বারা: 2, বাকারা: 2, 'আল ইমরান': 3, নিসা: 4, মায়েদা: 5, তওবা: 9, ইউসুফ: 12, কাহাফ: 18, মরিয়ম: 19, মারিয়াম: 19, তোয়াহা: 20,
+		নুর: 24, ইয়াসিন: 36, 'ইয়া সীন': 36, ছোয়াদ: 38, ফাতাহ: 48, 'আর রহমান': 55, রাহমান: 55, ওয়াকিয়াহ: 56, ওয়াকেয়া: 56, জুমআ: 62, মুলক: 67, মূলক: 67,
+		মুজাম্মিল: 73, নাবা: 78, দোহা: 93, 'আদ-দোহা': 93, কদর: 97, ক্বদর: 97, জিলজাল: 99, তাকাছুর: 102, আছর: 103, কাওসার: 108, কাউছার: 108, লাহাব: 111, এখলাস: 112, ইখলাছ: 112, নাস: 114,
+	};
+	const got = Object.fromEntries(Object.keys(expected).map((q) => [q, first(q)]));
+	assert.deepEqual(got, expected);
 });
