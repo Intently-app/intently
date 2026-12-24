@@ -151,6 +151,45 @@ for (const id of IN_THE_HOUR) {
 		await page.waitForFunction(() => (window as unknown as { __intentlyHero: HeroState }).__intentlyHero.doing === 'wave', null, { timeout: 30_000 });
 	});
 
+	test(`${id}: the place is seen through its windows and nowhere else`, async ({ page }, info) => {
+		test.skip(!isChromium(info), 'the live scene needs WebGL2');
+		test.setTimeout(120_000);
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await keepLive(page);
+		await serve(page, id);
+		await page.goto(`https://${a.host}/`);
+		expect(await hourLive(page, 60_000)).toBe(true);
+		// A sheet of one loud colour right where the live place is: wherever that shows, the place would.
+		await page.locator('.hour-site > canvas').evaluate((c) => {
+			const sheet = document.createElement('div');
+			sheet.style.cssText = 'position:fixed;inset:0;z-index:0;background:#f0f;pointer-events:none';
+			c.after(sheet);
+		});
+		const [tall, screen] = await page.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
+		let seen = 0;
+		for (let top = 0; top < tall; top += screen * 0.8) {
+			const windows = await page.evaluate((y) => {
+				scrollTo({ top: y, behavior: 'instant' });
+				return [...document.querySelectorAll('.window')].map((w) => w.getBoundingClientRect()).map((r) => [r.top, r.bottom]);
+			}, top);
+			const { data, info: { width, height } } = await sharp(await page.screenshot({ scale: 'css' })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+			const leaks: number[] = [];
+			for (let y = 0; y < height; y++) {
+				let loud = 0;
+				for (let x = 0; x < width; x++) {
+					const i = (y * width + x) * 3;
+					if (data[i] > 225 && data[i + 1] < 30 && data[i + 2] > 225) loud++;
+				}
+				// (The edge of a window can fall in the middle of a line.)
+				if (windows.some(([from, to]) => y > from - 2 && y < to + 2)) seen += loud;
+				else if (loud) leaks.push(y);
+			}
+			expect(leaks.length, `lines where it shows outside its windows, ${Math.round(top)} px down (from line ${leaks[0]})`).toBe(0);
+		}
+		expect(seen, 'and through them it is seen').toBeGreaterThan(1000);
+		await expect(page.locator('.site-footer')).toBeInViewport();
+	});
+
 	test(`${id}: a small page first, the place after it`, async ({ page }, info) => {
 		test.skip(!isChromium(info), 'the live scene needs WebGL2');
 		test.setTimeout(90_000);

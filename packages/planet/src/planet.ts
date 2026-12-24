@@ -646,7 +646,9 @@ export class Planet {
 		const L = Math.hypot(c.position.y, c.position.z);
 		const edge = Math.atan2(c.position.z, c.position.y) - Math.acos(Math.min(1, (R + 0.4) / L));
 		const p = V3(c.position.x, Math.cos(edge) * R, Math.sin(edge) * R).project(c);
-		this.sky.set(this.light, { aspect: c.aspect, tall: this.tall, time: this.calm ? 0 : this.time, turn: view.hour * STEP * 0.5 + (this.calm ? 0 : this.time * 0.004), horizon: mix(0.5 - p.y * 0.5, 0.78, away) });
+		// Beside the card the place has moved up with the page, and its sky with it.
+		const up = view.inside > 0 && view.to === 'card' ? (shot(hour, view.from, a).sy - S.sy) * room : 0;
+		this.sky.set(this.light, { aspect: c.aspect, tall: this.tall, time: this.calm ? 0 : this.time, turn: view.hour * STEP * 0.5 + (this.calm ? 0 : this.time * 0.004), horizon: mix(0.5 - p.y * 0.5, 0.78, away), up });
 	}
 
 	draw(): void {

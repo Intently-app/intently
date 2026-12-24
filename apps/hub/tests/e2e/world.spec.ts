@@ -33,6 +33,16 @@ test('the planet takes over from the picture, or the pictures stay', async ({ pa
 	expect(errors).toEqual([]);
 });
 
+test('the footer is the end of the page: nothing of the place shows below it', async ({ page }) => {
+	for (const path of ['/', '/time/']) {
+		await page.goto(path);
+		await waitForWorld(page);
+		// The dive adds its line for screen readers to the end of the page.
+		await expect(page.locator('body > .visually-hidden')).toHaveCount(1);
+		expect(await page.evaluate(() => document.documentElement.scrollHeight - Math.round(document.querySelector('.site-footer')!.getBoundingClientRect().bottom + scrollY)), path).toBeLessThanOrEqual(0);
+	}
+});
+
 // Headless browsers draw the world in software (no GPU), so a full journey is slow: allow it time.
 test('walks through the whole day and back, with the right light and words at every hour', async ({ page }) => {
 	test.setTimeout(240_000);

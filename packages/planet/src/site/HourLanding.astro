@@ -136,6 +136,8 @@ const out = !!(app.stores.play || app.stores.appStore);
 	}
 
 	.ground {
+		/* The space around what is on it is ground too. */
+		display: flow-root;
 		position: relative;
 		z-index: 2;
 		background: var(--bg);
@@ -281,7 +283,9 @@ const out = !!(app.stores.play || app.stores.appStore);
 
 	.fine { color: var(--ink2); font-size: 0.95rem; text-wrap: pretty; }
 
-	:global(.hour-site + .site-footer) { position: relative; z-index: 1; margin-top: 0; background: var(--bg); }
+	/* The page's own ground, over the live place too. (Not `+`: the page's script stands between them; `body`
+	   so that it wins over the footer's own margin, whichever comes first.) */
+	:global(body .hour-site ~ .site-footer) { position: relative; z-index: 2; margin-top: 0; background: var(--bg); }
 
 	/* Not enough room for three things beside each other: the words, then the card, next to the place. */
 	@media (max-width: 1179.98px) {

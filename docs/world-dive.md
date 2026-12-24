@@ -25,8 +25,8 @@ hour's sentence**, and one creature, which is the logo in another body:
 Hush has no eyes and doesn't play near the verse: at that hour there is only its light.
 
 The app sites that open in their hour (Loop, PaceShift, TwoHearts, Mirror) stand in the same places (below).
-The drawn landscapes that came before the planet are gone; their addresses (`/world/<hour>-wide.svg`) lead to
-a picture of the hour.
+The drawn landscapes that came before the planet are gone; their addresses (`/world/<hour>-wide.svg`, here and
+on the four sites) lead to the hour's picture, `/og/<hour>.jpg` on the hub.
 
 ## Words and a picture first, then 3D
 
