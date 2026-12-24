@@ -203,6 +203,9 @@ just navigate, and so does a page that takes too long to first paint.
   `window.__intentlyScale` draws it smaller, and `window.__intentlyWorld` says where the visitor is.
 - On a Mac, `E2E_GPU=1` draws the planet on the graphics chip in the Chrome projects: the suite takes minutes, and
   the flights run at their real speed. It needs the full Chromium (`pnpm exec playwright install chromium`).
+- `node apps/hub/scripts/check-prerender.mjs [hour app]…` goes from an hour to an app on the live sites and says
+  whether Chrome used the page it had loaded ahead. Playwright can't: Chrome never prerenders under a debugger.
+  Run it after a change to `speculate.ts`, the hand-over's address or an app site's `_headers`.
 - `DIVE_LOOK=<dir> pnpm exec playwright test dive-look --project=desktop-chrome` saves frames of a dive.
 - Try it in a browser: on `localhost` and `*.workers.dev` the dive is on; elsewhere add `?dive=1`
   (`?dive=0` turns it off again).
@@ -220,8 +223,8 @@ just navigate, and so does a page that takes too long to first paint.
 
 ## To settle before launch (Phase 0 spikes)
 
-- Does a prerender with a fragment URL activate on navigation (`activationStart > 0`)? If not, use
-  `?intently=` with `No-Vary-Search`.
+- A prerender with a fragment URL does activate on navigation: `activationStart > 0` for all seven apps on the
+  live sites, 2026-12-24 (`apps/hub/scripts/check-prerender.mjs`).
 - Is `workers.dev` on the Public Suffix List (do preview aliases count as same-site)?
 - GA4 in a prerendered page: is `page_view` deferred until activation, and does a discarded
   prerender send nothing?
