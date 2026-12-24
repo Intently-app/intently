@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import type { CreatureId } from '../creatures/index.ts';
 import type { Light } from '../light.ts';
-import { ARC, grass, spot, STEP, type Blade, type Shared } from '../ground.ts';
+import { ARC, grass, spot, STEP, turns, type Blade, type Shared } from '../ground.ts';
 import { C, seeded } from '../math.ts';
 import { V3 } from '../kit.ts';
 
@@ -82,7 +82,8 @@ export interface Site {
 	sown(geo: THREE.BufferGeometry, m: THREE.Material, list: Sown[], cast?: boolean): THREE.InstancedMesh;
 	/** The one big thing, which a tall screen sees nearer the middle and a little smaller. */
 	hero(o: THREE.Object3D, wide: [x: number, z: number, turn: number], tall: [x: number, z: number, turn: number, s: number], lift?: number): THREE.Group;
-	meadow(n: number, colors: [string, string][], height?: number, skip?: (x: number, z: number) => boolean): void;
+	/** Grass, planted a little at a time so the page never waits for it. */
+	meadow(n: number, colors: [string, string][], height?: number, skip?: (x: number, z: number) => boolean): Promise<void>;
 	/** Put on the ground at (x, z), in the place's frame. */
 	at(x: number, z: number, lift?: number): THREE.Vector3;
 	random: () => number;
@@ -150,10 +151,12 @@ export function site(i: number, U: Shared, env: THREE.Texture): Site {
 			heroes.push({ o: k, wide, tall, lift });
 			return k;
 		},
-		meadow(n, colors, height = 0.34, skip = () => false) {
+		async meadow(n, colors, height = 0.34, skip = () => false) {
 			const blades: Blade[] = [];
 			const cs = colors.map(([a, b]) => [C(a), C(b)] as const);
+			const turn = turns();
 			for (let tries = 0; blades.length < n && tries < n * 3; tries++) {
+				if (tries % 100 === 0) await turn();
 				// Thick near the visitor, thinner towards the horizon and out to the sides.
 				const z = 11 - 21 * random() ** 0.9;
 				const x = (random() + random() - 1) * 14;
@@ -162,7 +165,7 @@ export function site(i: number, U: Shared, env: THREE.Texture): Site {
 				const clump = 0.75 + 0.35 * Math.sin(x * 1.3 + z * 0.7) * Math.sin(z * 1.1 - x * 0.4);
 				blades.push({ x, z, h: height * clump * (0.6 + random() * 0.7), w: 0.014 + random() * 0.013, root, tip });
 			}
-			const g = grass(U, i, blades);
+			const g = await grass(U, i, blades);
 			// Blades are laid out in the planet's frame; undo this place's own turn.
 			g.rotation.z = i * STEP;
 			group.add(g);

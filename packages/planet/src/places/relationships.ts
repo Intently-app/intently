@@ -6,7 +6,7 @@ import type { Place, Site } from './place.ts';
 
 const MOST = 2000;
 
-export default function relationships(s: Site): Place {
+export default async function relationships(s: Site): Promise<Place> {
 	const wall = mat('#e9c4a4', { roughness: 0.92 });
 	const roof = mat('#a5503f', { roughness: 0.85 });
 	const wood = mat('#6d4230', { roughness: 0.85 });
@@ -87,7 +87,7 @@ export default function relationships(s: Site): Place {
 		lights.count = n;
 		lights.instanceMatrix.needsUpdate = true;
 	};
-	s.meadow(16000, [['#4d7350', '#86a06e'], ['#557a54', '#99ac77'], ['#476a50', '#78946b']], 0.32, (x, z) => Math.hypot(x - 3.6, z + 4.4) < 2.6);
+	await s.meadow(16000, [['#4d7350', '#86a06e'], ['#557a54', '#99ac77'], ['#476a50', '#78946b']], 0.32, (x, z) => Math.hypot(x - 3.6, z + 4.4) < 2.6);
 	s.fit(false);
 
 	return {

@@ -4,7 +4,7 @@ import { ball, glow, group, halo, mat, mesh, turned, V3 } from '../kit.ts';
 import { C } from '../math.ts';
 import type { Place, Site } from './place.ts';
 
-export default function night(s: Site): Place {
+export default async function night(s: Site): Promise<Place> {
 	const { sin, cos, PI } = Math;
 	const tri = (a: number[]) => {
 		const g = new THREE.BufferGeometry();

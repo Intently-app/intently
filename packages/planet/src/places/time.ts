@@ -43,7 +43,7 @@ function seedShape() {
 	return g;
 }
 
-export default function time(s: Site): Place {
+export default async function time(s: Site): Promise<Place> {
 	const U = { uGone: { value: 0.36 }, uT: s.U.uT, uFade: { value: 1 }, uSize: { value: 1 }, uSunL: { value: V3(0, 1, 0) }, uLit: { value: C('#fff') }, uDim: { value: C('#fff') } };
 	const seeds = seedShape();
 	const way = new Float32Array(WEEKS * 4);
@@ -123,7 +123,7 @@ export default function time(s: Site): Place {
 	const daisies = Array.from({ length: 34 }, () => ({ x: (s.random() - 0.5) * 17, z: 5.5 - s.random() * 11, y: 0.36 + s.random() * 0.12, s: 0.12 + s.random() * 0.06, rx: 0.4 + s.random() * 0.4, ry: s.random() * 6 })).filter((d) => Math.abs(d.z) > 1 && Math.hypot(d.x - 3, d.z + 1.9) > 1);
 	s.sown(petals, mat('#fffaf2', { side: THREE.DoubleSide, emissive: C('#ffd9c0'), emissiveIntensity: 0.15 }), daisies);
 	s.sown(ball(0.34, 10), mat('#ffc23d', { emissive: C('#ff9d1f'), emissiveIntensity: 0.2 }), daisies.map((d) => ({ ...d, y: d.y + 0.012 })));
-	s.meadow(17000, [['#7d9449', '#b9c26a'], ['#748d49', '#a9ba5f'], ['#8c9a50', '#d8c67a']]);
+	await s.meadow(17000, [['#7d9449', '#b9c26a'], ['#748d49', '#a9ba5f'], ['#8c9a50', '#d8c67a']]);
 	s.fit(false);
 
 	let gone = 0.36;

@@ -8,7 +8,7 @@
  */
 import * as THREE from 'three';
 import { WHO } from './ahead.ts';
-import { HEAD, HR, make, type Creature } from './creatures/index.ts';
+import { fetchCreature, HEAD, HR, make, type Creature } from './creatures/index.ts';
 import { Film } from './film.ts';
 import { ARC, from, ground, makeGround, R, STEP, type Ground, type Shared } from './ground.ts';
 import { Backdrop, Light } from './light.ts';
@@ -22,7 +22,7 @@ const SMALL = 0.78;
 const GIANT = R / HR;
 const FOV = 26;
 
-type Build = (s: Site) => Place;
+type Build = (s: Site) => Promise<Place>;
 const PLACES: (() => Promise<{ default: Build }>)[] = [
 	() => import('./places/night.ts'),
 	() => import('./places/time.ts'),
@@ -87,12 +87,15 @@ export class Planet {
 	readonly film: Film;
 	readonly spots: (Spot | undefined)[] = [];
 	readonly light = new Light();
+	/** Tests look at the creature with nothing around it: do its feet touch the ground? */
+	alone = false;
 
 	private coming: (Promise<Spot | null> | undefined)[] = [];
 	private scene = new THREE.Scene();
 	private camera = new THREE.PerspectiveCamera(FOV, 1, 1, 2000);
 	private sky = new Backdrop();
-	private env: THREE.Texture;
+	/** The light around, for reflections. Drawn on its own turn: opening the canvas is enough for one. */
+	private env: Promise<THREE.Texture>;
 	private U: Shared = {
 		uFar: { value: 1 }, uT: { value: 0 }, uPop: { value: 1 }, uSun: { value: V3(0, 1, 0) }, uSunC: { value: C('#fff') }, uAmb: { value: C('#fff') },
 		uHaze: { value: C('#fff') }, uHazeAt: { value: new THREE.Vector2(30, 50) },
@@ -118,6 +121,8 @@ export class Planet {
 	private turn = 0;
 	private last = 0;
 	private from = V3(0, 1, 0);
+	/** The ground under the creature. */
+	private under = V3();
 	private dist = 30;
 	private tall = false;
 	private only?: number;
@@ -130,8 +135,7 @@ export class Planet {
 		this.film = new Film(canvas, anyway);
 		const s = this.scene;
 		s.add(this.sky.mesh, this.spin, this.slot);
-		this.env = this.film.environment(['#7fb2e6', '#bcd8ee', '#f3ead8'], '#8d8f86');
-		s.environment = this.env;
+		this.env = wait().then(() => (s.environment = this.film.environment(['#7fb2e6', '#bcd8ee', '#f3ead8'], '#8d8f86')));
 
 		const { sun } = this;
 		sun.castShadow = true;
@@ -187,7 +191,7 @@ export class Planet {
 
 	/** The logo that walks (home page). */
 	async walker(): Promise<void> {
-		const m = (this.mark ??= await make('mark', this.env));
+		const m = (this.mark ??= await make('mark', await this.env));
 		m.amb = C('#cfe0ff');
 		if (this.calm) m.still = true;
 		this.slot.add(m.root);
@@ -196,7 +200,7 @@ export class Planet {
 	/** The big one, who holds the whole day as its head. */
 	async figure(): Promise<void> {
 		if (this.giant) return;
-		const c = await make('mark', this.env);
+		const c = await make('mark', await this.env);
 		c.amb = C('#cfe0ff');
 		c.still = this.calm;
 		const o = new THREE.Group();
@@ -238,9 +242,10 @@ export class Planet {
 	}
 
 	private async build(i: number): Promise<Spot> {
-		const [{ default: build }, who] = await Promise.all([PLACES[i](), make(WHO[i], this.env)]);
+		const [{ default: build }, env] = await Promise.all([PLACES[i](), this.env, fetchCreature(WHO[i])]);
+		const who = await make(WHO[i], env);
 		await wait();
-		const place = build(site(i, this.U, this.env));
+		const place = await build(site(i, this.U, env));
 		place.group.visible = false;
 		await wait();
 		const land = await this.land.patch(i);
@@ -334,6 +339,12 @@ export class Planet {
 			return [p.x * 0.5 + 0.5, 0.5 - p.y * 0.5];
 		};
 		return { feet: at(0), head: at(3.3) };
+	}
+
+	/** The ground under the creature on screen (0 … 1 down), and how much of the screen one step of the world is there. */
+	footing(): { ground: number; step: number } {
+		const [a, b] = [0, 1].map((up) => 0.5 - V3().copy(this.under).setLength(this.under.length() + up).project(this.camera).y * 0.5);
+		return { ground: a, step: a - b };
 	}
 
 	/** Did the hand land on the creature? Then it feels it. Hush is left in peace. */
@@ -507,6 +518,7 @@ export class Planet {
 		const r = R + ground(s, z) + (st?.y ?? 0) - 0.02;
 		const a = x / R;
 		this.slot.position.set(Math.sin(a) * Math.cos(z / R) * r, Math.cos(a) * Math.cos(z / R) * r, Math.sin(z / R) * r);
+		this.under.copy(this.slot.position).setLength(R + ground(s, z));
 		this.slot.rotation.set(0, this.yaw + (st?.turn ?? 0) * (view.inside > 0 ? 1 : 0), -a);
 		this.slot.visible = view.out < 0.42;
 		this.slot.scale.setScalar(SMALL * (1 - ss(0.2, 0.4, view.out)) + 0.001);
@@ -596,6 +608,7 @@ export class Planet {
 	draw(): void {
 		const { film, view, light } = this;
 		if (!film.w) return;
+		if (this.alone) this.spin.visible = this.sky.mesh.visible = this.air.visible = false;
 		const n = light.dark;
 		const out = ss(0.2, 0.8, view.out);
 		film.render(this.scene, this.camera, {

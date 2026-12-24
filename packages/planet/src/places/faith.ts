@@ -40,7 +40,7 @@ function lantern(dim: boolean) {
 	return { g, pane, flame };
 }
 
-export default function faith(s: Site): Place {
+export default async function faith(s: Site): Promise<Place> {
 	const lamp = lantern(false);
 	const shine = halo('#ffae52', 8.5, 0.3);
 	shine.position.set(0, 1.5, 0.9);
@@ -81,7 +81,7 @@ export default function faith(s: Site): Place {
 		return d > -0.7 && d < 0.15 && Math.abs(p.z) > 1.1;
 	}).slice(0, 26);
 	s.sown(new THREE.ConeGeometry(0.6, 1, 5).translate(0, 0.5, 0), mat('#22406b'), reeds.map((p) => ({ ...p, s: 0.055, sy: 0.7 + s.random() * 1.1, rz: (s.random() - 0.5) * 0.25, ry: s.random() * 3 })));
-	s.meadow(13000, [['#2b456b', '#46698e'], ['#304c73', '#517695'], ['#273f64', '#3d5d83']], 0.3, (x, z) => lakeAt(x, z) > -0.4);
+	await s.meadow(13000, [['#2b456b', '#46698e'], ['#304c73', '#517695'], ['#273f64', '#3d5d83']], 0.3, (x, z) => lakeAt(x, z) > -0.4);
 	s.fit(false);
 
 	let glowing = 0.55;

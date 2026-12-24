@@ -150,8 +150,8 @@ export interface Ground {
 	patch(i: number): Promise<THREE.Mesh>;
 }
 
-/** Shaping the land takes a while on a phone, so it is done in turns of a few milliseconds: the page stays quick. */
-const turns = () => {
+/** Shaping the land and planting it take a while on a phone, so they are done in turns of a few milliseconds: the page stays quick. */
+export const turns = () => {
 	let t = performance.now();
 	return async () => {
 		if (performance.now() - t < 7) return;
@@ -276,8 +276,8 @@ const BLADE = {
 	void main(){ float k=clamp(y,0.,1.); vec3 c=mix(a,b,.25+k*.75); float l=smoothstep(-.15,.75,dot(n,uSun)); c*=uAmb+uSunC*l*(.55+.6*k); gl_FragColor=vec4(mix(c,uHaze,smoothstep(uHazeAt.x,uHazeAt.y,vZ)*.8),1.); }`,
 };
 
-/** Grass that follows the curve of the ground and takes the light of the hour. */
-export function grass(U: Shared, i: number, blades: Blade[]): THREE.Mesh {
+/** Grass that follows the curve of the ground and takes the light of the hour. Planted in turns. */
+export async function grass(U: Shared, i: number, blades: Blade[]): Promise<THREE.Mesh> {
 	const g = new THREE.InstancedBufferGeometry();
 	const v: number[] = [];
 	const ix: number[] = [];
@@ -291,12 +291,15 @@ export function grass(U: Shared, i: number, blades: Blade[]): THREE.Mesh {
 	g.setIndex(ix);
 	const n = blades.length;
 	const [off, rnd, ca, cb] = [0, 1, 2, 3].map(() => new Float32Array(n * 3));
-	blades.forEach((b, k) => {
+	const turn = turns();
+	for (let k = 0; k < n; k++) {
+		if (k % 100 === 0) await turn();
+		const b = blades[k];
 		spot(i + b.x / ARC, b.z).toArray(off, k * 3);
 		rnd.set([(Math.abs(sin(b.x * 91.7 + b.z * 47.3)) * 43758.5) % 1, b.h, b.w], k * 3);
 		b.root.toArray(ca, k * 3);
 		b.tip.toArray(cb, k * 3);
-	});
+	}
 	for (const [name, a] of [['off', off], ['rnd', rnd], ['ca', ca], ['cb', cb]] as const) g.setAttribute(name, new THREE.InstancedBufferAttribute(a, 3));
 	g.instanceCount = n;
 	const o = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: U as unknown as Record<string, THREE.IUniform>, vertexShader: BLADE.vertex, fragmentShader: BLADE.fragment }));

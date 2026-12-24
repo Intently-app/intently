@@ -1,21 +1,41 @@
 /** When to start fetching what the page can do without. */
 
+/** The still pictures on screen have come (or never will): nothing heavier may slow them down. */
+function pictures(): Promise<unknown> {
+	const waiting = [...document.querySelectorAll<HTMLImageElement>('.still img')].filter((img) => {
+		const r = img.getBoundingClientRect();
+		return !img.complete && r.width > 0 && r.top < innerHeight && r.bottom > 0;
+	});
+	return Promise.all(waiting.map((img) => new Promise<void>((done) => {
+		for (const e of ['load', 'error']) img.addEventListener(e, () => done(), { once: true });
+	})));
+}
+
 /**
  * Once the page is up: its words and picture are painted and loaded, and the browser has a quiet
- * moment. Someone who already moves gets it at once, and `now` skips the wait (stepping in from the
- * home page, where the scene must carry straight on).
+ * moment. Someone who already moves (or comes back to the middle of the page: `soon`) gets it as soon
+ * as the picture in front of them is there, and `now` waits for nothing (stepping in from the home
+ * page, where the scene must carry straight on).
  */
-export function afterFirstPaint(now = false): Promise<void> {
-	if (now) return Promise.resolve();
+export function afterFirstPaint(when?: 'now' | 'soon' | false): Promise<void> {
+	if (when === 'now') return Promise.resolve();
 	return new Promise((done) => {
 		const HURRY = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
 		const go = () => {
-			for (const e of HURRY) removeEventListener(e, go);
+			stop();
 			done();
 		};
-		for (const e of HURRY) addEventListener(e, go, { passive: true, once: true });
+		const hurry = () => {
+			stop();
+			void pictures().then(go);
+		};
+		const stop = () => {
+			for (const e of HURRY) removeEventListener(e, hurry);
+		};
+		for (const e of HURRY) addEventListener(e, hurry, { passive: true, once: true });
 		const quiet = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200));
-		if (document.readyState === 'complete') quiet();
+		if (when === 'soon') hurry();
+		else if (document.readyState === 'complete') quiet();
 		else addEventListener('load', quiet, { once: true });
 	});
 }
