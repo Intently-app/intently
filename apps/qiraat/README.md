@@ -11,6 +11,7 @@ Amiri Quran, the app's fonts). Static Astro, served as Worker assets.
 | `/surah/`, `/surah/<n>-<name>/` | All 114 surahs: names, meaning, period, ayah count, recitation length, the opening seven ayahs (Arabic, Saheeh International English, word by word). The app shares an ayah as `#ayah-N`; one past the opening ayahs gets a card that names it and offers the app. |
 | `/features/<slug>/` | One page per feature (`data/features.ts`). Say only what the app does today. |
 | `/guides/<slug>/` | Markdown guides (`content/guides/`). |
+| `/bn/`, `/bn/features/…`, `/bn/guides/…` | The home page, the three voices and the listening guide in Bangla. Their words are in `data/bn.ts`, `data/surah-bn.ts`, `lib/words.ts` (the frame) and `content/guides-bn/`; a change to a fact on an English page goes there too. Pages in both languages are listed in `lib/words.ts`, which makes their hreflang links and the language link. The search finds surahs by their Bangla names. |
 | `/support/`, `/privacy/`, `/terms/` | From `@intently/ui` and `@intently/legal`. |
 
 ## Data
