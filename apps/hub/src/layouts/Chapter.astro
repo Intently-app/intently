@@ -77,10 +77,16 @@ const hour = CHAPTERS.indexOf(c) + 1;
 				['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (e) {
 					addEventListener(e, function () { window.__intentlyMoved = true; }, { capture: true, passive: true, once: true });
 				});
-				// A press meets nothing it can't see: the colour is still whole.
+				// A press meets nothing it can't see: until it fades (tokens.css), the colour is whole. It counts
+				// from when it began: the finger may come up after the colour has gone.
+				var fading = false, blind = false;
+				var whole = function () { return !fading && root.classList.contains('returning'); };
+				addEventListener('animationstart', function (e) { if (e.animationName === 'intently-unveil') fading = true; });
+				addEventListener('pointerdown', function () { blind = whole(); }, { capture: true, passive: true });
 				['click', 'auxclick'].forEach(function (e) {
 					addEventListener(e, function (ev) {
-						if (!root.classList.contains('flying-home') || root.classList.contains('stage-off')) return;
+						// detail 0: the keyboard's click, which no press began.
+						if (!whole() && !(blind && ev.detail)) return;
 						ev.preventDefault();
 						ev.stopImmediatePropagation();
 					}, true);

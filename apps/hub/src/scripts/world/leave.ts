@@ -19,6 +19,7 @@ import { forgetDive } from '@intently/world/reverse';
 import { cancelSpeculation } from '@intently/world/speculate';
 import { RETURN_MS } from '@intently/world/timing';
 import { diveAt, diveLength } from './dive.ts';
+import { loaded, placed } from './scroll.ts';
 import { onceSeen } from './when.ts';
 
 const BLOOM_MS = 320;
@@ -111,37 +112,40 @@ export function bloom(app: string, x: number, y: number): Way {
 /** Keys that would move the page, or the keyboard, under a flight. */
 const MOVES = new Set(['Tab', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End']);
 
-/** The page has loaded, and the first frame after that has been drawn: the scroll is where Back wants it. */
-const loaded = new Promise<void>((done) => {
-	const drawn = () => requestAnimationFrame(() => requestAnimationFrame(() => done()));
-	if (document.readyState === 'complete') drawn();
-	else addEventListener('load', drawn, { once: true });
-});
+/** How long the keyboard waits for `loaded` (ms): a picture that never comes doesn't keep it from the link. */
+const PATIENCE = 3000;
 
 /** One trip at a time: the visitor's say in it, the hand-over, and the way home. */
 export class Trip {
 	private now: { way: Way; link: HTMLElement | null; gone: boolean; returning: boolean } | null = null;
 	private live: HTMLElement;
+	private face: (link: HTMLElement) => boolean;
+	/** The last press began during a flight. */
+	private blind = false;
 	/** The visitor has gone on to something else on this page since it loaded (Chapter.astro listens before this does), or since they left by a link. */
 	moved = !!window.__intentlyMoved;
 
-	constructor() {
+	/** `face` turns the stage to a link on it (stage.ts). */
+	constructor(face: (link: HTMLElement) => boolean) {
+		this.face = face;
 		this.live = document.createElement('p');
 		this.live.className = 'visually-hidden';
 		this.live.setAttribute('aria-live', 'polite');
 		document.body.append(this.live);
 		addEventListener('keydown', (e) => this.key(e), { capture: true });
 		addEventListener('pointerdown', () => {
-			if (!this.now) this.moved = true;
+			this.blind = !!this.now;
+			if (!this.now) this.moveOn();
 			this.hurry();
 		}, { capture: true, passive: true });
 		for (const e of ['wheel', 'touchmove']) addEventListener(e, () => {
-			this.moved = true;
+			this.moveOn();
 			this.hurry();
 		}, { capture: true, passive: true });
 		for (const e of ['click', 'auxclick']) addEventListener(e, (ev) => {
-			// Before a flight takes over from the page's own cover, Chapter.astro does the same.
-			if (!this.now) return;
+			// Before a flight takes over from the page's own colour, Chapter.astro does the same. A press that
+			// brought the flight to its end comes up after it; the keyboard's click (detail 0) has no press.
+			if (!this.now && !(this.blind && (ev as MouseEvent).detail)) return;
 			ev.preventDefault();
 			ev.stopImmediatePropagation();
 		}, { capture: true });
@@ -170,12 +174,13 @@ export class Trip {
 		// If the app's page never comes (offline, or Stop), give the hour back.
 		setTimeout(() => onceSeen(() => {
 			if (this.now === trip) void this.home();
+			else if (!this.now) this.forget();
 		}), 6000);
 	}
 
-	/** The scene has stopped. If it was what covered the hour, the hour is there again while the app is on its way. */
+	/** The scene has stopped. If it was what covered the hour, the hour is there again while the app is still on its way. */
 	stopped(): void {
-		if (this.now?.gone && document.documentElement.classList.contains('leaving')) void this.home();
+		if (this.now?.gone && document.documentElement.classList.contains('leaving')) void this.home(true);
 	}
 
 	/** Loaded again by Back: out of the app's colour, to the link that was followed. */
@@ -184,35 +189,57 @@ export class Trip {
 		return this.home();
 	}
 
-	private async home(): Promise<void> {
+	/** `coming`: the app may still open, and then Back is a way back from it, unless the visitor has moved on here. */
+	private async home(coming = false): Promise<void> {
 		const trip = this.now;
 		if (!trip || trip.returning) return;
 		trip.returning = true;
 		this.live.textContent = '';
-		// Told once: coming back here later, from anywhere else, is not a way back from the app.
-		history.replaceState(forgetDive(history.state), '');
+		if (!coming) this.forget();
 		await trip.way.back();
 		if (this.now === trip) this.now = null;
 		void this.focusBack(trip.link);
 	}
 
+	/** Told once: coming back here later, from anywhere else, is not a way back from the app. */
+	private forget(): void {
+		if (history.state?.dive) history.replaceState(forgetDive(history.state), '');
+	}
+
+	private moveOn(): void {
+		this.moved = true;
+		if (!this.now) this.forget();
+	}
+
 	/** The keyboard goes back to the link, which brings the stage to it too; not for someone who has moved on. */
 	async focusBack(link: HTMLElement | null): Promise<void> {
-		// While the page loads, the browser is still putting the scroll back; a focus in the middle of that sends it astray.
-		await loaded;
-		if (this.now) return;
-		const at = document.activeElement;
-		if (!link || this.moved || (at && at !== document.body && at !== link)) return;
-		link.focus({ preventScroll: true });
+		if (!link) return;
+		const alone = () => {
+			const at = document.activeElement;
+			return this.now || this.moved || (at && at !== document.body && at !== link);
+		};
 		// The page may be laid out differently now: the scene has stopped, or the browser put it back too early.
-		const { top, bottom } = link.getBoundingClientRect();
-		if (top < 0 || bottom > innerHeight) link.scrollIntoView({ block: 'center', behavior: 'instant' });
+		const show = () => {
+			if (alone()) return;
+			if (this.face(link)) return placed();
+			const { top, bottom } = link.getBoundingClientRect();
+			if (top < 0 || bottom > innerHeight) link.scrollIntoView({ block: 'center', behavior: 'instant' });
+		};
+		show();
+		// While the page loads, the browser is still putting the scroll back; a focus in the middle of that sends it astray.
+		await Promise.race([loaded, new Promise((done) => setTimeout(done, PATIENCE))]);
+		if (alone()) return;
+		placed();
+		link.focus({ preventScroll: true });
+		show();
+		await loaded;
+		show();
 	}
 
 	private key(e: KeyboardEvent): void {
 		const trip = this.now;
 		if (!trip) {
-			this.moved = true;
+			this.moveOn();
 			return;
 		}
 		if (MOVES.has(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault();
