@@ -6,7 +6,8 @@
 import * as THREE from 'three';
 import type { CreatureId } from '../creatures/index.ts';
 import type { Light } from '../light.ts';
-import { ARC, grass, spot, STEP, turns, type Blade, type Shared } from '../ground.ts';
+import { ARC, grass, spot, STEP, type Blade, type Shared } from '../ground.ts';
+import { turns } from '../turns.ts';
 import { C, seeded } from '../math.ts';
 import { V3 } from '../kit.ts';
 

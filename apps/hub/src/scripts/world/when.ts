@@ -1,10 +1,13 @@
 /** When to start fetching what the page can do without. */
 
-/** The still pictures on screen have come (or never will): nothing heavier may slow them down. */
+/**
+ * The still pictures have come (or never will): nothing heavier may slow them down. That is the page's
+ * first one, which is on its way whether or not the visitor has scrolled past it, and any on screen now.
+ */
 function pictures(): Promise<unknown> {
 	const waiting = [...document.querySelectorAll<HTMLImageElement>('.still img')].filter((img) => {
 		const r = img.getBoundingClientRect();
-		return !img.complete && r.width > 0 && r.top < innerHeight && r.bottom > 0;
+		return !img.complete && (img.loading !== 'lazy' || (r.width > 0 && r.top < innerHeight && r.bottom > 0));
 	});
 	return Promise.all(waiting.map((img) => new Promise<void>((done) => {
 		for (const e of ['load', 'error']) img.addEventListener(e, () => done(), { once: true });

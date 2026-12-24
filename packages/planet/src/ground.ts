@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { NOISE } from './creatures/body.js';
 import { C, mix, ss } from './math.ts';
+import { turns, wait } from './turns.ts';
 
 const { PI, sin, cos, abs, hypot, max, min } = Math;
 export const R = 30;
@@ -150,16 +151,6 @@ export interface Ground {
 	patch(i: number): Promise<THREE.Mesh>;
 }
 
-/** Shaping the land and planting it take a while on a phone, so they are done in turns of a few milliseconds: the page stays quick. */
-export const turns = () => {
-	let t = performance.now();
-	return async () => {
-		if (performance.now() - t < 7) return;
-		await new Promise((done) => setTimeout(done));
-		t = performance.now();
-	};
-};
-
 /** `only`: the page of one hour never sees the far side. */
 export function makeGround(U: Shared, only?: number): Ground {
 	const colors = (l: string[]) => ({ value: l.map((c) => C(c)) });
@@ -213,11 +204,13 @@ export function makeGround(U: Shared, only?: number): Ground {
 				}
 			}
 		}
+		await wait();
 		const g = new THREE.BufferGeometry();
 		g.setAttribute('position', new THREE.BufferAttribute(P, 3));
 		g.setAttribute('k', new THREE.BufferAttribute(K, 3));
 		g.setIndex(I);
 		g.computeVertexNormals();
+		await wait();
 		return g;
 	};
 	/** At a patch's rim the slope is taken from the ground itself, so that two of them meet without a line. */
@@ -242,6 +235,7 @@ export function makeGround(U: Shared, only?: number): Ground {
 	const below = (s: number, z: number) => ground(s, z) - 0.3 * ss(REACH + 1, REACH - 1.5, abs(z));
 	const [part, from, to] = only === undefined ? [1, 0, 8] : [0.5, only - 2, only + 2];
 	const shape = async () => {
+		await wait();
 		const all = new THREE.Mesh(await grid(320 * part, 150, from, to, -quarter, quarter, below), land);
 		const water = new THREE.Mesh(await grid(256 * part, 128, from, to, -quarter, quarter, () => 0), sea);
 		all.receiveShadow = water.receiveShadow = true;

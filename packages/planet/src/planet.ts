@@ -15,6 +15,7 @@ import { Backdrop, Light } from './light.ts';
 import { V3 } from './kit.ts';
 import { C, clamp, ease, mix, ss } from './math.ts';
 import { site, type Act, type Place, type Site, type Tick } from './places/place.ts';
+import { wait } from './turns.ts';
 import { between, isTall, logoAt, shot, type LogoAt } from './shots.ts';
 
 /** How big a creature is, and the logo that holds the planet as its dot. */
@@ -67,7 +68,6 @@ interface Spot {
 	risen: number;
 }
 
-const wait = (ms = 0) => new Promise<void>((done) => setTimeout(done, ms));
 const wrap = (i: number) => ((i % 8) + 8) % 8;
 
 export interface PlanetOptions {
@@ -75,8 +75,6 @@ export interface PlanetOptions {
 	only?: number;
 	/** The visitor asked for less motion: everything is where it ends up. */
 	calm?: boolean;
-	/** Draw even without graphics hardware (tests). */
-	anyway?: boolean;
 }
 
 export class Planet {
@@ -89,6 +87,7 @@ export class Planet {
 	readonly light = new Light();
 	/** Tests look at the creature with nothing around it: do its feet touch the ground? */
 	alone = false;
+	private posed = false;
 
 	private coming: (Promise<Spot | null> | undefined)[] = [];
 	private scene = new THREE.Scene();
@@ -129,13 +128,17 @@ export class Planet {
 	private calm: boolean;
 	private busy = 0;
 
-	constructor(canvas: HTMLCanvasElement, { only, calm = false, anyway = false }: PlanetOptions = {}) {
+	constructor(film: Film, { only, calm = false }: PlanetOptions = {}) {
 		this.only = only;
 		this.calm = calm;
-		this.film = new Film(canvas, anyway);
+		this.film = film;
 		const s = this.scene;
 		s.add(this.sky.mesh, this.spin, this.slot);
-		this.env = wait().then(() => (s.environment = this.film.environment(['#7fb2e6', '#bcd8ee', '#f3ead8'], '#8d8f86')));
+		this.env = wait().then(async () => {
+			const light = (s.environment = film.environment(['#7fb2e6', '#bcd8ee', '#f3ead8'], '#8d8f86'));
+			await wait();
+			return light;
+		});
 
 		const { sun } = this;
 		sun.castShadow = true;
@@ -276,8 +279,13 @@ export class Planet {
 			shadows.add(copy);
 		});
 		gl.setRenderTarget(main);
-		const jobs = [gl.compileAsync(this.scene, this.camera), gl.compileAsync(shadows, this.camera, this.scene)];
+		const jobs: (Promise<unknown> | undefined)[] = [gl.compileAsync(this.scene, this.camera)];
 		gl.setRenderTarget(null);
+		await wait();
+		gl.setRenderTarget(main);
+		jobs.push(gl.compileAsync(shadows, this.camera, this.scene));
+		gl.setRenderTarget(null);
+		await wait();
 		await Promise.allSettled([...jobs, place.compile?.(gl)]);
 		await wait();
 		const shown = [place.group, land, who.root];
@@ -493,7 +501,7 @@ export class Planet {
 			if (c.spec.id !== 'hush') {
 				c.wakeUp = Math.max(c.wakeUp, 1);
 				// Now and then it does something of its own; not while the visitor is doing theirs.
-				if (!this.calm && !c.action && !this.act.legs && (this.idle -= dt) < 0) {
+				if (!this.calm && !this.alone && !c.action && !this.act.legs && (this.idle -= dt) < 0) {
 					this.idle = 4 + Math.random() * 3;
 					c.play(ACTS[(this.turn = (this.turn + 1) % ACTS.length)]);
 				}
@@ -529,6 +537,13 @@ export class Planet {
 		if (c.U.uSunC) c.U.uSunC.value.copy(key);
 		if (c.U.uEnvI) c.U.uEnvI.value = this.scene.environmentIntensity * 1.1;
 		c.amb?.copy(this.light.above).multiplyScalar(0.35 + 0.65 * this.light.fill);
+		if (this.alone && !this.posed) {
+			// Measured, it stands as it does when it rests: no hop, no breath.
+			this.posed = c.still = true;
+			c.action = null;
+			c.scatter = 0;
+			for (let k = 0; k < 60; k++) c.update(0.05);
+		}
 		c.update(dt);
 		if (c.light) {
 			this.slot.updateMatrixWorld(true);

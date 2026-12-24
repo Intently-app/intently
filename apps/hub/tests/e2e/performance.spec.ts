@@ -39,11 +39,12 @@ for (const [path, first] of [['/', 90_000], ['/time/', 60_000], ['/attention/', 
 	});
 }
 
-test('on a slow line, whoever scrolls at once still gets the picture before the 3D', async ({ page }) => {
-	for (const path of ['/', '/time/']) {
+for (const [path, how, far] of [['/', 'a little', 60], ['/time/', 'a little', 60], ['/time/', 'past it', 3000], ['/attention/', 'past it', 3000]] as const) {
+	test(`${path} on a slow line: whoever scrolls ${how} at once still gets the picture before the 3D`, async ({ page }) => {
 		const order: string[] = [];
 		await page.route(/-(wide|tall|short)\.[^/]+\.(avif|webp)$/, async (route) => {
 			await new Promise((done) => setTimeout(done, 2500));
+			// A picture further down may come later; the page's first one is what counts.
 			order.push('picture');
 			await route.continue();
 		});
@@ -51,17 +52,13 @@ test('on a slow line, whoever scrolls at once still gets the picture before the 
 		await page.goto(path, { waitUntil: 'commit' });
 		await page.locator('h1').first().waitFor();
 		for (let i = 0; i < 6; i++) {
-			await page.mouse.wheel(0, 60);
+			await page.mouse.wheel(0, far);
 			await page.waitForTimeout(150);
 		}
-		await page.waitForFunction(() => /world-live|hero-live/.test(document.documentElement.className), null, { timeout: 30_000 });
-		expect(order[0], `${path}: ${order.join(', ')}`).toBe('picture');
-		expect(order, path).toContain('3D');
-		await page.unrouteAll({ behavior: 'ignoreErrors' });
-		await noAnalytics(page);
-		page.removeAllListeners('request');
-	}
-});
+		await expect.poll(() => order, { timeout: 30_000 }).toContain('3D');
+		expect(order[0], order.join(', ')).toBe('picture');
+	});
+}
 
 test('with the planet live, pictures further down are never downloaded', async ({ page }) => {
 	const pictures: string[] = [];
