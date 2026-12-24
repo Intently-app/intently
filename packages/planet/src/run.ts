@@ -4,7 +4,9 @@
  * drawn over it, `onStop` when it won't (any more).
  */
 import { pageBudget, patient } from '@intently/day/live/budget';
+import { Film } from './film.ts';
 import { Planet } from './planet.ts';
+import { wait } from './turns.ts';
 
 export interface RunOptions {
 	/** The canvas goes in here, first. */
@@ -43,7 +45,9 @@ export async function run(o: RunOptions): Promise<Running | null> {
 	canvas.setAttribute('aria-hidden', 'true');
 	let planet: Planet;
 	try {
-		planet = new Planet(canvas, { only: o.only, anyway: patient() });
+		const film = new Film(canvas, patient());
+		await wait();
+		planet = new Planet(film, { only: o.only });
 	} catch (e) {
 		o.onStop(`no webgl: ${e instanceof Error ? e.message : e}`);
 		return null;

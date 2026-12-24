@@ -39,6 +39,27 @@ for (const [path, first] of [['/', 90_000], ['/time/', 60_000], ['/attention/', 
 	});
 }
 
+for (const [path, how, far] of [['/', 'a little', 60], ['/time/', 'a little', 60], ['/time/', 'past it', 3000], ['/attention/', 'past it', 3000]] as const) {
+	test(`${path} on a slow line: whoever scrolls ${how} at once still gets the picture before the 3D`, async ({ page }) => {
+		const order: string[] = [];
+		await page.route(/-(wide|tall|short)\.[^/]+\.(avif|webp)$/, async (route) => {
+			await new Promise((done) => setTimeout(done, 2500));
+			// A picture further down may come later; the page's first one is what counts.
+			order.push('picture');
+			await route.continue();
+		});
+		page.on('request', (r) => /\/(run|hero)\.[^/]+\.js|\.bin$/.test(r.url()) && order.push('3D'));
+		await page.goto(path, { waitUntil: 'commit' });
+		await page.locator('h1').first().waitFor();
+		for (let i = 0; i < 6; i++) {
+			await page.mouse.wheel(0, far);
+			await page.waitForTimeout(150);
+		}
+		await expect.poll(() => order, { timeout: 30_000 }).toContain('3D');
+		expect(order[0], order.join(', ')).toBe('picture');
+	});
+}
+
 test('with the planet live, pictures further down are never downloaded', async ({ page }) => {
 	const pictures: string[] = [];
 	page.on('request', (r) => /-(wide|tall|short)\.[^/]+\.(avif|webp)$/.test(r.url()) && pictures.push(r.url()));

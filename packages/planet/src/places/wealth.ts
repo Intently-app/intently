@@ -14,7 +14,7 @@ const SPOUT = 4.15;
 const COINS = 7;
 const RINGS = 5;
 
-export default function wealth(s: Site): Place {
+export default async function wealth(s: Site): Promise<Place> {
 	const brass = mat('#d9a03f', { metalness: 0.92, roughness: 0.24, clearcoat: 0.5, clearcoatRoughness: 0.2 });
 	const worn = mat('#b57e2e', { metalness: 0.9, roughness: 0.36 });
 	// The pipe rises behind the pond and bends over it.
@@ -141,7 +141,7 @@ export default function wealth(s: Site): Place {
 		const a = 0.95 + k * 0.21;
 		return { x: PX + Math.cos(a) * 4.15, z: PZ + Math.sin(a) * 2.95, y: 0.03, s: 0.15 + 0.05 * s.random(), sy: 0.1, ry: k, c: ['#efe3cf', '#d9cdb9', '#e6d2b5'][k % 3] };
 	}), true);
-	s.meadow(16000, [['#8a9440', '#c8c05c'], ['#969c46', '#d8ca68'], ['#838e41', '#b9b856']], 0.32, (x, z) => pondAt(x, z) > -0.35 || Math.hypot(x - 4.2, z + 1) < 1.1);
+	await s.meadow(16000, [['#8a9440', '#c8c05c'], ['#969c46', '#d8ca68'], ['#838e41', '#b9b856']], 0.32, (x, z) => pondAt(x, z) > -0.35 || Math.hypot(x - 4.2, z + 1) < 1.1);
 	s.fit(false);
 
 	const source = new THREE.Object3D();

@@ -141,7 +141,7 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 			return null;
 		}
 		// Stepped inside, or back from the app: the scene is carrying on from what is on screen.
-		await afterFirstPaint(!!window.__intentlyInto || root.classList.contains('flying-home'));
+		await afterFirstPaint((!!window.__intentlyInto || root.classList.contains('flying-home')) && 'now');
 		ahead(SCENES.findIndex((s) => s.id === id));
 		const { startHero } = await import('@intently/planet/hero');
 		return startHero({
