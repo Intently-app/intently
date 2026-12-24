@@ -22,6 +22,18 @@ const CLICK = 8000;
 const ARRIVE = 7000;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Every Chrome still running, with its profile: nothing of them stays behind, also when this is stopped halfway. */
+const open = new Map();
+/** A Chrome that never started has no pid, and kill() would then reach everything in this process group. */
+const stop = (chrome, signal) => chrome.pid && chrome.kill(signal);
+process.on('exit', () => {
+	for (const [chrome, profile] of open) {
+		stop(chrome, 'SIGKILL');
+		rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+	}
+});
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(1));
+
 async function until(what, ms, f) {
 	for (const end = Date.now() + ms; Date.now() < end; await wait(250)) {
 		const v = await Promise.resolve().then(f).catch(() => null);
@@ -38,14 +50,24 @@ async function attach(url) {
 	let id = 0;
 	ws.onmessage = (m) => {
 		const d = JSON.parse(m.data);
-		waiting.get(d.id)?.(d.result ?? {});
+		waiting.get(d.id)?.ok(d.result ?? {});
 		waiting.delete(d.id);
 	};
-	const send = (method, params = {}) => new Promise((r) => { waiting.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+	const closed = new Promise((done) => {
+		ws.onclose = () => {
+			for (const { no } of waiting.values()) no(new Error('Chrome has gone'));
+			done();
+		};
+	});
+	const send = (method, params = {}) => new Promise((ok, no) => {
+		if (ws.readyState !== WebSocket.OPEN) return no(new Error('Chrome has gone'));
+		waiting.set(++id, { ok, no });
+		ws.send(JSON.stringify({ id, method, params }));
+	});
 	return {
 		send,
 		run: async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true })).result?.value,
-		close: () => new Promise((r) => { ws.onclose = r; ws.close(); }),
+		close: () => (ws.close(), closed),
 	};
 }
 
@@ -54,9 +76,10 @@ async function visit(hour, app, hover, slow) {
 	const profile = mkdtempSync(join(tmpdir(), 'prerender-'));
 	const chrome = spawn(CHROME, [
 		`--user-data-dir=${profile}`, '--remote-debugging-port=0', '--headless=new', '--no-first-run', '--no-default-browser-check', '--window-size=1280,800',
-		// These visits aren't visitors.
-		'--host-resolver-rules=MAP *.google-analytics.com ~NOTFOUND, MAP *.googletagmanager.com ~NOTFOUND', 'about:blank',
+		// These visits aren't visitors: neither Google nor Cloudflare's own counter hears of them.
+		'--host-resolver-rules=MAP *.google-analytics.com ~NOTFOUND, MAP *.googletagmanager.com ~NOTFOUND, MAP *.cloudflareinsights.com ~NOTFOUND', 'about:blank',
 	], { stdio: 'ignore' });
+	open.set(chrome, profile);
 	const gone = new Promise((r) => chrome.once('exit', r));
 	chrome.once('error', (e) => { console.error(`Can't start Chrome (${e.message}). Set CHROME to its path.`); process.exit(2); });
 	try {
@@ -87,19 +110,26 @@ async function visit(hour, app, hover, slow) {
 		await arrived.close();
 		return at;
 	} finally {
-		chrome.kill();
+		stop(chrome);
 		await gone;
 		rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+		open.delete(chrome);
 	}
 }
 
 const args = process.argv.slice(2);
+if (args.length % 2) {
+	console.error('Give each hour with its app: time loop attention respite');
+	process.exit(2);
+}
 const pairs = args.length ? args.flatMap((a, i) => (i % 2 ? [] : [[a, args[i + 1]]])) : [['time', 'loop'], ['attention', 'respite']];
 const said = (v) => (typeof v === 'number' ? `activationStart ${Math.round(v)} ms` : v);
 let bad = 0;
 for (const [hour, app] of pairs) {
 	let ok = false;
-	for (const slow of [1, 3]) {
+	const { status } = await fetch(`${HUB}/${hour}/`);
+	if (status !== 200) console.log(`FAIL  /${hour}/ answers ${status}`);
+	else for (const slow of [1, 3]) {
 		const [rested, straight] = await Promise.all([true, false].map((hover) => visit(hour, app, hover, slow).catch((e) => e.message)));
 		ok = rested > 0 && straight === 0;
 		console.log(`${ok ? 'ok   ' : slow === 1 ? 'again' : 'FAIL '} /${hour}/ → ${app}: after resting on the link, ${said(rested)}; without, ${said(straight)}`);
