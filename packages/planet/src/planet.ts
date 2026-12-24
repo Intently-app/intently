@@ -16,7 +16,7 @@ import { V3 } from './kit.ts';
 import { C } from './color.ts';
 import { clamp, ease, mix, ss } from './math.ts';
 import { site, type Act, type Place, type Site, type Tick } from './places/place.ts';
-import { between, isTall, logoAt, shot, type Beat, type LogoAt } from './shots.ts';
+import { between, grown, isTall, logoAt, shot, STILL, stillFor, type Beat, type LogoAt } from './shots.ts';
 import { wait } from './turns.ts';
 
 /** How big a creature is, and the logo that holds the planet as its dot. */
@@ -646,9 +646,19 @@ export class Planet {
 		const L = Math.hypot(c.position.y, c.position.z);
 		const edge = Math.atan2(c.position.z, c.position.y) - Math.acos(Math.min(1, (R + 0.4) / L));
 		const p = V3(c.position.x, Math.cos(edge) * R, Math.sin(edge) * R).project(c);
-		// Beside the card the place has moved up with the page, and its sky with it.
-		const up = view.inside > 0 && view.to === 'card' ? (shot(hour, view.from, a).sy - S.sy) * room : 0;
-		this.sky.set(this.light, { aspect: c.aspect, tall: this.tall, time: this.calm ? 0 : this.time, turn: view.hour * STEP * 0.5 + (this.calm ? 0 : this.time * 0.004), horizon: mix(0.5 - p.y * 0.5, 0.78, away), up });
+		// The sky is on the still picture, which covers the window round the same spot. (Beside the card that
+		// picture has moved up with the page.)
+		const up = view.inside > 0 && view.to === 'card' ? shot(hour, view.from, a).sy - S.sy : 0;
+		const [picture, g] = [STILL[stillFor(a)], grown(a)];
+		const [kx, ky, ax, ay] = [a / (picture * g), 1 / g, sx, mix(S.sy + up, logo.y, away)];
+		this.sky.set(this.light, {
+			aspect: picture,
+			fit: [kx, ky / room, ax * (1 - kx), ay + (up - ay) * ky],
+			tall: this.tall,
+			time: this.calm ? 0 : this.time,
+			turn: view.hour * STEP * 0.5 + (this.calm ? 0 : this.time * 0.004),
+			horizon: mix(0.5 - p.y * 0.5, 0.78, away),
+		});
 	}
 
 	draw(): void {

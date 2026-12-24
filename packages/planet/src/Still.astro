@@ -23,23 +23,26 @@ interface Props {
 const files = import.meta.glob<string>('/src/stills/*.{avif,webp}', { eager: true, query: '?url&no-inline', import: 'default' });
 const { name, at, narrow, eager = false, class: className } = Astro.props;
 const url = (shape: Shape, type: 'avif' | 'webp', of = name) => files[`/src/stills/${of}-${shape}.${type}`];
-// The same lines as stillFor() in packages/planet/src/shots.ts.
+// The same lines as stillFor() in packages/planet/src/shots.ts (the first that fits counts).
 const SHORT = '(min-aspect-ratio: 485/1000) and (max-aspect-ratio: 65/100)';
-const TALL = '(max-aspect-ratio: 9/10)';
+const TABLET = '(min-aspect-ratio: 65/100) and (max-aspect-ratio: 9/10)';
+const TALL = '(max-aspect-ratio: 485/1000)';
 // The same line as in site/HourLanding.astro.
 const NARROW = '(max-width: 1179.98px)';
 ---
 
 {url('wide', 'webp') && (
-	<picture class:list={['still', className]} aria-hidden="true" style={`--wide:${at.wide};--tall:${at.tall};--short:${at.short};--narrow:${narrow?.at ?? at.wide}`}>
+	<picture class:list={['still', className]} aria-hidden="true" style={`--wide:${at.wide};--tablet:${at.tablet};--tall:${at.tall};--short:${at.short};--narrow:${narrow?.at ?? at.wide}`}>
 		<source media={SHORT} type="image/avif" srcset={url('short', 'avif')} width="780" height="1328" />
 		<source media={SHORT} srcset={url('short', 'webp')} width="780" height="1328" />
+		<source media={TABLET} type="image/avif" srcset={url('tablet', 'avif')} width="1152" height="1536" />
+		<source media={TABLET} srcset={url('tablet', 'webp')} width="1152" height="1536" />
 		<source media={TALL} type="image/avif" srcset={url('tall', 'avif')} width="780" height="1688" />
 		<source media={TALL} srcset={url('tall', 'webp')} width="780" height="1688" />
 		{narrow && <source media={NARROW} type="image/avif" srcset={url('wide', 'avif', narrow.name)} />}
 		{narrow && <source media={NARROW} srcset={url('wide', 'webp', narrow.name)} />}
 		<source type="image/avif" srcset={url('wide', 'avif')} />
-		<img src={url('wide', 'webp')} alt="" width="1920" height="1080" loading={eager ? 'eager' : 'lazy'} decoding="async"
+		<img src={url('wide', 'webp')} alt="" width="2200" height="1000" loading={eager ? 'eager' : 'lazy'} decoding="async"
 			fetchpriority={eager ? 'high' : undefined} />
 	</picture>
 )}
@@ -61,6 +64,10 @@ const NARROW = '(max-width: 1179.98px)';
 	}
 
 	@media (max-aspect-ratio: 9/10) {
+		img { object-position: var(--tablet); }
+	}
+
+	@media (max-aspect-ratio: 485/1000) {
 		img { object-position: var(--tall); }
 	}
 

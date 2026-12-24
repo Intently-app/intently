@@ -5,7 +5,7 @@
  * canvas behind the page shows through.
  */
 import { scene as getScene, SCENES, type SceneId } from '@intently/day/scenes';
-import { STILL, logoAt, stillAt } from '@intently/planet/shots';
+import { byShape, logoAt, stillAt } from '@intently/planet/shots';
 import Still from '@intently/planet/Still.astro';
 
 interface Props {
@@ -30,7 +30,7 @@ const scene = getScene(id);
 const hour = SCENES.indexOf(scene);
 const style = after ? `--after:${after}` : undefined;
 const middle = (aspect: number) => `${+(logoAt(aspect).x * 100).toFixed(1)}% ${+(logoAt(aspect).y * 100).toFixed(1)}%`;
-const at = id === 'prologue' ? { wide: middle(STILL.wide), tall: middle(STILL.tall), short: middle(STILL.short) } : stillAt(hour, 'home');
+const at = id === 'prologue' ? byShape(middle) : stillAt(hour, 'home');
 ---
 
 <Tag id={Tag === 'section' ? id : undefined} class:list={['postcard', `words-${words}`, className]} data-scene={id} data-sky={scene.sky}

@@ -11,8 +11,8 @@ import sharp from 'sharp';
 const from = path.join(import.meta.dirname, '../../../apps/hub/src/stills');
 const to = path.join(import.meta.dirname, '../src/tiles');
 const HOURS = ['time', 'attention', 'health', 'wealth', 'relationships', 'self', 'faith'];
-/** The creature and its big thing, in the 1920 × 1080 picture of the act. */
-const CUT = { left: 850, top: 150, width: 1070, height: 764 };
+/** The creature and its big thing, in the 2200 × 1000 picture of the act. */
+const CUT = { left: 1087, top: 139, width: 991, height: 707 };
 
 await mkdir(to, { recursive: true });
 await Promise.all(HOURS.flatMap((hour) => {

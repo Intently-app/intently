@@ -233,7 +233,7 @@ for (const id of IN_THE_HOUR) {
 		test.skip(info.project.name !== 'desktop-chrome', 'the sizes are set here');
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await serve(page, id);
-		for (const [width, height] of [[1440, 900], [1024, 768], [820, 1180], [390, 844], [390, 664], [360, 640]]) {
+		for (const [width, height] of [[1440, 900], [1536, 703], [1024, 768], [820, 1180], [768, 1024], [390, 844], [390, 664], [360, 640]]) {
 			await page.setViewportSize({ width, height });
 			await page.goto(`https://${a.host}/`);
 			for (const part of ['[data-hour-hero]', '[data-hour-end]']) {

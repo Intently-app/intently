@@ -34,15 +34,17 @@ The page is finished before any 3D is asked for, and stays finished without it:
 
 1. **HTML**: every word, link and example, with structured data, as before. Nothing is said only in the scene.
 2. **A still picture** of the same view (each site's `src/stills`, `packages/planet/src/Still.astro`; AVIF, 10 to 95 KB). A
-   window gets one of three shapes: wide, tall, or short (a phone with its browser's bars showing).
+   window gets one of four shapes: wide, tablet, tall, or short (a phone with its browser's bars showing). The
+   wide one is wider than a laptop's window, so that only its sides are cropped.
 3. **The planet**, after the page has loaded and painted (`packages/planet/src/when.ts`): three.js and the camera, the ground near
    the visitor, then that hour's place and creature. It draws its first frame behind the picture, from the
    same viewpoint, and the picture fades. After that, hours are fetched one ahead of the visitor. An hour's
    own page only ever loads its own place.
 
 The camera's viewpoints are in `packages/planet/src/shots.ts`, for wide and tall windows and for each hour
-(`home`, `act`, `app`; on an app's own site `site`, `card`, `bye`). The stills are cropped by the same numbers, and `planet.test.ts` holds the two
-together. **After changing how a place looks or a viewpoint, take the pictures again**
+(`home`, `act`, `app`; on an app's own site `site`, `card`, `bye`). The stills are cropped by the same numbers, and where a picture
+has to grow to cover its window, the camera steps closer by as much (`grown`); the sky is drawn on the picture's
+shape too. So the live view takes over without a jump in any window, and `planet.test.ts` holds the two together. **After changing how a place looks or a viewpoint, take the pictures again**
 (`apps/hub/scripts/stills.mjs`, with `--app <id>` for an app's site; it needs a real graphics card, so CI
 can't), then cut the small ones out of them (`packages/planet/scripts/tiles.mjs`, shown wherever an hour is
 only named), and commit both.

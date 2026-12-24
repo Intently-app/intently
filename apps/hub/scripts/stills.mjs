@@ -1,5 +1,5 @@
 /**
- * The still pictures the pages open on (src/stills/<scene>[-act]-<wide|tall|short>.<avif|webp>), taken from
+ * The still pictures the pages open on (src/stills/<scene>[-act]-<wide|tablet|tall|short>.<avif|webp>), taken from
  * the live planet on the real pages, so that it can take over from them without anything moving.
  *
  *   pnpm --filter @intently/hub-site run dev          (in another terminal)
@@ -26,7 +26,7 @@ const base = args[0]?.startsWith('http') ? args.shift() : 'http://localhost:4321
 const out = path.join(import.meta.dirname, app ? `../../${app}/src/stills` : '../src/stills');
 const HOURS = ['time', 'attention', 'health', 'wealth', 'relationships', 'self', 'faith'];
 /** The same shapes as STILL in packages/planet/src/shots.ts. */
-const SHAPES = { wide: { width: 1920, height: 1080, k: 1 }, tall: { width: 390, height: 844, k: 2 }, short: { width: 390, height: 664, k: 2 } };
+const SHAPES = { wide: { width: 2200, height: 1000, k: 1 }, tablet: { width: 768, height: 1024, k: 1.5 }, tall: { width: 390, height: 844, k: 2 }, short: { width: 390, height: 664, k: 2 } };
 // The words are read over it, so nobody looks for detail in the picture: it may be small.
 const TYPES = { avif: { quality: 50, effort: 5 }, webp: { quality: 68, effort: 5 } };
 
