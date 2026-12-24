@@ -125,6 +125,8 @@ const PATIENCE = 3000;
 export class Trip {
 	private now: { way: Way; link: HTMLElement | null; gone: boolean; returning: boolean } | null = null;
 	private live: HTMLElement;
+	/** The last press began during a flight. */
+	private blind = false;
 	/** The visitor has gone on to something else on this page since it loaded (Chapter.astro listens before this does), or since they left by a link. */
 	moved = !!window.__intentlyMoved;
 
@@ -135,6 +137,7 @@ export class Trip {
 		document.body.append(this.live);
 		addEventListener('keydown', (e) => this.key(e), { capture: true });
 		addEventListener('pointerdown', () => {
+			this.blind = !!this.now;
 			if (!this.now) this.moveOn();
 			this.hurry();
 		}, { capture: true, passive: true });
@@ -143,8 +146,9 @@ export class Trip {
 			this.hurry();
 		}, { capture: true, passive: true });
 		for (const e of ['click', 'auxclick']) addEventListener(e, (ev) => {
-			// Before a flight takes over from the page's own colour, Chapter.astro does the same.
-			if (!this.now) return;
+			// Before a flight takes over from the page's own colour, Chapter.astro does the same. A press that
+			// brought the flight to its end comes up after it; the keyboard's click (detail 0) has no press.
+			if (!this.now && !(this.blind && (ev as MouseEvent).detail)) return;
 			ev.preventDefault();
 			ev.stopImmediatePropagation();
 		}, { capture: true });
@@ -226,9 +230,16 @@ export class Trip {
 		// While the page loads, the browser is still putting the scroll back; a focus in the middle of that sends it astray.
 		await Promise.race([loaded, new Promise((done) => setTimeout(done, PATIENCE))]);
 		if (alone()) return;
+		// From here on the page is placed by the link. A `load` that comes later still would have the browser
+		// put its own scroll back once more, and the link off the screen with it.
+		const auto = () => (history.scrollRestoration = 'auto');
+		history.scrollRestoration = 'manual';
+		addEventListener('pagehide', auto);
 		link.focus({ preventScroll: true });
 		show();
 		await loaded;
+		removeEventListener('pagehide', auto);
+		auto();
 		show();
 	}
 

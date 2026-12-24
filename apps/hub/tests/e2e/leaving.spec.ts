@@ -334,6 +334,51 @@ test('a press on the colour before the scripts are here goes to nothing under it
 	await expect(page).toHaveURL(/\/about\/$/);
 });
 
+test('a press that began on the colour, and ends after it has gone, goes to nothing', async ({ page }) => {
+	await prepare(page, 1);
+	await page.route(/\/_astro\/.*\.js/, () => {});
+	await page.goto('/time/#from=loop.time', { waitUntil: 'commit' });
+	const about = page.locator('.site-header a[href="/about/"]').first();
+	const box = (await about.boundingBox())!;
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(html(page)).toHaveClass(/flying-home/);
+	await page.mouse.down();
+	await expect(html(page)).not.toHaveClass(/returning/);
+	await page.mouse.up();
+	await page.waitForTimeout(500);
+	expect(new URL(page.url()).pathname).toBe('/time/');
+	// The keyboard has nothing to do with that press.
+	await about.focus();
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL(/\/about\/$/);
+});
+
+test('a press that ends the flight home doesn\'t open what was under it', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	let asked = 0;
+	await page.route('https://loop.liveintently.app/**', (r) => (asked++, r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>App</title><h1>App</h1>' })));
+	const box = (await door(page).boundingBox())!;
+	await door(page).click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	expect(asked).toBe(1);
+	await page.addInitScript(() => { (window as unknown as { __intentlyDiveSlowmo: number }).__intentlyDiveSlowmo = 40; });
+	await watchArrival(page);
+	await page.goBack();
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(html(page)).toHaveClass(/leaving/, { timeout: 40_000 });
+	await expect(html(page)).not.toHaveClass(/returning/, { timeout: 40_000 });
+	await page.mouse.down();
+	await expect(html(page)).not.toHaveClass(/leaving/, { timeout: 20_000 });
+	await page.mouse.up();
+	await page.waitForTimeout(1000);
+	expect(asked).toBe(1);
+	await expect(html(page)).not.toHaveClass(/leaving/);
+	// The next press is the door's.
+	await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(html(page)).toHaveClass(/leaving/);
+});
+
 test('Back to the footer shows the link it left by, also when the page is still settling', async ({ page }) => {
 	test.setTimeout(180_000);
 	await atLoop(page, 1);
@@ -370,7 +415,7 @@ test('Back on a small phone shows the link it left by', async ({ page }) => {
 	await expect(door(page)).toBeInViewport({ ratio: 1 });
 });
 
-for (const [width, height] of [[320, 658], [740, 360]]) {
+for (const [width, height] of [[320, 658], [360, 560], [740, 360]]) {
 	test(`Back on a small screen (${width}x${height}) shows the link at once, also when the letters come late`, async ({ page }) => {
 		test.setTimeout(180_000);
 		await page.setViewportSize({ width, height });
@@ -380,17 +425,19 @@ for (const [width, height] of [[320, 658], [740, 360]]) {
 		await door(page).scrollIntoViewIfNeeded();
 		await door(page).click({ noWaitAfter: true });
 		await page.waitForURL('https://loop.liveintently.app/**');
-		// Every frame in which the page can be read, and the link isn't on the screen.
+		// Every frame in which the page can be read, and the link isn't on the screen, or isn't where it was a frame ago.
 		await page.addInitScript(() => {
 			const w = window as unknown as { __read: number; __lost: string[] };
 			w.__read = 0;
 			w.__lost = [];
+			let was = NaN;
 			const look = () => {
 				const a = document.querySelector('.doors a[href^="https://loop"]');
 				if (a && document.readyState !== 'loading' && !document.documentElement.classList.contains('returning')) {
 					const { top, bottom } = a.getBoundingClientRect();
 					w.__read++;
-					if (top < 0 || bottom > innerHeight) w.__lost.push(`${document.readyState} ${Math.round(top)}`);
+					if (top < 0 || bottom > innerHeight || Math.abs(top - was) > 40) w.__lost.push(`${document.readyState} ${Math.round(was)} > ${Math.round(top)}`);
+					was = top;
 				}
 				requestAnimationFrame(look);
 			};
@@ -429,6 +476,43 @@ test('a picture that never comes doesn\'t keep the keyboard from the link', asyn
 	await expect(door(page)).toBeFocused({ timeout: 15_000 });
 	expect(await page.evaluate(() => document.readyState)).toBe('interactive');
 	await expect(door(page)).toBeInViewport({ ratio: 1 });
+});
+
+test('a page that finishes loading after the keyboard is back stays where it is', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	const link = page.locator('footer a[href^="https://loop"]');
+	await page.mouse.move(400, 300);
+	await page.mouse.wheel(0, 20_000);
+	await expect(link).toBeInViewport();
+	await link.click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	let come = () => {};
+	const held = new Promise<void>((done) => (come = done));
+	await page.route(/\.(avif|webp)/, async (r) => {
+		await held;
+		await r.continue();
+	});
+	await page.goBack({ waitUntil: 'commit' });
+	await expect(link).toBeFocused({ timeout: 15_000 });
+	expect(await page.evaluate(() => document.readyState)).toBe('interactive');
+	await page.evaluate(() => {
+		const w = window as unknown as { __tops: number[] };
+		w.__tops = [];
+		const look = () => {
+			w.__tops.push(Math.round(document.querySelector('footer a[href^="https://loop"]')!.getBoundingClientRect().top));
+			requestAnimationFrame(look);
+		};
+		requestAnimationFrame(look);
+	});
+	await page.waitForTimeout(200);
+	come();
+	await page.waitForLoadState('load');
+	await page.waitForTimeout(700);
+	const tops = await page.evaluate(() => (window as unknown as { __tops: number[] }).__tops);
+	expect(tops.length).toBeGreaterThan(10);
+	expect([...new Set(tops.map((t) => Math.abs(t - tops[0]) > 40))], tops.join(' ')).toEqual([false]);
+	expect(await page.evaluate(() => history.scrollRestoration)).toBe('auto');
 });
 
 test('Back flies home also when the scene had stopped before the app came', async ({ page }) => {

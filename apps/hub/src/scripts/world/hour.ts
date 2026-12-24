@@ -39,10 +39,12 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		const h = view.clientHeight + 1;
 		return act.scrollHeight <= h && app.scrollHeight <= h;
 	};
-	const settle = () => {
+	/** `reading`: the window is what it was. Room that turns up late doesn't take the page from under a reader; at its top the two look the same. */
+	const settle = (reading = false) => {
 		root.classList.remove('stage-pending');
 		if (!canRun()) return;
 		const was = root.classList.contains('staged');
+		if (reading && !was && section.getBoundingClientRect().top < 0) return;
 		root.classList.add('staged');
 		const ok = !root.classList.contains('stage-off') && fits();
 		root.classList.toggle('staged', ok);
@@ -52,8 +54,15 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		for (const el of [act, words, thing]) el.removeAttribute('style');
 	};
 	settle();
-	addEventListener('resize', settle);
-	document.fonts?.ready.then(settle);
+	// A phone's address bar coming and going is a resize too, but not of the screen the stage is made for (svh).
+	const room = () => `${innerWidth} ${getComputedStyle(act).minHeight}`;
+	let had = room();
+	addEventListener('resize', () => {
+		const now = room();
+		settle(now === had);
+		had = now;
+	});
+	document.fonts?.ready.then(() => settle(true));
 
 	let doneTimer = 0;
 	const feel = mount({
@@ -136,7 +145,7 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 			onLive: () => {
 				root.classList.add('hero-live');
 				// Lines that only make sense with the scene have just appeared: does it all still fit?
-				settle();
+				settle(true);
 				// The picture carried over from the home page steps aside for the scene it was taken from.
 				requestAnimationFrame(() => root.classList.remove('into'));
 			},
