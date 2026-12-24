@@ -12,7 +12,7 @@ import { canAnimate, deviceSignals } from '@intently/world/capability';
 import type { ChapterId } from '@intently/world/handoff';
 import { attachBridge } from './bridge.ts';
 import { beats } from './stage-timing.ts';
-import { placed } from './scroll.ts';
+import { loaded, placed } from './scroll.ts';
 import { Stage } from './stage.ts';
 import { afterFirstPaint } from './when.ts';
 
@@ -59,6 +59,8 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		placed();
 		scrollBy({ top: read.getBoundingClientRect().top - was, behavior: 'instant' });
 	};
+	// A phone's address bar coming and going is a resize too, but not of the screen the stage is made for (svh).
+	const room = () => `${innerWidth} ${getComputedStyle(act).minHeight}`;
 	/** `reading`: the window is what it was. Room that turns up late doesn't take the page from under a reader; at its top the two look the same. */
 	const settle = (reading = false) => {
 		root.classList.remove('stage-pending');
@@ -66,19 +68,33 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		const was = root.classList.contains('staged');
 		if (reading && !was && section.getBoundingClientRect().top < 0) return;
 		root.classList.add('staged');
-		const ok = !root.classList.contains('stage-off') && fits();
+		const ok = !root.classList.contains('stage-off') && history.state?.flow !== room() && fits();
 		if (was && !ok) unpin();
 		else root.classList.toggle('staged', ok);
 		if (!was && ok) clear();
 	};
+	/**
+	 * The page's entry in the history notes a window that was too small, as `flow`. A reload, or a Back that
+	 * loads the page again, then starts in the layout the scroll belongs to (Chapter.astro), and stays in it.
+	 */
+	let noting = false;
+	const note = () => {
+		if (!noting || !canRun() || root.classList.contains('stage-off')) return;
+		const { flow, ...rest } = history.state ?? {};
+		const now = root.classList.contains('staged') ? undefined : room();
+		if (now !== flow) history.replaceState(now ? { ...rest, flow: now } : rest, '');
+	};
 	settle();
-	// A phone's address bar coming and going is a resize too, but not of the screen the stage is made for (svh).
-	const room = () => `${innerWidth} ${getComputedStyle(act).minHeight}`;
+	void loaded.then(() => {
+		noting = true;
+		note();
+	});
 	let had = room();
 	addEventListener('resize', () => {
 		const now = room();
 		settle(now === had);
 		had = now;
+		note();
 	});
 	document.fonts?.ready.then(() => settle(true));
 
@@ -164,6 +180,7 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 				root.classList.add('hero-live');
 				// Lines that only make sense with the scene have just appeared: does it all still fit?
 				settle(true);
+				note();
 				// The picture carried over from the home page steps aside for the scene it was taken from.
 				requestAnimationFrame(() => root.classList.remove('into'));
 			},

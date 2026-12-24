@@ -63,7 +63,16 @@ const hour = CHAPTERS.indexOf(c) + 1;
 			// One pinned screen, most likely: lay it out that way from the first paint. scripts/world/hour.ts
 			// measures and decides; without it, or with reduced motion, the parts follow each other.
 			var root = document.documentElement;
-			if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			// Reloaded, or come back to, in a window that was too small for that (`flow`, noted by hour.ts): they
+			// follow each other from the start, so the browser puts the scroll back in the layout it was read in.
+			var small = history.state && history.state.flow;
+			if (small) {
+				var probe = root.appendChild(document.createElement('i'));
+				probe.style.cssText = 'position:fixed;height:100svh';
+				small = small === innerWidth + ' ' + getComputedStyle(probe).height;
+				probe.remove();
+			}
+			if (!small && 'WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 				root.classList.add('stage-pending');
 				// If the script never comes (a dropped connection), so do they.
 				addEventListener('load', function () { setTimeout(function () { root.classList.remove('stage-pending'); }, 4000); });

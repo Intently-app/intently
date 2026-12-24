@@ -159,6 +159,53 @@ test.describe('the stage', () => {
 	});
 });
 
+/** Reading: the title of the app, or of the text after the stage, where a reader would have it. */
+async function read(page: Page, heading: string): Promise<void> {
+	await page.locator(heading).evaluate((el) => {
+		const section = document.querySelector<HTMLElement>('[data-stage-section]')!;
+		if (document.documentElement.classList.contains('staged') && section.contains(el)) {
+			scrollTo({ top: section.offsetTop + (section.offsetHeight - innerHeight) * 0.95, behavior: 'instant' });
+		} else el.scrollIntoView({ block: 'center', behavior: 'instant' });
+	});
+}
+
+test.describe('loaded again, by a reload or by Back', () => {
+	test.beforeEach(({}, info) => test.skip(!isChromium(info), 'the live scene needs WebGL2'));
+
+	for (const [size, viewport, pinned] of [
+		['a phone on its side', { width: 740, height: 360 }, false],
+		['a window with room for the stage', { width: 1024, height: 800 }, true],
+	] as const) {
+		for (const heading of ['.app-words h2', '.thought h2']) {
+			test(`${size}: ${heading === '.thought h2' ? 'the text after the stage' : 'the app'} is where the reader left it`, async ({ page }) => {
+				await page.emulateMedia({ reducedMotion: 'no-preference' });
+				await page.setViewportSize(viewport);
+				await page.goto('/health/');
+				const stage = async () => {
+					await page.evaluate(() => document.fonts.ready);
+					await expect(page.locator('html')).not.toHaveClass(/stage-pending/);
+					await expect(page.locator('html')).toHaveClass(pinned ? /\bstaged\b/ : /^(?!.*\bstaged\b)/);
+				};
+				const top = () => page.locator(heading).evaluate((el) => el.getBoundingClientRect().top);
+				await page.waitForLoadState();
+				await stage();
+				await read(page, heading);
+				await page.waitForTimeout(700); // The stage eases to where the scroll is.
+				const was = await top();
+
+				await page.reload();
+				await stage();
+				await expect.poll(async () => Math.abs((await top()) - was), { message: 'after a reload' }).toBeLessThan(60);
+
+				await page.goto('/about/');
+				await page.goBack();
+				await stage();
+				await expect.poll(async () => Math.abs((await top()) - was), { message: 'after Back' }).toBeLessThan(60);
+			});
+		}
+	}
+});
+
 test.describe('stepping inside from the home page', () => {
 	test.describe.configure({ mode: 'serial' });
 	test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop-chrome', 'the flight itself is checked in one browser'));

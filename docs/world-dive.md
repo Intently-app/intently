@@ -83,7 +83,9 @@ control reached with the keyboard brings its half of the stage along. When the a
 each fit one screen (a phone on its side), or the scene can't run, nothing is pinned and the parts follow
 each other down the page. All of it is in the HTML. Late letters can change whether they fit: someone who is
 already reading keeps what they read where it is, and the stage is only pinned at the top of the page or when
-the window changes (`settle`, `unpin`).
+the window changes (`settle`, `unpin`). A window that was too small is noted in the history entry
+(`history.state.flow`), so a reload or a Back that loads the page again starts in the layout its scroll
+belongs to, instead of pinning the page first and letting go of it under the reader.
 
 What the visitor did goes with them (`pieces/carry.ts`): the week they are in, the amount they picked, the
 word they chose. It stays on the page; nothing is sent.
