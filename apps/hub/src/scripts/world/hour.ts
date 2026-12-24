@@ -12,6 +12,7 @@ import { canAnimate, deviceSignals } from '@intently/world/capability';
 import type { ChapterId } from '@intently/world/handoff';
 import { attachBridge } from './bridge.ts';
 import { beats } from './stage-timing.ts';
+import { placed } from './scroll.ts';
 import { Stage } from './stage.ts';
 import { afterFirstPaint } from './when.ts';
 
@@ -36,8 +37,27 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 
 	// Room for everything on one screen? On a very short window the two parts follow each other instead.
 	const fits = () => {
+		// Where the app's parts end up, not where they are on the way there (`place`).
+		const parts = [words, thing].map((el) => [el, el.style.transform] as const);
+		for (const [el] of parts) el.style.transform = 'none';
 		const h = view.clientHeight + 1;
-		return act.scrollHeight <= h && app.scrollHeight <= h;
+		const ok = act.scrollHeight <= h && app.scrollHeight <= h;
+		for (const [el, transform] of parts) el.style.transform = transform;
+		return ok;
+	};
+	const clear = () => {
+		for (const el of [act, words, thing]) el.removeAttribute('style');
+	};
+	/** From sharing one screen to following each other: what is being read, on the stage or after it, stays where it is. */
+	const unpin = () => {
+		const { top, bottom } = section.getBoundingClientRect();
+		const read = bottom < innerHeight / 2 ? section.nextElementSibling! : stage.target > 0.5 ? words : act;
+		const was = read.getBoundingClientRect().top;
+		root.classList.remove('staged');
+		clear();
+		if (top >= 0) return;
+		placed();
+		scrollBy({ top: read.getBoundingClientRect().top - was, behavior: 'instant' });
 	};
 	/** `reading`: the window is what it was. Room that turns up late doesn't take the page from under a reader; at its top the two look the same. */
 	const settle = (reading = false) => {
@@ -47,11 +67,9 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		if (reading && !was && section.getBoundingClientRect().top < 0) return;
 		root.classList.add('staged');
 		const ok = !root.classList.contains('stage-off') && fits();
-		root.classList.toggle('staged', ok);
-		if (was !== ok) clear();
-	};
-	const clear = () => {
-		for (const el of [act, words, thing]) el.removeAttribute('style');
+		if (was && !ok) unpin();
+		else root.classList.toggle('staged', ok);
+		if (!was && ok) clear();
 	};
 	settle();
 	// A phone's address bar coming and going is a resize too, but not of the screen the stage is made for (svh).
@@ -113,8 +131,8 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 
 	const still = () => {
 		root.classList.add('stage-off');
-		root.classList.remove('staged', 'hero-live', 'into');
-		clear();
+		root.classList.remove('hero-live', 'into');
+		if (root.classList.contains('staged')) unpin();
 	};
 	/** The page is readable, and looks finished, before any of this is fetched. */
 	const alive = async (): Promise<Hero | null> => {
@@ -185,6 +203,6 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 	const trip = attachBridge(id, {
 		coming,
 		hero: () => (coming() && root.classList.contains('hero-live') && stage.turn > 0.5 ? hero : null),
-		turn: () => stage.go('app', 0),
+		face: (el) => stage.face(el),
 	});
 }

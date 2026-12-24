@@ -81,7 +81,9 @@ Scrolling is the only clock: 260svh of page hold one 100svh screen, and the act,
 the visitor on. So nothing can be reached only by doing the act, going back is scrolling back, and a
 control reached with the keyboard brings its half of the stage along. When the act and the app don't
 each fit one screen (a phone on its side), or the scene can't run, nothing is pinned and the parts follow
-each other down the page. All of it is in the HTML.
+each other down the page. All of it is in the HTML. Late letters can change whether they fit: someone who is
+already reading keeps what they read where it is, and the stage is only pinned at the top of the page or when
+the window changes (`settle`, `unpin`).
 
 What the visitor did goes with them (`pieces/carry.ts`): the week they are in, the amount they picked, the
 word they chose. It stays on the page; nothing is sent.

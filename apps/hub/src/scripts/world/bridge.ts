@@ -15,6 +15,7 @@ import { detectTier } from '@intently/world/capability';
 import { speculate } from '@intently/world/speculate';
 import { forgetDive, readReturn, rememberDive } from '@intently/world/reverse';
 import { bloom, flight, Trip } from './leave.ts';
+import { placed } from './scroll.ts';
 
 /** The link again, on a page that was loaded anew: the same one of the app's links (the stage's, or the footer's). */
 const selectorOf = (a: HTMLAnchorElement) =>
@@ -38,8 +39,8 @@ export interface Scene {
 	coming(): boolean;
 	/** The scene itself, once it is on screen and turned to the app. */
 	hero(): Hero | null;
-	/** Turns the stage to the app at once. */
-	turn(): void;
+	/** Turns the stage to a control on it, at once. False if there was nothing to do. */
+	face(el: Element): boolean;
 }
 
 /** The trips from this hour, for whoever runs its scene; null where there are none. */
@@ -49,15 +50,16 @@ export function attachBridge(ch: ChapterId, scene: Scene): Trip | null {
 	const back = readReturn(history.state, nav?.type ?? 'navigate', false, window.__intentlyFrom ?? '');
 	if (back) history.replaceState(forgetDive(history.state), '');
 	if (!browserDiveEnabled()) return null;
-	const trip = new Trip();
+	const trip = new Trip((link) => scene.face(link));
 
 	if (back?.ch === ch) {
 		const link = document.querySelector<HTMLElement>(back.at?.focus ?? doorOf(back.app));
 		const tier = detectTier();
 		const flies = tier === 'full' || tier === 'lite';
-		// By the app's link the page opens at its top. It goes to the app's door under the colour, or not at all.
-		const turned = !back.at && root.classList.contains('flying-home') && scene.coming() && !trip.moved;
-		if (turned) scene.turn();
+		// By the app's own link the page opens at its top; by Back, the hour may be laid out differently until its
+		// letters are here. The stage turns to the door under the colour, or (at the top) not at all.
+		const covered = root.classList.contains('flying-home') && scene.coming() && !trip.moved;
+		if (covered && link && scene.face(link)) placed();
 		const arrive = () => {
 			// While the app's colour covers the whole page, the flight can take over from it: its first frame is that colour.
 			if (flies && root.classList.contains('flying-home') && scene.coming()) {
@@ -67,7 +69,7 @@ export function attachBridge(ch: ChapterId, scene: Scene): Trip | null {
 			}
 			// No flight, or too late for one: the colour fades by itself (tokens.css).
 			root.classList.remove('flying-home');
-			if (back.at || turned) void trip.focusBack(link);
+			if (back.at || covered) void trip.focusBack(link);
 		};
 		arrive();
 	}

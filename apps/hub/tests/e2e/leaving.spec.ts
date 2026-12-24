@@ -58,6 +58,19 @@ async function watchArrival(page: Page, hold = 60_000) {
 	}, hold);
 }
 
+/** From the next page load on: the app's colour is whole for five seconds, then for two more with nothing holding it, however busy the machine is. */
+async function longColour(page: Page) {
+	await page.addInitScript(() => {
+		const set = window.setTimeout.bind(window);
+		window.setTimeout = ((f: () => void, ms?: number) => set(f, ms === 1000 ? 5000 : ms === 1600 ? 9000 : ms)) as typeof window.setTimeout;
+		addEventListener('DOMContentLoaded', () => {
+			const style = document.createElement('style');
+			style.textContent = 'html.returning::after { animation-delay: 2s !important; }';
+			document.head.append(style);
+		});
+	});
+}
+
 /** The CSS colour lets go only once the scene is that colour; from there it opens up, and never closes again. */
 async function expectFlownHome(page: Page) {
 	expect(await hourLive(page)).toBe(true);
@@ -261,6 +274,17 @@ test('a scene that stops on the way doesn\'t keep the hour', async ({ page }) =>
 	await expect.poll(() => asked, { timeout: 20_000 }).toBe(2);
 });
 
+test('a scene that stops leaves the page where it was', async ({ page }) => {
+	await atLoop(page, 1);
+	const top = async () => (await door(page).boundingBox())!.y;
+	const was = await top();
+	await page.evaluate(() => document.querySelector<HTMLCanvasElement>('canvas.hero-world')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
+	await expect(html(page)).toHaveClass(/stage-off/);
+	await expect(html(page)).not.toHaveClass(/staged/);
+	await page.waitForTimeout(300);
+	expect(Math.abs((await top()) - was)).toBeLessThan(40);
+});
+
 for (const moves of [false, true]) {
 	test(`the app's link back on a slow line leaves ${moves ? 'someone who has scrolled' : 'a page that can already be read'} alone`, async ({ page }) => {
 		test.setTimeout(180_000);
@@ -316,18 +340,18 @@ test('a press while the colour covers the page goes to nothing under it', async 
 
 test('a press on the colour before the scripts are here goes to nothing under it either', async ({ page }) => {
 	await prepare(page, 1);
+	await longColour(page);
 	await page.route(/\/_astro\/.*\.js/, () => {});
 	await page.goto('/time/#from=loop.time', { waitUntil: 'commit' });
 	const about = page.locator('.site-header a[href="/about/"]').first();
 	const box = (await about.boundingBox())!;
 	const press = () => page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-	// Once nothing holds it, the colour is still whole for a moment before it fades; long enough here to press in.
-	await page.addStyleTag({ content: 'html.returning::after { animation-delay: 500ms !important; }' });
 	await expect(html(page)).toHaveClass(/flying-home/);
 	await press();
+	// Once nothing holds it, the colour is still whole for a moment before it fades.
 	await page.waitForFunction(() => !document.documentElement.classList.contains('flying-home'));
 	await press();
-	await expect(html(page)).not.toHaveClass(/returning/);
+	await expect(html(page)).not.toHaveClass(/returning/, { timeout: 20_000 });
 	expect(new URL(page.url()).pathname).toBe('/time/');
 	// The colour has gone: the link is a link again.
 	await press();
@@ -336,6 +360,7 @@ test('a press on the colour before the scripts are here goes to nothing under it
 
 test('a press that began on the colour, and ends after it has gone, goes to nothing', async ({ page }) => {
 	await prepare(page, 1);
+	await longColour(page);
 	await page.route(/\/_astro\/.*\.js/, () => {});
 	await page.goto('/time/#from=loop.time', { waitUntil: 'commit' });
 	const about = page.locator('.site-header a[href="/about/"]').first();
@@ -343,7 +368,7 @@ test('a press that began on the colour, and ends after it has gone, goes to noth
 	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 	await expect(html(page)).toHaveClass(/flying-home/);
 	await page.mouse.down();
-	await expect(html(page)).not.toHaveClass(/returning/);
+	await expect(html(page)).not.toHaveClass(/returning/, { timeout: 20_000 });
 	await page.mouse.up();
 	await page.waitForTimeout(500);
 	expect(new URL(page.url()).pathname).toBe('/time/');
@@ -415,34 +440,39 @@ test('Back on a small phone shows the link it left by', async ({ page }) => {
 	await expect(door(page)).toBeInViewport({ ratio: 1 });
 });
 
-for (const [width, height] of [[320, 658], [360, 560], [740, 360]]) {
-	test(`Back on a small screen (${width}x${height}) shows the link at once, also when the letters come late`, async ({ page }) => {
+// With the stand-in letters Time doesn't fit the two narrow ones and with its own it does; with Attention it is the other way round.
+for (const [hour, app, width, height] of [['time', 'loop', 320, 658], ['time', 'loop', 360, 560], ['time', 'loop', 740, 360], ['attention', 'respite', 320, 658], ['attention', 'respite', 360, 560]] as const) {
+	test(`Back to ${hour} on a small screen (${width}x${height}) shows the link at once, also when the letters come late`, async ({ browser }) => {
 		test.setTimeout(180_000);
-		await page.setViewportSize({ width, height });
+		const page = await browser.newPage({ viewport: { width, height }, isMobile: true, hasTouch: true });
 		await prepare(page, 1);
-		await page.goto('/time/');
+		await page.route(`https://${app}.liveintently.app/**`, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>App</title><h1>App</h1>' }));
+		const door = page.locator(`.doors a[href="https://${app}.liveintently.app"]`);
+		await page.goto(`/${hour}/`);
 		expect(await hourLive(page)).toBe(true);
-		await door(page).scrollIntoViewIfNeeded();
-		await door(page).click({ noWaitAfter: true });
-		await page.waitForURL('https://loop.liveintently.app/**');
+		await door.scrollIntoViewIfNeeded();
+		await door.click({ noWaitAfter: true });
+		await page.waitForURL(`https://${app}.liveintently.app/**`);
 		// Every frame in which the page can be read, and the link isn't on the screen, or isn't where it was a frame ago.
-		await page.addInitScript(() => {
+		await page.addInitScript((app) => {
 			const w = window as unknown as { __read: number; __lost: string[] };
 			w.__read = 0;
 			w.__lost = [];
 			let was = NaN;
 			const look = () => {
-				const a = document.querySelector('.doors a[href^="https://loop"]');
+				const a = document.querySelector(`.doors a[href="https://${app}.liveintently.app"]`);
 				if (a && document.readyState !== 'loading' && !document.documentElement.classList.contains('returning')) {
 					const { top, bottom } = a.getBoundingClientRect();
 					w.__read++;
+					// Pinned, the stage shows one half of the hour at a time.
+					if (+getComputedStyle(a.closest('.app-words')!).opacity < 0.5) w.__lost.push(`${document.readyState} unseen`);
 					if (top < 0 || bottom > innerHeight || Math.abs(top - was) > 40) w.__lost.push(`${document.readyState} ${Math.round(was)} > ${Math.round(top)}`);
 					was = top;
 				}
 				requestAnimationFrame(look);
 			};
 			requestAnimationFrame(look);
-		});
+		}, app);
 		let come = () => {};
 		const held = new Promise<void>((done) => (come = done));
 		await page.route(/\.woff2/, async (r) => {
@@ -455,7 +485,7 @@ for (const [width, height] of [[320, 658], [360, 560], [740, 360]]) {
 		expect(await page.evaluate(() => document.readyState)).toBe('interactive');
 		come();
 		await page.waitForLoadState('load');
-		await expect(door(page)).toBeFocused();
+		await expect(door).toBeFocused();
 		await page.waitForTimeout(500);
 		const seen = await page.evaluate(() => {
 			const w = window as unknown as { __read: number; __lost: string[] };
@@ -463,6 +493,7 @@ for (const [width, height] of [[320, 658], [360, 560], [740, 360]]) {
 		});
 		expect(seen.read).toBeGreaterThan(10);
 		expect(seen.lost).toEqual([]);
+		await page.close();
 	});
 }
 

@@ -19,6 +19,7 @@ import { forgetDive } from '@intently/world/reverse';
 import { cancelSpeculation } from '@intently/world/speculate';
 import { RETURN_MS } from '@intently/world/timing';
 import { diveAt, diveLength } from './dive.ts';
+import { loaded, placed } from './scroll.ts';
 import { onceSeen } from './when.ts';
 
 const BLOOM_MS = 320;
@@ -111,13 +112,6 @@ export function bloom(app: string, x: number, y: number): Way {
 /** Keys that would move the page, or the keyboard, under a flight. */
 const MOVES = new Set(['Tab', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End']);
 
-/** The page has loaded, and the first frame after that has been drawn: the scroll is where Back wants it. */
-const loaded = new Promise<void>((done) => {
-	const drawn = () => requestAnimationFrame(() => requestAnimationFrame(() => done()));
-	if (document.readyState === 'complete') drawn();
-	else addEventListener('load', drawn, { once: true });
-});
-
 /** How long the keyboard waits for `loaded` (ms): a picture that never comes doesn't keep it from the link. */
 const PATIENCE = 3000;
 
@@ -125,12 +119,15 @@ const PATIENCE = 3000;
 export class Trip {
 	private now: { way: Way; link: HTMLElement | null; gone: boolean; returning: boolean } | null = null;
 	private live: HTMLElement;
+	private face: (link: HTMLElement) => boolean;
 	/** The last press began during a flight. */
 	private blind = false;
 	/** The visitor has gone on to something else on this page since it loaded (Chapter.astro listens before this does), or since they left by a link. */
 	moved = !!window.__intentlyMoved;
 
-	constructor() {
+	/** `face` turns the stage to a link on it (stage.ts). */
+	constructor(face: (link: HTMLElement) => boolean) {
+		this.face = face;
 		this.live = document.createElement('p');
 		this.live.className = 'visually-hidden';
 		this.live.setAttribute('aria-live', 'polite');
@@ -223,23 +220,19 @@ export class Trip {
 		};
 		// The page may be laid out differently now: the scene has stopped, or the browser put it back too early.
 		const show = () => {
+			if (alone()) return;
+			if (this.face(link)) return placed();
 			const { top, bottom } = link.getBoundingClientRect();
-			if (!alone() && (top < 0 || bottom > innerHeight)) link.scrollIntoView({ block: 'center', behavior: 'instant' });
+			if (top < 0 || bottom > innerHeight) link.scrollIntoView({ block: 'center', behavior: 'instant' });
 		};
 		show();
 		// While the page loads, the browser is still putting the scroll back; a focus in the middle of that sends it astray.
 		await Promise.race([loaded, new Promise((done) => setTimeout(done, PATIENCE))]);
 		if (alone()) return;
-		// From here on the page is placed by the link. A `load` that comes later still would have the browser
-		// put its own scroll back once more, and the link off the screen with it.
-		const auto = () => (history.scrollRestoration = 'auto');
-		history.scrollRestoration = 'manual';
-		addEventListener('pagehide', auto);
+		placed();
 		link.focus({ preventScroll: true });
 		show();
 		await loaded;
-		removeEventListener('pagehide', auto);
-		auto();
 		show();
 	}
 
