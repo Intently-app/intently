@@ -1,0 +1,90 @@
+---
+/** The three Bangla voices, in Bangla. The words are in data/bn.ts. */
+import QiraatLayout from '../../../layouts/QiraatLayout.astro';
+import Shot from '../../../components/Shot.astro';
+import StoreButton from '../../../components/StoreButton.astro';
+import { bn } from '../../../data/bn';
+import { FEATURES } from '../../../data/features';
+
+const v = bn.voices;
+const [shot] = FEATURES.find((f) => f.slug === 'quran-bangla-translation-audio')!.shots;
+---
+
+<QiraatLayout
+	lang="bn"
+	title={v.title}
+	description={v.description}
+	crumbs={[
+		{ name: 'প্রথম পাতা', href: '/bn/' },
+		{ name: v.name, href: '/bn/features/quran-bangla-translation-audio/' },
+	]}
+>
+	<main class="wrap">
+		<section class="top">
+			<div>
+				<p class="eyebrow">{v.eyebrow}</p>
+				<h1>{v.h1}</h1>
+				<p class="lede">{v.intro}</p>
+				<StoreButton lang="bn" />
+			</div>
+			<Shot src={shot.src} alt={v.shot} eager width={260} />
+		</section>
+
+		<h2>{v.h2}</h2>
+		<ul class="voices">
+			{v.cards.map((c) => (
+				<li class="glass card">
+					<h3>{c.name}</h3>
+					<p>{c.translation}</p>
+					<dl>
+						<div><dt>{v.reciter}</dt><dd>{c.reciter}</dd></div>
+						<div><dt>{v.inApp}</dt><dd lang="en">{c.inApp}</dd></div>
+					</dl>
+				</li>
+			))}
+		</ul>
+
+		<section class="grid two">
+			{[v.read, v.search].map((s) => (
+				<div class="glass card">
+					<h2>{s.h}</h2>
+					<p>{s.p}</p>
+				</div>
+			))}
+		</section>
+
+		<section class="glass card menus">
+			<h2>{bn.menus.h2}</h2>
+			<p>{bn.menus.p}</p>
+			<p><a href="/bn/guides/quran-with-bangla-translation-audio/">{v.guide}</a></p>
+		</section>
+	</main>
+</QiraatLayout>
+
+<style>
+	.top { display: grid; gap: 40px; align-items: center; padding: 16px 0 40px; }
+
+	@media (min-width: 900px) {
+		.top { grid-template-columns: 1.4fr 1fr; }
+	}
+
+	h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+
+	h2 { font-size: 1.7rem; }
+
+	.lede { margin-bottom: 28px; }
+
+	.voices { list-style: none; margin: 20px 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+	dl { margin: 16px 0 0; display: grid; gap: 10px; }
+
+	dt { font-size: 0.9rem; color: var(--text-3); }
+
+	dd { margin: 0; font-weight: 600; }
+
+	.card h2 { font-size: 1.3rem; margin-bottom: 8px; }
+
+	.menus { margin-top: 20px; }
+
+	.menus p + p { margin-top: 12px; }
+</style>

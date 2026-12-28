@@ -1,0 +1,202 @@
+---
+/** The home page in Bangla: what matters to someone who wants to listen in Bangla. The words are in data/bn.ts. */
+import QiraatLayout from '../../layouts/QiraatLayout.astro';
+import ArchesHero from '../../components/ArchesHero.astro';
+import StoreButton from '../../components/StoreButton.astro';
+import Shot from '../../components/Shot.astro';
+import { bn, digits } from '../../data/bn';
+import { BANGLA_NAMES } from '../../data/surah-bn';
+import surahs from '../../data/quran.json';
+import player from '../../assets/shots/player-night.png';
+import wordByWord from '../../assets/shots/word-by-word-night.png';
+import reels from '../../assets/shots/reels-night.png';
+
+const popular = [1, 18, 36, 55, 56, 67, 78, 112].map((n) => surahs[n - 1]);
+const shots = [player, wordByWord, reels];
+const faqLd = {
+	'@type': 'FAQPage',
+	inLanguage: 'bn',
+	mainEntity: bn.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<QiraatLayout lang="bn" title={bn.home.title} fullTitle={bn.home.title} description={bn.home.description} jsonLd={[faqLd]}>
+	<main>
+		<ArchesHero lang="bn" />
+
+		<section class="section wrap" id="surahs">
+			<h2 class="h2">{bn.surahs.h2}</h2>
+			<a class="searchbox" href="/surah/" data-search>
+				<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm5-1.5L20 20" /></svg>
+				<span data-needs-js>{bn.surahs.search}</span><span data-no-js>{bn.surahs.all}</span>
+			</a>
+			<div class="surahs">
+				{popular.map((s) => (
+					<a class="glass surah" href={`/surah/${s.slug}/`} hreflang="en">
+						<span class="num"><span>{digits(s.number)}</span></span>
+						<span class="names"><strong>{BANGLA_NAMES[s.number - 1][0]}</strong><span class="muted">{digits(s.ayahs)} আয়াত</span></span>
+						<span class="ar" lang="ar">{s.arabic.replace('سُورَةُ ', '')}</span>
+					</a>
+				))}
+			</div>
+			<p class="muted">{bn.surahs.note}</p>
+		</section>
+
+		<section class="section wrap" id="features">
+			<p class="eyebrow">{bn.listen.eyebrow}</p>
+			<h2 class="h2">{bn.listen.h2}</h2>
+			<p class="lede">{bn.listen.lede}</p>
+			<div class="shots">
+				{bn.listen.shots.map((s, i) => <figure><Shot src={shots[i]} alt={s.alt} /><figcaption>{s.name}</figcaption></figure>)}
+			</div>
+			<p class="muted note">{bn.listen.caption}</p>
+		</section>
+
+		<section class="section wrap">
+			<h2 class="h2">{bn.can.h2}</h2>
+			<ul class="paths">
+				{bn.can.items.map((p) => (
+					<li>
+						{p.href ? <a href={p.href}><strong>{p.want}</strong><span>{p.how}</span></a> : <div><strong>{p.want}</strong><span>{p.how}</span></div>}
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<section class="section wrap">
+			<div class="glass card box">
+				<h2 class="h2">{bn.menus.h2}</h2>
+				<p class="lede">{bn.menus.p}</p>
+				<p><a href="/bn/guides/quran-with-bangla-translation-audio/">{bn.menus.more}</a></p>
+			</div>
+		</section>
+
+		<section class="section wrap">
+			<div class="glass card box">
+				<p class="eyebrow">{bn.private.eyebrow}</p>
+				<h2 class="h2">{bn.private.h2}</h2>
+				<p class="lede">{bn.private.lede}</p>
+				<p><a href="/privacy/" hreflang="en">{bn.private.link}</a></p>
+			</div>
+		</section>
+
+		<section class="section wrap">
+			<h2 class="h2">{bn.questions}</h2>
+			<div class="faq">
+				{bn.faq.map((f) => (
+					<details class="glass">
+						<summary>{f.q}</summary>
+						<p>{f.a}</p>
+					</details>
+				))}
+			</div>
+		</section>
+
+		<section class="section wrap end">
+			<h2 class="h2">{bn.end.h2}</h2>
+			<p class="lede">{bn.end.lede}</p>
+			<StoreButton qr lang="bn" />
+		</section>
+	</main>
+</QiraatLayout>
+
+<style>
+	.h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); }
+
+	.searchbox {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		max-width: 520px;
+		min-height: 60px;
+		margin-top: 24px;
+		padding: 0 20px;
+		border: 1px solid var(--control);
+		border-radius: 18px;
+		background: var(--surface);
+		color: var(--text-2);
+		font-size: 1.1rem;
+		text-decoration: none;
+	}
+
+	.searchbox:hover { background: var(--surface-hover); }
+
+	.searchbox svg { color: var(--gold); flex: none; }
+
+	.surahs { display: grid; gap: 12px; margin: 32px 0 20px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+
+	.surah {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 14px;
+		padding: 14px 18px;
+		text-decoration: none;
+		color: var(--text);
+	}
+
+	.surah:hover { border-color: var(--edge); }
+
+	.num {
+		width: 34px;
+		height: 34px;
+		display: grid;
+		place-items: center;
+		border: 1px solid var(--edge);
+		border-radius: 9px;
+		transform: rotate(45deg);
+		font-size: 0.9rem;
+		font-weight: 700;
+		color: var(--gold);
+	}
+
+	.num span { transform: rotate(-45deg); }
+
+	.names { display: grid; line-height: 1.45; }
+
+	.names .muted { font-size: 0.9rem; }
+
+	.surah .ar { font-size: 1.5rem; line-height: 1; }
+
+	.shots { display: grid; gap: 28px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+	figure { margin: 0; }
+
+	figcaption { text-align: center; margin-top: 14px; color: var(--text-2); font-weight: 600; }
+
+	.note { text-align: center; margin-top: 20px; }
+
+	.paths { list-style: none; margin: 32px 0 0; padding: 0; display: grid; column-gap: 48px; border-top: 1px solid var(--line); }
+
+	@media (min-width: 760px) {
+		.paths { grid-template-columns: 1fr 1fr; }
+	}
+
+	.paths li { border-bottom: 1px solid var(--line); }
+
+	.paths li > * { display: grid; align-content: start; gap: 4px; height: 100%; padding: 22px 0; color: var(--text); text-decoration: none; }
+
+	.paths strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.4; }
+
+	.paths span { color: var(--text-2); }
+
+	.paths a strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--gold); }
+
+	.paths a:hover strong { color: var(--gold-bright); }
+
+	.box { padding: clamp(24px, 5vw, 40px); }
+
+	.box p { margin: 0 0 12px; }
+
+	.faq { display: grid; gap: 10px; margin-top: 28px; max-width: 760px; }
+
+	details { padding: 16px 20px; }
+
+	summary { cursor: pointer; font-weight: 700; }
+
+	details p { color: var(--text-2); margin: 10px 0 0; }
+
+	.end { text-align: center; display: grid; justify-items: center; }
+
+	.end :global(.stores), .end :global(.scan) { justify-content: center; }
+</style>

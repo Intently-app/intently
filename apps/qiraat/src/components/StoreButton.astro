@@ -7,16 +7,19 @@
  */
 import QRCode from 'qrcode';
 import { app } from '@intently/registry';
+import { WORDS, type Lang } from '../lib/words';
 
 interface Props {
 	qr?: boolean;
+	lang?: Lang;
 }
 
 const a = app('qiraat');
-const { qr = false } = Astro.props;
+const { qr = false, lang = 'en' } = Astro.props;
+const t = WORDS[lang].stores;
 const stores = [
-	{ id: 'ios', href: a.stores.appStore, name: 'the App Store', label: 'Download on the App Store', icon: 'M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5Zm2.5 16.5h3' },
-	{ id: 'android', href: a.stores.play, name: 'Google Play', label: 'Get it on Google Play', icon: 'M6 3.5v17l14-8.5-14-8.5Z' },
+	{ id: 'ios', href: a.stores.appStore, name: 'the App Store', label: t.ios, icon: 'M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5Zm2.5 16.5h3' },
+	{ id: 'android', href: a.stores.play, name: 'Google Play', label: t.android, icon: 'M6 3.5v17l14-8.5-14-8.5Z' },
 ];
 const code = qr ? await QRCode.toString(`https://${a.host}/get/`, { type: 'svg', margin: 0, color: { dark: '#1a1405', light: '#0000' } }) : '';
 ---
@@ -44,8 +47,8 @@ const code = qr ? await QRCode.toString(`https://${a.host}/get/`, { type: 'svg',
 	</script>
 	{qr && (
 		<div class="scan">
-			<div class="code" role="img" aria-label="QR code that opens Qira'at in your phone's app store" set:html={code} />
-			<p>On a computer?<br />Scan with your phone.</p>
+			<div class="code" role="img" aria-label={t.code} set:html={code} />
+			<p>{t.scan[0]}<br />{t.scan[1]}</p>
 		</div>
 	)}
 </div>

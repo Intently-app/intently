@@ -8,6 +8,19 @@
 import { STANDING, archSvgPath } from '../lib/arch';
 import { app } from '@intently/registry';
 import StoreButton from './StoreButton.astro';
+import { bn } from '../data/bn';
+import type { Lang } from '../lib/words';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const t = lang === 'bn' ? bn.hero : {
+	launch: ['New', 'Now on iPhone, too'],
+	eyebrow: 'Qira\'at · قراءات · "recitations"',
+	h1: ['Hear the Quran,', 'ayah by ayah.'],
+	lede: 'Arabic first, then its meaning in English or Bangla, with every word lit as it is recited. On iPhone and Android, on your Wear OS watch, and offline.',
+	beat2: ['Follow every word', 'The word being recited sits on a pill of gold. Words behind it in full ink, words ahead waiting.'],
+	beat3: ['Made for memorising', 'Repeat an ayah, or a range, as many times as you need. Slow it down. Let it carry you to sleep.'],
+	hint: 'Scroll to walk through',
+};
 
 // The launch note: shown only once the registry has the App Store listing.
 const { appStore } = app('qiraat').stores;
@@ -54,27 +67,27 @@ const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H * 
 			<div class="beat beat-1">
 				{appStore && (
 					<a class="launch" href={appStore} rel="noopener">
-						<span class="launch-tag">New</span>
-						Now on iPhone, too
+						<span class="launch-tag">{t.launch[0]}</span>
+						{t.launch[1]}
 					</a>
 				)}
-				<p class="eyebrow">Qira'at · قراءات · "recitations"</p>
-				<h1>Hear the Quran,<br />ayah by ayah.</h1>
-				<p class="lede">Arabic first, then its meaning in English or Bangla, with every word lit as it is recited. On iPhone and Android, on your Wear OS watch, and offline.</p>
+				<p class="eyebrow">{t.eyebrow}</p>
+				<h1>{t.h1[0]}<br />{t.h1[1]}</h1>
+				<p class="lede">{t.lede}</p>
 				<div class="cta">
-					<StoreButton qr />
+					<StoreButton qr lang={lang} />
 				</div>
 			</div>
 			<div class="beat beat-2">
-				<p class="eyebrow">Follow every word</p>
-				<p class="big">The word being recited sits on a pill of gold. Words behind it in full ink, words ahead waiting.</p>
+				<p class="eyebrow">{t.beat2[0]}</p>
+				<p class="big">{t.beat2[1]}</p>
 			</div>
 			<div class="beat beat-3">
-				<p class="eyebrow">Made for memorising</p>
-				<p class="big">Repeat an ayah, or a range, as many times as you need. Slow it down. Let it carry you to sleep.</p>
+				<p class="eyebrow">{t.beat3[0]}</p>
+				<p class="big">{t.beat3[1]}</p>
 			</div>
 		</div>
-		<p class="scroll-hint" aria-hidden="true">Scroll to walk through</p>
+		<p class="scroll-hint" aria-hidden="true">{t.hint}</p>
 	</div>
 </section>
 
