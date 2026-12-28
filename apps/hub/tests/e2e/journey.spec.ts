@@ -176,15 +176,17 @@ test.describe('loaded again, by a reload or by Back', () => {
 	// back, and it starts at the top, whatever the page does. The stage has eased to the scroll by then, too.
 	const SAVED = 1500;
 
-	for (const [size, viewport, pinned] of [
-		['a phone on its side', { width: 740, height: 360 }, false],
-		['a window with room for the stage', { width: 1024, height: 800 }, true],
+	for (const [size, viewport, pinned, way] of [
+		['a phone on its side', { width: 740, height: 360 }, false, ''],
+		['a phone on its side, straight to the app', { width: 740, height: 360 }, false, 'link'],
+		['a window with room for the stage', { width: 1024, height: 800 }, true, ''],
+		['a window with room, opened at the app', { width: 1024, height: 800 }, true, '#paceshift'],
 	] as const) {
 		for (const heading of ['.app-words h2', '.thought h2']) {
 			test(`${size}: ${heading === '.thought h2' ? 'the text after the stage' : 'the app'} is where the reader left it`, async ({ page }) => {
 				await page.emulateMedia({ reducedMotion: 'no-preference' });
 				await page.setViewportSize(viewport);
-				await page.goto('/health/');
+				await page.goto(`/health/${way.startsWith('#') ? way : ''}`);
 				const stage = async () => {
 					await page.evaluate(() => document.fonts.ready);
 					await expect(page.locator('html')).not.toHaveClass(/stage-pending/);
@@ -193,6 +195,11 @@ test.describe('loaded again, by a reload or by Back', () => {
 				const top = () => page.locator(heading).evaluate((el) => el.getBoundingClientRect().top);
 				await page.waitForLoadState();
 				await stage();
+				if (way === 'link') await page.locator('[data-skip]').click();
+				if (way) {
+					await expect(page).toHaveURL(/#paceshift$/);
+					await expect(page.locator(pinned ? '.view[data-at="app"]' : '.app .thing'), 'the first time, it opens at the app').toBeInViewport();
+				}
 				await read(page, heading);
 				await page.waitForTimeout(SAVED);
 				const was = await top();
@@ -225,6 +232,18 @@ test.describe('loaded again, by a reload or by Back', () => {
 		await page.goBack();
 		await expect(page.locator('html')).toHaveClass(/stage-off/);
 		await expect.poll(async () => Math.abs((await top()) - was)).toBeLessThan(60);
+	});
+
+	test('a visitor who stops saving data gets the stage with a reload', async ({ page }) => {
+		await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: !sessionStorage.getItem('spend') }, configurable: true }));
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.goto('/health/');
+		await expect.poll(() => page.evaluate(() => history.state?.flow), { message: 'the layout is noted' }).toBeTruthy();
+		await expect(page.locator('html')).not.toHaveClass(/\bstaged\b/);
+		await page.evaluate(() => sessionStorage.setItem('spend', '1'));
+		await page.reload();
+		await expect(page.locator('html')).toHaveClass(/\bstaged\b/);
+		await expect.poll(() => page.evaluate(() => history.state?.flow), { message: 'and the note is gone' }).toBeUndefined();
 	});
 });
 

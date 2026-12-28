@@ -85,7 +85,8 @@ each other down the page. All of it is in the HTML. Late letters can change whet
 already reading keeps what they read where it is, and the stage is only pinned at the top of the page or when
 the window changes (`settle`, `unpin`). A window that was too small is noted in the history entry
 (`history.state.flow`), so a reload or a Back that loads the page again starts in the layout its scroll
-belongs to, instead of pinning the page first and letting go of it under the reader.
+belongs to, instead of pinning the page first and letting go of it under the reader. An address that ends in
+the app's name (`/health/#paceshift`) opens at the app the first time only.
 
 What the visitor did goes with them (`pieces/carry.ts`): the week they are in, the amount they picked, the
 word they chose. It stays on the page; nothing is sent.

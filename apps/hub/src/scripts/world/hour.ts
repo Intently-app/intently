@@ -76,13 +76,14 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 	/**
 	 * The page's entry in the history notes a window that was too small, or a device the scene isn't for, as
 	 * `flow`. A reload, or a Back that loads the page again, then starts in the layout the scroll belongs to
-	 * (Chapter.astro), and stays in it. A scene that failed is not noted: it may well work the next time.
+	 * (Chapter.astro), and stays in it; a device that can run the scene by then (`still`: it couldn't) gets its
+	 * stage. A scene that failed is not noted: it may well work the next time.
 	 */
 	let noting = false;
 	const note = () => {
 		if (!noting || (canRun() && root.classList.contains('stage-off'))) return;
 		const { flow, ...rest } = history.state ?? {};
-		const now = root.classList.contains('staged') ? undefined : room();
+		const now = root.classList.contains('staged') ? undefined : canRun() ? room() : `${room()} still`;
 		if (now !== flow) history.replaceState(now ? { ...rest, flow: now } : rest, '');
 	};
 	settle();
@@ -97,6 +98,8 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		had = now;
 		note();
 	});
+	// A link to a place on this page makes an entry of its own.
+	addEventListener('popstate', note);
 	document.fonts?.ready.then(() => settle(true));
 
 	let doneTimer = 0;
@@ -114,7 +117,9 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		stage.go('app', 1200);
 		app.querySelector<HTMLElement>('.doors a')?.focus({ preventScroll: true });
 	});
-	if (location.hash === `#${app.id}`) requestAnimationFrame(() => stage.go('app', 0));
+	// An address that ends in the app's name opens there, too. Loaded again, it is where the reader left it.
+	const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+	if (location.hash === `#${app.id}` && (nav?.type ?? 'navigate') === 'navigate') requestAnimationFrame(() => stage.go('app', 0));
 
 	let last = performance.now();
 	let drawn = -1;
