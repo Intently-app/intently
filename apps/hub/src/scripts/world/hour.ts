@@ -12,7 +12,7 @@ import { canAnimate, deviceSignals } from '@intently/world/capability';
 import type { ChapterId } from '@intently/world/handoff';
 import { attachBridge } from './bridge.ts';
 import { beats } from './stage-timing.ts';
-import { placed } from './scroll.ts';
+import { loaded, placed } from './scroll.ts';
 import { Stage } from './stage.ts';
 import { afterFirstPaint } from './when.ts';
 
@@ -59,6 +59,8 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		placed();
 		scrollBy({ top: read.getBoundingClientRect().top - was, behavior: 'instant' });
 	};
+	// A phone's address bar coming and going is a resize too, but not of the screen the stage is made for (svh).
+	const room = () => `${innerWidth} ${getComputedStyle(act).minHeight}`;
 	/** `reading`: the window is what it was. Room that turns up late doesn't take the page from under a reader; at its top the two look the same. */
 	const settle = (reading = false) => {
 		root.classList.remove('stage-pending');
@@ -66,20 +68,38 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		const was = root.classList.contains('staged');
 		if (reading && !was && section.getBoundingClientRect().top < 0) return;
 		root.classList.add('staged');
-		const ok = !root.classList.contains('stage-off') && fits();
+		const ok = !root.classList.contains('stage-off') && history.state?.flow !== room() && fits();
 		if (was && !ok) unpin();
 		else root.classList.toggle('staged', ok);
 		if (!was && ok) clear();
 	};
+	/**
+	 * The page's entry in the history notes a window that was too small, or a device the scene isn't for, as
+	 * `flow`. A reload, or a Back that loads the page again, then starts in the layout the scroll belongs to
+	 * (Chapter.astro), and stays in it; a device that can run the scene by then (`still`: it couldn't) gets its
+	 * stage. A scene that failed is not noted: it may well work the next time.
+	 */
+	let noting = false;
+	const note = () => {
+		if (!noting || (canRun() && root.classList.contains('stage-off'))) return;
+		const { flow, ...rest } = history.state ?? {};
+		const now = root.classList.contains('staged') ? undefined : canRun() ? room() : `${room()} still`;
+		if (now !== flow) history.replaceState(now ? { ...rest, flow: now } : rest, '');
+	};
 	settle();
-	// A phone's address bar coming and going is a resize too, but not of the screen the stage is made for (svh).
-	const room = () => `${innerWidth} ${getComputedStyle(act).minHeight}`;
+	void loaded.then(() => {
+		noting = true;
+		note();
+	});
 	let had = room();
 	addEventListener('resize', () => {
 		const now = room();
 		settle(now === had);
 		had = now;
+		note();
 	});
+	// A link to a place on this page makes an entry of its own.
+	addEventListener('popstate', note);
 	document.fonts?.ready.then(() => settle(true));
 
 	let doneTimer = 0;
@@ -97,7 +117,9 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		stage.go('app', 1200);
 		app.querySelector<HTMLElement>('.doors a')?.focus({ preventScroll: true });
 	});
-	if (location.hash === `#${app.id}`) requestAnimationFrame(() => stage.go('app', 0));
+	// An address that ends in the app's name opens there, too. Loaded again, it is where the reader left it.
+	const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+	if (location.hash === `#${app.id}` && (nav?.type ?? 'navigate') === 'navigate') requestAnimationFrame(() => stage.go('app', 0));
 
 	let last = performance.now();
 	let drawn = -1;
@@ -164,6 +186,7 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 				root.classList.add('hero-live');
 				// Lines that only make sense with the scene have just appeared: does it all still fit?
 				settle(true);
+				note();
 				// The picture carried over from the home page steps aside for the scene it was taken from.
 				requestAnimationFrame(() => root.classList.remove('into'));
 			},

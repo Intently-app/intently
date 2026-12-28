@@ -159,6 +159,94 @@ test.describe('the stage', () => {
 	});
 });
 
+/** Reading: the title of the app, or of the text after the stage, where a reader would have it. */
+async function read(page: Page, heading: string): Promise<void> {
+	await page.locator(heading).evaluate((el) => {
+		const section = document.querySelector<HTMLElement>('[data-stage-section]')!;
+		if (document.documentElement.classList.contains('staged') && section.contains(el)) {
+			scrollTo({ top: section.offsetTop + (section.offsetHeight - innerHeight) * 0.95, behavior: 'instant' });
+		} else el.scrollIntoView({ block: 'center', behavior: 'instant' });
+	});
+}
+
+test.describe('loaded again, by a reload or by Back', () => {
+	test.beforeEach(({}, info) => test.skip(!isChromium(info), 'the live scene needs WebGL2'));
+
+	// Chrome notes the scroll in the history up to a second later. Leave a busy page sooner and come straight
+	// back, and it starts at the top, whatever the page does. The stage has eased to the scroll by then, too.
+	const SAVED = 1500;
+
+	for (const [size, viewport, pinned, way] of [
+		['a phone on its side', { width: 740, height: 360 }, false, ''],
+		['a phone on its side, straight to the app', { width: 740, height: 360 }, false, 'link'],
+		['a window with room for the stage', { width: 1024, height: 800 }, true, ''],
+		['a window with room, opened at the app', { width: 1024, height: 800 }, true, '#paceshift'],
+	] as const) {
+		for (const heading of ['.app-words h2', '.thought h2']) {
+			test(`${size}: ${heading === '.thought h2' ? 'the text after the stage' : 'the app'} is where the reader left it`, async ({ page }) => {
+				await page.emulateMedia({ reducedMotion: 'no-preference' });
+				await page.setViewportSize(viewport);
+				await page.goto(`/health/${way.startsWith('#') ? way : ''}`);
+				const stage = async () => {
+					await page.evaluate(() => document.fonts.ready);
+					await expect(page.locator('html')).not.toHaveClass(/stage-pending/);
+					await expect(page.locator('html')).toHaveClass(pinned ? /\bstaged\b/ : /^(?!.*\bstaged\b)/);
+				};
+				const top = () => page.locator(heading).evaluate((el) => el.getBoundingClientRect().top);
+				await page.waitForLoadState();
+				await stage();
+				if (way === 'link') await page.locator('[data-skip]').click();
+				if (way) {
+					await expect(page).toHaveURL(/#paceshift$/);
+					await expect(page.locator(pinned ? '.view[data-at="app"]' : '.app .thing'), 'the first time, it opens at the app').toBeInViewport();
+				}
+				await read(page, heading);
+				await page.waitForTimeout(SAVED);
+				const was = await top();
+
+				await page.reload();
+				await stage();
+				await expect.poll(async () => Math.abs((await top()) - was), { message: 'after a reload' }).toBeLessThan(60);
+
+				await page.goto('/about/');
+				await page.goBack();
+				await stage();
+				await expect.poll(async () => Math.abs((await top()) - was), { message: 'after Back' }).toBeLessThan(60);
+			});
+		}
+	}
+
+	test('a visitor who saves data finds the way into the app where they left it', async ({ page }) => {
+		await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.route('https://paceshift.liveintently.app/**', (r) => r.fulfill({ contentType: 'text/html', body: '<title>The app</title>' }));
+		await page.goto('/health/');
+		const door = page.locator('.doors a[href^="https://paceshift"]');
+		const top = () => door.evaluate((el) => el.getBoundingClientRect().top);
+		await page.waitForLoadState();
+		await door.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+		await page.waitForTimeout(SAVED);
+		const was = await top();
+		await door.click();
+		await page.waitForURL('https://paceshift.liveintently.app/**');
+		await page.goBack();
+		await expect(page.locator('html')).toHaveClass(/stage-off/);
+		await expect.poll(async () => Math.abs((await top()) - was)).toBeLessThan(60);
+	});
+
+	test('a visitor who stops saving data gets the stage with a reload', async ({ page }) => {
+		await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: !sessionStorage.getItem('spend') }, configurable: true }));
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.goto('/health/');
+		await expect.poll(() => page.evaluate(() => history.state?.flow), { message: 'the layout is noted' }).toBeTruthy();
+		await expect(page.locator('html')).not.toHaveClass(/\bstaged\b/);
+		await page.evaluate(() => sessionStorage.setItem('spend', '1'));
+		await page.reload();
+		await expect(page.locator('html')).toHaveClass(/\bstaged\b/);
+		await expect.poll(() => page.evaluate(() => history.state?.flow), { message: 'and the note is gone' }).toBeUndefined();
+	});
+});
+
 test.describe('stepping inside from the home page', () => {
 	test.describe.configure({ mode: 'serial' });
 	test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop-chrome', 'the flight itself is checked in one browser'));
