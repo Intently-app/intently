@@ -1,0 +1,21 @@
+---
+/** A small picture of an hour's place (src/tiles, cut out of the pages' own by scripts/tiles.mjs), for wherever the hour is only named. */
+import type { ChapterId } from '@intently/world/handoff';
+
+interface Props {
+	hour: ChapterId;
+	class?: string;
+}
+
+const files = import.meta.glob<string>('./tiles/*.{avif,webp}', { eager: true, query: '?url&no-inline', import: 'default' });
+const { hour, class: className } = Astro.props;
+---
+
+<picture class:list={['tile', className]} aria-hidden="true">
+	<source type="image/avif" srcset={files[`./tiles/${hour}.avif`]} />
+	<img src={files[`./tiles/${hour}.webp`]} alt="" width="560" height="400" loading="lazy" decoding="async" />
+</picture>
+
+<style>
+	img { display: block; width: 100%; height: 100%; object-fit: cover; }
+</style>

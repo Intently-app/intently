@@ -297,6 +297,9 @@ importers:
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
+      '@intently/planet':
+        specifier: workspace:*
+        version: link:../../packages/planet
       '@intently/registry':
         specifier: workspace:*
         version: link:../../packages/registry
@@ -331,6 +334,9 @@ importers:
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
+      '@intently/planet':
+        specifier: workspace:*
+        version: link:../../packages/planet
       '@intently/registry':
         specifier: workspace:*
         version: link:../../packages/registry
@@ -365,6 +371,9 @@ importers:
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
+      '@intently/planet':
+        specifier: workspace:*
+        version: link:../../packages/planet
       '@intently/registry':
         specifier: workspace:*
         version: link:../../packages/registry
@@ -592,6 +601,9 @@ importers:
       '@intently/legal':
         specifier: workspace:*
         version: link:../../packages/legal
+      '@intently/planet':
+        specifier: workspace:*
+        version: link:../../packages/planet
       '@intently/registry':
         specifier: workspace:*
         version: link:../../packages/registry
@@ -641,9 +653,21 @@ importers:
 
   packages/planet:
     dependencies:
+      '@fontsource-variable/fraunces':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@intently/day':
         specifier: workspace:*
         version: link:../day
+      '@intently/registry':
+        specifier: workspace:*
+        version: link:../registry
+      '@intently/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@intently/world':
+        specifier: workspace:*
+        version: link:../world
       three:
         specifier: 0.187.0
         version: 0.187.0

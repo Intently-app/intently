@@ -45,14 +45,16 @@ test('store-listing paths still go to the apps', async ({ request }) => {
 	}
 });
 
-test('chapter pages and the drawn landscapes are served, not redirected', async ({ request }) => {
+test('chapter pages are served, not redirected; the old drawings lead to a picture of their hour', async ({ request }) => {
 	for (const c of CHAPTERS) {
 		const res = await request.get(c.path, { maxRedirects: 0 });
 		expect(res.status(), c.path).toBe(200);
 		for (const v of ['wide', 'tall']) {
-			const svg = await request.get(`/world/${c.id}-${v}.svg`);
-			expect(svg.status()).toBe(200);
-			expect(svg.headers()['content-type']).toContain('image/svg+xml');
+			const drawn = await request.get(`/world/${c.id}-${v}.svg`, { maxRedirects: 0 });
+			expect(drawn.status()).toBe(301);
+			const now = await request.get(drawn.headers()['location']);
+			expect(now.status()).toBe(200);
+			expect(now.headers()['content-type']).toContain('image/jpeg');
 		}
 	}
 });

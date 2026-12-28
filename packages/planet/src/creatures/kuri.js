@@ -1,6 +1,7 @@
 // Kuri: patient; a seed that carries its face up as it grows.
 import * as THREE from 'three';
-import { clamp, ss, mix, C } from '../math.ts';
+import { C } from '../color.ts';
+import { clamp, ss, mix } from '../math.ts';
 import { HEAD, HR } from './body.js';
 import { Eye, FACE_GLSL } from './face.js';
 import { PI, sin, cos, abs, max, V3, kf, env, phys, act } from './moves.js';
@@ -144,7 +145,7 @@ export const kuri = {
 				s = born * gone * (c.asLogo ? 0 : 1);
 			const back = along(P, max(0, Math.min(u, 1) - [0.04, 0.16, 0.3][lvl] * u));
 			l.position.set(back[0] + (right ? 0.02 : 0), back[1] * q, 0.05);
-			l.rotation.set(0.2, 0, back[2] - PI / 2 + (lvl % 2 ? 1 : -1) * (1.05 + 0.1 * sin(c.t * 1.8 + i)) - v.leanX * 0.5);
+			l.rotation.set(0.2, 0, back[2] - PI / 2 + (lvl % 2 ? 1 : -1) * (1.05 + 0.1 * sin(c.t * 1.8 + i)) - v.leanX * 0.5 + (right ? 1 : 0.35) * (c.fx.wave ?? 0) * (0.25 + 0.55 * sin(c.t * 9.5)));
 			l.scale.setScalar(max(0.001, s * [0.9, 1.05, 0.9][lvl]));
 			l.visible = s > 0.01;
 		});
@@ -174,6 +175,17 @@ export const kuri = {
 		T.hroll = 0.22 * sin(t * 2);
 	},
 	moves: act({
+		/** No arms yet: the leaves do it. */
+		wave(c, T, t) {
+			const k = env(t, 0.4, 3.1, 0.45);
+			c.f = t < 2.6 ? 'joy' : 'happy';
+			c.fx.wave = k;
+			T.leanX = 0.1 * sin(t * 9.5) * k;
+			T.hroll = 0.2 * sin(t * 4.7) * k;
+			T.sq = 1 + 0.05 * sin(t * 9.5) * k;
+			T.hy = 0.08 * k;
+			return t < 3.2;
+		},
 		happy(c, T, t) {
 			const k = env(t, 0.5, 4, 0.7);
 			c.f = 'joy';

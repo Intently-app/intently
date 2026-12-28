@@ -8,7 +8,8 @@
  */
 import * as THREE from 'three';
 import { NOISE } from './creatures/body.js';
-import { C, mix, ss } from './math.ts';
+import { C } from './color.ts';
+import { mix, ss } from './math.ts';
 import { turns, wait } from './turns.ts';
 
 const { PI, sin, cos, abs, hypot, max, min } = Math;

@@ -24,7 +24,7 @@ const TASKS = [
 	</div>
 	<div class="tasks" role="group" aria-label="Things to find room for">
 		{TASKS.map((t) => (
-			<button type="button" data-task={t.id} data-when={t.when} aria-pressed="true"><span>{t.name}</span> <small data-when-out>{t.when}</small><small data-long hidden>{t.long}</small></button>
+			<button type="button" data-task={t.id} data-day={t.day - 1} data-when={t.when} aria-pressed="true"><span>{t.name}</span> <small data-when-out>{t.when}</small><small data-long hidden>{t.long}</small></button>
 		))}
 	</div>
 	<p data-say aria-live="polite">Room for all three, around what was already there.</p>

@@ -1,6 +1,7 @@
 // Hush: no mouth, no brows; a keeper of a small light, with two eyes made of that light.
 import * as THREE from 'three';
-import { clamp, ss, mix, C } from '../math.ts';
+import { C } from '../color.ts';
+import { clamp, ss, mix } from '../math.ts';
 import { PI, sin, cos, abs, max, kf, env, phys, act } from './moves.js';
 
 export const hush = {

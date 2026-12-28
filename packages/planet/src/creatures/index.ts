@@ -41,6 +41,8 @@ export interface Creature {
 	/** Joma: how far its drops are flung, 0 … 1. Kuri: how far it has grown, 0 … 1. */
 	scatter?: number;
 	grown?: number;
+	/** Gulp: how much its legs have had enough, 0 … 1. */
+	rest?: number;
 	/** Kuri: still a bud, whatever it does. */
 	bud?: boolean;
 	play(name: string): void;

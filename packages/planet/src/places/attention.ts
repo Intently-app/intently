@@ -4,7 +4,8 @@
  */
 import * as THREE from 'three';
 import { ball, group, mat, mesh, roundRect, slab, V3 } from '../kit.ts';
-import { C, clamp, ease, mix, ss } from '../math.ts';
+import { C } from '../color.ts';
+import { clamp, ease, mix, ss } from '../math.ts';
 import type { Place, Site } from './place.ts';
 
 const W = 3.7;

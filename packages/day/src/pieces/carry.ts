@@ -23,6 +23,19 @@ export function onCarry<K extends keyof Carried>(piece: K, el: HTMLElement, fn: 
 	if (had) fn(had);
 }
 
+/** What was pressed in a piece, for the place it stands in to answer (the app's own site). It stays on the page too. */
+export interface Told {
+	/** Loop: a thing found its day (0 Monday … 6 Sunday), or left it again. */
+	loop: { day: number; placed: boolean };
+	paceshift: { felt: 'easy' | 'planned' | 'hard' };
+	twohearts: { answered: true };
+	mirror: { style: 'crop' | 'bob' | 'long' | 'knot' };
+}
+
+export function tell<K extends keyof Told>(piece: K, el: HTMLElement, detail: Told[K]): void {
+	el.dispatchEvent(new CustomEvent(`piece:${piece}`, { detail, bubbles: true }));
+}
+
 /**
  * Runs `fn` when the piece is really in front of the visitor: mostly on screen, and not still growing
  * out of the scene (the hour page marks its view data-at="app" once it has). Once.

@@ -8,8 +8,10 @@ import type { CreatureId } from '../creatures/index.ts';
 import type { Light } from '../light.ts';
 import { ARC, grass, spot, STEP, type Blade, type Shared } from '../ground.ts';
 import { turns } from '../turns.ts';
-import { C, seeded } from '../math.ts';
+import { C } from '../color.ts';
+import { seeded } from '../math.ts';
 import { V3 } from '../kit.ts';
+import type { Hair } from './hair.ts';
 
 /** What the visitor's act has done so far. Each place reads the ones that are its own. */
 export interface Act {
@@ -18,18 +20,25 @@ export interface Act {
 	total?: number;
 	/** Attention: 1 a crowded morning … 0 quiet. */
 	noise?: number;
-	/** Health: how far up the path, and how fast the legs go. */
+	/** Time, on Loop's site: the week at Niya's feet, and how far a seed has come down to each day (0 … 1). */
+	week?: readonly number[];
+	/** Health: how far up the path, how fast the legs go (below 0: back down), and whether they've had enough. */
 	run?: number;
 	legs?: number;
+	rest?: boolean;
 	/** Wealth: how full the pond is (0 … 1), how much has come to live there (0 … 5), drops a second. */
 	fill?: number;
 	stage?: number;
 	drip?: number;
 	/** Relationships: visits ahead. */
 	visits?: number;
+	/** On TwoHearts' site: whose window is still dark (0) until they have answered too (1). */
+	answered?: number;
 	/** Self: 0 a blur … 1 still, and the chosen words' lights. */
 	still?: number;
 	words?: number[];
+	/** On Mirror's site: the hair the reflection tries on. */
+	style?: Hair;
 	/** Faith: how bright the lantern is. */
 	light?: number;
 	/** From the act (0) to the app (1). */

@@ -18,13 +18,13 @@ import { speculate, cancelSpeculation } from '@intently/world/speculate';
 import { diveTiming, RETURN_MS } from '@intently/world/timing';
 import { forgetDive, readReturn, rememberDive, type Returning } from '@intently/world/reverse';
 import { CHAPTERS } from '../../data/chapters.ts';
-import { SCENES } from '@intently/day/world/scenes';
+import { SCENES } from '@intently/day/scenes';
 import { hexToRgb, type Rgb } from '@intently/day/lib/color';
 import type { View } from '@intently/planet/planet';
 import { diveAt, returnAt } from './dive.ts';
 import { arrivalColor } from '@intently/world/arrival-color';
 import { INTO_MS, leaveFrame, OUT_MS, snapshot } from './into.ts';
-import { onceSeen } from './when.ts';
+import { onceSeen } from '@intently/planet/when';
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const colorOf = (app: string): Rgb => hexToRgb(arrivalColor(appOf(app)));

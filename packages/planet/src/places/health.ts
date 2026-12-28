@@ -1,7 +1,8 @@
 /** Health: a wide path of steps up a green hill, with lunch waiting at the bottom. Hold the button and Gulp runs it. */
 import * as THREE from 'three';
 import { ball, box, group, mat, mesh, post, roundRect, slab, V3 } from '../kit.ts';
-import { C, ease, mix, ss } from '../math.ts';
+import { C } from '../color.ts';
+import { clamp, ease, mix, ss } from '../math.ts';
 import { trail } from '../ground.ts';
 import type { Place, Site } from './place.ts';
 
@@ -65,6 +66,8 @@ export default async function health(s: Site): Promise<Place> {
 	let u = 0;
 	let legs = 0;
 	let pace = 0;
+	/** 0 on its feet … 1 down in the grass in front of the steps. */
+	let down = 0;
 	const here = { x: 0, z: 0, y: 0, turn: 0, run: 0, pace: 0 };
 	return {
 		who: 'gulp',
@@ -75,18 +78,26 @@ export default async function health(s: Site): Promise<Place> {
 			const to = (act.run ?? 0) * near;
 			u = mix(u, to, ease(6, dt));
 			legs = mix(legs, (act.legs ?? 0) * near, ease(7, dt));
-			pace += dt * 9.4 * legs;
+			pace += dt * 9.4 * Math.abs(legs);
 			// Up the steps by the button; back at the bottom, facing the visitor, when there's no act.
-			const p = trail(0.04 + 0.86 * u);
+			const at = 0.04 + 0.86 * u;
+			const p = trail(at);
 			const on = ss(0, 0.06, u);
-			here.x = p.x * on;
-			here.z = p.z * on;
-			here.y = 0.2 * ss(0.05, 0.12, u);
-			here.turn = mix(0, way(0.04 + 0.86 * u), ss(0.02, 0.2, legs) * 0.8);
-			here.run = legs;
+			down = clamp(down + (act.rest ? dt : -dt) / 0.9);
+			const off = ss(0, 0.55, down);
+			here.x = p.x * on + 0.4 * off;
+			here.z = p.z * on + 1.5 * off;
+			here.y = 0.2 * ss(0.05, 0.12, u) + 0.5 * Math.sin(Math.PI * off);
+			// Up, its back to the visitor; down again, coming towards them.
+			const up = way(at);
+			here.turn = legs < 0 ? (up > 0 ? up - Math.PI : up + Math.PI) * ss(0.02, 0.2, -legs) * 0.8 : up * ss(0.02, 0.2, legs) * 0.8;
+			here.run = Math.abs(legs);
 			here.pace = pace;
 			source.position.copy(s.at(here.x, here.z, here.y + 2.2));
 		},
 		stand: () => here,
+		mind(c) {
+			c.rest = ss(0.5, 1, down);
+		},
 	};
 }

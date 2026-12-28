@@ -1,4 +1,4 @@
-import { calm, onCarry, onSeen } from './carry.ts';
+import { calm, onCarry, onSeen, tell } from './carry.ts';
 
 /** Hair in a 200-unit portrait: what falls behind the head, then what frames the face. */
 export const STYLES = [
@@ -36,6 +36,7 @@ export function mountMirror(el: HTMLElement): void {
 			const s = STYLES.find((x) => x.id === b.dataset.style)!;
 			for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
 			for (const h of el.querySelectorAll<SVGPathElement>('[data-hair]')) h.setAttribute('opacity', h.dataset.hair === s.id ? '1' : '0');
+			tell('mirror', el, { style: s.id });
 			q('[data-name]').textContent = s.name;
 			q('[data-keep]').textContent = s.keep;
 			say.textContent = word ? `Still someone who is ${word}.` : still;

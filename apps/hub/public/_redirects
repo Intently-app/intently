@@ -2,6 +2,24 @@
 # The old single-site liveintently.app was the site of the Android and Chrome apps; its pages now live on
 # respite.liveintently.app and the apex is the Intently studio hub.
 
+/world/prologue-wide.svg  /og/prologue.jpg  301
+/world/prologue-tall.svg  /og/prologue.jpg  301
+/world/time-wide.svg  /og/time.jpg  301
+/world/time-tall.svg  /og/time.jpg  301
+/world/attention-wide.svg  /og/attention.jpg  301
+/world/attention-tall.svg  /og/attention.jpg  301
+/world/health-wide.svg  /og/health.jpg  301
+/world/health-tall.svg  /og/health.jpg  301
+/world/wealth-wide.svg  /og/wealth.jpg  301
+/world/wealth-tall.svg  /og/wealth.jpg  301
+/world/relationships-wide.svg  /og/relationships.jpg  301
+/world/relationships-tall.svg  /og/relationships.jpg  301
+/world/self-wide.svg  /og/self.jpg  301
+/world/self-tall.svg  /og/self.jpg  301
+/world/faith-wide.svg  /og/faith.jpg  301
+/world/faith-tall.svg  /og/faith.jpg  301
+/world/finale-wide.svg  /og/finale.jpg  301
+/world/finale-tall.svg  /og/finale.jpg  301
 /privacy  https://respite.liveintently.app/privacy/android/  301
 /privacy/  https://respite.liveintently.app/privacy/android/  301
 /terms  https://respite.liveintently.app/terms/android/  301

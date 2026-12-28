@@ -35,7 +35,7 @@ test('the app family is the day in order: seven skies, each app under its own', 
 			await expect(app.locator('.status')).toHaveText(a.status === 'live' ? a.platforms.join(', ') : /soon|workshop/);
 		}
 		// Its strip of land is decoration.
-		await expect(hour.locator('.land svg')).toHaveAttribute('aria-hidden', 'true');
+		await expect(hour.locator('.place')).toHaveAttribute('aria-hidden', 'true');
 	}
 	// Dawn is at the top and the night at the bottom.
 	const tops = await hours.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));

@@ -4,8 +4,10 @@
  */
 import * as THREE from 'three';
 import { ball, box, group, halo, mat, mesh, V3 } from '../kit.ts';
-import { C, clamp, ease, mix, ss } from '../math.ts';
+import { C } from '../color.ts';
+import { clamp, ease, mix, ss } from '../math.ts';
 import { make, type Creature } from '../creatures/index.ts';
+import type { Hair, Wig } from './hair.ts';
 import type { Place, Site } from './place.ts';
 
 const W = 3.1;
@@ -103,6 +105,15 @@ export default async function self(s: Site): Promise<Place> {
 		bloom = c;
 	});
 
+	// On Mirror's own site it tries on hair, and the glass shows its face from nearer.
+	let wig: Wig | undefined;
+	let style: Hair | undefined;
+	const wear = async () => {
+		const [{ hair }] = await Promise.all([import('./hair.ts'), ready]);
+		wig = hair(style!);
+		bloom!.head.add(wig.mesh);
+	};
+
 	// The words someone chooses for who they see: lights that rise between Kuri and the glass.
 	const lights = Array.from({ length: WORDS }, () => {
 		const o = group(halo('#d9ccff', 0.95, 0.9), new THREE.Mesh(ball(0.075, 12), new THREE.MeshBasicMaterial({ color: C('#efe8ff').multiplyScalar(1.9) })));
@@ -128,7 +139,11 @@ export default async function self(s: Site): Promise<Place> {
 		tick({ t, dt, light, act, near }) {
 			still = mix(still, 1 - (1 - (act.still ?? 1)) * near, ease(5, dt));
 			U.uStill.value = ss(0, 1, still);
-			U.uOn.value = bloom ? mix(U.uOn.value, 1, ease(4, dt)) : 0;
+			if (act.style && !style) {
+				style = act.style;
+				void wear().catch((e: unknown) => console.warn('[planet] no hair today:', e));
+			}
+			U.uOn.value = bloom && (!act.style || wig) ? mix(U.uOn.value, 1, ease(4, dt)) : 0;
 			U.uSky.value.copy(light.horizon);
 			U.uTop.value.copy(light.upper);
 			(shine.material as THREE.SpriteMaterial).opacity = 0.1 + 0.1 * still;
@@ -144,11 +159,16 @@ export default async function self(s: Site): Promise<Place> {
 			});
 		},
 		compile: (gl) => ready.then(() => gl.compileAsync(other, eye)),
-		before(gl, { t, dt, light, near }) {
+		before(gl, { t, dt, light, act, near }) {
 			// The glass is a second picture: every other frame is plenty from the path.
 			if (!bloom || (tick++ % 2 && near < 0.5)) return;
 			bloom.grown = 1;
-			bloom.fx.bloom = 1;
+			if (!act.style) bloom.fx.bloom = 1;
+			else if (act.style !== style) {
+				style = act.style;
+				bloom.play('proud');
+			}
+			wig?.wear(style!, dt);
 			bloom.wakeUp = Math.max(bloom.wakeUp, 1);
 			other.background = light.horizon.clone().lerp(light.upper, 0.35);
 			sun.color.copy(light.key);
@@ -158,8 +178,13 @@ export default async function self(s: Site): Promise<Place> {
 			sky.groundColor.copy(light.below);
 			sky.intensity = light.fill * 1.5;
 			other.environmentIntensity = light.env * 1.1;
-			eye.position.set(0.25 * Math.sin(t * 0.3), 2.5, 13.8);
-			eye.lookAt(0, 2.45, 0);
+			if (act.style) {
+				eye.position.set(0.3 + 0.2 * Math.sin(t * 0.3), 2.95, 9.4);
+				eye.lookAt(0.28, 2.75, 0);
+			} else {
+				eye.position.set(0.25 * Math.sin(t * 0.3), 2.5, 13.8);
+				eye.lookAt(0, 2.45, 0);
+			}
 			eye.updateMatrixWorld();
 			const kc = light.key.clone().multiplyScalar(light.strength * 0.4);
 			if (bloom.U.uSunC) bloom.U.uSunC.value.copy(kc);

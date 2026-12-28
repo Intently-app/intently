@@ -91,6 +91,8 @@ html[data-sky] body {
 	position: absolute !important;
 	width: 1px;
 	height: 1px;
+	/* Takes no room, at the end of a page either. */
+	margin: -1px;
 	overflow: hidden;
 	clip: rect(0 0 0 0);
 	white-space: nowrap;

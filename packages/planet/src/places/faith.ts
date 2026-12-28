@@ -4,7 +4,8 @@
  */
 import * as THREE from 'three';
 import { ball, glow, group, halo, mat, mesh, softDot, turned, V3 } from '../kit.ts';
-import { C, clamp, ease, mix } from '../math.ts';
+import { C } from '../color.ts';
+import { clamp, ease, mix } from '../math.ts';
 import { lakeAt } from '../ground.ts';
 import type { Place, Site } from './place.ts';
 

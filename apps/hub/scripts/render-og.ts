@@ -7,7 +7,7 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { SCENES } from '@intently/day/world/scenes';
+import { SCENES } from '@intently/day/scenes';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;

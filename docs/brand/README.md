@@ -31,9 +31,5 @@ and in each hour it becomes that hour's creature: another body with the same fro
 `brand/intently-logo.svg` by `packages/planet/scripts/sculpt.py`. At rest and from the front, every creature is
 the logo; in motion it is free. Its colours are the brand's two blues, lit by the hour.
 
-How it is built, and how to change a place, is in `docs/world-dive.md`.
-
-The earlier drawn landscapes are still made from code (`/world/<scene>-<wide|tall>.svg`, built by
-`packages/day/src/world/render-svg.ts`), and the app sites that open in their hour use them, still and live
-(`packages/day/src/live/`). Everything that stands on that land rests on the lowest ground under its base,
-which is tested.
+The four apps that open in their hour (Loop, PaceShift, TwoHearts, Mirror) stand in the same places, with the
+same creatures. How it is built, and how to change a place, is in `docs/world-dive.md`.

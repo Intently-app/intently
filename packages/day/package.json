@@ -3,11 +3,10 @@
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
-	"description": "The Intently day: its light, its land, the live world that draws them, and a working piece of each app",
+	"description": "The Intently day: its hours, their light, and a working piece of each app",
 	"exports": {
 		"./*.astro": "./src/*.astro",
 		"./*.css": "./src/*.css",
-		"./*.svg": "./src/*.svg",
 		"./*": "./src/*.ts"
 	},
 	"scripts": {

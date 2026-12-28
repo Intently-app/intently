@@ -3,7 +3,7 @@
  * whole day, and keeps working when the visitor scrolls back up. Runs on every device project.
  */
 import { test, expect } from '@playwright/test';
-import { SCENES } from '@intently/day/world/scenes';
+import { SCENES } from '@intently/day/scenes';
 import { SKY } from '@intently/day/sky';
 import { CHAPTERS } from '../../src/data/chapters.ts';
 import { collectErrors, gesture, isChromium, isMobile, keepLive, noAnalytics, scrollToScene, waitForWorld, wordsOpacity, world } from './helpers.ts';
@@ -31,6 +31,16 @@ test('the planet takes over from the picture, or the pictures stay', async ({ pa
 		await expect(page.locator('[data-scene="prologue"] .land img')).toBeVisible();
 	}
 	expect(errors).toEqual([]);
+});
+
+test('the footer is the end of the page: nothing of the place shows below it', async ({ page }) => {
+	for (const path of ['/', '/time/']) {
+		await page.goto(path);
+		await waitForWorld(page);
+		// The dive adds its line for screen readers to the end of the page.
+		await expect(page.locator('body > .visually-hidden')).toHaveCount(1);
+		expect(await page.evaluate(() => document.documentElement.scrollHeight - Math.round(document.querySelector('.site-footer')!.getBoundingClientRect().bottom + scrollY)), path).toBeLessThanOrEqual(0);
+	}
 });
 
 // Headless browsers draw the world in software (no GPU), so a full journey is slow: allow it time.

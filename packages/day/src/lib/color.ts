@@ -48,12 +48,6 @@ export function mix(a: string, b: string, t: number): string {
 	return rgbToHex(labToRgb(A.map((v, i) => v + (B[i] - v) * t) as Lab));
 }
 
-/** The same hue, darker and a little calmer: bright skies seen by someone in dark mode. */
-export function dim(hex: string, lightness = 0.9, chroma = 0.9): string {
-	const [L, a, b] = rgbToLab(hexToRgb(hex));
-	return rgbToHex(labToRgb([L * lightness, a * chroma, b * chroma]));
-}
-
 /** WCAG 2 contrast ratio. */
 export function contrast(a: string, b: string): number {
 	const lum = (hex: string) => {

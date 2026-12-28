@@ -12,6 +12,7 @@
  */
 import { app as appOf } from '@intently/registry';
 import type { Hero } from '@intently/planet/hero';
+import { onceSeen } from '@intently/planet/when';
 import { hexToRgb } from '@intently/day/lib/color';
 import { arrivalColor } from '@intently/world/arrival-color';
 import type { Tier } from '@intently/world/handoff';
@@ -20,7 +21,6 @@ import { cancelSpeculation } from '@intently/world/speculate';
 import { RETURN_MS } from '@intently/world/timing';
 import { diveAt, diveLength } from './dive.ts';
 import { loaded, placed } from './scroll.ts';
-import { onceSeen } from './when.ts';
 
 const BLOOM_MS = 320;
 
