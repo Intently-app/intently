@@ -35,17 +35,24 @@ const once = (s: string): string => s.replace(/([a-z])\1+/g, '$1');
 
 /**
  * Bangla writes the Arabic sounds in several ways: ইয়াসীন and ইয়াসিন, বাকারা and বাক্বারাহ, যিলযাল and জিলজাল. One
- * spelling for all: short vowels, i for e and u for o, one s, one j, one n, one t, and no য়, doubled letters, joins or final h.
+ * spelling for all: a vowel for য় with its sign (নাযিয়াত and নাযিআত), short vowels, i for e and u for o, one s, one j,
+ * one n, one t, and no doubled letters, joins or final h. An invisible joiner after the hasanta keeps two letters
+ * apart: the য of আহ্‌যাব is no য-ফলা.
  */
 const bengali = (word: string): string =>
 	word
 		.normalize('NFC')
-		.replace(/\u09af\u09bc/g, '')
+		.replace(/\u09cd\u200c|[\u200c\u200d]/g, '')
+		.replace(/\u09af\u09bc(\u09cd\u09af)?/g, '\u09df')
+		.replace(/\u09dfা/g, 'আ')
+		.replace(/\u09df[িীে]/g, 'ই')
+		.replace(/\u09df[ুূো]/g, 'উ')
+		.replace(/\u09df/g, '')
 		.replace(/[\u09bc\u0981\u0983]/g, '')
 		.replace(/্[বয]/g, '')
 		.replace(/[ীে]/g, 'ি')
 		.replace(/[ূো]/g, 'ু')
-		.replace(/[ঈএ]/g, 'ই')
+		.replace(/[ঈএই]+/g, 'ই')
 		.replace(/[ঊও]/g, 'উ')
 		.replace(/[শষছ]/g, 'স')
 		.replace(/[যঝ]/g, 'জ')
@@ -72,7 +79,7 @@ export const fold = (s: string): string =>
 			.replace(/[-\s]+/g, ' ')
 			.trim()
 			.replace(/^\s*স[ূু]রা(\s+|$)/, '')
-			.replace(/[\u0980-\u09ff]+/g, bengali)
+			.replace(/[\u0980-\u09ff\u200c\u200d]+/g, bengali)
 			.replace(/^(sura[ht]?|سوره)( +|$)/, '')
 			.replace(/ee/g, 'i')
 			.replace(/oo/g, 'u')
@@ -96,7 +103,7 @@ const ALSO: Record<number, string[]> = {
 };
 
 /** What is no surah's name but folds into one: a letter held down (zzz), and Allah, which would open Al-A'la. */
-const NO_NAME = /^(([a-z])\2{2,}|allah|আল্লাহ)$/i;
+const NO_NAME = /^(([a-z])\2{2,}|allah|(স[ূু]রা\s+)?আল্লা(হ্?\u200c?)?)$/i;
 
 export function entry(s: Omit<Entry, 'names' | 'key' | 'plain'>, spellings: string[]): Entry {
 	const names = [...spellings, s.name, s.arabic, ...(ALSO[s.n] ?? [])].map(fold);

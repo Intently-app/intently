@@ -65,7 +65,7 @@ test('a name or a meaning finds its surah at every letter while it is typed', ()
 
 test('the word surah alone asks for nothing yet, and nonsense finds nothing', () => {
 	for (const q of ['', '  ', 'surah', 'Surah ', 'سورة']) assert.equal(fold(q), '');
-	for (const q of ['xyz', 'zzz', 'Allah', 'allah ', 'আল্লাহ']) assert.deepEqual(find(entries, q), [], q);
+	for (const q of ['xyz', 'zzz', 'Allah', 'allah ', 'আল্লাহ', 'আল্লাহ্', 'আল্লাহ্\u200c', 'আল্লা', 'সূরা আল্লাহ']) assert.deepEqual(find(entries, q), [], q);
 });
 
 test('every surah comes first for its Bangla names, however they are written', () => {
@@ -80,6 +80,83 @@ test('every surah comes first for its Bangla names, however they are written', (
 		}
 	});
 	assert.deepEqual(wrong, []);
+});
+
+test('other Bangla spellings people use open the right surah, alone and after the word surah', () => {
+	// The app's list, in its SurahSearchTest. {j} keeps two letters apart: a hasanta and an invisible joiner.
+	const spellings = `
+		5|মাইদাহ
+		9|তাওবাহ/তাওবা/তাওবাহ{j}
+		12|ইউসূফ
+		13|রা'দ
+		14|ইব্রাহিম
+		15|হিজর
+		17|বনি ইসরাইল/বনী ইসরাইল
+		18|ক্বাহাফ
+		19|মারিয়ম/মরিয়াম
+		20|ত্বহা/ত্বোয়াহা
+		21|আম্বিয়া
+		22|হজ/হজ্ব/হাজ্জ/হাজ
+		23|মুমিনূন/মু'মিনুন
+		25|ফোরকান
+		26|শুয়ারা/শুআরা/শোয়ারা
+		27|নমল/নামল
+		30|রূম
+		31|লোকমান
+		32|সিজদাহ/সিজদা/সেজদা/সেজদাহ/সাজদাহ
+		33|আহজাব/আহ{j}যাব
+		37|ছাফফাত/সফফাত
+		38|ছদ/ছোয়াদ
+		41|হামীম সিজদা/হা মীম সাজদাহ/হা-মীম সেজদাহ{j}
+		44|দোখান
+		45|জাসিয়াহ
+		46|আহ{j}কাফ
+		47|মুহাম্মদ/মোহাম্মদ
+		48|ফাত{j}হ
+		53|নজম
+		54|ক্বামার/কমর
+		55|রহমান
+		56|ওয়াকিআ
+		59|হাশর
+		62|জুমা/জুম্মা/জুমুআহ
+		68|ক্বলম/কালাম
+		69|হাক্কাহ
+		70|মাআরিজ/মায়ারিজ
+		71|নুহ
+		72|জ্বিন/জীন
+		74|মুদ্দাছির/মুদ্দাসির
+		75|কিয়ামাহ/কিয়ামত/কেয়ামাহ
+		79|নাযিয়াত/নাজিয়াত
+		81|তাকভীর/তাকবির
+		83|মুতাফফিফিন
+		85|বুরূজ
+		86|ত্বারিক
+		87|আ'লা/আলা
+		88|গাশিয়াহ
+		89|ফাজর/ফজর
+		90|বালাদ
+		92|লায়ল/লাইল
+		94|ইনশিরাহ/আলাম নাশরাহ
+		95|ত্বীন
+		96|আলাক্ব
+		98|বাইয়্যিনাহ/বায়্যিনাহ
+		100|আদিয়াত
+		101|ক্বারিয়াহ
+		103|আসর
+		104|হুমাজাহ
+		105|ফিল
+		106|কোরাইশ
+		107|মাঊন
+		109|কাফিরূন/কাফেরুন
+		110|নসর/নাসর
+		113|ফালাক্ব
+		114|নাছ`;
+	for (const line of spellings.trim().split('\n')) {
+		const [number, words] = line.trim().split('|');
+		for (const word of words.replaceAll('{j}', '\u09cd\u200c').split('/')) {
+			for (const q of [word, `সূরা ${word}`]) assert.equal(first(q), Number(number), q);
+		}
+	}
 });
 
 test('common Bangla spellings open the right surah', () => {
