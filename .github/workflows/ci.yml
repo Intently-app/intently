@@ -124,30 +124,42 @@ jobs:
       - name: Production deploy notice
         if: steps.gate.outputs.go == 'true'
         run: echo "::notice::Merging this PR will deploy to production - a push to main runs deploy.yml for the sites it changed."
+      # Done means merged and verified (Intently-app/tracker#283): refuses when an issue this closes has no verifier PASS
+      # for this exact head, has open sub-issues, or has no "Done when".
+      - name: Refuse a close without the verifier's PASS
+        id: verify
+        if: steps.gate.outputs.go == 'true'
+        uses: Intently-app/.github/verify-gate@main
+        with:
+          pr: ${{ github.event.pull_request.number }}
+          token: ${{ secrets.RESPITE_PIPELINE_TOKEN || github.token }}
       - name: Merge
         if: steps.gate.outputs.go == 'true'
         env:
+          HEAD: ${{ steps.verify.outputs.head }}
           PIPELINE_TOKEN: ${{ secrets.RESPITE_PIPELINE_TOKEN }}
         run: |
           if [ "$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json state --jq .state)" = "MERGED" ]; then echo "already merged"; exit 0; fi
           # A merge made with the workflow's own token does not start other workflows on main, so
           # try the pipeline token first: that is what lets deploy.yml and respite-change.yml run.
-          if [ -n "$PIPELINE_TOKEN" ] && GH_TOKEN="$PIPELINE_TOKEN" gh pr merge "$PR" -R "$GITHUB_REPOSITORY" --squash --delete-branch; then
+          if [ -n "$PIPELINE_TOKEN" ] && GH_TOKEN="$PIPELINE_TOKEN" gh pr merge "$PR" -R "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD"; then
             exit 0
           fi
-          gh pr merge "$PR" -R "$GITHUB_REPOSITORY" --squash --delete-branch
+          gh pr merge "$PR" -R "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD"
           echo "::warning::Merged with the workflow token, so the Deploy workflow will NOT run for this merge. Start it by hand: Actions > Deploy > Run workflow."
       - name: Close the tracker issues the PR names
         if: steps.gate.outputs.go == 'true'
         env:
+          ISSUES: ${{ steps.verify.outputs.issues }}  # what the check above lets this merge close, as owner/repo#n
           GH_TOKEN: ${{ secrets.RESPITE_PIPELINE_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then echo "::warning::RESPITE_PIPELINE_TOKEN not set; tracker issues were not closed"; exit 0; fi
-          PRJSON=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json body,url,mergeCommit,state)
+          PRJSON=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json url,mergeCommit,state)
           [ "$(echo "$PRJSON" | jq -r .state)" = "MERGED" ] || { echo "not merged; nothing to close"; exit 0; }
           URL=$(echo "$PRJSON" | jq -r .url); SHA=$(echo "$PRJSON" | jq -r '.mergeCommit.oid[0:7]')
-          for N in $(echo "$PRJSON" | jq -r .body | grep -oiE '\b(close[sd]?|fix(e[sd])?|resolve[sd]?)[[:space:]]+Intently-app/tracker#[0-9]+' | grep -oE '[0-9]+$' | sort -u); do
-            if [ "$(gh issue view "$N" -R Intently-app/tracker --json state --jq .state)" = "OPEN" ]; then
-              gh issue close "$N" -R Intently-app/tracker --comment "Closed by the merge of $URL (commit $SHA on main of $GITHUB_REPOSITORY). The checks passed before the merge."
+          for REF in $ISSUES; do
+            R=${REF%#*}; N=${REF#*#}
+            if [ "$(gh issue view "$N" -R "$R" --json state --jq .state)" = "OPEN" ]; then
+              gh issue close "$N" -R "$R" --comment "Closed by the merge of $URL (commit $SHA on main of $GITHUB_REPOSITORY). The checks passed before the merge."
             fi
           done
