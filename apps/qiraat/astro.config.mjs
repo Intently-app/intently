@@ -6,5 +6,6 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
 	site: "https://qiraat.liveintently.app",
 	trailingSlash: "always",
-	integrations: [sitemap({ lastmod: new Date(), filter: (page) => !page.endsWith("/get/") })],
+	// The pages' dates come after the build: tools/date-pages.ts.
+	integrations: [sitemap({ filter: (page) => !page.endsWith("/get/") })],
 });
