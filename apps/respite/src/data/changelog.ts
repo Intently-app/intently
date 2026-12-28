@@ -19,6 +19,96 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
 	{
+		date: '2026-12-14',
+		title: 'Journey: a living valley',
+		summary:
+			'Journey opens on a valley that fills most of the screen. Each kept day lays a stepping stone along a footpath, over a creek and its wooden footbridge, and the path glows up to the next landmark you can build. Mist rolls in when an app nears its limit and lifts when you ease off. Levels now have names, from Wanderer to Valley Elder.',
+		platforms: ['iPhone', 'Android', 'Chrome'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
+		title: 'Plus syncs up to 5 devices',
+		summary:
+			'Respite Plus now syncs up to 5 devices at once; the free plan still syncs one. If you try to add a sixth, the app says so and lets you remove a device to make room. Accounts that already have more than 5 devices keep them.',
+		platforms: ['iPhone', 'Android', 'Chrome'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
+		title: 'Every screen, redesigned',
+		summary:
+			'Every screen in the iPhone and Android apps now follows the new Respite design, in light and dark: Home, Journey, Insights, You, the limit sheet, the paywall, the lock screen, the shop and settings. What the app does and what it costs are unchanged.',
+		platforms: ['iPhone', 'Android'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
+		title: 'A floating tab bar',
+		summary:
+			'The tab bar is now a floating glass capsule with a bubble that slides under the tab you are on. It is icons only, and every tab still has its name for screen readers.',
+		platforms: ['iPhone', 'Android'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
+		title: 'Four limit choices, and pause timing per app',
+		summary:
+			'Each app limit now offers four clear choices: Pause every open, Pause at my limit, Lock at my limit and Just remind me. With Pause every open, you also choose when it pauses for that app: every open, smart timing or a time budget. In the browser, each site gets the same choices and timing. The global "When to pause" setting is gone from settings and now only sets the default for new apps.',
+		platforms: ['iPhone', 'Android', 'Chrome'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
+		title: 'Insights: week free, month with Plus',
+		summary:
+			'Day and week insights are free on iPhone, Android and Chrome. Month insights are part of Respite Plus.',
+		platforms: ['iPhone', 'Android', 'Chrome'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
+		title: 'A look at Plus, only when it helps',
+		summary:
+			'On the free plan, Respite can now show you what Plus adds: your month calendar blurred behind "You kept X of Y days", a card on Home when the same app\'s time added up on another device such as your laptop, and a one-time receipt on day 14 that you can share as an image. At most one a week, never during a pause, and dismissing one hides it for 30 days.',
+		platforms: ['iPhone', 'Android'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
+		title: 'A Reels and Shorts card on Home',
+		summary:
+			'When a Reels or Shorts app is installed, Home shows a card with today\'s minutes in those apps and a Limit button that opens the Reels and Shorts page.',
+		platforms: ['Android'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
+		title: 'Calmer pauses, with motion',
+		summary:
+			'The pause and the lock screen now show a short animation above one line of text, such as a breathing circle on the launch pause. On Android and Chrome, the Reels block and the time budget get one too. It follows light and dark, and with Reduce Motion on you see a still frame instead. On iPhone the shield shows a still frame.',
+		platforms: ['iPhone', 'Android', 'Chrome'],
+		link: '/download/',
+		draft: true,
+	},
+	{
+		date: '2026-12-14',
+		title: 'Limits on your other devices, by name',
+		summary:
+			'Limits and pauses in the browser now lists the apps limited on your other devices by name, read-only, with a note that limits count across devices.',
+		platforms: ['Chrome'],
+		link: '/download/',
+		draft: true,
+	},
+	{
 		date: '2026-11-19',
 		title: 'Tell Respite who it is for',
 		summary:
