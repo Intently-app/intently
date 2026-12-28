@@ -357,4 +357,11 @@ const appColors = Object.fromEntries(APPS.map((a) => [a.id, arrivalColor(a)]));
 		.cols { grid-template-columns: 1fr 1fr; }
 		.cols > div:first-child { grid-column: 1 / -1; }
 	}
+
+	/* 320 px: at full size the name and the links touch, and the last link runs into the margin. */
+	@media (max-width: 359px) {
+		.brand { gap: 8px; font-size: 1.05rem; }
+		nav { gap: 12px; }
+		nav a { font-size: 0.95rem; }
+	}
 </style>
