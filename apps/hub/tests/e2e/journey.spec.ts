@@ -172,6 +172,10 @@ async function read(page: Page, heading: string): Promise<void> {
 test.describe('loaded again, by a reload or by Back', () => {
 	test.beforeEach(({}, info) => test.skip(!isChromium(info), 'the live scene needs WebGL2'));
 
+	// Chrome notes the scroll in the history up to a second later. Leave a busy page sooner and come straight
+	// back, and it starts at the top, whatever the page does. The stage has eased to the scroll by then, too.
+	const SAVED = 1500;
+
 	for (const [size, viewport, pinned] of [
 		['a phone on its side', { width: 740, height: 360 }, false],
 		['a window with room for the stage', { width: 1024, height: 800 }, true],
@@ -190,7 +194,7 @@ test.describe('loaded again, by a reload or by Back', () => {
 				await page.waitForLoadState();
 				await stage();
 				await read(page, heading);
-				await page.waitForTimeout(700); // The stage eases to where the scroll is.
+				await page.waitForTimeout(SAVED);
 				const was = await top();
 
 				await page.reload();
@@ -204,6 +208,24 @@ test.describe('loaded again, by a reload or by Back', () => {
 			});
 		}
 	}
+
+	test('a visitor who saves data finds the way into the app where they left it', async ({ page }) => {
+		await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.route('https://paceshift.liveintently.app/**', (r) => r.fulfill({ contentType: 'text/html', body: '<title>The app</title>' }));
+		await page.goto('/health/');
+		const door = page.locator('.doors a[href^="https://paceshift"]');
+		const top = () => door.evaluate((el) => el.getBoundingClientRect().top);
+		await page.waitForLoadState();
+		await door.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+		await page.waitForTimeout(SAVED);
+		const was = await top();
+		await door.click();
+		await page.waitForURL('https://paceshift.liveintently.app/**');
+		await page.goBack();
+		await expect(page.locator('html')).toHaveClass(/stage-off/);
+		await expect.poll(async () => Math.abs((await top()) - was)).toBeLessThan(60);
+	});
 });
 
 test.describe('stepping inside from the home page', () => {

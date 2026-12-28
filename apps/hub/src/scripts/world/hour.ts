@@ -74,12 +74,13 @@ export function openHour(id: ChapterId, mount: (tools: HourTools) => Feel): void
 		if (!was && ok) clear();
 	};
 	/**
-	 * The page's entry in the history notes a window that was too small, as `flow`. A reload, or a Back that
-	 * loads the page again, then starts in the layout the scroll belongs to (Chapter.astro), and stays in it.
+	 * The page's entry in the history notes a window that was too small, or a device the scene isn't for, as
+	 * `flow`. A reload, or a Back that loads the page again, then starts in the layout the scroll belongs to
+	 * (Chapter.astro), and stays in it. A scene that failed is not noted: it may well work the next time.
 	 */
 	let noting = false;
 	const note = () => {
-		if (!noting || !canRun() || root.classList.contains('stage-off')) return;
+		if (!noting || (canRun() && root.classList.contains('stage-off'))) return;
 		const { flow, ...rest } = history.state ?? {};
 		const now = root.classList.contains('staged') ? undefined : room();
 		if (now !== flow) history.replaceState(now ? { ...rest, flow: now } : rest, '');
