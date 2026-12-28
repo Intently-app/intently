@@ -53,6 +53,25 @@ test('header and footer links lead somewhere real', async ({ page, request }) =>
 	}
 });
 
+test('the header fits a phone 320 px wide', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 568 });
+	for (const path of ['/', '/time/', '/about/']) {
+		await page.goto(path);
+		await page.evaluate(() => document.fonts.ready);
+		const { edge, boxes } = await page.locator('header .bar').evaluate((bar) => ({
+			edge: bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight),
+			boxes: [...bar.querySelectorAll('a')].map((a) => {
+				const { left, right, width, height } = a.getBoundingClientRect();
+				return { name: a.textContent!.trim(), left, right, width, height };
+			}),
+		}));
+		expect(boxes.map((b) => b.name), path).toEqual(['Intently', 'Apps', 'About', 'Contact']);
+		expect(boxes[1].left - boxes[0].right, `${path}: space between the name and the first link`).toBeGreaterThanOrEqual(16);
+		expect(boxes[3].right, `${path}: the last link stays out of the margin`).toBeLessThanOrEqual(edge + 0.5);
+		for (const b of boxes) expect(Math.min(b.width, b.height), `${path}: ${b.name} is large enough to tap`).toBeGreaterThanOrEqual(24);
+	}
+});
+
 test('every page has a share image and card that exist', async ({ page, request }) => {
 	for (const path of PAGES) {
 		await page.goto(path);
