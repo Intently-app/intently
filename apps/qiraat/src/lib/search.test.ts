@@ -65,7 +65,7 @@ test('a name or a meaning finds its surah at every letter while it is typed', ()
 
 test('the word surah alone asks for nothing yet, and nonsense finds nothing', () => {
 	for (const q of ['', '  ', 'surah', 'Surah ', 'سورة']) assert.equal(fold(q), '');
-	for (const q of ['xyz', 'zzz', 'Allah', 'allah ']) assert.deepEqual(find(entries, q), [], q);
+	for (const q of ['xyz', 'zzz', 'Allah', 'allah ', 'আল্লাহ']) assert.deepEqual(find(entries, q), [], q);
 });
 
 test('every surah comes first for its Bangla names, however they are written', () => {

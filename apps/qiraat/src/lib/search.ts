@@ -96,7 +96,7 @@ const ALSO: Record<number, string[]> = {
 };
 
 /** What is no surah's name but folds into one: a letter held down (zzz), and Allah, which would open Al-A'la. */
-const NO_NAME = /^(([a-z])\2{2,}|allah)$/i;
+const NO_NAME = /^(([a-z])\2{2,}|allah|আল্লাহ)$/i;
 
 export function entry(s: Omit<Entry, 'names' | 'key' | 'plain'>, spellings: string[]): Entry {
 	const names = [...spellings, s.name, s.arabic, ...(ALSO[s.n] ?? [])].map(fold);
