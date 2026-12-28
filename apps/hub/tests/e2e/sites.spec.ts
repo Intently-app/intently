@@ -231,7 +231,8 @@ for (const id of IN_THE_HOUR) {
 
 	// The picture grows with the window, the words don't: wide windows are sizes of their own.
 	for (const [sizes, windows] of Object.entries({
-		'laptops and wide screens': [[1440, 900], [1536, 703], [1920, 945], [2560, 1080], [3440, 1440], [3840, 1600]],
+		'laptops': [[1440, 900], [1536, 703], [1920, 945]],
+		'wide screens': [[2560, 1080], [3440, 1440], [3840, 1600]],
 		'tablets and phones': [[1024, 768], [820, 1180], [768, 1024], [390, 844], [390, 664], [360, 640]],
 	})) test(`${id}: the words read over the picture behind them (${sizes})`, async ({ page }, info) => {
 		test.skip(info.project.name !== 'desktop-chrome', 'the sizes are set here');
