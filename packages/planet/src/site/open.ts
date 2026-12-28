@@ -27,7 +27,7 @@ export function openSite(main: HTMLElement): void {
 	const app = main.dataset.app as keyof Told;
 	const hour = SCENES.findIndex((s) => s.id === id);
 	/** The same line as in HourLanding.astro: room for the card beside the place. */
-	const beside = matchMedia('(min-width: 1180px) and (min-aspect-ratio: 9/10)');
+	const beside = matchMedia('(min-width: 1280px) and (min-aspect-ratio: 27/20)');
 
 	let hero: Hero | null = null;
 	/** How far the visitor is from the first window (0) to the last one (1). */

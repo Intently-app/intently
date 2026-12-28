@@ -80,8 +80,10 @@ does and the questions stand between them on plain ground.
   dandelion to that day's stone; an easy run takes Gulp a few steps up and a hard one sits it down; the second
   window of the house lights up when both have answered; the reflection wears the hair that was picked.
   Nothing pressed leaves the page.
-- **Three layouts** (the same lines in the CSS, in `Still.astro` and in `open.ts`). From 1180 px wide: words, place
-  and card beside each other. Narrower but still wider than tall: the words, then the card, next to the place.
+- **Three layouts** (the same lines in the CSS, in `Still.astro` and in `open.ts`). From 1280 px wide and 27:20:
+  words, place and card beside each other; from 1920 px on their column grows with the window, as the picture does.
+  Narrower or squarer, but still wider than tall: the words, then the card, next to the place. (The creature hops:
+  with less room it lands behind the words.)
   Tall: the words, the place below them, and the card comes up under it as the page scrolls, the place moving up
   with the page until the card has room (`site` to `card` in `shots.ts`).
 - **The still pictures hold still the same way** (`position: sticky`), so with less motion, without WebGL2 or

@@ -28,7 +28,7 @@ const SHORT = '(min-aspect-ratio: 485/1000) and (max-aspect-ratio: 65/100)';
 const TABLET = '(min-aspect-ratio: 65/100) and (max-aspect-ratio: 9/10)';
 const TALL = '(max-aspect-ratio: 485/1000)';
 // The same line as in site/HourLanding.astro.
-const NARROW = '(max-width: 1179.98px)';
+const NARROW = '(max-width: 1279.98px), (max-aspect-ratio: 27/20)';
 ---
 
 {url('wide', 'webp') && (
@@ -59,7 +59,7 @@ const NARROW = '(max-width: 1179.98px)';
 		object-position: var(--wide);
 	}
 
-	@media (max-width: 1179.98px) {
+	@media (max-width: 1279.98px), (max-aspect-ratio: 27/20) {
 		img { object-position: var(--narrow); }
 	}
 

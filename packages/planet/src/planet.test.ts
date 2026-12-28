@@ -84,6 +84,31 @@ test('every window has its own picture, and the page asks for the same one', asy
 	for (const [w, h] of WINDOWS) assert.equal(['short', 'tablet', 'tall'].find((name) => fits(lines[name], w / h)) ?? 'wide', stillFor(w / h), `${w}x${h}`);
 });
 
+test('beside the card there is room for whoever lives there: it hops next to the words, not behind them', async () => {
+	const read = (file: string) => readFile(new URL(file, import.meta.url), 'utf8');
+	const [still, page, open] = await Promise.all(['./Still.astro', './site/HourLanding.astro', './site/open.ts'].map(read));
+	// One line, drawn in three files.
+	const [, wide, square] = still.match(/^const NARROW = '\(max-width: ([\d.]+)px\), \(max-aspect-ratio: (\d+\/\d+)\)';$/m)!;
+	const narrow = `@media (max-width: ${wide}px), (max-aspect-ratio: ${square}) {`;
+	assert.ok(still.includes(narrow) && page.includes(narrow), narrow);
+	assert.ok(open.includes(`(min-width: ${Math.ceil(+wide)}px) and (min-aspect-ratio: ${square})`), 'open.ts');
+	const [a, b] = square.split('/').map(Number);
+	let beside = 0;
+	for (const [w, h] of [...WINDOWS, [1180, 820], [1180, 1000], [1194, 834], [1280, 720], [1280, 800], [1280, 940], [1280, 1024], [1280, 1300], [1366, 768], [1366, 1010], [1440, 1060], [3840, 1600]]) {
+		if (w < +wide || w / h <= a / b) continue;
+		beside++;
+		// HourLanding.astro: the column (--max), its padding, and 27rem of words.
+		const words = (w - Math.min(w, Math.max(1480, 0.77 * w))) / 2 + Math.min(64, Math.max(20, 0.04 * w)) + 432;
+		for (let hour = 0; hour < 8; hour++) {
+			const s = shot(hour, 'site', w / h);
+			// Its body is about 1.9 wide. (An arm may reach further.)
+			const body = s.sx * w - ((s.x + 0.95) * h) / s.h;
+			assert.ok(body > words, `${w}x${h}: it stands at ${body.toFixed(0)}, the words go to ${words.toFixed(0)}`);
+		}
+	}
+	assert.ok(beside > 8);
+});
+
 test('on a phone the place goes up with the page, exactly as far whatever the phone', () => {
 	// HourLanding.astro lets the still picture stick that far up, from one number.
 	for (let hour = 0; hour < 8; hour++) {

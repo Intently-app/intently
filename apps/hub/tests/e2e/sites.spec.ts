@@ -212,7 +212,7 @@ for (const id of IN_THE_HOUR) {
 		await page.goto(`https://${a.host}/`);
 		const box = (s: string) => page.locator(s).first().evaluate((e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; });
 		const [words, card, vw, vh] = [await box('.hero .words h1'), await box('.piece'), ...(await page.evaluate(() => [innerWidth, innerHeight]))];
-		if (vw >= 1180 && vw / vh > 0.9) {
+		if (vw >= 1280 && vw / vh > 1.35) {
 			// Beside each other, with room between them for the place.
 			expect(card.left - (await box('.hero .lead')).right).toBeGreaterThan(vw * 0.2);
 			expect(words.right).toBeLessThan(vw * 0.45);
@@ -229,17 +229,21 @@ for (const id of IN_THE_HOUR) {
 		if (isMobile(info)) await expectNoHorizontalScroll(page);
 	});
 
-	test(`${id}: the words read over the picture behind them`, async ({ page }, info) => {
+	// The picture grows with the window, the words don't: wide windows are sizes of their own.
+	for (const [sizes, windows] of Object.entries({
+		'laptops and wide screens': [[1440, 900], [1536, 703], [1920, 945], [2560, 1080], [3440, 1440], [3840, 1600]],
+		'tablets and phones': [[1024, 768], [820, 1180], [768, 1024], [390, 844], [390, 664], [360, 640]],
+	})) test(`${id}: the words read over the picture behind them (${sizes})`, async ({ page }, info) => {
 		test.skip(info.project.name !== 'desktop-chrome', 'the sizes are set here');
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await serve(page, id);
-		for (const [width, height] of [[1440, 900], [1536, 703], [1024, 768], [820, 1180], [768, 1024], [390, 844], [390, 664], [360, 640]]) {
+		for (const [width, height] of windows) {
 			await page.setViewportSize({ width, height });
 			await page.goto(`https://${a.host}/`);
 			for (const part of ['[data-hour-hero]', '[data-hour-end]']) {
 				await page.locator(part).evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
 				await expect.poll(() => page.locator(`${part} .still img`).evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
-				for (const w of await contrasts(page, `${part} .words`)) expect(w.ratio, `"${w.text}" at ${width}x${height}`).toBeGreaterThanOrEqual(w.large ? 3 : 4.5);
+				for (const w of await contrasts(page, `${part} .words`)) expect.soft(w.ratio, `"${w.text}" at ${width}x${height}`).toBeGreaterThanOrEqual(w.large ? 3 : 4.5);
 			}
 		}
 	});
