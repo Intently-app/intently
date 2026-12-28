@@ -58,6 +58,19 @@ async function watchArrival(page: Page, hold = 60_000) {
 	}, hold);
 }
 
+/** From the next page load on: the app's colour is whole for five seconds, then for two more with nothing holding it, however busy the machine is. */
+async function longColour(page: Page) {
+	await page.addInitScript(() => {
+		const set = window.setTimeout.bind(window);
+		window.setTimeout = ((f: () => void, ms?: number) => set(f, ms === 1000 ? 5000 : ms === 1600 ? 9000 : ms)) as typeof window.setTimeout;
+		addEventListener('DOMContentLoaded', () => {
+			const style = document.createElement('style');
+			style.textContent = 'html.returning::after { animation-delay: 2s !important; }';
+			document.head.append(style);
+		});
+	});
+}
+
 /** The CSS colour lets go only once the scene is that colour; from there it opens up, and never closes again. */
 async function expectFlownHome(page: Page) {
 	expect(await hourLive(page)).toBe(true);
@@ -261,6 +274,17 @@ test('a scene that stops on the way doesn\'t keep the hour', async ({ page }) =>
 	await expect.poll(() => asked, { timeout: 20_000 }).toBe(2);
 });
 
+test('a scene that stops leaves the page where it was', async ({ page }) => {
+	await atLoop(page, 1);
+	const top = async () => (await door(page).boundingBox())!.y;
+	const was = await top();
+	await page.evaluate(() => document.querySelector<HTMLCanvasElement>('canvas.hero-world')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
+	await expect(html(page)).toHaveClass(/stage-off/);
+	await expect(html(page)).not.toHaveClass(/staged/);
+	await page.waitForTimeout(300);
+	expect(Math.abs((await top()) - was)).toBeLessThan(40);
+});
+
 for (const moves of [false, true]) {
 	test(`the app's link back on a slow line leaves ${moves ? 'someone who has scrolled' : 'a page that can already be read'} alone`, async ({ page }) => {
 		test.setTimeout(180_000);
@@ -316,6 +340,7 @@ test('a press while the colour covers the page goes to nothing under it', async 
 
 test('a press on the colour before the scripts are here goes to nothing under it either', async ({ page }) => {
 	await prepare(page, 1);
+	await longColour(page);
 	await page.route(/\/_astro\/.*\.js/, () => {});
 	await page.goto('/time/#from=loop.time', { waitUntil: 'commit' });
 	const about = page.locator('.site-header a[href="/about/"]').first();
@@ -323,11 +348,60 @@ test('a press on the colour before the scripts are here goes to nothing under it
 	const press = () => page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 	await expect(html(page)).toHaveClass(/flying-home/);
 	await press();
-	await expect(html(page)).not.toHaveClass(/returning/);
+	// Once nothing holds it, the colour is still whole for a moment before it fades.
+	await page.waitForFunction(() => !document.documentElement.classList.contains('flying-home'));
+	await press();
+	await expect(html(page)).not.toHaveClass(/returning/, { timeout: 20_000 });
 	expect(new URL(page.url()).pathname).toBe('/time/');
 	// The colour has gone: the link is a link again.
 	await press();
 	await expect(page).toHaveURL(/\/about\/$/);
+});
+
+test('a press that began on the colour, and ends after it has gone, goes to nothing', async ({ page }) => {
+	await prepare(page, 1);
+	await longColour(page);
+	await page.route(/\/_astro\/.*\.js/, () => {});
+	await page.goto('/time/#from=loop.time', { waitUntil: 'commit' });
+	const about = page.locator('.site-header a[href="/about/"]').first();
+	const box = (await about.boundingBox())!;
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(html(page)).toHaveClass(/flying-home/);
+	await page.mouse.down();
+	await expect(html(page)).not.toHaveClass(/returning/, { timeout: 20_000 });
+	await page.mouse.up();
+	await page.waitForTimeout(500);
+	expect(new URL(page.url()).pathname).toBe('/time/');
+	// The keyboard has nothing to do with that press.
+	await about.focus();
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL(/\/about\/$/);
+});
+
+test('a press that ends the flight home doesn\'t open what was under it', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	let asked = 0;
+	await page.route('https://loop.liveintently.app/**', (r) => (asked++, r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>App</title><h1>App</h1>' })));
+	const box = (await door(page).boundingBox())!;
+	await door(page).click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	expect(asked).toBe(1);
+	await page.addInitScript(() => { (window as unknown as { __intentlyDiveSlowmo: number }).__intentlyDiveSlowmo = 40; });
+	await watchArrival(page);
+	await page.goBack();
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(html(page)).toHaveClass(/leaving/, { timeout: 40_000 });
+	await expect(html(page)).not.toHaveClass(/returning/, { timeout: 40_000 });
+	await page.mouse.down();
+	await expect(html(page)).not.toHaveClass(/leaving/, { timeout: 20_000 });
+	await page.mouse.up();
+	await page.waitForTimeout(1000);
+	expect(asked).toBe(1);
+	await expect(html(page)).not.toHaveClass(/leaving/);
+	// The next press is the door's.
+	await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(html(page)).toHaveClass(/leaving/);
 });
 
 test('Back to the footer shows the link it left by, also when the page is still settling', async ({ page }) => {
@@ -363,5 +437,162 @@ test('Back on a small phone shows the link it left by', async ({ page }) => {
 	expect(await hourLive(page)).toBe(true);
 	await page.waitForTimeout(1500);
 	await expect(door(page)).toBeFocused();
+	await expect(door(page)).toBeInViewport({ ratio: 1 });
+});
+
+// A mouse window and a touch screen are laid out a little differently, and each goes wrong in its own way without the fix.
+for (const [hour, app, width, height, touch] of [['time', 'loop', 320, 658, false], ['time', 'loop', 360, 560, false], ['time', 'loop', 740, 360, false], ['attention', 'respite', 320, 658, true], ['attention', 'respite', 360, 560, true]] as const) {
+	test(`Back to ${hour} on a small screen (${width}x${height}) shows the link at once, also when the letters come late`, async ({ browser }) => {
+		test.setTimeout(180_000);
+		const page = await browser.newPage({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
+		await prepare(page, 1);
+		await page.route(`https://${app}.liveintently.app/**`, (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>App</title><h1>App</h1>' }));
+		const door = page.locator(`.doors a[href="https://${app}.liveintently.app"]`);
+		await page.goto(`/${hour}/`);
+		expect(await hourLive(page)).toBe(true);
+		await door.scrollIntoViewIfNeeded();
+		await door.click({ noWaitAfter: true });
+		await page.waitForURL(`https://${app}.liveintently.app/**`);
+		// Every frame in which the page can be read, and the link isn't on the screen, or isn't where it was a frame ago.
+		await page.addInitScript((app) => {
+			const w = window as unknown as { __read: number; __lost: string[] };
+			w.__read = 0;
+			w.__lost = [];
+			let was = NaN;
+			const look = () => {
+				const a = document.querySelector(`.doors a[href="https://${app}.liveintently.app"]`);
+				if (a && document.readyState !== 'loading' && !document.documentElement.classList.contains('returning')) {
+					const { top, bottom } = a.getBoundingClientRect();
+					w.__read++;
+					// Pinned, the stage shows one half of the hour at a time.
+					if (+getComputedStyle(a.closest('.app-words')!).opacity < 0.5) w.__lost.push(`${document.readyState} unseen`);
+					if (top < 0 || bottom > innerHeight || Math.abs(top - was) > 40) w.__lost.push(`${document.readyState} ${Math.round(was)} > ${Math.round(top)}`);
+					was = top;
+				}
+				requestAnimationFrame(look);
+			};
+			requestAnimationFrame(look);
+		}, app);
+		let come = () => {};
+		const held = new Promise<void>((done) => (come = done));
+		await page.route(/\.woff2/, async (r) => {
+			await held;
+			await r.continue();
+		});
+		await page.goBack({ waitUntil: 'commit' });
+		await expect(html(page)).not.toHaveClass(/returning/, { timeout: 20_000 });
+		await page.waitForTimeout(500);
+		expect(await page.evaluate(() => document.readyState)).toBe('interactive');
+		come();
+		await page.waitForLoadState('load');
+		await expect(door).toBeFocused();
+		await page.waitForTimeout(500);
+		const seen = await page.evaluate(() => {
+			const w = window as unknown as { __read: number; __lost: string[] };
+			return { read: w.__read, lost: w.__lost };
+		});
+		expect(seen.read).toBeGreaterThan(10);
+		expect(seen.lost).toEqual([]);
+		await page.close();
+	});
+}
+
+test('a picture that never comes doesn\'t keep the keyboard from the link', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	await door(page).click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	await page.route(/\.(avif|webp)/, () => {});
+	await page.goBack({ waitUntil: 'commit' });
+	await expect(door(page)).toBeFocused({ timeout: 15_000 });
+	expect(await page.evaluate(() => document.readyState)).toBe('interactive');
+	await expect(door(page)).toBeInViewport({ ratio: 1 });
+});
+
+test('a page that finishes loading after the keyboard is back stays where it is', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	const link = page.locator('footer a[href^="https://loop"]');
+	await page.mouse.move(400, 300);
+	await page.mouse.wheel(0, 20_000);
+	await expect(link).toBeInViewport();
+	await link.click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	let come = () => {};
+	const held = new Promise<void>((done) => (come = done));
+	await page.route(/\.(avif|webp)/, async (r) => {
+		await held;
+		await r.continue();
+	});
+	await page.goBack({ waitUntil: 'commit' });
+	await expect(link).toBeFocused({ timeout: 15_000 });
+	expect(await page.evaluate(() => document.readyState)).toBe('interactive');
+	await page.evaluate(() => {
+		const w = window as unknown as { __tops: number[] };
+		w.__tops = [];
+		const look = () => {
+			w.__tops.push(Math.round(document.querySelector('footer a[href^="https://loop"]')!.getBoundingClientRect().top));
+			requestAnimationFrame(look);
+		};
+		requestAnimationFrame(look);
+	});
+	await page.waitForTimeout(200);
+	come();
+	await page.waitForLoadState('load');
+	await page.waitForTimeout(700);
+	const tops = await page.evaluate(() => (window as unknown as { __tops: number[] }).__tops);
+	expect(tops.length).toBeGreaterThan(10);
+	expect([...new Set(tops.map((t) => Math.abs(t - tops[0]) > 40))], tops.join(' ')).toEqual([false]);
+	expect(await page.evaluate(() => history.scrollRestoration)).toBe('auto');
+});
+
+test('a link to another place on the page, before it has loaded, leaves the scroll to the browser', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	await door(page).click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	await page.route(/\.(avif|webp)/, () => {});
+	await page.goBack({ waitUntil: 'commit' });
+	await expect(door(page)).toBeFocused({ timeout: 15_000 });
+	expect(await page.evaluate(() => history.scrollRestoration)).toBe('manual');
+	await page.evaluate(() => {
+		const a = document.createElement('a');
+		a.href = '#feel-title';
+		document.body.append(a);
+		a.click();
+	});
+	await expect(page).toHaveURL(/#feel-title$/);
+	// Not page.goBack(): it would wait for a `load` that never comes.
+	await page.evaluate(() => history.back());
+	await expect(page).not.toHaveURL(/#/);
+	expect(await page.evaluate(() => history.scrollRestoration)).toBe('auto');
+});
+
+test('Back flies home also when the scene had stopped before the app came', async ({ page }) => {
+	test.setTimeout(180_000);
+	await atLoop(page, 1);
+	await page.route('https://loop.liveintently.app/**', async (r) => {
+		await new Promise((done) => setTimeout(done, 2500));
+		await r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>App</title><h1>App</h1>' });
+	});
+	// The page does this by itself: nothing can be asked of it while it is being left.
+	await page.evaluate(() => {
+		const w = window as unknown as { __intentlyHero: { fill: number } };
+		const look = () => {
+			if (w.__intentlyHero.fill < 1) return requestAnimationFrame(look);
+			setTimeout(() => document.querySelector<HTMLCanvasElement>('canvas.hero-world')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext(), 500);
+		};
+		look();
+		addEventListener('pagehide', () => sessionStorage.setItem('left-as', document.documentElement.className));
+	});
+	await door(page).click({ noWaitAfter: true });
+	await page.waitForURL('https://loop.liveintently.app/**');
+	await watchArrival(page);
+	await page.goBack({ waitUntil: 'commit' });
+	await expect(html(page)).toHaveClass(/returning/);
+	await expect(door(page)).toBeFocused({ timeout: 30_000 });
+	const left = await page.evaluate(() => sessionStorage.getItem('left-as'));
+	expect(left).toContain('stage-off');
+	expect(left).not.toContain('leaving');
 	await expect(door(page)).toBeInViewport({ ratio: 1 });
 });

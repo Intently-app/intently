@@ -20,13 +20,8 @@ export class Stage {
 	constructor(section: HTMLElement, view: HTMLElement) {
 		this.section = section;
 		this.view = view;
-		// A control reached with the keyboard is always on screen: its half of the stage comes to it.
-		section.addEventListener('focusin', (e) => {
-			if (!this.pinned) return;
-			const beat = (e.target as Element).closest<HTMLElement>('[data-beat]')?.dataset.beat;
-			if (beat === 'app' && this.target < 0.9) this.go('app', 0);
-			if (beat === 'act' && this.target > 0.1) this.go('act', 0);
-		});
+		// A control reached with the keyboard is always on screen.
+		section.addEventListener('focusin', (e) => this.face(e.target as Element));
 		for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) addEventListener(ev, () => cancelAnimationFrame(this.raf), { passive: true });
 	}
 
@@ -59,6 +54,15 @@ export class Stage {
 
 	get moving(): boolean {
 		return this.shown !== this.target;
+	}
+
+	/** Shows a control on the stage: its half comes to it. False if there was nothing to do. */
+	face(el: Element): boolean {
+		const beat = this.pinned && this.section.contains(el) && el.closest<HTMLElement>('[data-beat]')?.dataset.beat;
+		if (beat === 'app' && this.target < 0.9) this.go('app', 0);
+		else if (beat === 'act' && this.target > 0.1) this.go('act', 0);
+		else return false;
+		return true;
 	}
 
 	/** Brings the visitor to the act or the app. */
