@@ -53,7 +53,9 @@ const shape = async (name: string) => {
 
 /** Windows people have: phones with and without their browser's bars, foldables, tablets both ways, laptops, big and very wide screens. */
 const WINDOWS = [[390, 664], [390, 745], [412, 732], [412, 788], [390, 844], [360, 640], [360, 800], [800, 1280], [884, 1000], [768, 954], [768, 1024], [810, 1010], [820, 1106], [820, 1180], [912, 1368],
-	[1000, 950], [1024, 690], [1024, 768], [1180, 740], [1366, 625], [1366, 950], [1440, 790], [1440, 900], [1536, 703], [1920, 945], [1920, 1080], [2560, 1300], [3440, 1300]];
+	[1000, 950], [1024, 690], [1024, 768], [1180, 740], [1366, 625], [1366, 950], [1440, 790], [1440, 900], [1536, 703], [1920, 945], [1920, 1080], [2560, 1300], [3440, 1300],
+	// Exactly on a line between two layouts.
+	[485, 1000], [650, 1000], [900, 1000], [1080, 1200], [1116, 1240], [1350, 1000], [1620, 1200]];
 
 test('the live view takes over from the picture without a jump, in the windows people have', () => {
 	for (const [w, h] of WINDOWS) {
@@ -91,7 +93,8 @@ test('beside the card there is room for whoever lives there: it hops next to the
 	const [, wide, square] = still.match(/^const NARROW = '\(max-width: ([\d.]+)px\), \(max-aspect-ratio: (\d+\/\d+)\)';$/m)!;
 	const narrow = `@media (max-width: ${wide}px), (max-aspect-ratio: ${square}) {`;
 	assert.ok(still.includes(narrow) && page.includes(narrow), narrow);
-	assert.ok(open.includes(`(min-width: ${Math.ceil(+wide)}px) and (min-aspect-ratio: ${square})`), 'open.ts');
+	// Word for word: said the other way round, both would have the window that is exactly on the line.
+	assert.ok(open.includes(`matchMedia('(max-width: ${wide}px), (max-aspect-ratio: ${square})')`), 'open.ts');
 	const [a, b] = square.split('/').map(Number);
 	let beside = 0;
 	for (const [w, h] of [...WINDOWS, [1180, 820], [1180, 1000], [1194, 834], [1280, 720], [1280, 800], [1280, 940], [1280, 1024], [1280, 1300], [1366, 768], [1366, 1010], [1440, 1060], [3840, 1600]]) {

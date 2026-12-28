@@ -64,7 +64,7 @@ export async function run(o: RunOptions): Promise<Running | null> {
 		resized = false;
 		const k = scale() ?? Math.min(devicePixelRatio || 1, cap);
 		const [w, h] = [canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight];
-		planet.resize(Math.round(w * k), Math.round(h * k));
+		planet.resize(Math.round(w * k), Math.round(h * k), w / h);
 	};
 	fit();
 	// Resizing clears the canvas, so it waits for the next frame: no blank one in between.

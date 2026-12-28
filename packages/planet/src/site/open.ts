@@ -26,8 +26,8 @@ export function openSite(main: HTMLElement): void {
 	const id = first.dataset.hourHero as ChapterId;
 	const app = main.dataset.app as keyof Told;
 	const hour = SCENES.findIndex((s) => s.id === id);
-	/** The same line as in HourLanding.astro: room for the card beside the place. */
-	const beside = matchMedia('(min-width: 1280px) and (min-aspect-ratio: 27/20)');
+	/** The very line HourLanding.astro and Still.astro draw: no room for the card beside the place. */
+	const narrow = matchMedia('(max-width: 1279.98px), (max-aspect-ratio: 27/20)');
 
 	let hero: Hero | null = null;
 	/** How far the visitor is from the first window (0) to the last one (1). */
@@ -55,12 +55,12 @@ export function openSite(main: HTMLElement): void {
 			hero?.play('wave');
 		} else if (!inLast) waved = false;
 		const room = tall / canvas.clientHeight;
-		if (end > 0.001) return { room, from: beside.matches || isTall(wide / tall) ? 'site' : 'bye', to: 'bye', app: end };
+		if (end > 0.001) return { room, from: narrow.matches && !isTall(wide / tall) ? 'bye' : 'site', to: 'bye', app: end };
 		// On a phone the place moves up with the page, as far as the top of the card needs.
 		const [from, up] = [shot(hour, 'site', wide / tall), shot(hour, 'card', wide / tall)];
 		const lift = from.sy - up.sy;
 		if (isTall(wide / tall)) return { room, from: 'site', to: 'card', app: clamp(-a.top / (lift * tall)) };
-		return { room, from: beside.matches ? 'site' : 'bye', to: 'site', app: 0 };
+		return { room, from: narrow.matches ? 'bye' : 'site', to: 'site', app: 0 };
 	};
 
 	// An arrival from the hub waits a moment for the scene, to part onto it (@intently/ui AppLayout).

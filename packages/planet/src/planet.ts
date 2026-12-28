@@ -130,6 +130,7 @@ export class Planet {
 	/** The ground under the creature. */
 	private under = V3();
 	private dist = 30;
+	private aspect = 1;
 	private tall = false;
 	private only?: number;
 	private close: boolean;
@@ -328,10 +329,12 @@ export class Planet {
 		return this.busy;
 	}
 
-	resize(w: number, h: number): void {
+	/** In whole pixels, and `aspect`: the shape of the window itself, as the stylesheets see it. */
+	resize(w: number, h: number, aspect = w / h): void {
+		this.aspect = aspect;
 		if (w === this.film.w && h === this.film.h) return;
 		this.film.size(w, h);
-		const tall = isTall(w / h);
+		const tall = isTall(aspect);
 		if (tall === this.tall) return;
 		this.tall = tall;
 		for (const s of this.spots) s?.place.fit(this.close || tall);
@@ -595,7 +598,7 @@ export class Planet {
 		const { camera: c, view } = this;
 		// The picture is made for the part of the canvas that can be seen; the rest only shows more ground.
 		const { room } = view;
-		const a = (this.film.w / this.film.h || 1) / room;
+		const a = this.aspect / room;
 		const i = Math.floor(view.hour);
 		const step = ss(0.25, 0.75, view.hour - i);
 		const path = between(shot(i, 'home', a), shot(i + 1, 'home', a), step);

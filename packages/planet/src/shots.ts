@@ -54,15 +54,18 @@ const OWN: { wide: Own; tall: Own }[] = [
 	{ wide: { home: { h: 11.8 }, act: { x: 1.9, y: 1.5, h: 9.8 }, app: { h: 9.8 } }, tall: {} },
 ];
 
+/** A window exactly on a line is on the side the stylesheets put it on, whatever the arithmetic left behind. */
+const EVEN = 1e-6;
+
 /** On a wide screen the words have the left side; on a tall one they have the top. */
-export const isTall = (aspect: number) => aspect < 0.9;
+export const isTall = (aspect: number) => aspect <= 0.9 + EVEN;
 
 /** The shapes of the still pictures (scripts/stills.mjs), width over height. */
 export const STILL = { wide: 2.2, tablet: 3 / 4, tall: 390 / 844, short: 390 / 664 };
 export type Shape = keyof typeof STILL;
 
 /** Which picture a window gets; the same lines are drawn in Still.astro. */
-export const stillFor = (aspect: number): Shape => (!isTall(aspect) ? 'wide' : aspect > 0.65 ? 'tablet' : aspect >= 0.485 ? 'short' : 'tall');
+export const stillFor = (aspect: number): Shape => (!isTall(aspect) ? 'wide' : aspect > 0.65 + EVEN ? 'tablet' : aspect >= 0.485 - EVEN ? 'short' : 'tall');
 
 /**
  * How far the camera stands back in each shape, against the shots above. On a phone with its browser's
