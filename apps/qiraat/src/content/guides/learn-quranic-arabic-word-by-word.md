@@ -16,7 +16,7 @@ In Qira'at, open the reader's **Aa** sheet, or the reading settings, and turn on
 
 ## Listen and watch the pointer
 
-Play the surah. The word being recited, and its meaning, light up together on a gold pill. Words already recited stay in full ink; words ahead are quieter. Your eyes, ears and understanding stay on the same word.
+Play the surah. The word being recited, and its meaning, light up together on a gold pill. Words already recited stay in full ink; words ahead are quieter. Your eyes, ears and understanding stay on the same word. Tap a word to see its [root](/features/understand-the-quran/) and the other ayahs where it occurs.
 
 ## Start with what you know
 

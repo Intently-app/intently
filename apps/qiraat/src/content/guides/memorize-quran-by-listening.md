@@ -7,7 +7,7 @@ faq:
   - q: "How many times should I repeat an ayah?"
     a: "Until you can recite it without looking. For many people that is somewhere between five and twenty listens for a new ayah, fewer for a short or familiar one. Repeat the joined range a few times as well."
   - q: "Which reciter is best for memorising?"
-    a: "One whose pace you can follow, and stick with them, so the melody you remember stays the same. Mishary Alafasy's clear, steady recitation is a common choice."
+    a: "One whose pace you can follow, and stick with them, so the melody you remember stays the same. Mishary Alafasy's clear, steady recitation is a common choice, and Al-Husary's teaching recitation is slower and made to repeat after."
 ---
 
 Memorising by ear is how the Quran has been passed on from the start: a teacher recites, the student repeats, again and again. A recording cannot correct you the way a teacher can, but it can be the patient voice that repeats an ayah as many times as you need.
@@ -34,7 +34,7 @@ Knowing what an ayah means makes it easier to hold on to. Play **Arabic + Englis
 
 ## 6. Revise every day, before anything new
 
-Begin each session by revising what you already know, then add the new portion. Qira'at counts every ayah you hear to its end, repeats included, and the reader shows how often each ayah has been heard, which helps you see what needs more revision.
+Begin each session by revising what you already know, then add the new portion. Qira'at's [memorising plan](/features/quran-memorization/) does this for you: each day it brings back the ayahs that are due, the shaky ones sooner, and adds nothing new until the revision has caught up.
 
 ## A short routine to start with
 

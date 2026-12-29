@@ -4,15 +4,15 @@ description: "Download surahs once and listen with no connection: on a flight, u
 pubDate: 2026-12-03
 answer: "In Qira'at, download a surah from the reader; it is saved for the recitation mode you use, and plays without internet. The Arabic, English and Bangla text is built into the app, so reading always works offline. To listen on a Wear OS watch without your phone, send the surah to the watch from the phone's reader."
 faq:
-  - q: "Do I download again for a different recitation mode?"
-    a: "Yes. Downloads are for the current mode, because Arabic only, Arabic + English and Arabic + Bangla use different audio."
+  - q: "Do I download again for another recitation mode or reciter?"
+    a: "Only the audio you don't have yet. Each recording is kept once: going from Arabic only to Arabic + English, both with Mishary Alafasy, adds the English. Another reciter, or a Bangla voice with its own reciter, is a download of its own."
   - q: "Can I see what is already downloaded?"
     a: "Yes. The Quran tab can show only the surahs on the phone, and the watch has its own downloaded list."
 ---
 
 ## Download on the phone
 
-Open a surah in the reader and tap download. Each surah shows its progress, and the notification shows the whole batch, for example "Downloading Al-Kahf · 64%", and tells you when each surah is ready offline. Downloads are saved for the recitation mode you use.
+Open a surah in the reader and tap download. Each surah shows its progress, and the notification shows the whole batch, for example "Downloading Al-Kahf · 64%", and tells you when each surah is ready offline. Downloads are for the recitation mode and the reciter you use.
 
 ## Read without a connection
 
