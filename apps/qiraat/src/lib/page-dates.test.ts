@@ -19,6 +19,15 @@ test('a page keeps its date until its words change', () => {
 	assert.deepEqual(restyled.tell, ['/b/']);
 });
 
+test('a change is told again for two weeks, in case the search engines refused it the first time', () => {
+	const pages = { '/a/': page('one'), '/b/': page('two') };
+	const { dates } = datePages(pages, 'none', '2026-11-01');
+	const changed = datePages({ ...pages, '/a/': page('new') }, dates, '2026-12-01').dates;
+	const later = (today: string) => datePages({ ...pages, '/a/': page('new') }, changed, today);
+	assert.deepEqual(['2026-12-01', '2026-12-15', '2026-12-16'].map((day) => later(day).tell), [['/a/'], ['/a/'], []]);
+	assert.equal(later('2026-12-15').dates['/a/'].changed, '2026-12-01');
+});
+
 test('a new title is a change', () => {
 	const { dates } = datePages({ '/a/': page('one') }, 'none', '2026-12-01');
 	assert.deepEqual(datePages({ '/a/': page('one', { title: 'The Cave' }) }, dates, '2026-12-29').tell, ['/a/']);

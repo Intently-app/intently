@@ -10,6 +10,8 @@ import { createHash } from 'node:crypto';
 /** By path: what the page says, as a fingerprint, and the day it last changed; null while that isn't known. */
 export type PageDates = Record<string, { text: string; changed: string | null }>;
 
+const TOLD_AGAIN_FOR = 14 * 24 * 60 * 60 * 1000;
+
 /** What a page says, without its markup. */
 export function words(html: string): string {
 	const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? '';
@@ -22,7 +24,9 @@ export function words(html: string): string {
 export const fingerprint = (html: string): string => createHash('sha256').update(words(html)).digest('hex').slice(0, 16);
 
 /**
- * The dates of `pages` (their HTML by path) on `today`, and the paths to tell search engines about.
+ * The dates of `pages` (their HTML by path) on `today`, and the paths to tell search engines about: what changed since
+ * the last deploy, and once more what changed in the two weeks before. The dates are live before the search engines
+ * have taken the message, so a page they refused can't be told from one they took.
  *
  * `live` is what the live site says: its dates, 'none' when it has no dates yet, or 'unknown' when it didn't answer.
  * With 'none' every page is told and with 'unknown' none is; in both nobody knows since when a page has said what it
@@ -37,7 +41,9 @@ export function datePages(pages: Record<string, string>, live: PageDates | 'none
 			dates[path] = { text, changed: null };
 			if (live === 'none') tell.push(path);
 		} else if (live[path]?.text === text) {
-			dates[path] = { text, changed: live[path].changed };
+			const { changed } = live[path];
+			dates[path] = { text, changed };
+			if (changed && Date.parse(today) - Date.parse(changed) <= TOLD_AGAIN_FOR) tell.push(path);
 		} else {
 			dates[path] = { text, changed: today };
 			tell.push(path);

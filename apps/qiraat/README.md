@@ -56,7 +56,8 @@ CLOUDFLARE_ANALYTICS_TOKEN=… pnpm --filter @intently/qiraat-site run stats
 when its title, description or main text has, not when a style or the footer has (`lib/page-dates.ts`). The dates are
 kept on the site itself, in `/page-dates.json`, and the next build reads them there. After a deploy
 `tools/tell-search-engines.ts` sends the changed pages to Bing, Yandex, Seznam and Naver through IndexNow; the long
-name in `public/` is its key, which is public by design. See what would be sent:
+name in `public/` is its key, which is public by design. A change is sent again with every deploy for two weeks, in
+case the first message was refused. See what would be sent:
 
 ```bash
 pnpm --filter @intently/qiraat-site run after-deploy --dry-run
