@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy for Qira'at (iPhone, Android and Wear OS)
-updated: 2026-12-23
+updated: 2026-12-29
 ---
 
 **Developer:** MD Sadakat Hussain Fahad, publishing as Intently ·
@@ -16,26 +16,32 @@ no data about you to its developer or to anyone else.
 
 ## What stays on your device
 
-- **Settings** (text size, recitation mode, Bangla voice, theme, and so on) and **listening
-  progress** (which ayahs you have heard and for how long) are stored only on your device. They are
-  included in your own backups of the device (Android's Google backup, or an iCloud or computer
-  backup of your iPhone), which Qira'at cannot read.
-- **Downloaded audio** is stored in the app's private storage and is never backed up.
-- **Phone and watch (Android):** when you use both apps, they exchange your settings, listening
-  progress and download requests directly over Google Play services' Wearable Data Layer. Nothing
-  passes through a server of ours. The iPhone app has no watch app to talk to.
+- **Settings** (text size, recitation mode, reciter, theme, and so on), **listening progress** (which
+  ayahs you have heard and for how long), your **khatm plan**, from version 1.2.0 your **memorising
+  plan**, and the **passages you save** are stored only on your device; what a phone and a watch share is
+  named below. They are included in your own backups of the device (Android's Google backup, or an iCloud
+  or computer backup of your iPhone), which Qira'at cannot read.
+- **Downloaded audio and translations** are stored in the app's private storage and are never backed up.
+- **Phone and watch (Android):** when you use both apps, they exchange your choice of reciter, listening
+  progress, plans and download requests over Google Play services' Wearable Data Layer: over Bluetooth or,
+  when that is not available, through Google's servers, end-to-end encrypted. Nothing passes through a
+  server of ours. The iPhone app has no watch app to talk to.
 
 ## Network requests
 
-Qira'at streams and downloads recitation audio directly from these hosts:
+Qira'at gets recitation audio, and from version 1.2.0 further translations to read, directly from these hosts:
 
 - `cdn.islamic.network` (Alafasy's Arabic and the English translation audio)
-- `everyayah.com` (Abdul Basit and As-Sudais)
-- `huggingface.co` (the verse-by-verse Bangla translation audio)
+- `everyayah.com` (Abdul Basit and As-Sudais; from version 1.2.0 also Al-Husary and Al-Minshawi)
+- `huggingface.co` (the verse-by-verse Bangla translation audio, which it hands out from its own delivery
+  hosts under `hf.co`)
+- `quranenc.com` (from version 1.2.0: the text of a further translation, such as Urdu or French, when you
+  download one, and whether a newer version of it is out)
 
-Like any website, these hosts can see your IP address and which audio file was requested. Their own
-privacy policies apply to those requests. The Quran text, translations, word meanings and word
-timings are bundled in the app and need no network.
+Like any website, these hosts can see your IP address, which file was requested and usually the kind of
+device and system that asked. Their own privacy policies apply to those requests. The Quran text, its
+English and Bangla translations, the word meanings and, from version 1.2.0, the explanations are bundled
+in the app and need no network.
 
 ## This website
 
@@ -55,7 +61,7 @@ site. If your browser asks not to be tracked, your visit isn't counted.
 
 On Android and Wear OS:
 
-- **Internet and network state:** to stream and download audio.
+- **Internet and network state:** to stream and download audio, and to download translations.
 - **Notifications:** for the playback controls and download progress.
 - **Foreground services (media playback, data sync):** to keep playing with the screen off and to
   finish downloads in the background.
