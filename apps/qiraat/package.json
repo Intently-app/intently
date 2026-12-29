@@ -7,6 +7,7 @@
 		"dev": "astro dev",
 		"prebuild": "node ../../packages/ui/scripts/render-og.ts qiraat",
 		"build": "astro build",
+		"stats": "node tools/stats.mjs",
 		"test": "node --test 'src/**/*.test.ts'",
 		"check": "pnpm test && pnpm run build && tsc --noEmit && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy",

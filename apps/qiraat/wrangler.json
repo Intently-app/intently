@@ -1,10 +1,16 @@
 {
   "name": "qiraat-site",
+  "main": "./worker.ts",
   "compatibility_date": "2025-10-08",
   "assets": {
+    "binding": "ASSETS",
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/hit"]
   },
+  "analytics_engine_datasets": [
+    { "binding": "HITS", "dataset": "qiraat_site" }
+  ],
   "workers_dev": true,
   "routes": [
     {
