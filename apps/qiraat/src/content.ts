@@ -6,11 +6,11 @@ export const content: SiteContent = {
 		"Qira'at plays the Quran ayah by ayah, Arabic first and then its English or Bangla translation, lights each word as it is recited, and keeps going offline, on iPhone, Android and your Wear OS watch.",
 	features: [
 		{ title: 'Arabic, then the translation', body: 'Arabic only, Arabic with English, or Arabic with Bangla, with three Bangla voices to choose from.' },
-		{ title: 'Follow every word', body: 'The reciting ayah and word are highlighted as you listen, with word-by-word meanings in English or Bangla. Tap a word for its root and where else it occurs.' },
+		{ title: 'Follow every word', body: 'The reciting ayah and word are highlighted as you listen, with word-by-word meanings in English or Bangla. With the meanings on, tap a word for its root and where else it occurs.' },
 		{ title: 'Made for memorising', body: 'A plan with a few new ayahs a day and the earlier ones back in time. Or repeat an ayah or a range as often as you like, slowed down if you need it.' },
 		{ title: 'Offline and on your watch', body: 'Download surahs to listen anywhere; on Android, the phone can ask your Wear OS watch to download them too.' },
 		{ title: 'Find any ayah fast', body: 'Search by surah name or number, or type a reference like 2:255, in Western, Arabic-Indic or Bengali digits.' },
-		{ title: 'Nothing about you leaves the phone', body: 'No account, no analytics and no ads. Audio streams straight from public recitation hosts.' },
+		{ title: 'Nothing about you goes to us', body: 'No account, no analytics and no ads. Audio streams straight from public recitation hosts.' },
 	],
 	faq: [
 		{ q: 'Is Qira\'at free?', a: 'Yes. No ads, no subscription and no account.' },

@@ -100,7 +100,7 @@ export const FEATURES: FeaturePage[] = [
 		],
 		faq: [
 			{ q: 'Does repeating count towards my progress?', a: 'Yes. Each repeat of an ayah heard to its end counts. Skipping does not.' },
-			{ q: 'Can I memorise on my watch?', a: 'You can revise what is due on a Wear OS watch, and it has the same speed, repeat and sleep options. You make the plan and learn new ayahs on the phone.' },
+			{ q: 'Can I memorise on my watch?', a: 'You can revise what is due on a Wear OS watch, and it has speed, repeat for an ayah and a sleep timer. You make the plan and learn new ayahs on the phone.' },
 		],
 	},
 	{
@@ -165,7 +165,7 @@ export const FEATURES: FeaturePage[] = [
 			{ h: 'A short explanation of any ayah', p: 'Press and hold an ayah and choose "What it means". The explanations are in English, from Al-Mukhtasar fi al-Tafsir by the Tafsir Center for Quranic Studies, and work offline.' },
 			{ h: 'The root of a word', p: 'With word by word on, tap a word: its root, what kind of word it is, its basic form, and every other place in the Quran where the root occurs.' },
 			{ h: 'Translations to read', p: 'Urdu, Indonesian, Turkish, Hindi, French, Spanish, German, and another English and Bangla text, from QuranEnc.com. Each is downloaded once and always named with its translator.' },
-			{ h: 'Always with its source', p: 'Every translation and explanation says who wrote it, so you know whose words you are reading.' },
+			{ h: 'Always with its source', p: 'Every explanation and every translation you download says who wrote it. The two built-in translations are Saheeh International and Muhiuddin Khan.' },
 		],
 		faq: [
 			{ q: 'Can I hear these translations too?', a: 'The spoken translations are English and Bangla. The others are to read, under the Arabic.' },
