@@ -155,6 +155,12 @@ jobs:
           echo "::error::$URL answered $code after deploying. Roll back with: pnpm exec wrangler rollback (in apps/${{ matrix.app }})"
           exit 1
 
+      # An app with an "after-deploy" script has something to do once it is live: Qira'at tells search engines which
+      # pages changed. The site is up either way, so a failure here only shows as a warning.
+      - name: After the deploy
+        continue-on-error: true
+        run: pnpm --filter "${{ matrix.workspace }}" run --if-present after-deploy
+
       - name: Summary
         if: always()
         working-directory: apps/${{ matrix.app }}

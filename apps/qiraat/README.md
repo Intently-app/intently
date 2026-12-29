@@ -50,6 +50,18 @@ The rows are in Workers Analytics Engine for three months. To see the last 28 da
 CLOUDFLARE_ANALYTICS_TOKEN=… pnpm --filter @intently/qiraat-site run stats
 ```
 
+## What search engines are told
+
+`tools/date-pages.ts` runs after each build and gives the sitemap the day each page last changed. A page has changed
+when its title, description or main text has, not when a style or the footer has (`lib/page-dates.ts`). The dates are
+kept on the site itself, in `/page-dates.json`, and the next build reads them there. After a deploy
+`tools/tell-search-engines.ts` sends the changed pages to Bing, Yandex, Seznam and Naver through IndexNow; the long
+name in `public/` is its key, which is public by design. See what would be sent:
+
+```bash
+pnpm --filter @intently/qiraat-site run after-deploy --dry-run
+```
+
 ## Download buttons
 
 `components/StoreButton.astro` links to the App Store and Google Play as set for `qiraat` in
