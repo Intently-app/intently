@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy for Qira'at (iPhone, Android and Wear OS)
-updated: 2026-12-23
+updated: 2026-12-29
 ---
 
 **Developer:** MD Sadakat Hussain Fahad, publishing as Intently ·
@@ -16,26 +16,28 @@ no data about you to its developer or to anyone else.
 
 ## What stays on your device
 
-- **Settings** (text size, recitation mode, Bangla voice, theme, and so on) and **listening
-  progress** (which ayahs you have heard and for how long) are stored only on your device. They are
-  included in your own backups of the device (Android's Google backup, or an iCloud or computer
-  backup of your iPhone), which Qira'at cannot read.
-- **Downloaded audio** is stored in the app's private storage and is never backed up.
+- **Settings** (text size, recitation mode, reciter, theme, and so on), **listening progress** (which
+  ayahs you have heard and for how long), your **khatm and memorising plans** and the **passages you save**
+  are stored only on your device. They are included in your own backups of the device (Android's Google
+  backup, or an iCloud or computer backup of your iPhone), which Qira'at cannot read.
+- **Downloaded audio and translations** are stored in the app's private storage and are never backed up.
 - **Phone and watch (Android):** when you use both apps, they exchange your settings, listening
-  progress and download requests directly over Google Play services' Wearable Data Layer. Nothing
+  progress, plans and download requests directly over Google Play services' Wearable Data Layer. Nothing
   passes through a server of ours. The iPhone app has no watch app to talk to.
 
 ## Network requests
 
-Qira'at streams and downloads recitation audio directly from these hosts:
+Qira'at gets recitation audio, and from version 1.2.0 further translations to read, directly from these hosts:
 
 - `cdn.islamic.network` (Alafasy's Arabic and the English translation audio)
-- `everyayah.com` (Abdul Basit and As-Sudais)
+- `everyayah.com` (Abdul Basit and As-Sudais; from version 1.2.0 also Al-Husary and Al-Minshawi)
 - `huggingface.co` (the verse-by-verse Bangla translation audio)
+- `quranenc.com` (from version 1.2.0: the text of a further translation, such as Urdu or French, when you
+  download one, and whether a newer version of it is out)
 
-Like any website, these hosts can see your IP address and which audio file was requested. Their own
-privacy policies apply to those requests. The Quran text, translations, word meanings and word
-timings are bundled in the app and need no network.
+Like any website, these hosts can see your IP address and which file was requested. Their own
+privacy policies apply to those requests. The Quran text, its English and Bangla translations, the word
+meanings and the explanations are bundled in the app and need no network.
 
 ## This website
 
